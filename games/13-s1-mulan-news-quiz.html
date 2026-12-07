@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《木蘭從軍》晚間新聞特別報道｜中一互動網上測驗遊戲（20題）</title>
+  <style>
+    :root {
+      --navy-dark: #0f1e36;
+      --navy-mid: #1a3258;
+      --news-red: #c81e1e;
+      --news-gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+      --border-light: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 40px;
+    }
+
+    .tv-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 18px 20px 14px;
+      border-bottom: 4px solid var(--news-gold);
+      box-shadow: 0 4px 12px rgba(15, 30, 54, 0.18);
+    }
+
+    .tv-header-inner { max-width: 860px; margin: 0 auto; }
+
+    .tv-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--news-red);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #fff;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .target-tag {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tv-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .tv-subtitle { font-size: 0.92rem; color: #e2e8f0; }
+
+    .ticker-bar {
+      background-color: #091322;
+      color: #fcd34d;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 28s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .container { max-width: 860px; margin: 22px auto 0; padding: 0 16px; }
+
+    .status-panel {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-light);
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-text { font-weight: 700; font-size: 1rem; color: var(--navy-dark); }
+
+    .gamify-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background-color: var(--gold-light);
+      color: #92400e;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid #fcd34d;
+    }
+
+    .streak-pill {
+      background-color: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid #fca5a5;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-mid), var(--news-gold));
+      width: 5%;
+      transition: width 0.3s ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 6px;
+    }
+
+    .nav-dot {
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-dot:hover { border-color: var(--navy-mid); }
+    .nav-dot.active { outline: 2px solid var(--navy-dark); outline-offset: 1px; font-weight: 800; }
+    .nav-dot.correct { background-color: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .nav-dot.wrong { background-color: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-light);
+    }
+
+    .q-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+
+    .q-number-badge {
+      background-color: var(--navy-dark);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .q-category-badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .q-text { font-size: 1.18rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 20px; line-height: 1.6; }
+
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-size: 1.02rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy-mid);
+      background-color: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct { background-color: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+    .option-btn.correct .option-letter { background-color: var(--green-border); color: #fff; }
+    .option-btn.wrong { background-color: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+    .option-btn.wrong .option-letter { background-color: var(--red-border); color: #fff; }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border-left: 5px solid var(--navy-mid);
+      background-color: #f8fafc;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.is-correct { background-color: #f0fdf4; border-left-color: var(--green-border); }
+    .feedback-box.is-wrong { background-color: #fef2f2; border-left-color: var(--red-border); }
+    .feedback-header { font-weight: 800; font-size: 1.02rem; margin-bottom: 6px; }
+    .feedback-box.is-correct .feedback-header { color: var(--green-text); }
+    .feedback-box.is-wrong .feedback-header { color: var(--red-text); }
+    .feedback-detail { font-size: 0.96rem; color: #334155; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary { background-color: #e2e8f0; color: var(--navy-dark); }
+    .btn-secondary:hover:not(:disabled) { background-color: #cbd5e1; }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background-color: var(--navy-dark); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--navy-mid); }
+    .btn-finish { background-color: var(--news-gold); color: #ffffff; }
+    .btn-finish:hover { background-color: #b45309; }
+
+    .result-card {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-light);
+    }
+
+    .result-card.show { display: block; animation: fadeIn 0.3s ease; }
+
+    .result-hero {
+      text-align: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 22px;
+    }
+
+    .result-score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid));
+      color: #fff;
+      border: 5px solid var(--news-gold);
+      margin-bottom: 14px;
+    }
+
+    .result-score-num { font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
+    .result-score-total { font-size: 0.9rem; color: #cbd5e1; }
+    .result-rank { font-size: 1.35rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 6px; }
+    .result-comment { color: var(--text-muted); font-size: 0.98rem; max-width: 560px; margin: 0 auto; }
+
+    .breakdown-title { font-size: 1.08rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 12px; }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .breakdown-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .breakdown-cat { font-size: 0.9rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 4px; }
+    .breakdown-val { font-size: 1.25rem; font-weight: 800; color: var(--text-main); }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .review-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .review-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fafafa;
+    }
+
+    .review-item.r-wrong { border-left: 5px solid var(--red-border); background: #fffafa; }
+    .review-item.r-correct { border-left: 5px solid var(--green-border); }
+    .review-q { font-weight: 700; margin-bottom: 6px; color: var(--navy-dark); }
+    .review-ans { font-size: 0.92rem; margin-bottom: 6px; }
+    .review-exp { font-size: 0.9rem; color: #475569; }
+
+    @media (max-width: 600px) {
+      .tv-title { font-size: 1.2rem; }
+      .quiz-card { padding: 18px 16px; }
+      .q-text { font-size: 1.06rem; }
+      .option-btn { padding: 12px; font-size: 0.96rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="tv-header">
+    <div class="tv-header-inner">
+      <div class="tv-badge-row">
+        <span class="live-badge"><span class="live-dot"></span>晚間新聞特別報道｜互動闖關遊戲</span>
+        <span class="target-tag">適用年級：中一（S1）中國語文科</span>
+      </div>
+      <h1 class="tv-title">《木蘭詩》新聞特輯：戰地記者闖關挑戰賽</h1>
+      <p class="tv-subtitle">緊貼五節前線報道脈絡，連勝加分！挑戰文言詞義、故事情節、互文修辭及人物形象！</p>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    <div class="ticker-content">
+      【新聞快訊】朝廷緊急徵兵「軍書十二卷，卷卷有爺名」　｜　花家姑娘毅然「願為市鞍馬，從此替爺征」　｜　邊關苦戰十載，凱旋歸來辭任尚書郎　｜　脫袍換裳驚呆同袍：「同行十二年，不知木蘭是女郎」
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="status-panel" id="statusPanel">
+      <div class="status-top">
+        <span class="progress-text" id="progressText">關卡進度：第 1 / 20 題（已作答 0 題）</span>
+        <div class="gamify-badges">
+          <span class="streak-pill" id="streakBadge">🔥 連勝：0 題</span>
+          <span class="score-pill" id="liveScore">⭐ 戰功積分：0 分</span>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </section>
+
+    <section class="quiz-card" id="quizCard">
+      <div class="q-meta">
+        <span class="q-number-badge" id="qNumberBadge">第 1 關</span>
+        <span class="q-category-badge" id="qCategoryBadge">文言詞義辨析</span>
+      </div>
+      <h2 class="q-text" id="qText">題目載入中...</h2>
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-header" id="feedbackHeader"></div>
+        <div class="feedback-detail" id="feedbackDetail"></div>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="goPrev()">← 上一題</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" id="nextBtn" onclick="goNext()">下一題 →</button>
+          <button class="btn btn-finish" id="finishBtn" onclick="showResults()" style="display:none;">領取戰功成績單 ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-hero">
+        <div class="result-score-circle">
+          <span class="result-score-num" id="finalScoreNum">0</span>
+          <span class="result-score-total" id="finalScoreTotal">/ 20 題</span>
+        </div>
+        <div class="result-rank" id="resultRank">評級載入中</div>
+        <p class="result-comment" id="resultComment"></p>
+      </div>
+
+      <h3 class="breakdown-title">📊 四大能力範疇表現分析</h3>
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="restartAll()">🔄 重新挑戰（全部 20 題）</button>
+        <button class="btn btn-finish" id="retryWrongBtn" onclick="retryWrongOnly()">🎯 只重做錯題</button>
+      </div>
+
+      <h3 class="breakdown-title">📝 全卷答題回顧與解析</h3>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    const allQuestions = [
+      {
+        id: 1,
+        category: "文言詞義辨析",
+        question: "在第一節新聞報道中，花木蘭表示「願為市鞍馬，從此替爺征」。句中「市」字的意思是甚麼？",
+        options: ["A. 市場", "B. 購買", "C. 城市", "D. 交易"],
+        correctIndex: 1,
+        explanation: "「市」在這裡由名詞活用為動詞，意思是「購買」。整句解作：願意替父親去購買馬鞍和戰馬，從此代替父親出征。"
+      },
+      {
+        id: 2,
+        category: "文言詞義辨析",
+        question: "第二節新聞報道提到木蘭「東市買駿馬，西市買鞍韉」，其中「鞍韉」是指甚麼？",
+        options: ["A. 戰袍與頭盔", "B. 長矛與盾牌", "C. 馬鞍和馬鞍下的墊子", "D. 乾糧與水壺"],
+        correctIndex: 2,
+        explanation: "「鞍韉」（粵音：on1 zin1）指馬鞍以及墊在馬鞍下面的墊子，在詩中泛指騎馬作戰所需的全套馬具。"
+      },
+      {
+        id: 3,
+        category: "文言詞義辨析",
+        question: "「旦辭爺娘去，暮宿黃河邊」中的「暮」字解作甚麼？",
+        options: ["A. 清晨", "B. 正午", "C. 傍晚、黃昏", "D. 深夜"],
+        correctIndex: 2,
+        explanation: "「旦」指早晨，「暮」指傍晚、黃昏。早上辭別父母出發，黃昏就已經抵達黃河邊宿營，突顯行軍速度極快。"
+      },
+      {
+        id: 4,
+        category: "文言詞義辨析",
+        question: "第四節「明堂辭官」中，天子對木蘭「策勳十二轉，賞賜百千強」。「策勳」的意思是甚麼？",
+        options: ["A. 策劃作戰", "B. 記錄功勳", "C. 冊封官職", "D. 獎賞金銀"],
+        correctIndex: 1,
+        explanation: "「策」是古代寫字的竹簡，作動詞用解作「登記、記錄」；「策勳」即把功勳記錄在冊子上，論功行賞。"
+      },
+      {
+        id: 5,
+        category: "文言詞義辨析",
+        question: "「爺娘聞女來，出郭相扶將」中，「扶將」解作甚麼？",
+        options: ["A. 攙扶、扶持", "B. 扶助將軍", "C. 帶領士兵", "D. 揮手道別"],
+        correctIndex: 0,
+        explanation: "「扶將」是古代漢語的同義複詞，「扶」和「將」都有攙扶的意思，描寫年邁父母互相攙扶着出城迎接女兒的急切神態。"
+      },
+      {
+        id: 6,
+        category: "文言詞義辨析",
+        question: "全詩結尾「同行十二年，不知木蘭是女郎」中的「女郎」是指？",
+        options: ["A. 士兵", "B. 女子、姑娘", "C. 官員", "D. 少年"],
+        correctIndex: 1,
+        explanation: "「女郎」在古漢語中是對未婚女子、姑娘的稱呼。"
+      },
+      {
+        id: 7,
+        category: "情節脈絡理解",
+        question: "根據《木蘭從軍》晚間新聞第一節「征書到戶」，木蘭決定代父從軍的直接原因是甚麼？",
+        options: [
+          "A. 朝廷重金招募女兵上陣",
+          "B. 父親年邁且家中沒有成年的兄長",
+          "C. 木蘭自幼渴望建功立業做高官",
+          "D. 大哥突然染病無法應徵"
+        ],
+        correctIndex: 1,
+        explanation: "原文「阿爺無大兒，木蘭無長兄」，因為父親年老體弱，家中又沒有成年兄長可以頂替，木蘭才毅然決定女扮男裝代父從軍。"
+      },
+      {
+        id: 8,
+        category: "情節脈絡理解",
+        question: "新聞第二節報道行軍過程時，聽覺描寫從「黃河流水鳴濺濺」變為「燕山胡騎鳴啾啾」，這反映了甚麼？",
+        options: [
+          "A. 木蘭在荒漠中迷失了方向",
+          "B. 軍隊決定在黃河邊紮營休戰",
+          "C. 木蘭離家越來越遠，已迫近敵軍前線",
+          "D. 邊塞天氣突然轉暖"
+        ],
+        correctIndex: 2,
+        explanation: "「黃河流水聲」營造離家漸遠的孤寂感；翌日的「胡騎嘶鳴聲」則代表已抵達戰火前線，氣氛轉為緊張肅殺。"
+      },
+      {
+        id: 9,
+        category: "情節脈絡理解",
+        question: "第三節戰地記者訪問「火伴」時，同袍如何評價花木蘭在軍中的表現？",
+        options: [
+          "A. 膽小怕事，經常躲在軍營後方",
+          "B. 作戰勇猛，但平時行事謹慎低調",
+          "C. 喜歡炫耀武功，愛出風頭",
+          "D. 經常向同袍透露家鄉的秘密"
+        ],
+        correctIndex: 1,
+        explanation: "木蘭在戰場上奮勇殺敵，毫不遜色於男兒；但日常起居（如更衣、休息）極為謹慎避忌，因此十年來無人識破其女兒身。"
+      },
+      {
+        id: 10,
+        category: "情節脈絡理解",
+        question: "第四節「明堂辭官」中，面對天子賜予的高官厚祿，花木蘭作出了甚麼選擇？",
+        options: [
+          "A. 欣然接受「尚書郎」一職",
+          "B. 請求天子把官職讓給年邁的父親",
+          "C. 辭謝官職，只求快馬送自己返鄉",
+          "D. 要求繼續留守邊關十年"
+        ],
+        correctIndex: 2,
+        explanation: "木蘭回答「不用尚書郎，願馳千里足，送兒還故鄉」，推辭高官厚祿，只希望借一匹千里馬盡快回家陪伴父母。"
+      },
+      {
+        id: 11,
+        category: "情節脈絡理解",
+        question: "第五節新聞報道木蘭返家後，家中各人如何迎接她？下列哪項描述完全正確？",
+        options: [
+          "A. 父母在屋內靜候，阿姊宰殺豬羊",
+          "B. 父母出城相迎，阿姊梳妝打扮，小弟磨刀準備宰殺豬羊",
+          "C. 小弟出城相迎，父母磨刀準備宴席",
+          "D. 全家人因太驚訝而認不出木蘭"
+        ],
+        correctIndex: 1,
+        explanation: "對應原文：「爺娘聞女來，出郭相扶將；阿姊聞妹來，當戶理紅妝；小弟聞姊來，磨刀霍霍向豬羊」，生動寫出全家歡騰的場面。"
+      },
+      {
+        id: 12,
+        category: "修辭密碼",
+        question: "拍攝新聞分鏡時，「東市買駿馬，西市買鞍韉，南市買轡頭，北市買長鞭」應如何理解？這運用了哪種修辭？",
+        options: [
+          "A. 互文見義，指木蘭在市集奔走買齊所有軍備",
+          "B. 借代，用東南西北代表四個鄰近國家",
+          "C. 反問，質疑市集物資不足",
+          "D. 擬人，賦予市集人類的動作"
+        ],
+        correctIndex: 0,
+        explanation: "「互文見義」指上下句文意互相補充、交錯融合。木蘭並非真的分開去東南西北四個固定市場各買一件物品，而是極言置裝奔波匆忙、裝備齊全。"
+      },
+      {
+        id: 13,
+        category: "修辭密碼",
+        question: "「軍書十二卷，卷卷有爺名」一句主要運用了哪兩種修辭手法？",
+        options: [
+          "A. 比喻、擬人",
+          "B. 誇飾、頂真",
+          "C. 反問、借代",
+          "D. 設問、排比"
+        ],
+        correctIndex: 1,
+        explanation: "「十二卷」極言徵兵文書極多、軍情萬分緊急（誇飾）；同時上句末字「卷」作為下句首字「卷卷」（頂真），增強語氣的緊迫感。"
+      },
+      {
+        id: 14,
+        category: "修辭密碼",
+        question: "「將軍百戰死，壯士十年歸」運用了「互文」修辭，其真正意思是甚麼？",
+        options: [
+          "A. 所有將軍都戰死沙場，只有普通士兵生還",
+          "B. 將軍打了百場仗，士兵只打了十年仗",
+          "C. 將士們身經百戰，有人壯烈犧牲，有人十年後凱旋歸來",
+          "D. 只有年輕壯士才能獲得朝廷封賞"
+        ],
+        correctIndex: 2,
+        explanation: "上下句互相補充，「將軍」與「壯士」互文，意指將士們經歷多年無數次血戰，部分人英勇犧牲，部分人十年後平安歸來。"
+      },
+      {
+        id: 15,
+        category: "修辭密碼",
+        question: "下列哪一組詩句<strong>沒有</strong>運用「互文」修辭，而是純粹的「對偶」？",
+        options: [
+          "A. 開我東閣門，坐我西閣床",
+          "B. 朔氣傳金柝，寒光照鐵衣",
+          "C. 當窗理雲鬢，對鏡貼花黃",
+          "D. 東市買駿馬，西市買鞍韉"
+        ],
+        correctIndex: 1,
+        explanation: "「朔氣傳金柝，寒光照鐵衣」上句寫聽覺（寒風傳來更夫敲打刁斗的聲音），下句寫視覺（冰冷月光照在鐵甲上），兩句意思獨立且句式工整，屬「對偶」而非互文。"
+      },
+      {
+        id: 16,
+        category: "修辭密碼",
+        question: "全詩結尾「雙兔傍地走，安能辨我是雄雌？」運用了哪種修辭手法？",
+        options: [
+          "A. 設問（自問自答）",
+          "B. 反問（無疑而問）",
+          "C. 誇飾",
+          "D. 頂真"
+        ],
+        correctIndex: 1,
+        explanation: "以「安能」（怎麼能夠）反問，用疑問的語氣表達「根本無法分辨雄雌」的肯定意思，增強說服力，讚頌女子在戰場上絕不遜色於男子。"
+      },
+      {
+        id: 17,
+        category: "人物與主旨",
+        question: "木蘭在明堂上「不用尚書郎，願馳千里足，送兒還故鄉」，這體現了她怎樣的品格？",
+        options: [
+          "A. 貪圖逸樂，厭倦朝廷的規矩",
+          "B. 淡泊名利，重視親情與孝道",
+          "C. 缺乏自信，不敢擔任重要官職",
+          "D. 驕傲自大，不把天子放在眼內"
+        ],
+        correctIndex: 1,
+        explanation: "木蘭捨棄「尚書郎」的高官厚祿，只求早日返鄉陪伴父母，展現了她不慕榮利、重親情與孝道的高尚品格。"
+      },
+      {
+        id: 18,
+        category: "人物與主旨",
+        question: "同袍「同行十二年，不知木蘭是女郎」這情節，在寫作技巧上有甚麼作用？",
+        options: [
+          "A. 批評軍中同袍的觀察力太差",
+          "B. 側面烘托木蘭在軍中機智謹慎、文武兼備的形象",
+          "C. 說明當時軍服設計非常寬大",
+          "D. 暗示木蘭打算再次女扮男裝從軍"
+        ],
+        correctIndex: 1,
+        explanation: "透過同袍震驚的反應，從側面突顯木蘭在軍營與男性同吃同住十二年卻絲毫不露破綻的機智、謹慎與膽識。"
+      },
+      {
+        id: 19,
+        category: "人物與主旨",
+        question: "詩中詳細描寫木蘭還鄉後「脫我戰時袍，著我舊時裳，當窗理雲鬢，對鏡貼花黃」，主要目的為何？",
+        options: [
+          "A. 批評木蘭在軍中忽略儀容",
+          "B. 表現木蘭恢復女兒身的喜悅，以及對和平家庭生活的熱愛",
+          "C. 說明北朝當時流行化妝打扮",
+          "D. 暗示木蘭準備出嫁"
+        ],
+        correctIndex: 1,
+        explanation: "這組連貫的動作描寫生動展現了木蘭卸下戰爭重擔、重拾少女本色與回歸溫馨家庭的歡欣。"
+      },
+      {
+        id: 20,
+        category: "人物與主旨",
+        question: "綜合《木蘭詩》全篇內容，這首北朝民歌最主要讚頌了甚麼精神？",
+        options: [
+          "A. 諷刺朝廷連年徵兵勞民傷財",
+          "B. 讚頌花木蘭代父從軍、忠孝兩全及巾幗不讓鬚眉的精神",
+          "C. 勸勉年輕人投筆從戎考取功名",
+          "D. 記錄北朝軍隊的裝備與編制"
+        ],
+        correctIndex: 1,
+        explanation: "全詩透過木蘭代父從軍、英勇殺敵、辭官還鄉的故事，歌頌其孝順父母、保家衛國、不慕名利及男女平等的英雄氣概。"
+      }
+    ];
+
+    let activeQuestions = [...allQuestions];
+    let currentIndex = 0;
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+
+    const progressText = document.getElementById("progressText");
+    const liveScore = document.getElementById("liveScore");
+    const streakBadge = document.getElementById("streakBadge");
+    const progressBar = document.getElementById("progressBar");
+    const navGrid = document.getElementById("navGrid");
+    const quizCard = document.getElementById("quizCard");
+    const statusPanel = document.getElementById("statusPanel");
+    const resultCard = document.getElementById("resultCard");
+
+    const qNumberBadge = document.getElementById("qNumberBadge");
+    const qCategoryBadge = document.getElementById("qCategoryBadge");
+    const qText = document.getElementById("qText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackHeader = document.getElementById("feedbackHeader");
+    const feedbackDetail = document.getElementById("feedbackDetail");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+
+    function calcStats() {
+      let correctCount = 0;
+      let currentStreak = 0;
+      let maxStreak = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          if (ans === activeQuestions[idx].correctIndex) {
+            correctCount++;
+            currentStreak++;
+            if (currentStreak > maxStreak) maxStreak = currentStreak;
+          } else {
+            currentStreak = 0;
+          }
+        }
+      });
+      return { correctCount, currentStreak, maxStreak };
+    }
+
+    function renderNavDots() {
+      navGrid.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-dot";
+        btn.textContent = q.id;
+        if (idx === currentIndex) btn.classList.add("active");
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === q.correctIndex) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+          }
+        }
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function updateStatus() {
+      const total = activeQuestions.length;
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const { correctCount, currentStreak } = calcStats();
+
+      progressText.textContent = `關卡進度：第 ${currentIndex + 1} / ${total} 題（已作答 ${answeredCount} 題）`;
+      streakBadge.textContent = `🔥 連勝：${currentStreak} 題`;
+      liveScore.textContent = `⭐ 戰功積分：${correctCount * 10} 分（答對 ${correctCount}/${total}）`;
+      progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+      renderNavDots();
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const userAns = userAnswers[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      qNumberBadge.textContent = `第 ${q.id} 關`;
+      qCategoryBadge.textContent = q.category;
+      qText.innerHTML = q.question;
+
+      optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        const cleanText = optText.replace(/^[A-D]\.\s*/, "");
+
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${cleanText}</span>
+        `;
+
+        if (userAns !== null) {
+          btn.disabled = true;
+          if (idx === q.correctIndex) {
+            btn.classList.add("correct");
+          } else if (idx === userAns) {
+            btn.classList.add("wrong");
+          }
+        } else {
+          btn.onclick = () => handleSelect(idx);
+        }
+
+        optionsList.appendChild(btn);
+      });
+
+      if (userAns !== null) {
+        const isRight = userAns === q.correctIndex;
+        feedbackBox.className = `feedback-box show ${isRight ? "is-correct" : "is-wrong"}`;
+        feedbackHeader.textContent = isRight
+          ? "✅ 闖關成功！新聞報道理解準確（+10 戰功積分）！"
+          : `❌ 差一點點！正確答案是 ${letters[q.correctIndex]}`;
+        feedbackDetail.innerHTML = `<strong>【主播解析】</strong>${q.explanation}`;
+      } else {
+        feedbackBox.className = "feedback-box";
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+
+      if (currentIndex === activeQuestions.length - 1) {
+        nextBtn.style.display = "none";
+        finishBtn.style.display = "inline-block";
+      } else {
+        nextBtn.style.display = "inline-block";
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        finishBtn.style.display = answeredCount === activeQuestions.length ? "inline-block" : "none";
+      }
+
+      updateStatus();
+    }
+
+    function handleSelect(selectedIdx) {
+      userAnswers[currentIndex] = selectedIdx;
+      renderQuestion();
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        const confirmSubmit = confirm(`你還有 ${unanswered} 題尚未作答，確定要直接提交並領取戰功成績單嗎？`);
+        if (!confirmSubmit) return;
+      }
+
+      quizCard.style.display = "none";
+      statusPanel.style.display = "none";
+      resultCard.classList.add("show");
+
+      const total = activeQuestions.length;
+      let score = 0;
+      const catStats = {};
+
+      activeQuestions.forEach((q, idx) => {
+        if (!catStats[q.category]) {
+          catStats[q.category] = { correct: 0, total: 0 };
+        }
+        catStats[q.category].total++;
+        if (userAnswers[idx] === q.correctIndex) {
+          score++;
+          catStats[q.category].correct++;
+        }
+      });
+
+      const { maxStreak } = calcStats();
+      document.getElementById("finalScoreNum").textContent = score;
+      document.getElementById("finalScoreTotal").textContent = `/ ${total} 題`;
+
+      const pct = (score / total) * 100;
+      let rank = "";
+      let comment = "";
+      if (pct >= 90) {
+        rank = `🏆 策勳十二轉：金牌戰地記者（最高連勝 ${maxStreak} 題）`;
+        comment = "太出色了！你對《木蘭詩》的文言詞義、互文修辭與人物精神瞭如指掌，完全具備獨立採訪花木蘭的實力！";
+      } else if (pct >= 70) {
+        rank = `🎖️ 戰功卓著：資深新聞主播（最高連勝 ${maxStreak} 題）`;
+        comment = "表現相當不錯！你已掌握大部分課文重點，建議重溫錯題解析中的修辭細節，向滿分進發！";
+      } else if (pct >= 50) {
+        rank = `📰 繼續努力：見習隨軍記者（最高連勝 ${maxStreak} 題）`;
+        comment = "基礎不錯，但部分文言詞義或「互文見義」修辭仍需多加留意，點擊下方「只重做錯題」再挑戰一次吧！";
+      } else {
+        rank = `📚 加油再戰：新聞室實習生（最高連勝 ${maxStreak} 題）`;
+        comment = "別灰心！先細閱下方每題的「主播解析」，對照《木蘭從軍》新聞講稿重溫一遍，一定會大有進步！";
+      }
+
+      document.getElementById("resultRank").textContent = rank;
+      document.getElementById("resultComment").textContent = comment;
+
+      const breakdownGrid = document.getElementById("breakdownGrid");
+      breakdownGrid.innerHTML = "";
+      Object.keys(catStats).forEach(cat => {
+        const item = document.createElement("div");
+        item.className = "breakdown-item";
+        item.innerHTML = `
+          <div class="breakdown-cat">${cat}</div>
+          <div class="breakdown-val">${catStats[cat].correct} / ${catStats[cat].total} 題</div>
+        `;
+        breakdownGrid.appendChild(item);
+      });
+
+      const wrongCount = total - score;
+      const retryWrongBtn = document.getElementById("retryWrongBtn");
+      if (wrongCount === 0) {
+        retryWrongBtn.style.display = "none";
+      } else {
+        retryWrongBtn.style.display = "inline-block";
+        retryWrongBtn.textContent = `🎯 只重做錯題（${wrongCount} 題）`;
+      }
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.correctIndex;
+        const uText = uAns === null ? "未作答" : q.options[uAns];
+        const cText = q.options[q.correctIndex];
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "r-correct" : "r-wrong"}`;
+        div.innerHTML = `
+          <div class="review-q">${isCorrect ? "✅" : "❌"} 第 ${q.id} 題（${q.category}）：${q.question}</div>
+          <div class="review-ans">
+            你的答案：<strong>${uText}</strong>　｜　正確答案：<strong style="color:#15803d;">${cText}</strong>
+          </div>
+          <div class="review-exp">解析：${q.explanation}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartAll() {
+      activeQuestions = [...allQuestions];
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      resultCard.classList.remove("show");
+      quizCard.style.display = "block";
+      statusPanel.style.display = "block";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryWrongOnly() {
+      const wrongQuestions = activeQuestions.filter((q, idx) => userAnswers[idx] !== q.correctIndex);
+      if (wrongQuestions.length === 0) return;
+
+      activeQuestions = wrongQuestions;
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      resultCard.classList.remove("show");
+      quizCard.style.display = "block";
+      statusPanel.style.display = "block";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
