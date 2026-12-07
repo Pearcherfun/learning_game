@@ -1,0 +1,1248 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小學六年級中文：理解段落大意互動問答遊戲</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文字體 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+  <!-- 載入 Font Awesome 圖示庫 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 載入 Tone.js 用於合成清脆答題音效 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #faf8f5;
+      color: #1c1917;
+      user-select: none;
+    }
+
+    /* 關鍵句高亮樣式 */
+    .key-sentence {
+      background: linear-gradient(transparent 55%, #fde68a 55%);
+      border-bottom: 2px dashed #d97706;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    /* 卡片平滑浮現動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 答對彈跳動畫 */
+    @keyframes popSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popSuccess 0.3s ease-out;
+    }
+
+    /* 答錯輕微搖晃動畫 */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .animate-shake {
+      animation: shakeError 0.3s ease-in-out;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f5f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6d3d1;
+      border-radius: 999px;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-bottom-8{bottom:-2rem}.-right-6{right:-1.5rem}.top-0{top:0px}.z-10{z-index:10}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-20{width:5rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#fbbf24\]\/30{border-color:rgb(251 191 36 / 0.3)}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-200\/70{border-color:rgb(231 229 228 / 0.7)}.border-stone-200\/80{border-color:rgb(231 229 228 / 0.8)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.bg-\[\#faf8f5\]{--tw-bg-opacity:1;background-color:rgb(250 248 245 / var(--tw-bg-opacity, 1))}.bg-\[\#1e3a34\]{--tw-bg-opacity:1;background-color:rgb(30 58 52 / var(--tw-bg-opacity, 1))}.bg-\[\#f0fdf4\]{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-\[\#fbbf24\]{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-\[\#fbbf24\]\/20{background-color:rgb(251 191 36 / 0.2)}.bg-\[\#fef3c7\]\/70{background-color:rgb(254 243 199 / 0.7)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-100\/80{background-color:rgb(254 243 199 / 0.8)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-100\/80{background-color:rgb(209 250 229 / 0.8)}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-orange-100\/80{background-color:rgb(255 237 213 / 0.8)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-teal-100\/80{background-color:rgb(204 251 241 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#1b4d3e\]{--tw-gradient-from:#1b4d3e var(--tw-gradient-from-position);--tw-gradient-to:rgb(27 77 62 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1e3a34\]{--tw-gradient-from:#1e3a34 var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 58 52 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-\[\#14532d\]{--tw-gradient-to:#14532d var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:0.75rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[180px\]{font-size:180px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-\[1\.9\]{line-height:1.9}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-\[\#1b4d3e\]{--tw-text-opacity:1;color:rgb(27 77 62 / var(--tw-text-opacity, 1))}.text-\[\#1e3a34\]{--tw-text-opacity:1;color:rgb(30 58 52 / var(--tw-text-opacity, 1))}.text-\[\#faf8f5\]{--tw-text-opacity:1;color:rgb(250 248 245 / var(--tw-text-opacity, 1))}.text-\[\#fbbf24\]{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/5{color:rgb(255 255 255 / 0.05)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#1b4d3e\]:hover{--tw-border-opacity:1;border-color:rgb(27 77 62 / var(--tw-border-opacity, 1))}.hover\:border-amber-600:hover{--tw-border-opacity:1;border-color:rgb(217 119 6 / var(--tw-border-opacity, 1))}.hover\:border-orange-600:hover{--tw-border-opacity:1;border-color:rgb(234 88 12 / var(--tw-border-opacity, 1))}.hover\:border-teal-700:hover{--tw-border-opacity:1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#14532d\]:hover{--tw-bg-opacity:1;background-color:rgb(20 83 45 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50\/60:hover{background-color:rgb(255 251 235 / 0.6)}.hover\:bg-emerald-50\/60:hover{background-color:rgb(236 253 245 / 0.6)}.hover\:bg-orange-50\/60:hover{background-color:rgb(255 247 237 / 0.6)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-300:hover{--tw-bg-opacity:1;background-color:rgb(214 211 209 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-50\/60:hover{background-color:rgb(240 253 250 / 0.6)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:gap-5{gap:1.25rem}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col bg-[#faf8f5]">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-[#1e3a34] text-[#faf8f5] shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-[#fbbf24] text-[#1e3a34] flex items-center justify-center font-black text-xl shadow-sm">
+          文
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-wide leading-tight">理解段落大意闖關賽</h1>
+          <p class="text-xs text-emerald-200 hidden sm:block">小學六年級中文閱讀理解專項訓練</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 音效開關按鈕 -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 transition flex items-center gap-1.5 text-sm" title="切換音效">
+          <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+          <span class="hidden md:inline text-xs font-medium">音效開</span>
+        </button>
+
+        <!-- 返回首頁按鈕 -->
+        <button id="homeBtn" onclick="goHome()" class="hidden px-3.5 py-2 rounded-xl bg-[#fbbf24] hover:bg-amber-300 text-[#1e3a34] font-bold text-xs sm:text-sm transition shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i>
+          <span>主選單</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 畫面 1：主選單 ==================== -->
+    <section id="homeScreen" class="animate-fade-up space-y-8">
+      <!-- 歡迎橫幅 -->
+      <div class="bg-gradient-to-br from-[#1e3a34] to-[#14532d] rounded-3xl p-6 sm:p-10 text-[#faf8f5] shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#fbbf24]/20 text-[#fbbf24] text-xs sm:text-sm font-bold mb-3 border border-[#fbbf24]/30">
+            <i class="fa-solid fa-graduation-cap mr-1.5"></i>小六閱讀理解必備能力
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-3">
+            掌握段落中心思想，破解干擾選項陷阱！
+          </h2>
+          <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6">
+            收錄四大常見文體共 20 道精選試題。善用「關鍵句提示」找出中心句，學習辨別「以偏概全」、「過度推論」與「文意相悖」三大干擾項。
+          </p>
+
+          <!-- 全卷挑戰按鈕組 -->
+          <div class="flex flex-wrap gap-3">
+            <button onclick="startQuiz('all', false)" class="px-6 py-3.5 rounded-2xl bg-[#fbbf24] hover:bg-amber-300 text-[#1e3a34] font-black text-base shadow-md hover:shadow-lg transition transform active:scale-95 flex items-center gap-2">
+              <i class="fa-solid fa-play"></i>
+              <span>全卷順序挑戰（20題）</span>
+            </button>
+            <button onclick="startQuiz('all', true)" class="px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base border border-white/25 transition transform active:scale-95 flex items-center gap-2">
+              <i class="fa-solid fa-shuffle"></i>
+              <span>全卷隨機亂序（20題）</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 裝飾背景圖示 -->
+        <i class="fa-solid fa-book-open-reader text-white/5 text-[180px] absolute -right-6 -bottom-8 pointer-events-none"></i>
+      </div>
+
+      <!-- 分類特訓區塊 -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg sm:text-xl font-black text-stone-800 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-[#1b4d3e]"></i>
+            <span>分類特訓（每組 5 題）</span>
+          </h3>
+          <span class="text-xs sm:text-sm text-stone-500 font-medium">點擊卡片開始專項練習</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 類別 1：記敘與寫人 -->
+          <button onclick="startQuiz('記敘與寫人', false)" class="text-left bg-white hover:bg-emerald-50/60 border-2 border-stone-200/80 hover:border-[#1b4d3e] rounded-2xl p-5 shadow-sm hover:shadow-md transition group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#1b4d3e] flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-user-pen"></i>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">第 1–5 題</span>
+              <h4 class="text-lg font-black text-stone-800 mt-2 mb-1.5">記敘與寫人</h4>
+              <p class="text-sm text-stone-600 leading-relaxed">把握人物行為動機、克服困難過程與事件完整結果。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-[#1b4d3e]">
+              <span>開始特訓</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </div>
+          </button>
+
+          <!-- 類別 2：寫景與狀物 -->
+          <button onclick="startQuiz('寫景與狀物', false)" class="text-left bg-white hover:bg-amber-50/60 border-2 border-stone-200/80 hover:border-amber-600 rounded-2xl p-5 shadow-sm hover:shadow-md transition group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-mountain-sun"></i>
+              </div>
+              <span class="text-xs font-bold text-amber-800 bg-amber-100/80 px-2.5 py-0.5 rounded-full">第 6–10 題</span>
+              <h4 class="text-lg font-black text-stone-800 mt-2 mb-1.5">寫景與狀物</h4>
+              <p class="text-sm text-stone-600 leading-relaxed">歸納自然風光、傳統工藝與動物植物的整體特徵。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-amber-700">
+              <span>開始特訓</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </div>
+          </button>
+
+          <!-- 類別 3：說明與科普 -->
+          <button onclick="startQuiz('說明與科普', false)" class="text-left bg-white hover:bg-teal-50/60 border-2 border-stone-200/80 hover:border-teal-700 rounded-2xl p-5 shadow-sm hover:shadow-md transition group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <span class="text-xs font-bold text-teal-800 bg-teal-100/80 px-2.5 py-0.5 rounded-full">第 11–15 題</span>
+              <h4 class="text-lg font-black text-stone-800 mt-2 mb-1.5">說明與科普</h4>
+              <p class="text-sm text-stone-600 leading-relaxed">留意因果關聯詞，提煉生活科學知識與環保原理。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-teal-800">
+              <span>開始特訓</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </div>
+          </button>
+
+          <!-- 類別 4：抒情與說理 -->
+          <button onclick="startQuiz('抒情與說理', false)" class="text-left bg-white hover:bg-orange-50/60 border-2 border-stone-200/80 hover:border-orange-600 rounded-2xl p-5 shadow-sm hover:shadow-md transition group flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <span class="text-xs font-bold text-orange-800 bg-orange-100/80 px-2.5 py-0.5 rounded-full">第 16–20 題</span>
+              <h4 class="text-lg font-black text-stone-800 mt-2 mb-1.5">抒情與說理</h4>
+              <p class="text-sm text-stone-600 leading-relaxed">透過對比與比喻，領悟處世道理與閱讀成長價值。</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-orange-700">
+              <span>開始特訓</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 解題錦囊小貼士 -->
+      <div class="bg-white rounded-3xl p-6 border border-stone-200/80 shadow-sm">
+        <h3 class="text-base sm:text-lg font-black text-stone-800 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-compass text-amber-600"></i>
+          <span>小六閱讀理解「三步解題心法」</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#f0fdf4] rounded-2xl p-4">
+            <div class="font-black text-[#1b4d3e] text-sm mb-1">第一步：找中心句</div>
+            <p class="text-xs sm:text-sm text-stone-600">留意段首總起句、段尾總結句，或「因此」、「唯有」等關鍵字後的句子。</p>
+          </div>
+          <div class="bg-[#fef3c7]/70 rounded-2xl p-4">
+            <div class="font-black text-amber-900 text-sm mb-1">第二步：串連全段</div>
+            <p class="text-xs sm:text-sm text-stone-600">若段落由兩三層意思組成（如人物做了兩件事），大意必須同時涵蓋兩者。</p>
+          </div>
+          <div class="bg-stone-100 rounded-2xl p-4">
+            <div class="font-black text-stone-800 text-sm mb-1">第三步：排除陷阱</div>
+            <p class="text-xs sm:text-sm text-stone-600">果斷剔除只講單一細節（以偏概全）或出現「唯一、絕對」等武斷字眼的選項。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 2：答題進行中 ==================== -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- 頂部狀態與進度條 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="categoryBadge" class="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-[#1b4d3e]">
+              記敘與寫人
+            </span>
+            <span id="questionCounter" class="text-sm sm:text-base font-black text-stone-800">
+              第 1 / 20 題
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="text-xs sm:text-sm font-bold text-stone-600">
+              連續答對：<span id="streakDisplay" class="text-amber-600 font-black">0</span> 題
+            </div>
+            <div class="px-3.5 py-1 rounded-xl bg-[#1e3a34] text-[#fbbf24] text-xs sm:text-sm font-black">
+              目前得分：<span id="scoreDisplay">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-[#1b4d3e] to-emerald-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- 題目主卡片區（桌面雙欄 / 手機單欄） -->
+      <div id="questionCard" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start animate-fade-up">
+        <!-- 左側：閱讀段落卡片 -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
+              <span class="text-xs sm:text-sm font-black text-amber-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-book-open"></i>
+                <span>閱讀段落</span>
+              </span>
+
+              <!-- 關鍵句提示按鈕 -->
+              <button id="hintBtn" onclick="toggleHint()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-highlighter"></i>
+                <span id="hintBtnText">顯示關鍵句提示</span>
+              </button>
+            </div>
+
+            <!-- 段落本文 -->
+            <p id="passageText" class="text-lg sm:text-xl text-stone-800 leading-[1.9] tracking-wide font-medium">
+              <!-- 由 JS 動態填入 -->
+            </p>
+          </div>
+
+          <div id="hintNote" class="hidden mt-5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2">
+            <i class="fa-solid fa-circle-info mt-0.5 text-amber-600"></i>
+            <span>已為你標出段落中的核心線索句，試著將劃線部分的意思整合成一句話！</span>
+          </div>
+        </div>
+
+        <!-- 右側：題幹與四個選項 -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-sm">
+            <h3 id="questionPrompt" class="text-lg sm:text-xl font-black text-stone-900 mb-5 leading-snug">
+              這段話的主要大意是什麼？
+            </h3>
+
+            <!-- 選項容器 -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- 由 JS 動態生成 A, B, C, D 按鈕 -->
+            </div>
+          </div>
+
+          <!-- 老師解析卡片（作答後展開） -->
+          <div id="explanationCard" class="hidden rounded-3xl p-6 border-2 shadow-sm animate-fade-up">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div id="resultBadge" class="flex items-center gap-2 font-black text-base sm:text-lg">
+                <!-- 答對或答錯標題 -->
+              </div>
+              <span id="distractorTag" class="px-3 py-1 rounded-full text-xs font-bold bg-white/80 text-stone-700 border border-stone-200">
+                干擾項分析
+              </span>
+            </div>
+
+            <p id="explanationText" class="text-sm sm:text-base text-stone-800 leading-relaxed mb-4">
+              <!-- 詳細解析內容 -->
+            </p>
+
+            <div class="flex justify-end">
+              <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-2xl bg-[#1e3a34] hover:bg-[#14532d] text-[#faf8f5] font-black text-sm sm:text-base transition shadow-md flex items-center gap-2">
+                <span id="nextBtnText">下一題</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：結算與成績分析 ==================== -->
+    <section id="resultScreen" class="hidden animate-fade-up space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/80 shadow-md text-center">
+        <div id="trophyIcon" class="w-20 h-20 rounded-3xl bg-amber-100 text-amber-600 flex items-center justify-center text-4xl mx-auto mb-4 shadow-inner">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <span id="resultModeLabel" class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-[#1b4d3e] text-xs font-black mb-2">
+          全卷挑戰完成
+        </span>
+        <h2 id="resultTitle" class="text-2xl sm:text-4xl font-black text-stone-900 mb-2">
+          表現優異！閱讀概括力非常紮實
+        </h2>
+        <p id="resultSubtitle" class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto mb-6">
+          你已掌握大部分段落的中心思想，繼續保持細心審題的習慣！
+        </p>
+
+        <!-- 核心數據卡片 -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto mb-8">
+          <div class="bg-[#faf8f5] rounded-2xl p-4 border border-stone-200/70">
+            <div class="text-xs text-stone-500 font-bold mb-1">總得分</div>
+            <div id="finalScore" class="text-2xl sm:text-3xl font-black text-[#1b4d3e]">100</div>
+          </div>
+          <div class="bg-[#faf8f5] rounded-2xl p-4 border border-stone-200/70">
+            <div class="text-xs text-stone-500 font-bold mb-1">答對題數</div>
+            <div id="finalCorrectCount" class="text-2xl sm:text-3xl font-black text-amber-600">20 / 20</div>
+          </div>
+          <div class="bg-[#faf8f5] rounded-2xl p-4 border border-stone-200/70">
+            <div class="text-xs text-stone-500 font-bold mb-1">準確率</div>
+            <div id="finalAccuracy" class="text-2xl sm:text-3xl font-black text-stone-800">100%</div>
+          </div>
+        </div>
+
+        <!-- 各文體表現長條圖統計 -->
+        <div class="max-w-2xl mx-auto text-left bg-[#faf8f5] rounded-2xl p-5 sm:p-6 border border-stone-200/70 mb-6">
+          <h3 class="text-sm sm:text-base font-black text-stone-800 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-chart-simple text-[#1b4d3e]"></i>
+            <span>各文體答題表現分析</span>
+          </h3>
+          <div id="categoryStatsContainer" class="space-y-4">
+            <!-- 由 JS 動態生成統計條 -->
+          </div>
+        </div>
+
+        <!-- 針對性學習建議 -->
+        <div class="max-w-2xl mx-auto text-left bg-[#f0fdf4] rounded-2xl p-5 border border-emerald-200 mb-8">
+          <h4 class="text-sm font-black text-[#1b4d3e] mb-1.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-user-check"></i>
+            <span>專屬學習建議</span>
+          </h4>
+          <p id="personalizedAdvice" class="text-sm text-stone-700 leading-relaxed">
+            <!-- 動態生成建議 -->
+          </p>
+        </div>
+
+        <!-- 底部操作按鈕 -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="retryWrongBtn" onclick="startWrongReview()" class="hidden px-6 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span id="retryWrongText">錯題重溫（0 題）</span>
+          </button>
+
+          <button onclick="restartCurrentMode()" class="px-6 py-3.5 rounded-2xl bg-[#1e3a34] hover:bg-[#14532d] text-[#faf8f5] font-black text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>再挑戰一次</span>
+          </button>
+
+          <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm sm:text-base transition flex items-center gap-2">
+            <i class="fa-solid fa-house"></i>
+            <span>返回主選單</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="py-4 text-center text-xs text-stone-400">
+    小學六年級中文閱讀理解互動練習 · 理解段落大意專項訓練
+  </footer>
+
+  <script>
+    // ==================== 完整 20 題題庫資料庫 ====================
+    const QUESTIONS_DB = [
+      // 第一部分：記敘與寫人 (1-5)
+      {
+        id: 1,
+        category: "記敘與寫人",
+        passage: "每天清晨，林伯伯總會提著一個舊水壺來到社區小公園。他先替花壇裡的月季澆水，接著蹲下身子，仔細拔除雜草。遇到散步的鄰居，他總是笑瞇瞇地打招呼，還會把剛修剪下來的薄荷葉分給大家泡茶。",
+        highlightSegments: [
+          "他先替花壇裡的月季澆水，接著蹲下身子，仔細拔除雜草。",
+          "遇到散步的鄰居，他總是笑瞇瞇地打招呼，還會把剛修剪下來的薄荷葉分給大家泡茶。"
+        ],
+        prompt: "這段話的主要大意是什麼？",
+        options: [
+          "林伯伯很喜歡在清晨喝薄荷茶。",
+          "林伯伯每天清晨悉心打理公園花草，並與鄰居親切互動。",
+          "社區小公園裡的月季花需要每天澆水才能開花。",
+          "公園裡的雜草很多，需要林伯伯每天去拔除。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：以偏概全（A、C、D 皆只取單一細節）",
+        explanation: "段落前半寫林伯伯澆水、拔草，後半寫他與鄰居打招呼、分薄荷葉，兩者合起來呈現他的日常善舉與友善態度；A、C、D 皆屬局部細節，犯了「以偏概全」的毛病。"
+      },
+      {
+        id: 2,
+        category: "記敘與寫人",
+        passage: "小明參加校際朗誦比賽前，每天放學後都對著鏡子練習咬字與情感。起初，他一上台就緊張得忘詞，聲音也發抖。但在老師的鼓勵和不斷反覆練習下，他逐漸掌握了呼吸節奏，最後終於在比賽中自信地完成了整篇朗誦。",
+        highlightSegments: [
+          "在老師的鼓勵和不斷反覆練習下，他逐漸掌握了呼吸節奏，最後終於在比賽中自信地完成了整篇朗誦。"
+        ],
+        prompt: "這段話主要說明什麼？",
+        options: [
+          "校際朗誦比賽對參賽者的咬字要求非常嚴格。",
+          "對著鏡子練習是克服上台緊張的唯一方法。",
+          "小明克服緊張並反覆練習，最終在朗誦比賽中自信發揮。",
+          "老師在朗誦比賽中給了小明很多臨場提示。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：過度推論（B 誇大為「唯一方法」）",
+        explanation: "全段圍繞小明從緊張怯場到透過練習與鼓勵克服困難、自信完成比賽的轉變。B 項的「唯一方法」屬於過度推論；D 項「臨場提示」與文意不符。"
+      },
+      {
+        id: 3,
+        category: "記敘與寫人",
+        passage: "颱風吹倒了路邊一棵老榕樹，枝葉散落一地，阻礙了行人通行。清潔工友們穿上雨衣，冒著風雨趕到現場。他們先用電鋸把粗大的樹幹分段鋸開，再合力把枝條搬上貨車，忙了整整兩個小時，終於把道路清理乾淨。",
+        highlightSegments: [
+          "清潔工友們穿上雨衣，冒著風雨趕到現場。",
+          "忙了整整兩個小時，終於把道路清理乾淨。"
+        ],
+        prompt: "這段話的大意是：",
+        options: [
+          "颱風威力強大，吹倒了許多老榕樹。",
+          "清潔工友冒著風雨合力清理倒塌的樹木，恢復道路暢通。",
+          "清理倒塌的大樹需要使用電鋸和貨車。",
+          "颱風天行人應該避免在路邊行走。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：次要背景與工具細節（A 為背景，C 為工具）",
+        explanation: "故事主角是清潔工友，重點在於他們冒雨合作清理路障並讓道路恢復通行。A 只是事件起因，C 只是清理時使用的工具。"
+      },
+      {
+        id: 4,
+        category: "記敘與寫人",
+        passage: "阿美雖然畫畫天分不高，但她每次上美術課都全神貫注。別的同學下課後急著出去玩，她卻留在座位上修改線條、調整色彩。經過一學期的努力，她的作品雖然不算最華麗，卻充滿真摯的情感，獲得了老師的讚賞。",
+        highlightSegments: [
+          "每次上美術課都全神貫注。",
+          "經過一學期的努力，她的作品雖然不算最華麗，卻充滿真摯的情感，獲得了老師的讚賞。"
+        ],
+        prompt: "這段話主要想表達什麼？",
+        options: [
+          "畫畫不需要天分，只要花時間就能拿第一名。",
+          "作品只要充滿情感，就不需要講究色彩搭配。",
+          "下課後留在教室畫畫的同學通常比較認真。",
+          "阿美憑藉專注與勤奮努力，畫出真摯動人的作品並獲讚賞。"
+        ],
+        answerIndex: 3, // D
+        distractorType: "干擾陷阱：無中生有與誇大（A 提到「拿第一名」文中無此說法）",
+        explanation: "選項 D 完整概括了阿美「天分不高但專注勤奮，最終畫出真摯作品並受讚賞」的因果脈絡。A 項「拿第一名」屬無中生有，B 項與文中「調整色彩」相悖。"
+      },
+      {
+        id: 5,
+        category: "記敘與寫人",
+        passage: "祖父年輕時家境清貧，買不起書，便常常站在書店門外借光看書。後來他省吃儉用，攢下第一筆錢買了字典，每天睡前都要查閱幾個生字。正是這份對閱讀的熱愛，讓他在退休後依然能寫出一手流利的文章。",
+        highlightSegments: [
+          "正是這份對閱讀的熱愛，讓他在退休後依然能寫出一手流利的文章。"
+        ],
+        prompt: "這段話的大意是什麼？",
+        options: [
+          "祖父退休後才開始學習查閱字典和寫作。",
+          "書店老闆很歡迎祖父在門外看書。",
+          "祖父自幼熱愛閱讀並勤奮積累，奠定了日後寫作的基礎。",
+          "省吃儉用是買書時必須養成的習慣。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：時序顛倒與文意相悖（A 誤指退休後才查字典）",
+        explanation: "段尾「正是這份對閱讀的熱愛……」是全段總結句，連結了祖父早年苦讀、查字典與晚年能寫出流利文章的因果關係。"
+      },
+
+      // 第二部分：寫景與狀物 (6-10)
+      {
+        id: 6,
+        category: "寫景與狀物",
+        passage: "秋天走進山谷，漫山遍野的楓葉染成了深紅、橘黃與金黃，像一幅隨風翻動的錦緞。山風吹過，紅葉沙沙作響，偶爾幾片隨風飄落，鋪在石階上宛如紅地毯。溪水清澈見底，倒映著五彩斑斕的樹影，美得令人陶醉。",
+        highlightSegments: [
+          "秋天走進山谷，漫山遍野的楓葉染成了深紅、橘黃與金黃",
+          "溪水清澈見底，倒映著五彩斑斕的樹影，美得令人陶醉。"
+        ],
+        prompt: "這段話主要描寫什麼？",
+        options: [
+          "秋天山谷中楓葉與溪水交織的美麗景色。",
+          "山谷裡的石階因為落葉太多而變得濕滑。",
+          "楓葉在秋天會變成橘黃色和金黃色。",
+          "遊客喜歡在秋天到山谷裡撿拾楓葉。"
+        ],
+        answerIndex: 0, // A
+        distractorType: "干擾陷阱：以偏概全與無中生有（C 漏掉溪水，B、D 文中未提）",
+        explanation: "段落描寫了秋天山谷中色彩斑斕的楓葉、落葉與清澈溪水倒影組成的秋景，A 項最全面準確。"
+      },
+      {
+        id: 7,
+        category: "寫景與狀物",
+        passage: "傳統紙紮燈籠的製作十分講究。匠人先用竹篾彎出骨架，再用棉線紮緊接縫，確保結構穩固；接著把剪裁好的彩紙細心糊在竹架上，最後畫上吉祥圖案或題字。每一道工序都考驗著匠人的手藝與耐性。",
+        highlightSegments: [
+          "傳統紙紮燈籠的製作十分講究。",
+          "每一道工序都考驗著匠人的手藝與耐性。"
+        ],
+        prompt: "這段話的大意是：",
+        options: [
+          "紙紮燈籠的彩紙必須畫上吉祥圖案才算完成。",
+          "竹篾是製作燈籠最容易斷裂的材料。",
+          "製作傳統紙紮燈籠工序繁複，考驗匠人的手藝與耐性。",
+          "現代已經很少有人使用棉線來紮燈籠骨架。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：首尾呼應結構，切勿只看中間單一步驟",
+        explanation: "本段採用「總—分—總」結構，首句點出製作講究，中間介紹紮骨架、糊彩紙、繪圖案等工序，尾句總結考驗手藝與耐性。"
+      },
+      {
+        id: 8,
+        category: "寫景與狀物",
+        passage: "傍晚的海港褪去了白天的喧囂。漁船陸續靠岸，船燈在漸暗的天色中亮起，像一顆顆溫暖的小星星。海浪輕輕拍打著防坡堤，海風帶著淡淡的鹹味吹過，整座港口顯得寧靜而祥和。",
+        highlightSegments: [
+          "傍晚的海港褪去了白天的喧囂。",
+          "整座港口顯得寧靜而祥和。"
+        ],
+        prompt: "這段話主要描寫什麼？",
+        options: [
+          "漁船出海捕魚前的忙碌景象。",
+          "傍晚海港寧靜祥和的景色與氛圍。",
+          "防坡堤在海浪拍打下的損壞情況。",
+          "海風吹過時帶來的鹹味有多濃烈。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：與文意相悖（A 誤將「靠岸」當作「出海前忙碌」）",
+        explanation: "透過漁船歸港、船燈亮起、海浪輕拍與海風吹拂，營造出傍晚海港寧靜祥和的氛圍。段首與段尾皆直接點明主旨。"
+      },
+      {
+        id: 9,
+        category: "寫景與狀物",
+        passage: "仙人掌的莖肥厚多汁，能夠儲存大量水分，表面還覆蓋著一層蠟質，可以減少水分蒸發。它的葉子退化成尖刺，既能降低水分流失，又能防止草食動物啃食。憑藉這些構造，仙人掌得以在乾旱的沙漠中頑強生存。",
+        highlightSegments: [
+          "憑藉這些構造，仙人掌得以在乾旱的沙漠中頑強生存。"
+        ],
+        prompt: "這段話的大意是什麼？",
+        options: [
+          "仙人掌的尖刺是用來保護其他沙漠植物。",
+          "仙人掌的特殊構造幫助它在乾旱沙漠中儲存水分、頑強生存。",
+          "沙漠裡的草食動物都很害怕仙人掌的蠟質表皮。",
+          "仙人掌比其他植物需要更多的水分才能生長。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：張冠李戴（A 誤把自我保護說成保護其他植物）",
+        explanation: "前兩句分別說明仙人掌肥厚莖部、蠟質與尖刺的功能，最後一句「憑藉這些構造……」歸結為適應乾旱沙漠生存。"
+      },
+      {
+        id: 10,
+        category: "寫景與狀物",
+        passage: "老街上的茶樓保留著傳統的裝潢，木質桌椅被擦得發亮，牆上掛著古色古香的字畫。每到早晨，街坊們便聚在這裡一盅兩件，邊喝茶邊聊家常。茶香與談笑聲交織在一起，成為老街獨特的生活風景。",
+        highlightSegments: [
+          "老街上的茶樓保留著傳統的裝潢",
+          "茶香與談笑聲交織在一起，成為老街獨特的生活風景。"
+        ],
+        prompt: "這段話主要想呈現什麼？",
+        options: [
+          "老街茶樓的點心種類非常豐富。",
+          "老街茶樓的傳統裝潢已經失去原本的特色。",
+          "街坊們在茶樓裡只喝茶而不說話。",
+          "老街茶樓承載著傳統擺設與街坊情誼，構成獨特的生活風景。"
+        ],
+        answerIndex: 3, // D
+        distractorType: "干擾陷阱：與文意相悖（B 與「保留傳統裝潢」相反，C 與「聊家常」相反）",
+        explanation: "選項 D 兼顧了茶樓的傳統環境（木質桌椅、字畫）與街坊聚會互動（一盅兩件、聊家常），並點出段尾的「獨特生活風景」。"
+      },
+
+      // 第三部分：說明與科普 (11-15)
+      {
+        id: 11,
+        category: "說明與科普",
+        passage: "我們在看書或使用電子屏幕時，眨眼次數往往會不自覺減少。當眨眼太少時，淚液無法均勻塗抹在眼球表面，眼睛就容易感到乾澀、酸痛甚至發紅。因此，定時讓眼睛休息並刻意多眨眼，有助於緩解眼睛疲勞。",
+        highlightSegments: [
+          "當眨眼太少時，淚液無法均勻塗抹在眼球表面，眼睛就容易感到乾澀、酸痛甚至發紅。",
+          "因此，定時讓眼睛休息並刻意多眨眼，有助於緩解眼睛疲勞。"
+        ],
+        prompt: "這段話的主要大意是：",
+        options: [
+          "看書和用電子屏幕會讓眼睛完全失去淚液。",
+          "眨眼次數減少容易導致眼睛乾澀不適，適度休息與多眨眼有助緩解。",
+          "眼睛發紅代表視力已經出現嚴重問題。",
+          "只有在感到眼睛酸痛時才需要眨眼。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：過度誇大（A 誇大為「完全失去淚液」）",
+        explanation: "段落先說明少眨眼造成眼睛乾澀的原因，再用「因此」引出休息與多眨眼的緩解方法，B 項完整涵蓋因果。"
+      },
+      {
+        id: 12,
+        category: "說明與科普",
+        passage: "垃圾分類並不是把垃圾隨便分成兩堆就完事。如果廚餘裡混入塑膠袋或金屬湯匙，後續處理設備就可能受損，甚至影響堆肥品質。因此，在分類前先看清指引、把物品清理乾淨並放對類別，才能讓回收與處理發揮真正的作用。",
+        highlightSegments: [
+          "因此，在分類前先看清指引、把物品清理乾淨並放對類別，才能讓回收與處理發揮真正的作用。"
+        ],
+        prompt: "這段話主要強調什麼？",
+        options: [
+          "廚餘不能用來製作堆肥。",
+          "塑膠袋和金屬湯匙是垃圾處理時最難清理的物品。",
+          "正確且細心地進行垃圾分類，才能確保後續處理順利並發揮成效。",
+          "垃圾分類的指引每年都會更改。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：把舉例當主旨（B 把「塑膠袋和金屬湯匙」的例子誤當重點）",
+        explanation: "文中舉出廚餘混入雜物的後果只是反面論證，真正重點在「因此」之後，強調依照指引正確分類的重要性。"
+      },
+      {
+        id: 13,
+        category: "說明與科普",
+        passage: "樹木在城市中扮演著「天然空調」的角色。夏天時，樹冠能遮擋強烈的陽光，降低地面溫度；同時，樹木透過蒸騰作用釋放水分，帶走周圍空氣的熱量。因此，綠化率較高的街道，體感溫度通常比水泥路面更涼爽。",
+        highlightSegments: [
+          "樹木在城市中扮演著「天然空調」的角色。",
+          "因此，綠化率較高的街道，體感溫度通常比水泥路面更涼爽。"
+        ],
+        prompt: "這段話的大意是什麼？",
+        options: [
+          "水泥路面比樹木更能吸收陽光中的熱量。",
+          "樹木能遮陽與蒸騰降溫，有助於降低城市夏天的溫度。",
+          "城市裡的樹木越多，夏天就越不會下雨。",
+          "蒸騰作用只會在樹木長出新葉時發生。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：無中生有（C 提到下雨、D 提到新葉，文中均未提及）",
+        explanation: "首句比喻樹木為「天然空調」，中間說明「遮陽」與「蒸騰作用」兩個降溫原理，尾句總結其降溫效果。"
+      },
+      {
+        id: 14,
+        category: "說明與科普",
+        passage: "許多人以為「早起」就一定代表「睡得夠」，其實不然。如果晚上熬夜到很晚，即使早上七點起床，睡眠時間仍然不足，白天還是容易打瞌睡、注意力不集中。充足的睡眠需要兼顧足夠的時長與良好的睡眠品質。",
+        highlightSegments: [
+          "許多人以為「早起」就一定代表「睡得夠」，其實不然。",
+          "充足的睡眠需要兼顧足夠的時長與良好的睡眠品質。"
+        ],
+        prompt: "這段話主要想說明什麼？",
+        options: [
+          "早上七點起床的人通常不會在白天打瞌睡。",
+          "只要睡眠品質好，每天睡四小時也足夠。",
+          "熬夜是造成注意力不集中的唯一原因。",
+          "早起不等於睡眠充足，足夠的睡眠時長與良好品質同樣重要。"
+        ],
+        answerIndex: 3, // D
+        distractorType: "干擾陷阱：與文意相悖（B 忽略了「足夠的時長」這一條件）",
+        explanation: "段落先破除「早起等於睡夠」的常見迷思，最後一句明確點出睡眠時長與品質缺一不可。"
+      },
+      {
+        id: 15,
+        category: "說明與科普",
+        passage: "博物館裡的文物就像歷史留下的線索，幫助我們了解古人的生活智慧與審美觀。然而，燈光照射、空氣濕度變化和灰塵都可能損害文物。因此，展館會嚴格控制光照與溫濕度，並在展櫃外設置防護玻璃，在開放參觀與文物保護之間取得平衡。",
+        highlightSegments: [
+          "因此，展館會嚴格控制光照與溫濕度，並在展櫃外設置防護玻璃，在開放參觀與文物保護之間取得平衡。"
+        ],
+        prompt: "這段話的大意是：",
+        options: [
+          "博物館的防護玻璃主要是為了防止灰塵落在地板上。",
+          "文物只能保存在黑暗的倉庫中，不適合對外展出。",
+          "博物館透過環境控制與防護設施保護文物，兼顧參觀與保存。",
+          "古人的生活智慧只能透過博物館的文物才能了解。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：過度絕對化（D 出現「只能」二字，過於武斷）",
+        explanation: "段落先提文物價值與面臨的環境威脅，再以「因此」帶出博物館採取的保護措施以兼顧參觀與保存。"
+      },
+
+      // 第四部分：抒情與說理 (16-20)
+      {
+        id: 16,
+        category: "抒情與說理",
+        passage: "遇到難題時，有人第一時間抱怨環境不好，也有人冷靜拆解問題，一步步尋找解決辦法。抱怨只能宣洩情緒，卻無法讓事情向前推進；唯有冷靜分析並付諸行動，困難才有機會被化解。",
+        highlightSegments: [
+          "唯有冷靜分析並付諸行動，困難才有機會被化解。"
+        ],
+        prompt: "這段話主要想告訴我們什麼？",
+        options: [
+          "遇到難題時千萬不能向他人傾訴情緒。",
+          "面對困難應避免只顧抱怨，而是冷靜分析並採取行動解決。",
+          "拆解問題的方法只適合用來解決學習上的難題。",
+          "只要冷靜思考，所有困難都能立刻解決。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：過度推論（D 將「有機會被化解」誇大為「所有困難都能立刻解決」）",
+        explanation: "透過對比「抱怨」與「冷靜分析並行動」，點出面對困難要積極行動而非空自抱怨的核心道理。"
+      },
+      {
+        id: 17,
+        category: "抒情與說理",
+        passage: "朋友之間難免會有意見不合的時候。如果只顧著爭辯誰對誰錯，往往只會讓彼此的隔閡越來越深。試著站在對方的立場聽一聽想法，坦誠說出自己的感受，友誼才能在理解中變得更加穩固。",
+        highlightSegments: [
+          "試著站在對方的立場聽一聽想法，坦誠說出自己的感受，友誼才能在理解中變得更加穩固。"
+        ],
+        prompt: "這段話的大意是：",
+        options: [
+          "真正的朋友之間絕對不會出現意見不合的情況。",
+          "爭辯對錯是解決朋友紛爭最快的方法。",
+          "朋友產生分歧時，換位思考與坦誠溝通有助增進理解、穩固友誼。",
+          "只要不說出自己的感受，朋友就不會生氣。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：與文意相悖（A 與「難免會有意見不合」相反，B、D 均反其道而行）",
+        explanation: "段落先指出一味爭辯的弊端，再提出正面建議：換位思考（「站在對方的立場」）與坦誠溝通對維繫友誼的作用。"
+      },
+      {
+        id: 18,
+        category: "抒情與說理",
+        passage: "學習新事物就像爬山，剛開始起步時坡度看似陡峭，讓人容易想放棄。但只要穩住腳步、不急於求成，每往前走一步，視野就會開闊一些。回頭看時，你會發現那些曾經覺得艱難的路段，都成了成長的印記。",
+        highlightSegments: [
+          "學習新事物就像爬山",
+          "只要穩住腳步、不急於求成，每往前走一步，視野就會開闊一些。回頭看時，你會發現那些曾經覺得艱難的路段，都成了成長的印記。"
+        ],
+        prompt: "這段話主要運用了什麼道理來鼓勵學習？",
+        options: [
+          "爬山時走得越快，就越不容易感到疲倦。",
+          "新事物只要看一眼就能學會，不需要慢慢摸索。",
+          "學習過程雖有挑戰，但循序漸進、堅持下去就能收穫成長與開闊視野。",
+          "爬山比學習新事物更容易讓人感到成就感。"
+        ],
+        answerIndex: 2, // C
+        distractorType: "干擾陷阱：誤把比喻當本體（A、D 只停留在「爬山」表面，未點出「學習」主旨）",
+        explanation: "「爬山」只是比喻手法，本體是「學習新事物」。大意必須落實到學習上：克服初期困難、穩步堅持能帶來視野開闊與成長。"
+      },
+      {
+        id: 19,
+        category: "抒情與說理",
+        passage: "誠實不是只有在犯錯時才需要想起的品德。無論是在考試中獨立作答，還是答應別人的事準時做到，點點滴滴的守信與坦誠，都在累積別人對我們的信任。信任一旦建立得來不易，一旦失去卻很難挽回。",
+        highlightSegments: [
+          "點點滴滴的守信與坦誠，都在累積別人對我們的信任。信任一旦建立得來不易，一旦失去卻很難挽回。"
+        ],
+        prompt: "這段話的大意是什麼？",
+        options: [
+          "誠實與守信只在考試時特別重要。",
+          "信任需要靠日常的誠實守信慢慢累積，且失去後難以挽回。",
+          "只要偶爾說謊不被發現，就不會影響別人的信任。",
+          "別人對我們的信任完全取決於成績高低。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：以偏概全（A 只截取「考試」一個例子）",
+        explanation: "段落透過生活例子說明誠實守信累積信任的重要性，並點出信任得來不易、失之難回，B 項完整概括了這兩層意思。"
+      },
+      {
+        id: 20,
+        category: "抒情與說理",
+        passage: "閱讀一本好書，就像和一位智慧的長者對話。它不一定會立刻給你標準答案，卻會提出新的問題，引導你重新審視習以為常的想法。久而久之，你的思考會變得更深刻，看世界的角度也會更豐富。",
+        highlightSegments: [
+          "它不一定會立刻給你標準答案，卻會提出新的問題，引導你重新審視習以為常的想法。久而久之，你的思考會變得更深刻，看世界的角度也會更豐富。"
+        ],
+        prompt: "這段話主要說明閱讀好書的什麼價值？",
+        options: [
+          "好書總能為讀者提供所有問題的標準答案。",
+          "閱讀好書能啟發思考、拓展視角，使人變得更有深度。",
+          "只有智慧的長者才寫得出值得閱讀的好書。",
+          "每天只要讀完一本書，就能立刻解決所有煩惱。"
+        ],
+        answerIndex: 1, // B
+        distractorType: "干擾陷阱：與文意相悖（A 與「不一定會立刻給你標準答案」完全相反）",
+        explanation: "段落概括了好書引發提問、促使反思，進而深化思考與豐富看世界角度的價值，B 項準確提煉了這份核心意義。"
+      }
+    ];
+
+    // ==================== 遊戲狀態變數 ====================
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let hasAnsweredCurrent = false;
+    let showHintState = false;
+    let soundEnabled = true;
+
+    // 記錄模式與錯題
+    let currentModeName = "全卷挑戰";
+    let currentModeKey = "all";
+    let isCurrentShuffled = false;
+    let wrongQuestionsList = [];
+    let categoryPerformance = {}; // { "記敘與寫人": { total: 0, correct: 0 } }
+
+    // ==================== Tone.js 音效合成器 ====================
+    let synth = null;
+    function initAudio() {
+      if (!synth && typeof Tone !== 'undefined') {
+        synth = new Tone.PolySynth(Tone.Synth).toDestination();
+        synth.volume.value = -8;
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        const now = Tone.now();
+        if (type === 'correct') {
+          // 清脆愉悅的上行三和弦
+          synth.triggerAttackRelease("C5", "16n", now);
+          synth.triggerAttackRelease("E5", "16n", now + 0.08);
+          synth.triggerAttackRelease("G5", "8n", now + 0.16);
+        } else if (type === 'wrong') {
+          // 柔和低音提示
+          synth.triggerAttackRelease("E3", "8n", now);
+          synth.triggerAttackRelease("Eb3", "8n", now + 0.12);
+        } else if (type === 'finish') {
+          // 勝利結算音效
+          synth.triggerAttackRelease("C5", "16n", now);
+          synth.triggerAttackRelease("E5", "16n", now + 0.1);
+          synth.triggerAttackRelease("G5", "16n", now + 0.2);
+          synth.triggerAttackRelease("C6", "4n", now + 0.3);
+        }
+      } catch (e) {
+        // 忽略瀏覽器音訊自動播放限制錯誤
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('soundIcon');
+      const btn = document.getElementById('soundToggleBtn');
+      if (soundEnabled) {
+        icon.className = "fa-solid fa-volume-high";
+        btn.querySelector('span').textContent = "音效開";
+      } else {
+        icon.className = "fa-solid fa-volume-xmark";
+        btn.querySelector('span').textContent = "音效關";
+      }
+    }
+
+    // ==================== 畫面切換輔助 ====================
+    function showScreen(screenId) {
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const homeBtn = document.getElementById('homeBtn');
+      if (screenId === 'homeScreen') {
+        homeBtn.classList.add('hidden');
+      } else {
+        homeBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      showScreen('homeScreen');
+    }
+
+    // ==================== 開始測驗邏輯 ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(mode, shuffle) {
+      currentModeKey = mode;
+      isCurrentShuffled = shuffle;
+
+      if (mode === 'all') {
+        currentQuestions = shuffle ? shuffleArray(QUESTIONS_DB) : [...QUESTIONS_DB];
+        currentModeName = shuffle ? "全卷隨機挑戰（20題）" : "全卷順序挑戰（20題）";
+      } else {
+        currentQuestions = QUESTIONS_DB.filter(q => q.category === mode);
+        currentModeName = `分類特訓：${mode}（5題）`;
+      }
+
+      resetQuizState();
+      showScreen('quizScreen');
+      renderQuestion();
+    }
+
+    function startWrongReview() {
+      if (wrongQuestionsList.length === 0) return;
+      currentQuestions = [...wrongQuestionsList];
+      currentModeName = `錯題重溫（${currentQuestions.length}題）`;
+      resetQuizState();
+      showScreen('quizScreen');
+      renderQuestion();
+    }
+
+    function restartCurrentMode() {
+      if (currentModeName.startsWith("錯題重溫")) {
+        startQuiz('all', false);
+      } else {
+        startQuiz(currentModeKey, isCurrentShuffled);
+      }
+    }
+
+    function resetQuizState() {
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      wrongQuestionsList = [];
+      categoryPerformance = {
+        "記敘與寫人": { total: 0, correct: 0 },
+        "寫景與狀物": { total: 0, correct: 0 },
+        "說明與科普": { total: 0, correct: 0 },
+        "抒情與說理": { total: 0, correct: 0 }
+      };
+      updateTopStats();
+    }
+
+    function updateTopStats() {
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('streakDisplay').textContent = streak;
+      document.getElementById('questionCounter').textContent = `第 ${currentIndex + 1} / ${currentQuestions.length} 題`;
+      const progressPct = ((currentIndex) / currentQuestions.length) * 100;
+      document.getElementById('progressBar').style.width = `${Math.max(5, progressPct)}%`;
+    }
+
+    // ==================== 渲染單題內容 ====================
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      hasAnsweredCurrent = false;
+      showHintState = false;
+
+      updateTopStats();
+
+      // 更新文體標籤顏色
+      const badge = document.getElementById('categoryBadge');
+      badge.textContent = `${q.category} · 原卷第 ${q.id} 題`;
+      badge.className = "px-3 py-1 rounded-full text-xs font-black ";
+      if (q.category === "記敘與寫人") badge.className += "bg-emerald-100 text-[#1b4d3e]";
+      else if (q.category === "寫景與狀物") badge.className += "bg-amber-100 text-amber-800";
+      else if (q.category === "說明與科普") badge.className += "bg-teal-100 text-teal-800";
+      else badge.className += "bg-orange-100 text-orange-800";
+
+      // 重設提示狀態
+      document.getElementById('hintBtnText').textContent = "顯示關鍵句提示";
+      document.getElementById('hintNote').classList.add('hidden');
+      renderPassageText(q, false);
+
+      // 設定題幹
+      document.getElementById('questionPrompt').textContent = q.prompt;
+
+      // 渲染四個選項
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `optBtn_${idx}`;
+        btn.onclick = () => selectOption(idx);
+        btn.className = "w-full text-left p-4 rounded-2xl border-2 border-stone-200 bg-[#faf8f5] hover:bg-emerald-50/70 hover:border-[#1b4d3e] transition flex items-start gap-3.5 group cursor-pointer";
+        btn.innerHTML = `
+          <span id="optLabel_${idx}" class="w-8 h-8 rounded-xl bg-white border border-stone-300 text-stone-700 font-black text-sm flex items-center justify-center shrink-0 group-hover:bg-[#1b4d3e] group-hover:text-white group-hover:border-[#1b4d3e] transition">
+            ${labels[idx]}
+          </span>
+          <span class="text-base sm:text-lg text-stone-800 font-medium leading-snug pt-0.5">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // 隱藏解析卡片
+      const expCard = document.getElementById('explanationCard');
+      expCard.classList.add('hidden');
+
+      // 重新觸發卡片進場動畫
+      const qCard = document.getElementById('questionCard');
+      qCard.classList.remove('animate-fade-up');
+      void qCard.offsetWidth;
+      qCard.classList.add('animate-fade-up');
+    }
+
+    function renderPassageText(q, highlight) {
+      const passageEl = document.getElementById('passageText');
+      if (!highlight || !q.highlightSegments || q.highlightSegments.length === 0) {
+        passageEl.textContent = q.passage;
+        return;
+      }
+
+      let html = q.passage;
+      q.highlightSegments.forEach(seg => {
+        if (html.includes(seg)) {
+          html = html.replace(seg, `<span class="key-sentence font-bold text-stone-900">${seg}</span>`);
+        }
+      });
+      passageEl.innerHTML = html;
+    }
+
+    function toggleHint() {
+      const q = currentQuestions[currentIndex];
+      showHintState = !showHintState;
+      renderPassageText(q, showHintState);
+
+      const btnText = document.getElementById('hintBtnText');
+      const hintNote = document.getElementById('hintNote');
+      if (showHintState) {
+        btnText.textContent = "隱藏關鍵句提示";
+        hintNote.classList.remove('hidden');
+      } else {
+        btnText.textContent = "顯示關鍵句提示";
+        hintNote.classList.add('hidden');
+      }
+    }
+
+    // ==================== 選擇選項與即時反饋 ====================
+    function selectOption(selectedIndex) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const q = currentQuestions[currentIndex];
+      const isCorrect = selectedIndex === q.answerIndex;
+      const labels = ['A', 'B', 'C', 'D'];
+
+      // 統計該文體表現
+      if (categoryPerformance[q.category]) {
+        categoryPerformance[q.category].total += 1;
+        if (isCorrect) {
+          categoryPerformance[q.category].correct += 1;
+        }
+      }
+
+      // 自動高亮關鍵句幫助檢討
+      renderPassageText(q, true);
+
+      // 鎖定所有選項並套用色彩反饋
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`optBtn_${idx}`);
+        const badge = document.getElementById(`optLabel_${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-emerald-50/70', 'hover:border-[#1b4d3e]', 'cursor-pointer');
+        btn.classList.add('cursor-default');
+
+        if (idx === q.answerIndex) {
+          // 正確選項標示綠色
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-start gap-3.5 shadow-sm";
+          badge.className = "w-8 h-8 rounded-xl bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0";
+          badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+        } else if (idx === selectedIndex && !isCorrect) {
+          // 選錯的選項標示紅色
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3.5 animate-shake";
+          badge.className = "w-8 h-8 rounded-xl bg-rose-600 text-white font-black text-sm flex items-center justify-center shrink-0";
+          badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        } else {
+          // 其餘未選選項淡化
+          btn.className = "w-full text-left p-4 rounded-2xl border border-stone-200 bg-stone-50/60 opacity-65 flex items-start gap-3.5";
+        }
+      });
+
+      // 計分與連勝更新
+      const pointsPerQ = Math.round(100 / currentQuestions.length);
+      if (isCorrect) {
+        score += pointsPerQ;
+        // 最後一題補足整百誤差
+        if (currentIndex === currentQuestions.length - 1 && wrongQuestionsList.length === 0) {
+          score = 100;
+        }
+        streak += 1;
+        playSound('correct');
+      } else {
+        streak = 0;
+        wrongQuestionsList.push(q);
+        playSound('wrong');
+      }
+
+      updateTopStats();
+      // 進度條推進至包含本題
+      const donePct = ((currentIndex + 1) / currentQuestions.length) * 100;
+      document.getElementById('progressBar').style.width = `${donePct}%`;
+
+      // 展開老師解析卡片
+      const expCard = document.getElementById('explanationCard');
+      const resultBadge = document.getElementById('resultBadge');
+      const distractorTag = document.getElementById('distractorTag');
+      const explanationText = document.getElementById('explanationText');
+      const nextBtnText = document.getElementById('nextBtnText');
+
+      expCard.classList.remove('hidden', 'bg-emerald-50/90', 'border-emerald-300', 'bg-rose-50/90', 'border-rose-300');
+
+      if (isCorrect) {
+        expCard.classList.add('bg-emerald-50/90', 'border-emerald-300', 'animate-pop');
+        resultBadge.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i><span class="text-emerald-900">答對了！正確答案是 ${labels[q.answerIndex]}</span>`;
+      } else {
+        expCard.classList.add('bg-rose-50/90', 'border-rose-300');
+        resultBadge.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-xl"></i><span class="text-rose-900">再想想看！正確答案是 ${labels[q.answerIndex]}</span>`;
+      }
+
+      distractorTag.textContent = q.distractorType;
+      explanationText.textContent = q.explanation;
+
+      if (currentIndex === currentQuestions.length - 1) {
+        nextBtnText.textContent = "查看成績報告";
+      } else {
+        nextBtnText.textContent = "下一題";
+      }
+
+      expCard.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // ==================== 結算畫面與統計報告 ====================
+    function showResults() {
+      playSound('finish');
+      showScreen('resultScreen');
+
+      const totalQ = currentQuestions.length;
+      const wrongCount = wrongQuestionsList.length;
+      const correctCount = totalQ - wrongCount;
+      const accuracy = Math.round((correctCount / totalQ) * 100);
+
+      document.getElementById('resultModeLabel').textContent = `${currentModeName} · 結算報告`;
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('finalCorrectCount').textContent = `${correctCount} / ${totalQ}`;
+      document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+
+      // 根據準確率調整評語與獎盃圖示
+      const titleEl = document.getElementById('resultTitle');
+      const subEl = document.getElementById('resultSubtitle');
+      const trophyEl = document.getElementById('trophyIcon');
+
+      if (accuracy === 100) {
+        titleEl.textContent = "滿分通關！你是段落大意小專家！";
+        subEl.textContent = "所有題目全部答對，無論哪種文體都能精準抓出中心思想！";
+        trophyEl.className = "w-20 h-20 rounded-3xl bg-amber-100 text-amber-500 flex items-center justify-center text-4xl mx-auto mb-4 shadow-inner";
+      } else if (accuracy >= 80) {
+        titleEl.textContent = "表現優秀！閱讀概括力非常紮實";
+        subEl.textContent = "絕大部分題目都難不倒你，試著重溫少數錯題，向滿分邁進！";
+        trophyEl.className = "w-20 h-20 rounded-3xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto mb-4 shadow-inner";
+      } else if (accuracy >= 60) {
+        titleEl.textContent = "順利完成！基礎不錯，仍有進步空間";
+        subEl.textContent = "做題時記得多留意首尾總結句，並小心排除「以偏概全」的選項。";
+        trophyEl.className = "w-20 h-20 rounded-3xl bg-teal-100 text-teal-700 flex items-center justify-center text-4xl mx-auto mb-4 shadow-inner";
+      } else {
+        titleEl.textContent = "繼續加油！多運用關鍵句提示練習";
+        subEl.textContent = "建議先點擊「錯題重溫」，配合黃色高亮關鍵句重新體會段落重點。";
+        trophyEl.className = "w-20 h-20 rounded-3xl bg-orange-100 text-orange-600 flex items-center justify-center text-4xl mx-auto mb-4 shadow-inner";
+      }
+
+      // 渲染各文體長條統計
+      const statsContainer = document.getElementById('categoryStatsContainer');
+      statsContainer.innerHTML = '';
+      let weakestCategory = null;
+      let lowestRate = 101;
+
+      Object.keys(categoryPerformance).forEach(cat => {
+        const data = categoryPerformance[cat];
+        if (data.total === 0) return;
+
+        const rate = Math.round((data.correct / data.total) * 100);
+        if (rate < lowestRate) {
+          lowestRate = rate;
+          weakestCategory = cat;
+        }
+
+        const barColor = rate >= 80 ? 'bg-emerald-600' : (rate >= 60 ? 'bg-amber-500' : 'bg-rose-500');
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-stone-700">${cat}</span>
+            <span class="text-stone-600">${data.correct} / ${data.total} 題（${rate}%）</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${rate}%"></div>
+          </div>
+        `;
+        statsContainer.appendChild(row);
+      });
+
+      // 產生針對性學習建議
+      const adviceEl = document.getElementById('personalizedAdvice');
+      if (wrongCount === 0) {
+        adviceEl.textContent = "你的審題非常細心，能夠完整統合段落前後文意，沒有掉入局部細節或誇大推論的陷阱。建議挑戰「全卷隨機亂序」模式進一步鞏固實力！";
+      } else if (weakestCategory) {
+        const tipsMap = {
+          "記敘與寫人": "在「記敘與寫人」題型中，除了看人物做了什麼動作，更要留意事件最後的結果與人物展現的品質，避免只選其中一個小動作。",
+          "寫景與狀物": "在「寫景與狀物」題型中，段落通常描寫景物的多個面向（例如既寫楓葉又寫溪水），選擇大意時要挑選能涵蓋全部景物特徵的選項。",
+          "說明與科普": "在「說明與科普」題型中，請特別圈出「因此」、「憑藉」等關聯詞，科普段落的結論往往就藏在因果句的後半部分。",
+          "抒情與說理": "在「抒情與說理」題型中，遇到比喻（如把學習比作爬山）時，選項必須點出背後的真正道理，切勿只停留在比喻的表面事物。"
+        };
+        adviceEl.textContent = `本次測驗中，你在「${weakestCategory}」類別的正確率為 ${lowestRate}%。建議：${tipsMap[weakestCategory]}`;
+      }
+
+      // 錯題重溫按鈕控制
+      const retryBtn = document.getElementById('retryWrongBtn');
+      const retryText = document.getElementById('retryWrongText');
+      if (wrongCount > 0) {
+        retryBtn.classList.remove('hidden');
+        retryText.textContent = `錯題重溫（${wrongCount} 題）`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+  </script>
+
+</body></html>

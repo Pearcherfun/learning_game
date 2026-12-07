@@ -1,0 +1,951 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小六敍事修辭技巧辨析互動練習</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入繁體中文 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldBook: {
+                            50: '#f1f8f5',
+                            100: '#dcf0e6',
+                            200: '#bce0cf',
+                            300: '#8ec9b0',
+                            400: '#5dab8c',
+                            500: '#3b8e6f',
+                            600: '#2a7158',
+                            700: '#225a47',
+                            800: '#1d483a',
+                            900: '#183b30',
+                        },
+                        warmPaper: {
+                            50: '#fefdf9',
+                            100: '#faf6ec',
+                            200: '#f2ead7',
+                            300: '#e5d8bc',
+                        },
+                        warmAmber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                        },
+                        charcoal: {
+                            800: '#2b302e',
+                            600: '#515956',
+                            400: '#858e8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 溫馨護眼米白紙張背景與細緻紋理 */
+        body {
+            background-color: #faf6ec;
+            color: #2b302e;
+            background-image: radial-gradient(#bce0cf 0.85px, transparent 0.85px);
+            background-size: 22px 22px;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 摺疊面板平滑旋轉圖示 */
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-bottom-10{bottom:-2.5rem}.-right-8{right:-2rem}.-top-12{top:-3rem}.right-20{right:5rem}.top-0{top:0px}.z-10{z-index:10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-28{height:7rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-2\.5{width:0.625rem}.w-28{width:7rem}.w-4{width:1rem}.w-44{width:11rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.375rem * var(--tw-space-x-reverse));margin-left:calc(0.375rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.625rem * var(--tw-space-x-reverse));margin-left:calc(0.625rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.875rem * var(--tw-space-x-reverse));margin-left:calc(0.875rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emeraldBook-100{--tw-border-opacity:1;border-color:rgb(220 240 230 / var(--tw-border-opacity, 1))}.border-emeraldBook-200{--tw-border-opacity:1;border-color:rgb(188 224 207 / var(--tw-border-opacity, 1))}.border-emeraldBook-400{--tw-border-opacity:1;border-color:rgb(93 171 140 / var(--tw-border-opacity, 1))}.border-warmAmber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-warmAmber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-warmPaper-200{--tw-border-opacity:1;border-color:rgb(242 234 215 / var(--tw-border-opacity, 1))}.border-warmPaper-300{--tw-border-opacity:1;border-color:rgb(229 216 188 / var(--tw-border-opacity, 1))}.bg-emeraldBook-100{--tw-bg-opacity:1;background-color:rgb(220 240 230 / var(--tw-bg-opacity, 1))}.bg-emeraldBook-50{--tw-bg-opacity:1;background-color:rgb(241 248 245 / var(--tw-bg-opacity, 1))}.bg-emeraldBook-50\/80{background-color:rgb(241 248 245 / 0.8)}.bg-emeraldBook-50\/90{background-color:rgb(241 248 245 / 0.9)}.bg-emeraldBook-600{--tw-bg-opacity:1;background-color:rgb(42 113 88 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-warmAmber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-warmAmber-200\/15{background-color:rgb(253 230 138 / 0.15)}.bg-warmAmber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-warmAmber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-warmAmber-500\/90{background-color:rgb(245 158 11 / 0.9)}.bg-warmAmber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-warmPaper-50{--tw-bg-opacity:1;background-color:rgb(254 253 249 / var(--tw-bg-opacity, 1))}.bg-warmPaper-50\/95{background-color:rgb(254 253 249 / 0.95)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emeraldBook-500{--tw-gradient-from:#3b8e6f var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 142 111 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emeraldBook-700{--tw-gradient-from:#225a47 var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 90 71 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emeraldBook-600{--tw-gradient-to:rgb(42 113 88 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2a7158 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emeraldBook-500{--tw-gradient-to:#3b8e6f var(--tw-gradient-to-position)}.to-emeraldBook-600{--tw-gradient-to:#2a7158 var(--tw-gradient-to-position)}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-charcoal-400{--tw-text-opacity:1;color:rgb(133 142 138 / var(--tw-text-opacity, 1))}.text-charcoal-800{--tw-text-opacity:1;color:rgb(43 48 46 / var(--tw-text-opacity, 1))}.text-emeraldBook-100{--tw-text-opacity:1;color:rgb(220 240 230 / var(--tw-text-opacity, 1))}.text-emeraldBook-50{--tw-text-opacity:1;color:rgb(241 248 245 / var(--tw-text-opacity, 1))}.text-emeraldBook-600{--tw-text-opacity:1;color:rgb(42 113 88 / var(--tw-text-opacity, 1))}.text-emeraldBook-700{--tw-text-opacity:1;color:rgb(34 90 71 / var(--tw-text-opacity, 1))}.text-emeraldBook-800{--tw-text-opacity:1;color:rgb(29 72 58 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-warmAmber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-warmAmber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-warmAmber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-warmAmber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-charcoal-400::placeholder{--tw-placeholder-opacity:1;color:rgb(133 142 138 / var(--tw-placeholder-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-emeraldBook-200 *::selection{--tw-bg-opacity:1;background-color:rgb(188 224 207 / var(--tw-bg-opacity, 1))}.selection\:text-emeraldBook-900 *::selection{--tw-text-opacity:1;color:rgb(24 59 48 / var(--tw-text-opacity, 1))}.selection\:bg-emeraldBook-200::selection{--tw-bg-opacity:1;background-color:rgb(188 224 207 / var(--tw-bg-opacity, 1))}.selection\:text-emeraldBook-900::selection{--tw-text-opacity:1;color:rgb(24 59 48 / var(--tw-text-opacity, 1))}.hover\:bg-emeraldBook-700:hover{--tw-bg-opacity:1;background-color:rgb(34 90 71 / var(--tw-bg-opacity, 1))}.hover\:bg-warmAmber-100\/60:hover{background-color:rgb(254 243 199 / 0.6)}.hover\:bg-warmAmber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-emeraldBook-500:focus{--tw-border-opacity:1;border-color:rgb(59 142 111 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emeraldBook-200:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(188 224 207 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-emeraldBook-800:active{--tw-bg-opacity:1;background-color:rgb(29 72 58 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:mb-7{margin-bottom:1.75rem}.sm\:mt-7{margin-top:1.75rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="min-h-screen flex flex-col justify-between font-sans antialiased selection:bg-emeraldBook-200 selection:text-emeraldBook-900">
+
+    <!-- 頂部書卷頁首 -->
+    <header class="w-full bg-warmPaper-50/95 backdrop-blur-xs border-b border-emeraldBook-200 sticky top-0 z-20">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emeraldBook-600 text-white font-serif font-bold text-lg shadow-xs">
+                    語
+                </span>
+                <span class="font-serif font-bold text-emeraldBook-800 text-base sm:text-lg tracking-wide">
+                    小學六年級中國語文・網上練習
+                </span>
+            </div>
+            <span id="header-tag" class="hidden text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-warmAmber-100 text-warmAmber-800 border border-warmAmber-200">
+                敍事修辭專題
+            </span>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-3xl">
+
+            <!-- ========================================== -->
+            <!-- 畫面一：開始頁面 (Welcome Screen)           -->
+            <!-- ========================================== -->
+            <section id="welcome-screen" class="bg-warmPaper-50 rounded-2xl shadow-lg border border-emeraldBook-200 overflow-hidden fade-in">
+                <!-- 翡翠綠與暖琥珀點綴橫幅 -->
+                <div class="bg-gradient-to-br from-emeraldBook-700 via-emeraldBook-600 to-emeraldBook-500 p-6 sm:p-10 text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center space-x-1.5 px-3 py-1 bg-warmAmber-500/90 text-white rounded-full text-xs sm:text-sm font-bold mb-3 shadow-xs">
+                            <span>小學六年級｜寫作與修辭</span>
+                        </div>
+                        <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-snug mb-3">
+                            小六敍事修辭技巧辨析互動練習
+                        </h1>
+                        <p class="text-emeraldBook-50 text-sm sm:text-base leading-relaxed font-medium">
+                            共 20 題｜貼近校園與生活情境，掌握敍事修辭秘訣！
+                        </p>
+                    </div>
+                    <!-- 裝飾幾何圓形 -->
+                    <div class="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-warmAmber-200/15 pointer-events-none"></div>
+                    <div class="absolute right-20 -top-12 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- 學生姓名/班別輸入框 -->
+                    <div>
+                        <label for="student-input" class="block text-sm sm:text-base font-bold text-charcoal-800 mb-2">
+                            學生姓名 / 班別 <span class="text-charcoal-400 font-normal text-xs sm:text-sm">（選填，如：6A 陳大文）</span>
+                        </label>
+                        <input type="text" id="student-input" placeholder="例如：6A 陳大文" class="w-full px-4 py-3.5 rounded-xl border-2 border-emeraldBook-200 bg-white text-charcoal-800 placeholder-charcoal-400 focus:outline-none focus:border-emeraldBook-500 focus:ring-2 focus:ring-emeraldBook-200 transition text-base">
+                        <p class="mt-1.5 text-xs text-charcoal-400">
+                            填寫後將自動顯示於電子成績單上，方便完成後截圖上傳至 Google Classroom 或 WhatsApp 交功課。
+                        </p>
+                    </div>
+
+                    <!-- 修辭溫習小錦囊摺疊卡片 -->
+                    <div class="rounded-xl border border-warmAmber-200 bg-warmAmber-50/70 overflow-hidden">
+                        <button type="button" id="tips-toggle-btn" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-warmAmber-100/60 transition focus:outline-none">
+                            <div class="flex items-center space-x-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-warmAmber-500 text-white flex items-center justify-center font-bold text-sm shadow-2xs">
+                                    錦
+                                </span>
+                                <span class="font-bold text-warmAmber-800 text-base">
+                                    修辭溫習小錦囊（點擊展開十大修辭口訣）
+                                </span>
+                            </div>
+                            <svg id="tips-chevron" class="w-5 h-5 text-warmAmber-700 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- 摺疊內容區 -->
+                        <div id="tips-content" class="hidden px-5 pb-5 pt-2 border-t border-warmAmber-200/80 bg-white/80">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">1. 明喻：</span>
+                                    <span class="text-charcoal-800">有「像、彷彿、猶如」等喻詞，本體喻體同出現。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">2. 暗喻：</span>
+                                    <span class="text-charcoal-800">用「是、變成、化作」直接把本體說成喻體。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">3. 擬人：</span>
+                                    <span class="text-charcoal-800">把物件或動物寫得像人一樣會說話、有動作和感情。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">4. 誇張：</span>
+                                    <span class="text-charcoal-800">故意放大或縮小程度（如「心沉谷底」），增強感染力。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">5. 排比：</span>
+                                    <span class="text-charcoal-800">三個或以上結構相似、語氣一致的短語或句子並列。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">6. 對偶：</span>
+                                    <span class="text-charcoal-800">上下兩句字數相等、詞性相對，讀起來整齊有節奏。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">7. 映襯：</span>
+                                    <span class="text-charcoal-800">把相反或相關事物放在一起對比襯托，突出特點。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">8. 設問：</span>
+                                    <span class="text-charcoal-800">「自問自答」，先提出問題再自己解答，引起注意。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">9. 反問：</span>
+                                    <span class="text-charcoal-800">「明知故問」，答案就在反面，語氣更加肯定強烈。</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emeraldBook-50/80 border border-emeraldBook-100">
+                                    <span class="font-bold text-emeraldBook-700">10. 摹聲：</span>
+                                    <span class="text-charcoal-800">用文字模擬聲音（如「沙沙」、「叮咚」），增添現場感。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 開始挑戰大按鈕 -->
+                    <button id="start-btn" type="button" class="w-full py-4 px-6 rounded-xl bg-emeraldBook-600 hover:bg-emeraldBook-700 active:bg-emeraldBook-800 text-white font-bold text-lg sm:text-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] flex items-center justify-center space-x-2">
+                        <span>開始挑戰</span>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 畫面二：答題介面 (Quiz Screen)              -->
+            <!-- ========================================== -->
+            <section id="quiz-screen" class="hidden space-y-4 fade-in">
+                <!-- 頂部進度條與即時得分統計 -->
+                <div class="bg-warmPaper-50 rounded-2xl p-4 sm:p-5 shadow-xs border border-emeraldBook-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span id="retry-badge" class="hidden px-2.5 py-0.5 rounded-md bg-warmAmber-100 text-warmAmber-800 text-xs font-bold border border-warmAmber-200">
+                                錯題重做模式
+                            </span>
+                            <span class="text-sm sm:text-base font-bold text-emeraldBook-800">
+                                第 <span id="q-current" class="text-emeraldBook-600 text-xl font-extrabold">1</span> / <span id="q-total">20</span> 題
+                            </span>
+                        </div>
+
+                        <!-- 即時得分統計（每題 5 分，滿分 100 分） -->
+                        <div class="flex items-center space-x-2 bg-emeraldBook-50 px-3.5 py-1.5 rounded-xl border border-emeraldBook-200 text-emeraldBook-800 font-bold text-sm sm:text-base">
+                            <svg class="w-4 h-4 text-warmAmber-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <span>目前得分：<span id="live-points" class="text-emeraldBook-700">0</span> 分</span>
+                            <span class="text-xs font-normal text-charcoal-400">（答對 <span id="live-correct">0</span> 題）</span>
+                        </div>
+                    </div>
+
+                    <!-- 進度條 -->
+                    <div class="w-full bg-emeraldBook-100 rounded-full h-3 overflow-hidden">
+                        <div id="progress-fill" class="bg-gradient-to-r from-emeraldBook-500 to-emeraldBook-600 h-3 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- 題目與選項主卡片 -->
+                <div class="bg-warmPaper-50 rounded-2xl p-6 sm:p-8 shadow-md border border-emeraldBook-200">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-emeraldBook-50 text-emeraldBook-700 text-xs sm:text-sm font-bold mb-3 border border-emeraldBook-100">
+                        請選出下列句子所運用的修辭技巧：
+                    </div>
+
+                    <!-- 題目句子展示框 -->
+                    <div class="p-4 sm:p-5 rounded-xl bg-white border border-warmPaper-300 mb-6 sm:mb-7 shadow-2xs">
+                        <h2 id="question-sentence" class="font-serif text-xl sm:text-2xl font-bold text-charcoal-800 leading-relaxed">
+                            題目載入中...
+                        </h2>
+                    </div>
+
+                    <!-- 4 個大型可點擊選項按鈕 (A, B, C, D) -->
+                    <div id="options-list" class="space-y-3.5">
+                        <!-- 由 JavaScript 動態建立 -->
+                    </div>
+
+                    <!-- 即時回饋與老師解析卡片 -->
+                    <div id="feedback-card" class="hidden mt-6 sm:mt-7 rounded-xl p-5 border-2 fade-in">
+                        <div class="flex items-start space-x-3.5">
+                            <div id="feedback-badge-icon" class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-0.5">
+                                <!-- 對錯圖示 -->
+                            </div>
+                            <div class="flex-grow">
+                                <h3 id="feedback-heading" class="font-bold text-lg mb-1.5">
+                                    <!-- 答對了！ / 再想一想！ -->
+                                </h3>
+                                <div class="text-sm sm:text-base text-charcoal-800 leading-relaxed bg-white/80 p-3.5 rounded-lg border border-black/5">
+                                    <span class="font-bold text-emeraldBook-800">【老師解析】</span>
+                                    <span id="feedback-detail"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 下一題 / 查看成績單 按鈕 -->
+                    <div id="next-action-wrap" class="hidden mt-6 flex justify-end fade-in">
+                        <button id="next-question-btn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emeraldBook-600 hover:bg-emeraldBook-700 active:bg-emeraldBook-800 text-white font-bold text-base sm:text-lg shadow-md transition flex items-center justify-center space-x-2">
+                            <span id="next-question-label">下一題</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 畫面三：成績單與錯題重溫頁面 (Result Screen) -->
+            <!-- ========================================== -->
+            <section id="result-screen" class="hidden space-y-6 fade-in">
+                
+                <!-- 電子成績單卡片（適合截圖交功課） -->
+                <div id="electronic-report-card" class="bg-warmPaper-50 rounded-2xl shadow-lg border-2 border-emeraldBook-400 overflow-hidden">
+                    <!-- 成績單頂部橫幅 -->
+                    <div class="bg-gradient-to-r from-emeraldBook-700 to-emeraldBook-600 text-white px-6 py-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div>
+                            <span class="inline-block text-xs font-bold tracking-wider uppercase px-2.5 py-0.5 rounded bg-warmAmber-500 text-white mb-1.5">
+                                電子學習成績單
+                            </span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold">
+                                小六敍事修辭技巧辨析互動練習
+                            </h2>
+                        </div>
+                        <div class="text-left sm:text-right text-xs sm:text-sm text-emeraldBook-100">
+                            <p id="report-datetime">完成時間：--</p>
+                            <p id="report-mode-text">練習模式：完整 20 題測驗</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <!-- 學生姓名與評語徽章 -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-emeraldBook-200">
+                            <div>
+                                <span class="text-xs text-charcoal-400 block mb-0.5">學生姓名 / 班別</span>
+                                <span id="report-student" class="text-xl sm:text-2xl font-bold text-charcoal-800">
+                                    小六同學
+                                </span>
+                            </div>
+                            <div id="achievement-badge" class="px-4 py-2 rounded-full font-bold text-sm sm:text-base border-2 shadow-2xs flex items-center space-x-1.5">
+                                <!-- 評語徽章由 JS 填入 -->
+                            </div>
+                        </div>
+
+                        <!-- 總分與答對題數展示 -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-emeraldBook-200 text-center shadow-2xs">
+                                <span class="text-xs sm:text-sm font-bold text-charcoal-400 block mb-1">總得分（滿分 100 分）</span>
+                                <div class="flex items-baseline justify-center space-x-1">
+                                    <span id="report-total-points" class="text-3xl sm:text-5xl font-extrabold text-emeraldBook-600">0</span>
+                                    <span class="text-base sm:text-lg font-bold text-charcoal-400">分</span>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-emeraldBook-200 text-center shadow-2xs">
+                                <span class="text-xs sm:text-sm font-bold text-charcoal-400 block mb-1">答對題數</span>
+                                <div class="flex items-baseline justify-center space-x-1">
+                                    <span id="report-correct-count" class="text-3xl sm:text-5xl font-extrabold text-warmAmber-600">0</span>
+                                    <span class="text-base sm:text-lg font-bold text-charcoal-400">/ <span id="report-total-count">20</span> 題</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 老師鼓勵評語 -->
+                        <div class="bg-emeraldBook-50/90 rounded-xl p-4 border border-emeraldBook-200 text-sm sm:text-base text-charcoal-800 leading-relaxed">
+                            <strong class="text-emeraldBook-800">老師寄語：</strong>
+                            <span id="report-encouragement">表現不錯！繼續多讀多寫，把修辭技巧運用到你的作文當中吧！</span>
+                        </div>
+
+                        <!-- 截圖提交提示 -->
+                        <div class="mt-4 pt-3 border-t border-warmPaper-200 text-center text-xs text-charcoal-400 flex items-center justify-center space-x-1.5">
+                            <svg class="w-4 h-4 text-emeraldBook-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>同學可直接截取此電子成績單畫面，上傳至 Google Classroom 或 WhatsApp 交功課</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 重新練習 / 只重做錯題 按鈕列 -->
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                    <button id="retry-wrong-only-btn" type="button" class="hidden flex-1 py-4 px-6 rounded-xl bg-warmAmber-600 hover:bg-warmAmber-700 text-white font-bold text-base sm:text-lg shadow-md transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>只重做錯題（<span id="wrong-btn-count">0</span> 題）</span>
+                    </button>
+                    <button id="restart-quiz-btn" type="button" class="flex-1 py-4 px-6 rounded-xl bg-emeraldBook-600 hover:bg-emeraldBook-700 text-white font-bold text-base sm:text-lg shadow-md transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>重新練習</span>
+                    </button>
+                </div>
+
+                <!-- 錯題重溫清單 / 滿分祝賀區塊 -->
+                <div class="bg-warmPaper-50 rounded-2xl p-6 sm:p-8 shadow-md border border-emeraldBook-200">
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-emeraldBook-200">
+                        <h3 class="font-serif text-xl font-bold text-charcoal-800 flex items-center space-x-2">
+                            <span class="w-2.5 h-6 rounded-full bg-warmAmber-500 inline-block"></span>
+                            <span>錯題重溫與老師解析</span>
+                        </h3>
+                        <span id="wrong-summary-pill" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">
+                            共 0 題錯題
+                        </span>
+                    </div>
+
+                    <!-- 錯題列表或滿分祝賀畫面容器 -->
+                    <div id="wrong-review-container" class="space-y-4">
+                        <!-- 由 JavaScript 動態生成 -->
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="w-full py-4 text-center text-xs text-charcoal-400">
+        小六敍事修辭技巧辨析互動練習｜香港小學中國語文科電子學習教材
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JavaScript 完整 20 題題庫與互動邏輯          -->
+    <!-- ========================================== -->
+    <script>
+        // 完整 20 道小六敍事修辭題庫（一字不漏收錄，第 20 題為單一標準答案修正版）
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                question: "走進考場前，我的心跳得像一面快要敲破的戰鼓。",
+                options: ["擬人", "明喻", "誇張", "暗喻"],
+                answerIndex: 1, // B
+                explanation: "句中有喻詞「像」，把緊張時跳得很快的「心跳」比作「一面快要敲破的戰鼓」，屬於明喻。"
+            },
+            {
+                id: 2,
+                question: "鬧鐘在清晨六點半無情地大喊：「快起床啦，再睡就要遲到了！」",
+                options: ["明喻", "誇張", "擬人", "設問"],
+                answerIndex: 2, // C
+                explanation: "鬧鐘本不會說話或「無情地大喊」，這裏賦予鬧鐘人類的語言與情緒，屬於擬人。"
+            },
+            {
+                id: 3,
+                question: "接力賽最後一棒時，我用盡全身力氣向前衝，彷彿快要飛起來一樣。",
+                options: ["誇張", "暗喻", "排比", "對偶"],
+                answerIndex: 0, // A
+                explanation: "人跑步不可能真的「飛起來」，這是故意誇大奔跑速度的誇張修辭，突顯當時的拼搏與急切。"
+            },
+            {
+                id: 4,
+                question: "挫折是一塊絆腳石，但只要跨過去，它就會變成前進的階梯。",
+                options: ["明喻", "暗喻", "擬人", "反問"],
+                answerIndex: 1, // B
+                explanation: "用「是」、「變成」把抽象的「挫折」直接比作「絆腳石」與「階梯」，屬於暗喻。"
+            },
+            {
+                id: 5,
+                question: "爸爸聽完我的解釋後，緊皺的眉頭慢慢舒展開來。",
+                options: ["擬人", "誇張", "借喻", "排比"],
+                answerIndex: 0, // A
+                explanation: "「舒展開來」多形容花朵綻放或心情放鬆，這裏用來描寫眉頭消散、心情轉好，帶有擬人意味。"
+            },
+            {
+                id: 6,
+                question: "看着空蕩蕩的書包，我的心沉到了谷底，一句話也說不出來。",
+                options: ["明喻", "暗喻", "誇張", "映襯"],
+                answerIndex: 2, // C
+                explanation: "「心沉到了谷底」是誇張手法，誇大內心失望、難過的程度，讓讀者強烈感受到主角的心情。"
+            },
+            {
+                id: 7,
+                question: "鉛筆在稿紙上沙沙地跑個不停，靈感泉湧般寫滿了一整頁。",
+                options: ["擬人與摹聲", "明喻與對偶", "誇張與設問", "映襯與反問"],
+                answerIndex: 0, // A
+                explanation: "「跑個不停」把鉛筆擬人化，「沙沙」模擬書寫時的聲音，屬於摹聲，故同時運用了擬人與摹聲。"
+            },
+            {
+                id: 8,
+                question: "誤會解開的那一刻，我心中的烏雲瞬間煙消雲散。",
+                options: ["明喻", "暗喻", "誇張", "對偶"],
+                answerIndex: 1, // B
+                explanation: "將心中的煩惱、鬱悶比作「烏雲」，不帶「像」字，直接把負面情緒比作烏雲消散，屬於暗喻。"
+            },
+            {
+                id: 9,
+                question: "練習的日子裏，我們流過汗水，受過委屈，也一起歡笑過。",
+                options: ["對偶", "排比", "誇張", "設問"],
+                answerIndex: 1, // B
+                explanation: "連續三個結構相似、語氣一致的分句（「流過……」、「受過……」、「一起……過」），加強敘事氣勢，屬於排比。"
+            },
+            {
+                id: 10,
+                question: "平日吵鬧的課室此刻鴉雀無聲，大家都在專心溫習。",
+                options: ["對偶", "排比", "映襯", "明喻"],
+                answerIndex: 2, // C
+                explanation: "以平日的「吵鬧」反襯此刻的「鴉雀無聲」，透過前後反差突顯專注的氣氛，屬於映襯（反襯）。"
+            },
+            {
+                id: 11,
+                question: "努力不一定立刻成功，但放棄一定會留下遺憾。",
+                options: ["排比", "映襯", "擬人", "摹聲"],
+                answerIndex: 1, // B
+                explanation: "將「努力」與「放棄」兩種做法和結果作對比映襯，突出堅持的重要性。"
+            },
+            {
+                id: 12,
+                question: "課堂上專心聆聽，回家後認真溫習。",
+                options: ["排比", "誇張", "對偶", "設問"],
+                answerIndex: 2, // C
+                explanation: "「課堂上」對「回家後」、「專心聆聽」對「認真溫習」，字數相等、結構工整，屬於對偶。"
+            },
+            {
+                id: 13,
+                question: "站在頒獎台上，我握緊獎盃，聽見掌聲，看見笑容，感受到滿滿的鼓勵。",
+                options: ["排比", "對偶", "暗喻", "反問"],
+                answerIndex: 0, // A
+                explanation: "「聽見……」、「看見……」、「感受到……」三個動作並列，句式相似，層層推進主角獲獎時的喜悅，屬於排比。"
+            },
+            {
+                id: 14,
+                question: "勝不驕，敗不餒。",
+                options: ["排比", "對偶", "誇張", "明喻"],
+                answerIndex: 1, // B
+                explanation: "上下兩句字數相同、詞性相對（「勝」對「敗」、「不驕」對「不餒」），簡潔有力，屬於對偶。"
+            },
+            {
+                id: 15,
+                question: "面對好友的誤解，我難道就這樣算了嗎？不，我要鼓起勇氣向他解釋清楚！",
+                options: ["反問", "設問", "誇張", "映襯"],
+                answerIndex: 1, // B
+                explanation: "先提出疑問（「難道就這樣算了嗎？」），再自己回答（「不，我要……」），屬於設問。"
+            },
+            {
+                id: 16,
+                question: "看着媽媽為我準備的熱騰騰晚飯，我怎能不感到溫暖呢？",
+                options: ["設問", "反問", "明喻", "擬人"],
+                answerIndex: 1, // B
+                explanation: "用反問句式表達「一定會感到溫暖」的肯定意思，不需要別人回答，屬於反問。"
+            },
+            {
+                id: 17,
+                question: "「叮咚——」門鈴響起，外公外婆提着大包小包走進了家門。",
+                options: ["摹聲", "擬人", "暗喻", "誇張"],
+                answerIndex: 0, // A
+                explanation: "「叮咚」直接模擬門鈴發出的聲音，使敍事更有畫面感與臨場感，屬於摹聲。"
+            },
+            {
+                id: 18,
+                question: "比賽結束後，有人歡呼慶祝，有人默默擦淚，球場上情緒起伏不定。",
+                options: ["對偶", "映襯", "排比", "設問"],
+                answerIndex: 1, // B
+                explanation: "「歡呼慶祝」與「默默擦淚」形成強烈對比映襯，寫出比賽後截然不同的心情。"
+            },
+            {
+                id: 19,
+                question: "如果當時我沒有及時道歉，這段友誼是不是就會永遠留下裂痕？",
+                options: ["設問", "反問", "暗喻", "誇張"],
+                answerIndex: 1, // B
+                explanation: "這裏以疑問句帶出「友誼很可能留下裂痕」的深刻反思，語氣肯定、無需回答，屬於反問。"
+            },
+            {
+                id: 20,
+                question: "下列哪一句運用了「明喻」修辭描寫人物動作？",
+                options: [
+                    "妹妹聽到好消息，高興得像一隻小鳥般蹦蹦跳跳。",
+                    "考試成績公佈前，教室裏安靜得連一根針掉在地上都聽得見。",
+                    "時間像流水一樣悄悄溜走，轉眼便到了畢業典禮。",
+                    "弟弟把房間弄得一團糟，簡直像颱風吹過一樣。"
+                ],
+                answerIndex: 0, // A
+                explanation: "A 句以「像……般」把蹦蹦跳跳的妹妹比作「小鳥」，描寫人物動作最為貼切；B 為誇張；C 描寫時間流逝；D 描寫環境結果。"
+            }
+        ];
+
+        const LETTERS = ["A", "B", "C", "D"];
+
+        // 練習狀態
+        let quizState = {
+            studentName: "",
+            activeQuestions: [],
+            currentIndex: 0,
+            correctCount: 0,
+            records: [], // { questionItem, chosenIndex, isCorrect }
+            isRetryMode: false,
+            locked: false
+        };
+
+        // DOM 參照
+        const welcomeScreen = document.getElementById("welcome-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const headerTag = document.getElementById("header-tag");
+
+        const studentInput = document.getElementById("student-input");
+        const tipsToggleBtn = document.getElementById("tips-toggle-btn");
+        const tipsContent = document.getElementById("tips-content");
+        const tipsChevron = document.getElementById("tips-chevron");
+        const startBtn = document.getElementById("start-btn");
+
+        const retryBadge = document.getElementById("retry-badge");
+        const qCurrentEl = document.getElementById("q-current");
+        const qTotalEl = document.getElementById("q-total");
+        const livePointsEl = document.getElementById("live-points");
+        const liveCorrectEl = document.getElementById("live-correct");
+        const progressFillEl = document.getElementById("progress-fill");
+        const questionSentenceEl = document.getElementById("question-sentence");
+        const optionsListEl = document.getElementById("options-list");
+        const feedbackCard = document.getElementById("feedback-card");
+        const feedbackBadgeIcon = document.getElementById("feedback-badge-icon");
+        const feedbackHeading = document.getElementById("feedback-heading");
+        const feedbackDetail = document.getElementById("feedback-detail");
+        const nextActionWrap = document.getElementById("next-action-wrap");
+        const nextQuestionBtn = document.getElementById("next-question-btn");
+        const nextQuestionLabel = document.getElementById("next-question-label");
+
+        const retryWrongOnlyBtn = document.getElementById("retry-wrong-only-btn");
+        const restartQuizBtn = document.getElementById("restart-quiz-btn");
+        const wrongReviewContainer = document.getElementById("wrong-review-container");
+
+        // 切換「修辭溫習小錦囊」摺疊卡片
+        tipsToggleBtn.addEventListener("click", () => {
+            const isHidden = tipsContent.classList.contains("hidden");
+            if (isHidden) {
+                tipsContent.classList.remove("hidden");
+                tipsChevron.classList.add("rotate-180");
+                tipsToggleBtn.setAttribute("aria-expanded", "true");
+            } else {
+                tipsContent.classList.add("hidden");
+                tipsChevron.classList.remove("rotate-180");
+                tipsToggleBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        // 切換畫面函式
+        function switchView(viewName) {
+            welcomeScreen.classList.add("hidden");
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+
+            if (viewName === "welcome") {
+                welcomeScreen.classList.remove("hidden");
+                headerTag.classList.add("hidden");
+            } else if (viewName === "quiz") {
+                quizScreen.classList.remove("hidden");
+                headerTag.classList.remove("hidden");
+            } else if (viewName === "result") {
+                resultScreen.classList.remove("hidden");
+                headerTag.classList.remove("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 計算分數（完整 20 題每題 5 分，滿分 100 分；若是重做錯題模式則按比例換算 100 分制）
+        function calculatePoints(correct, total) {
+            if (total === 20) {
+                return correct * 5;
+            }
+            return Math.round((correct / total) * 100);
+        }
+
+        // 開始練習
+        function startPractice(questionsList = null, retryMode = false) {
+            quizState.studentName = studentInput.value.trim();
+            quizState.activeQuestions = questionsList ? [...questionsList] : [...QUESTION_BANK];
+            quizState.currentIndex = 0;
+            quizState.correctCount = 0;
+            quizState.records = [];
+            quizState.isRetryMode = retryMode;
+            quizState.locked = false;
+
+            if (retryMode) {
+                retryBadge.classList.remove("hidden");
+            } else {
+                retryBadge.classList.add("hidden");
+            }
+
+            qTotalEl.textContent = quizState.activeQuestions.length;
+            livePointsEl.textContent = "0";
+            liveCorrectEl.textContent = "0";
+
+            switchView("quiz");
+            renderCurrentQuestion();
+        }
+
+        // 渲染目前題目
+        function renderCurrentQuestion() {
+            quizState.locked = false;
+            const item = quizState.activeQuestions[quizState.currentIndex];
+            const total = quizState.activeQuestions.length;
+
+            // 更新進度條與題號
+            qCurrentEl.textContent = quizState.currentIndex + 1;
+            const percent = ((quizState.currentIndex + 1) / total) * 100;
+            progressFillEl.style.width = `${percent}%`;
+
+            // 顯示題目（保留原題號讓學生更清晰）
+            questionSentenceEl.textContent = `${item.id}. ${item.question}`;
+
+            // 隱藏回饋與下一題按鈕
+            feedbackCard.classList.add("hidden");
+            nextActionWrap.classList.add("hidden");
+
+            // 建立 4 個大型觸控友善選項按鈕
+            optionsListEl.innerHTML = "";
+            item.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-choice w-full text-left p-4 sm:p-5 rounded-xl border-2 border-emeraldBook-200 bg-white hover:border-emeraldBook-500 hover:bg-emeraldBook-50/70 active:scale-[0.99] transition flex items-center justify-between group focus:outline-none focus:ring-2 focus:ring-emeraldBook-400";
+                
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3.5 sm:space-x-4">
+                        <span class="choice-letter flex-shrink-0 w-10 h-10 rounded-xl bg-emeraldBook-100 text-emeraldBook-800 font-bold text-base sm:text-lg flex items-center justify-center group-hover:bg-emeraldBook-600 group-hover:text-white transition">
+                            ${LETTERS[index]}
+                        </span>
+                        <span class="text-base sm:text-lg font-medium text-charcoal-800 leading-snug">
+                            ${opt}
+                        </span>
+                    </div>
+                    <span class="choice-mark flex-shrink-0 ml-2"></span>
+                `;
+
+                btn.addEventListener("click", () => selectAnswer(index));
+                optionsListEl.appendChild(btn);
+            });
+        }
+
+        // 點擊選項並即時鎖定與解析
+        function selectAnswer(chosenIndex) {
+            if (quizState.locked) return;
+            quizState.locked = true;
+
+            const item = quizState.activeQuestions[quizState.currentIndex];
+            const isCorrect = chosenIndex === item.answerIndex;
+
+            if (isCorrect) {
+                quizState.correctCount++;
+            }
+
+            // 更新頂部即時得分統計
+            const total = quizState.activeQuestions.length;
+            liveCorrectEl.textContent = quizState.correctCount;
+            livePointsEl.textContent = calculatePoints(quizState.correctCount, total);
+
+            // 儲存紀錄
+            quizState.records.push({
+                questionItem: item,
+                chosenIndex: chosenIndex,
+                isCorrect: isCorrect
+            });
+
+            // 鎖定按鈕並更新紅綠視覺標示
+            const buttons = optionsListEl.querySelectorAll(".option-choice");
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove("hover:border-emeraldBook-500", "hover:bg-emeraldBook-50/70", "active:scale-[0.99]");
+                const letterEl = btn.querySelector(".choice-letter");
+                const markEl = btn.querySelector(".choice-mark");
+
+                if (idx === item.answerIndex) {
+                    // 正確答案：綠色高亮
+                    btn.classList.remove("border-emeraldBook-200", "bg-white");
+                    btn.classList.add("border-emerald-500", "bg-emerald-50");
+                    letterEl.classList.remove("bg-emeraldBook-100", "text-emeraldBook-800", "group-hover:bg-emeraldBook-600");
+                    letterEl.classList.add("bg-emerald-600", "text-white");
+                    markEl.innerHTML = `
+                        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    `;
+                } else if (idx === chosenIndex && !isCorrect) {
+                    // 誤選答案：紅色標示
+                    btn.classList.remove("border-emeraldBook-200", "bg-white");
+                    btn.classList.add("border-rose-500", "bg-rose-50");
+                    letterEl.classList.remove("bg-emeraldBook-100", "text-emeraldBook-800", "group-hover:bg-emeraldBook-600");
+                    letterEl.classList.add("bg-rose-600", "text-white");
+                    markEl.innerHTML = `
+                        <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    `;
+                } else {
+                    btn.classList.add("opacity-55");
+                }
+            });
+
+            // 展開即時回饋與「老師解析」卡片
+            feedbackCard.classList.remove("hidden", "border-emerald-300", "bg-emerald-50/90", "border-rose-300", "bg-rose-50/90");
+            feedbackBadgeIcon.classList.remove("bg-emerald-600", "bg-rose-600", "text-white");
+
+            if (isCorrect) {
+                feedbackCard.classList.add("border-emerald-300", "bg-emerald-50/90");
+                feedbackBadgeIcon.classList.add("bg-emerald-600", "text-white");
+                feedbackBadgeIcon.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                `;
+                feedbackHeading.textContent = "答對了！你真棒！";
+                feedbackHeading.className = "font-bold text-lg mb-1.5 text-emerald-800";
+            } else {
+                const ansLetter = LETTERS[item.answerIndex];
+                const ansText = item.options[item.answerIndex];
+                feedbackCard.classList.add("border-rose-300", "bg-rose-50/90");
+                feedbackBadgeIcon.classList.add("bg-rose-600", "text-white");
+                feedbackBadgeIcon.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                `;
+                feedbackHeading.textContent = `再想一想！正確答案是 ${ansLetter}. ${ansText}`;
+                feedbackHeading.className = "font-bold text-lg mb-1.5 text-rose-800";
+            }
+
+            feedbackDetail.textContent = item.explanation;
+
+            // 最後一題按鈕顯示「查看成績單」
+            if (quizState.currentIndex === total - 1) {
+                nextQuestionLabel.textContent = "查看成績單";
+            } else {
+                nextQuestionLabel.textContent = "下一題";
+            }
+            nextActionWrap.classList.remove("hidden");
+        }
+
+        // 前往下一題或結算成績
+        nextQuestionBtn.addEventListener("click", () => {
+            if (quizState.currentIndex < quizState.activeQuestions.length - 1) {
+                quizState.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                renderResultScreen();
+            }
+        });
+
+        // 渲染電子成績單與錯題重溫頁面
+        function renderResultScreen() {
+            switchView("result");
+
+            const total = quizState.activeQuestions.length;
+            const correct = quizState.correctCount;
+            const points = calculatePoints(correct, total);
+            const wrongRecords = quizState.records.filter(r => !r.isCorrect);
+
+            // 學生姓名/班別
+            document.getElementById("report-student").textContent = 
+                quizState.studentName ? quizState.studentName : "小六同學（未填寫姓名）";
+
+            // 完成日期時間
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            const hour = String(now.getHours()).padStart(2, "0");
+            const minute = String(now.getMinutes()).padStart(2, "0");
+            document.getElementById("report-datetime").textContent = `完成時間：${year}-${month}-${day} ${hour}:${minute}`;
+            document.getElementById("report-mode-text").textContent = quizState.isRetryMode 
+                ? `練習模式：錯題重溫（共 ${total} 題）` 
+                : `練習模式：完整測驗（共 ${total} 題）`;
+
+            // 分數與答對題數
+            document.getElementById("report-total-points").textContent = points;
+            document.getElementById("report-correct-count").textContent = correct;
+            document.getElementById("report-total-count").textContent = total;
+
+            // 評語徽章與鼓勵語
+            const badgeEl = document.getElementById("achievement-badge");
+            const encourageEl = document.getElementById("report-encouragement");
+            badgeEl.className = "px-4 py-2 rounded-full font-bold text-sm sm:text-base border-2 shadow-2xs flex items-center space-x-1.5";
+
+            if (points === 100) {
+                badgeEl.classList.add("bg-emerald-100", "text-emerald-800", "border-emerald-300");
+                badgeEl.innerHTML = `<span>🏆</span><span>修辭小達人（滿分）</span>`;
+                encourageEl.textContent = "太厲害了！20 題全部答對，獲得 100 分滿分！你已經完全掌握小六敍事修辭的辨析秘訣，試着把這些修辭用到日常寫作中吧！";
+            } else if (points >= 80) {
+                badgeEl.classList.add("bg-emeraldBook-100", "text-emeraldBook-800", "border-emeraldBook-300");
+                badgeEl.innerHTML = `<span>🌟</span><span>表現優秀</span>`;
+                encourageEl.textContent = "成績非常優秀！你對大部分敍事修辭手法都非常熟悉，只要把下方少數錯題再重溫一遍，就能成為滿分修辭小達人！";
+            } else if (points >= 60) {
+                badgeEl.classList.add("bg-warmAmber-100", "text-warmAmber-800", "border-warmAmber-300");
+                badgeEl.innerHTML = `<span>👍</span><span>穩步前進</span>`;
+                encourageEl.textContent = "已順利合格！辨析時記得多留意句子中的關鍵詞（例如「像」、「是」、問號是否自答等），建議點擊「只重做錯題」再挑戰一次！";
+            } else {
+                badgeEl.classList.add("bg-rose-100", "text-rose-800", "border-rose-300");
+                badgeEl.innerHTML = `<span>💪</span><span>繼續加油</span>`;
+                encourageEl.textContent = "別氣餒！修辭技巧需要多練習才能熟能生巧。請先細心閱讀下方每道錯題的【老師解析】，再按「只重做錯題」重新挑戰，你一定會進步！";
+            }
+
+            // 錯題重溫清單與「只重做錯題」按鈕
+            const wrongSummaryPill = document.getElementById("wrong-summary-pill");
+            wrongReviewContainer.innerHTML = "";
+
+            if (wrongRecords.length === 0) {
+                // 全對滿分祝賀畫面
+                retryWrongOnlyBtn.classList.add("hidden");
+                wrongSummaryPill.className = "text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+                wrongSummaryPill.textContent = "全對・零錯題";
+
+                wrongReviewContainer.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-gradient-to-b from-emerald-50 to-warmAmber-50/50 border border-emerald-200">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 text-3xl mb-3 shadow-2xs">
+                            🎉
+                        </div>
+                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-emerald-800 mb-2">
+                            恭喜你！全部題目均一次答對！
+                        </h4>
+                        <p class="text-sm sm:text-base text-charcoal-600 max-w-md mx-auto leading-relaxed">
+                            你對明喻、暗喻、擬人、誇張、排比、對偶、映襯、設問、反問及摹聲都掌握得非常準確，值得嘉許！
+                        </p>
+                    </div>
+                `;
+            } else {
+                // 顯示「只重做錯題」按鈕與錯題清單
+                retryWrongOnlyBtn.classList.remove("hidden");
+                document.getElementById("wrong-btn-count").textContent = wrongRecords.length;
+
+                wrongSummaryPill.className = "text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+                wrongSummaryPill.textContent = `共 ${wrongRecords.length} 題需重溫`;
+
+                wrongRecords.forEach((rec) => {
+                    const q = rec.questionItem;
+                    const chosenLetter = LETTERS[rec.chosenIndex];
+                    const chosenText = q.options[rec.chosenIndex];
+                    const correctLetter = LETTERS[q.answerIndex];
+                    const correctText = q.options[q.answerIndex];
+
+                    const card = document.createElement("div");
+                    card.className = "p-4 sm:p-5 rounded-xl bg-white border border-rose-200 border-l-4 border-l-rose-500 shadow-2xs";
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-rose-100 text-rose-800">
+                                第 ${q.id} 題
+                            </span>
+                        </div>
+                        <p class="font-serif font-bold text-charcoal-800 text-base sm:text-lg mb-3 leading-relaxed">
+                            ${q.question}
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm mb-3">
+                            <div class="px-3.5 py-2.5 rounded-lg bg-rose-50 text-rose-900 border border-rose-100">
+                                <span class="font-bold">你的選擇：</span>${chosenLetter}. ${chosenText}
+                            </div>
+                            <div class="px-3.5 py-2.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-100">
+                                <span class="font-bold">正確答案：</span>${correctLetter}. ${correctText}
+                            </div>
+                        </div>
+                        <div class="text-xs sm:text-sm text-charcoal-800 bg-warmPaper-100/80 p-3.5 rounded-lg border border-warmPaper-300 leading-relaxed">
+                            <strong class="text-emeraldBook-800">【老師解析】</strong>${q.explanation}
+                        </div>
+                    `;
+                    wrongReviewContainer.appendChild(card);
+                });
+            }
+        }
+
+        // 事件監聽：開始挑戰、重新練習、只重做錯題
+        startBtn.addEventListener("click", () => startPractice(null, false));
+        restartQuizBtn.addEventListener("click", () => startPractice(null, false));
+        retryWrongOnlyBtn.addEventListener("click", () => {
+            const wrongList = quizState.records
+                .filter(r => !r.isCorrect)
+                .map(r => r.questionItem);
+            if (wrongList.length > 0) {
+                startPractice(wrongList, true);
+            }
+        });
+    </script>
+
+</body></html>

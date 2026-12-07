@@ -1,0 +1,946 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中一風景描寫修辭技巧辨析互動練習</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts 繁體中文與無襯線字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e3ebe3',
+                            200: '#c7d8c8',
+                            300: '#9ebc9f',
+                            400: '#729b74',
+                            500: '#527e54',
+                            600: '#3f6441',
+                            700: '#335035',
+                            800: '#2a402c',
+                            900: '#233525',
+                        },
+                        cream: {
+                            50: '#fdfcf8',
+                            100: '#f8f5ec',
+                            200: '#efe9d8',
+                        },
+                        ink: {
+                            800: '#2c302e',
+                            600: '#525855',
+                            400: '#848b87',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂平滑過渡與微調 */
+        body {
+            background-color: #f8f5ec;
+            color: #2c302e;
+            background-image: radial-gradient(#c7d8c8 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-bottom-12{bottom:-3rem}.-right-10{right:-2.5rem}.-top-10{top:-2.5rem}.right-24{right:6rem}.top-0{top:0px}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-6{margin-bottom:1.5rem}.mr-2{margin-right:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-24{width:6rem}.w-4{width:1rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.375rem * var(--tw-space-x-reverse));margin-left:calc(0.375rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-sage-200{--tw-border-opacity:1;border-color:rgb(199 216 200 / var(--tw-border-opacity, 1))}.border-sage-200\/80{border-color:rgb(199 216 200 / 0.8)}.border-sage-300{--tw-border-opacity:1;border-color:rgb(158 188 159 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-cream-200\/70{background-color:rgb(239 233 216 / 0.7)}.bg-cream-50{--tw-bg-opacity:1;background-color:rgb(253 252 248 / var(--tw-bg-opacity, 1))}.bg-cream-50\/90{background-color:rgb(253 252 248 / 0.9)}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-sage-100{--tw-bg-opacity:1;background-color:rgb(227 235 227 / var(--tw-bg-opacity, 1))}.bg-sage-50{--tw-bg-opacity:1;background-color:rgb(244 247 244 / var(--tw-bg-opacity, 1))}.bg-sage-50\/70{background-color:rgb(244 247 244 / 0.7)}.bg-sage-600{--tw-bg-opacity:1;background-color:rgb(63 100 65 / var(--tw-bg-opacity, 1))}.bg-sage-700{--tw-bg-opacity:1;background-color:rgb(51 80 53 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-sage-700{--tw-gradient-from:#335035 var(--tw-gradient-from-position);--tw-gradient-to:rgb(51 80 53 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sage-600{--tw-gradient-to:rgb(63 100 65 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #3f6441 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-sage-500{--tw-gradient-to:#527e54 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-ink-400{--tw-text-opacity:1;color:rgb(132 139 135 / var(--tw-text-opacity, 1))}.text-ink-600{--tw-text-opacity:1;color:rgb(82 88 85 / var(--tw-text-opacity, 1))}.text-ink-800{--tw-text-opacity:1;color:rgb(44 48 46 / var(--tw-text-opacity, 1))}.text-sage-100{--tw-text-opacity:1;color:rgb(227 235 227 / var(--tw-text-opacity, 1))}.text-sage-200{--tw-text-opacity:1;color:rgb(199 216 200 / var(--tw-text-opacity, 1))}.text-sage-600{--tw-text-opacity:1;color:rgb(63 100 65 / var(--tw-text-opacity, 1))}.text-sage-700{--tw-text-opacity:1;color:rgb(51 80 53 / var(--tw-text-opacity, 1))}.text-sage-800{--tw-text-opacity:1;color:rgb(42 64 44 / var(--tw-text-opacity, 1))}.text-sage-900{--tw-text-opacity:1;color:rgb(35 53 37 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-ink-400::placeholder{--tw-placeholder-opacity:1;color:rgb(132 139 135 / var(--tw-placeholder-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-sage-200 *::selection{--tw-bg-opacity:1;background-color:rgb(199 216 200 / var(--tw-bg-opacity, 1))}.selection\:text-sage-900 *::selection{--tw-text-opacity:1;color:rgb(35 53 37 / var(--tw-text-opacity, 1))}.selection\:bg-sage-200::selection{--tw-bg-opacity:1;background-color:rgb(199 216 200 / var(--tw-bg-opacity, 1))}.selection\:text-sage-900::selection{--tw-text-opacity:1;color:rgb(35 53 37 / var(--tw-text-opacity, 1))}.after\:absolute::after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]::after{content:var(--tw-content);left:2px}.after\:top-\[2px\]::after{content:var(--tw-content);top:2px}.after\:h-6::after{content:var(--tw-content);height:1.5rem}.after\:w-6::after{content:var(--tw-content);width:1.5rem}.after\:rounded-full::after{content:var(--tw-content);border-radius:9999px}.after\:border::after{content:var(--tw-content);border-width:1px}.after\:border-gray-300::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.after\:bg-white::after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.after\:transition-all::after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.after\:content-\[\'\'\]::after{--tw-content:'';content:var(--tw-content)}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-700:hover{--tw-bg-opacity:1;background-color:rgb(51 80 53 / var(--tw-bg-opacity, 1))}.hover\:text-sage-900:hover{--tw-text-opacity:1;color:rgb(35 53 37 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-transparent:focus{border-color:transparent}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-sage-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(82 126 84 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-sage-800:active{--tw-bg-opacity:1;background-color:rgb(42 64 44 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:bg-sage-600{--tw-bg-opacity:1;background-color:rgb(63 100 65 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:after\:translate-x-full::after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked ~ .peer-checked\:after\:border-white::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.peer:focus ~ .peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}.peer:focus ~ .peer-focus\:ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.peer:focus ~ .peer-focus\:ring-sage-300{--tw-ring-opacity:1;--tw-ring-color:rgb(158 188 159 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:mb-8{margin-bottom:2rem}.sm\:mt-8{margin-top:2rem}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-5{gap:1.25rem}.sm\:space-x-5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.25rem * var(--tw-space-x-reverse));margin-left:calc(1.25rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="min-h-screen flex flex-col justify-between font-sans antialiased selection:bg-sage-200 selection:text-sage-900">
+
+    <!-- 頂部簡約頁首 -->
+    <header class="w-full bg-cream-50/90 backdrop-blur-sm border-b border-sage-200 sticky top-0 z-10">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sage-600 text-white font-serif font-bold text-lg shadow-sm">
+                    文
+                </span>
+                <span class="font-serif font-bold text-sage-800 text-base sm:text-lg tracking-wide">
+                    中一中國語文科・網上互動練習
+                </span>
+            </div>
+            <div id="header-badge" class="hidden text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-sage-100 text-sage-700 border border-sage-200">
+                風景描寫修辭
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-3xl">
+
+            <!-- ========================================== -->
+            <!-- 畫面一：開始畫面 (Welcome Screen)           -->
+            <!-- ========================================== -->
+            <section id="welcome-screen" class="bg-cream-50 rounded-2xl shadow-lg border border-sage-200 overflow-hidden fade-in">
+                <!-- 頂部裝飾橫幅 -->
+                <div class="bg-gradient-to-r from-sage-700 via-sage-600 to-sage-500 p-6 sm:p-10 text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-xs rounded-full text-xs sm:text-sm font-medium mb-3 tracking-wider">
+                            中一級｜寫作與修辭專題
+                        </span>
+                        <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-snug mb-3">
+                            中一風景描寫修辭技巧辨析互動練習
+                        </h1>
+                        <p class="text-sage-100 text-sm sm:text-base leading-relaxed">
+                            共 20 題選擇題｜涵蓋比喻（明喻、暗喻、借喻）、擬人、誇張、排比、對偶、映襯、通感、設問與反問
+                        </p>
+                    </div>
+                    <!-- 裝飾幾何圓形 -->
+                    <div class="absolute -right-10 -bottom-12 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
+                    <div class="absolute right-24 -top-10 w-24 h-24 rounded-full bg-white/5 pointer-events-none"></div>
+                </div>
+
+                <!-- 學生資料輸入與設定表單 -->
+                <div class="p-6 sm:p-10 space-y-6">
+                    <div class="bg-sage-50/70 rounded-xl p-4 sm:p-5 border border-sage-200/80">
+                        <h2 class="font-bold text-sage-800 text-base mb-2 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-sage-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            練習指引
+                        </h2>
+                        <ul class="text-sm text-ink-600 space-y-1.5 list-disc list-inside">
+                            <li>每題均設有<strong class="text-sage-700">即時答案回饋與詳細解析</strong>，協助同學掌握修辭判斷關鍵。</li>
+                            <li>完成全部題目後，系統將生成<strong class="text-sage-700">電子成績單</strong>，同學可截圖傳送給老師作功課紀錄。</li>
+                            <li>支援<strong class="text-sage-700">錯題重溫</strong>與<strong class="text-sage-700">只重做錯題</strong>功能，方便針對弱項鞏固練習。</li>
+                        </ul>
+                    </div>
+
+                    <!-- 學生姓名/班別輸入框 -->
+                    <div>
+                        <label for="student-info" class="block text-sm font-bold text-ink-800 mb-2">
+                            班別、學號及姓名 <span class="text-ink-400 font-normal">（選填，建議填寫以便完成後截圖提交）</span>
+                        </label>
+                        <input type="text" id="student-info" placeholder="例如：1A (05) 陳大文" class="w-full px-4 py-3.5 rounded-xl border border-sage-300 bg-white text-ink-800 placeholder-ink-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition text-base">
+                    </div>
+
+                    <!-- 隨機打亂題目順序開關 -->
+                    <div class="flex items-center justify-between p-4 rounded-xl border border-sage-200 bg-white">
+                        <div>
+                            <span class="block font-bold text-ink-800 text-sm sm:text-base">隨機打亂題目順序</span>
+                            <span class="block text-xs sm:text-sm text-ink-400">開啟後每次練習將以不同順序出題</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="shuffle-toggle" class="sr-only peer">
+                            <div class="w-12 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-sage-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-sage-600"></div>
+                        </label>
+                    </div>
+
+                    <!-- 開始按鈕 -->
+                    <button id="start-btn" class="w-full py-4 px-6 rounded-xl bg-sage-600 hover:bg-sage-700 active:bg-sage-800 text-white font-bold text-lg shadow-md hover:shadow-lg transition transform active:scale-[0.99] flex items-center justify-center space-x-2">
+                        <span>開始練習</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 畫面二：答題介面 (Quiz Screen)              -->
+            <!-- ========================================== -->
+            <section id="quiz-screen" class="hidden space-y-4 fade-in">
+                <!-- 頂部狀態列：題數進度、得分、計時器 -->
+                <div class="bg-cream-50 rounded-2xl p-4 sm:p-5 shadow-sm border border-sage-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span id="quiz-mode-badge" class="hidden px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">
+                                錯題重做模式
+                            </span>
+                            <span class="text-sm sm:text-base font-bold text-sage-800">
+                                第 <span id="current-q-num" class="text-sage-600 text-lg sm:text-xl">1</span> / <span id="total-q-num">20</span> 題
+                            </span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 sm:space-x-5 text-sm sm:text-base">
+                            <!-- 目前得分 -->
+                            <div class="flex items-center space-x-1.5 bg-sage-100 px-3 py-1 rounded-lg text-sage-800 font-medium">
+                                <svg class="w-4 h-4 text-sage-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span>得分：<strong id="current-score">0</strong></span>
+                            </div>
+                            <!-- 計時器 -->
+                            <div class="flex items-center space-x-1.5 bg-cream-200/70 px-3 py-1 rounded-lg text-ink-600 font-mono font-medium">
+                                <svg class="w-4 h-4 text-ink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span id="timer-display">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 進度條 -->
+                    <div class="w-full bg-sage-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="bg-sage-600 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- 題目與選項卡片 -->
+                <div class="bg-cream-50 rounded-2xl p-6 sm:p-8 shadow-md border border-sage-200">
+                    <div class="mb-2 text-xs font-bold tracking-wider text-sage-600 uppercase">
+                        請辨析下列句子運用的修辭手法：
+                    </div>
+                    <!-- 題目文字 -->
+                    <h2 id="question-text" class="font-serif text-xl sm:text-2xl font-bold text-ink-800 leading-relaxed mb-6 sm:mb-8">
+                        題目載入中...
+                    </h2>
+
+                    <!-- 四個選項容器 -->
+                    <div id="options-container" class="space-y-3.5">
+                        <!-- 選項按鈕將由 JavaScript 動態生成 -->
+                    </div>
+
+                    <!-- 即時回饋與修辭解析卡片（點選後展開） -->
+                    <div id="feedback-box" class="hidden mt-6 sm:mt-8 rounded-xl p-5 border-2 transition-all fade-in">
+                        <div class="flex items-start space-x-3">
+                            <div id="feedback-icon" class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5">
+                                <!-- 圖示由 JS 填入 -->
+                            </div>
+                            <div class="flex-grow">
+                                <h3 id="feedback-title" class="font-bold text-base sm:text-lg mb-1">
+                                    <!-- 回答正確 / 回答錯誤 -->
+                                </h3>
+                                <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed text-ink-800">
+                                    <!-- 詳細修辭解析 -->
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 下一題按鈕（點選選項後顯示） -->
+                    <div id="next-btn-container" class="hidden mt-6 flex justify-end fade-in">
+                        <button id="next-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 active:bg-sage-800 text-white font-bold text-base shadow-md transition flex items-center justify-center space-x-2">
+                            <span id="next-btn-text">下一題</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 畫面三：成績總結與錯題重溫 (Result Screen)   -->
+            <!-- ========================================== -->
+            <section id="result-screen" class="hidden space-y-6 fade-in">
+                
+                <!-- 適合截圖交功課的電子成績單卡片 -->
+                <div id="report-card" class="bg-cream-50 rounded-2xl shadow-lg border-2 border-sage-300 overflow-hidden">
+                    <!-- 成績單頂部橫幅 -->
+                    <div class="bg-sage-700 text-white px-6 py-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-sage-200 block mb-1">電子學習練習成績單</span>
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold">中一風景描寫修辭技巧辨析</h2>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-sage-200">
+                            <p id="report-date">日期：--</p>
+                            <p id="report-mode-label">模式：完整測驗（20題）</p>
+                        </div>
+                    </div>
+
+                    <!-- 成績單核心數據 -->
+                    <div class="p-6 sm:p-8">
+                        <!-- 學生資訊欄 -->
+                        <div class="flex flex-wrap items-center justify-between pb-5 mb-6 border-b border-sage-200 gap-2">
+                            <div>
+                                <span class="text-xs text-ink-400 block">學生姓名／班別</span>
+                                <span id="report-student-name" class="text-lg sm:text-xl font-bold text-ink-800">未填寫姓名</span>
+                            </div>
+                            <div id="grade-badge" class="px-4 py-1.5 rounded-full font-bold text-sm sm:text-base bg-sage-100 text-sage-800 border border-sage-300">
+                                表現優異
+                            </div>
+                        </div>
+
+                        <!-- 三大統計指標格線 -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-5 mb-6 text-center">
+                            <div class="bg-white rounded-xl p-3.5 sm:p-5 border border-sage-200 shadow-2xs">
+                                <span class="text-xs sm:text-sm text-ink-400 block mb-1">答對題數</span>
+                                <span class="text-xl sm:text-3xl font-bold text-sage-700">
+                                    <span id="final-score">0</span><span class="text-sm sm:text-lg text-ink-400 font-normal"> / <span id="final-total">20</span></span>
+                                </span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 sm:p-5 border border-sage-200 shadow-2xs">
+                                <span class="text-xs sm:text-sm text-ink-400 block mb-1">得分百分比</span>
+                                <span id="final-percentage" class="text-xl sm:text-3xl font-bold text-sage-700">0%</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 sm:p-5 border border-sage-200 shadow-2xs">
+                                <span class="text-xs sm:text-sm text-ink-400 block mb-1">總用時</span>
+                                <span id="final-time" class="text-xl sm:text-3xl font-bold text-ink-800 font-mono">00:00</span>
+                            </div>
+                        </div>
+
+                        <!-- 老師評語提示框 -->
+                        <div class="bg-sage-50 rounded-xl p-4 border border-sage-200 text-sm sm:text-base text-sage-900 leading-relaxed">
+                            <strong class="text-sage-700">學習評語：</strong>
+                            <span id="teacher-comment">繼續努力，多加留意句子中的關鍵詞與修辭特徵！</span>
+                        </div>
+
+                        <!-- 截圖提示 -->
+                        <div class="mt-4 text-center text-xs text-ink-400 flex items-center justify-center space-x-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>提示：可直接截取上方成績單畫面傳送給老師作為練習紀錄</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作按鈕區：只重做錯題 / 重新開始全部測驗 -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="retry-wrong-btn" class="hidden flex-1 py-3.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-md transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>只重做錯題 (<span id="wrong-count-btn">0</span> 題)</span>
+                    </button>
+                    <button id="restart-all-btn" class="flex-1 py-3.5 px-5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-base shadow-md transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>重新開始全部測驗</span>
+                    </button>
+                </div>
+
+                <!-- 題目回顧與錯題解析列表 -->
+                <div class="bg-cream-50 rounded-2xl p-6 sm:p-8 shadow-md border border-sage-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-sage-200">
+                        <h3 class="font-serif text-xl font-bold text-ink-800">答題詳情與修辭解析</h3>
+                        
+                        <!-- 篩選切換按鈕 -->
+                        <div class="inline-flex rounded-xl bg-sage-100 p-1 self-start">
+                            <button id="filter-all-btn" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-sage-800 shadow-2xs transition">
+                                全部題目 (<span id="filter-all-count">20</span>)
+                            </button>
+                            <button id="filter-wrong-btn" class="px-4 py-1.5 rounded-lg text-sm font-bold text-sage-700 hover:text-sage-900 transition">
+                                只看錯題 (<span id="filter-wrong-count">0</span>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 回顧列表容器 -->
+                    <div id="review-list" class="space-y-4">
+                        <!-- 由 JavaScript 動態填入每題回顧卡片 -->
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="w-full py-4 text-center text-xs text-ink-400">
+        中一風景描寫修辭技巧辨析互動練習｜電子學習資源
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JavaScript 題庫資料與互動邏輯               -->
+    <!-- ========================================== -->
+    <script>
+        // 完整 20 道題庫資料
+        const FULL_QUESTION_BANK = [
+            {
+                id: 1,
+                question: "晨霧像一層輕柔的白紗，悄悄披在翠綠的山腰上。",
+                options: ["擬人", "明喻", "借喻", "誇張"],
+                answerIndex: 1, // B
+                explanation: "句中有明顯喻詞「像」，本體是「晨霧」，喻體是「一層輕柔的白紗」，屬於明喻。"
+            },
+            {
+                id: 2,
+                question: "夕陽把海面染成一片熔化的金子，波光粼粼。",
+                options: ["借喻", "擬人", "暗喻", "對偶"],
+                answerIndex: 2, // C
+                explanation: "將海面的光影直接比作「一片熔化的金子」，不出現「像」、「彷彿」等喻詞，屬於暗喻（隱喻）。"
+            },
+            {
+                id: 3,
+                question: "狂風怒吼着拍打岸邊的礁石，彷彿要吞沒整座小島。",
+                options: ["擬人", "明喻", "借喻", "映襯"],
+                answerIndex: 0, // A
+                explanation: "「怒吼着」、「吞沒」賦予狂風人類的情感與動作，屬於擬人。"
+            },
+            {
+                id: 4,
+                question: "一排排金黃的銀杏葉在秋風中跳起輕快的華爾茲。",
+                options: ["誇張", "擬人", "排比", "借喻"],
+                answerIndex: 1, // B
+                explanation: "銀杏葉隨風飄落被描寫成「跳起輕快的華爾茲」，賦予植物人類的舞蹈動作，屬於擬人。"
+            },
+            {
+                id: 5,
+                question: "寒冬過後，大地終於換上了嫩綠的新裝。",
+                options: ["明喻", "借喻", "暗喻", "誇張"],
+                answerIndex: 2, // C
+                explanation: "將春天大地長出新草新葉的景象比作「嫩綠的新裝」，以「換上」連接，屬於暗喻。"
+            },
+            {
+                id: 6,
+                question: "夜空撒滿碎鑽，眨着明亮的眼睛俯瞰人間。",
+                options: ["只用擬人", "只用借喻", "借喻與擬人兼有", "明喻與誇張兼有"],
+                answerIndex: 2, // C
+                explanation: "「碎鑽」直接代替星星而未提「星星」，是借喻；「眨着明亮的眼睛俯瞰」則把星星人格化，是擬人。"
+            },
+            {
+                id: 7,
+                question: "瀑布從懸崖飛瀉而下，震耳欲聾的聲響連十里外都聽得見。",
+                options: ["誇張", "擬人", "明喻", "借喻"],
+                answerIndex: 0, // A
+                explanation: "「連十里外都聽得見」屬於故意言過其實的誇張修辭，用以突顯瀑布水聲之大。"
+            },
+            {
+                id: 8,
+                question: "春天的花是絢麗的，夏天的樹是濃蔭的，秋天的果是香甜的，冬天的雪是純潔的。",
+                options: ["對偶", "排比", "借喻", "反問"],
+                answerIndex: 1, // B
+                explanation: "連續使用四個結構相似、語氣一致的句子描寫四季景物特點，屬於排比。"
+            },
+            {
+                id: 9,
+                question: "遠山含黛，近水泛藍。",
+                options: ["排比", "誇張", "對偶", "明喻"],
+                answerIndex: 2, // C
+                explanation: "「遠山」對「近水」、「含黛」對「泛藍」，字數相等、詞性相對、結構工整，屬於對偶。"
+            },
+            {
+                id: 10,
+                question: "蟬鳴聲聲入耳，蛙鼓陣陣催眠，蟲唱處處生機。",
+                options: ["排比", "對偶", "映襯", "暗喻"],
+                answerIndex: 0, // A
+                explanation: "三個分句句式結構相同，並列描寫夏日蟲鳴與自然生機，屬於排比。"
+            },
+            {
+                id: 11,
+                question: "喧鬧的市集在深夜沉寂下來，更顯得月色格外清幽。",
+                options: ["對偶", "借喻", "映襯", "誇張"],
+                answerIndex: 2, // C
+                explanation: "以白天的「喧鬧」反襯深夜月色的「清幽」，利用事物之間的差異突出主體，屬於映襯（反襯）。"
+            },
+            {
+                id: 12,
+                question: "紅花配綠葉，相映成趣。",
+                options: ["對偶", "映襯", "排比", "擬人"],
+                answerIndex: 1, // B
+                explanation: "鮮紅的花朵與翠綠的枝葉互相襯托，使彼此色彩更鮮明，屬於映襯。"
+            },
+            {
+                id: 13,
+                question: "朝看日出紅似火，暮賞晚霞金滿天。",
+                options: ["排比", "借喻", "對偶", "擬人"],
+                answerIndex: 2, // C
+                explanation: "上下兩句字數相同、結構相稱，分別描寫早晨日出與傍晚晚霞，屬於對偶。"
+            },
+            {
+                id: 14,
+                question: "桂花盛開時，陣陣清香彷彿沁入心脾的甘泉，令人神清氣爽。",
+                options: ["通感", "誇張", "對偶", "排比"],
+                answerIndex: 0, // A
+                explanation: "將嗅覺（桂花清香）與味覺／觸覺感受（沁入心脾的甘泉）相溝通，屬於通感（移覺）。"
+            },
+            {
+                id: 15,
+                question: "陽光暖洋洋地灑在草地上，連空氣也甜絲絲的。",
+                options: ["通感", "明喻", "借喻", "對偶"],
+                answerIndex: 0, // A
+                explanation: "「甜絲絲」本屬味覺，用來形容呼吸到的清新空氣感受，屬於通感。"
+            },
+            {
+                id: 16,
+                question: "誰能不被這維港夜色的璀璨燈火所吸引呢？",
+                options: ["設問", "反問", "誇張", "擬人"],
+                answerIndex: 1, // B
+                explanation: "以疑問句形式表達肯定的意思（「每個人都會被維港夜色的璀璨燈火吸引」），不需要回答，屬於反問。"
+            },
+            {
+                id: 17,
+                question: "為什麼這片古林在秋風中依然屹立不倒？因為它的根深深紮進了岩石裂縫之中。",
+                options: ["反問", "設問", "借喻", "映襯"],
+                answerIndex: 1, // B
+                explanation: "先提出問題（「為什麼……」），再自行給出答案（「因為……」），用以引起注意與思考，屬於設問。"
+            },
+            {
+                id: 18,
+                question: "暴雨過後，天空掛起一道彩虹，像一座跨越天地的七彩拱橋。",
+                options: ["暗喻", "擬人", "明喻", "通感"],
+                answerIndex: 2, // C
+                explanation: "句中使用喻詞「像」，將「一道彩虹」比作「一座跨越天地的七彩拱橋」，屬於明喻。"
+            },
+            {
+                id: 19,
+                question: "冰川在陽光下閃爍着冷冽的藍光，靜默地訴說着千萬年的故事。",
+                options: ["擬人", "明喻", "排比", "對偶"],
+                answerIndex: 0, // A
+                explanation: "冰川本是無生命的自然景物，卻被描寫成「靜默地訴說着千萬年的故事」，賦予人類敘事行為，屬於擬人。"
+            },
+            {
+                id: 20,
+                question: "下列哪一句運用了「借喻」修辭描寫景物？",
+                options: [
+                    "湖面平靜得像一面大鏡子。",
+                    "秋風吹過，金浪在稻田間翻滾。",
+                    "柳條在春風裏梳理着長髮。",
+                    "山間的溪水叮咚作響。"
+                ],
+                answerIndex: 1, // B
+                explanation: "「金浪」直接用來指稱隨風起伏的金黃稻穗，句中未出現稻穗本體與喻詞，屬於借喻。A 為明喻，C 為擬人，D 為摹聲／一般描寫。"
+            }
+        ];
+
+        const OPTION_LABELS = ["A", "B", "C", "D"];
+
+        // 應用程式狀態管理
+        let state = {
+            studentName: "",
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            userAnswers: [], // 儲存物件: { questionObj, selectedIndex, isCorrect }
+            timerInterval: null,
+            elapsedSeconds: 0,
+            isRetryWrongMode: false,
+            hasAnsweredCurrent: false
+        };
+
+        // DOM 元素參照
+        const welcomeScreen = document.getElementById("welcome-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const headerBadge = document.getElementById("header-badge");
+
+        const studentInfoInput = document.getElementById("student-info");
+        const shuffleToggle = document.getElementById("shuffle-toggle");
+        const startBtn = document.getElementById("start-btn");
+
+        const quizModeBadge = document.getElementById("quiz-mode-badge");
+        const currentQNumEl = document.getElementById("current-q-num");
+        const totalQNumEl = document.getElementById("total-q-num");
+        const currentScoreEl = document.getElementById("current-score");
+        const timerDisplayEl = document.getElementById("timer-display");
+        const progressBarEl = document.getElementById("progress-bar");
+        const questionTextEl = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const feedbackBox = document.getElementById("feedback-box");
+        const feedbackIcon = document.getElementById("feedback-icon");
+        const feedbackTitle = document.getElementById("feedback-title");
+        const feedbackExplanation = document.getElementById("feedback-explanation");
+        const nextBtnContainer = document.getElementById("next-btn-container");
+        const nextBtn = document.getElementById("next-btn");
+        const nextBtnText = document.getElementById("next-btn-text");
+
+        const retryWrongBtn = document.getElementById("retry-wrong-btn");
+        const restartAllBtn = document.getElementById("restart-all-btn");
+        const filterAllBtn = document.getElementById("filter-all-btn");
+        const filterWrongBtn = document.getElementById("filter-wrong-btn");
+        const reviewList = document.getElementById("review-list");
+
+        // 工具函式：陣列洗牌 (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 工具函式：格式化秒數為 MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, "0");
+            const secs = (seconds % 60).toString().padStart(2, "0");
+            return `${mins}:${secs}`;
+        }
+
+        // 啟動計時器
+        function startTimer() {
+            stopTimer();
+            state.elapsedSeconds = 0;
+            timerDisplayEl.textContent = "00:00";
+            state.timerInterval = setInterval(() => {
+                state.elapsedSeconds++;
+                timerDisplayEl.textContent = formatTime(state.elapsedSeconds);
+            }, 1000);
+        }
+
+        // 停止計時器
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        // 切換顯示畫面
+        function showScreen(screenName) {
+            welcomeScreen.classList.add("hidden");
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+
+            if (screenName === "welcome") {
+                welcomeScreen.classList.remove("hidden");
+                headerBadge.classList.add("hidden");
+            } else if (screenName === "quiz") {
+                quizScreen.classList.remove("hidden");
+                headerBadge.classList.remove("hidden");
+            } else if (screenName === "result") {
+                resultScreen.classList.remove("hidden");
+                headerBadge.classList.remove("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 初始化並開始測驗
+        function initQuiz(customQuestions = null, isRetryWrong = false) {
+            state.studentName = studentInfoInput.value.trim();
+            state.isRetryWrongMode = isRetryWrong;
+
+            if (customQuestions) {
+                state.questions = [...customQuestions];
+            } else {
+                state.questions = shuffleToggle.checked 
+                    ? shuffleArray(FULL_QUESTION_BANK) 
+                    : [...FULL_QUESTION_BANK];
+            }
+
+            state.currentIndex = 0;
+            state.score = 0;
+            state.userAnswers = [];
+            state.hasAnsweredCurrent = false;
+
+            // 更新模式標籤
+            if (isRetryWrong) {
+                quizModeBadge.classList.remove("hidden");
+            } else {
+                quizModeBadge.classList.add("hidden");
+            }
+
+            totalQNumEl.textContent = state.questions.length;
+            currentScoreEl.textContent = "0";
+
+            showScreen("quiz");
+            startTimer();
+            renderQuestion();
+        }
+
+        // 渲染目前題目與選項
+        function renderQuestion() {
+            state.hasAnsweredCurrent = false;
+            const currentQ = state.questions[state.currentIndex];
+            const total = state.questions.length;
+
+            // 更新進度與題號
+            currentQNumEl.textContent = state.currentIndex + 1;
+            const progressPercent = ((state.currentIndex + 1) / total) * 100;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+            // 更新題目文字（若為原始題庫順序則顯示題號，否則直接顯示題目）
+            const prefix = (!shuffleToggle.checked && !state.isRetryWrongMode) ? `${currentQ.id}. ` : "";
+            questionTextEl.textContent = `${prefix}${currentQ.question}`;
+
+            // 隱藏回饋與下一題按鈕
+            feedbackBox.classList.add("hidden");
+            nextBtnContainer.classList.add("hidden");
+
+            // 清空並建立選項按鈕
+            optionsContainer.innerHTML = "";
+            currentQ.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.index = idx;
+                btn.className = "option-btn w-full text-left p-4 sm:p-5 rounded-xl border-2 border-sage-200 bg-white hover:border-sage-500 hover:bg-sage-50/70 transition flex items-center justify-between group focus:outline-none focus:ring-2 focus:ring-sage-400";
+                
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3.5 sm:space-x-4">
+                        <span class="option-badge flex-shrink-0 w-9 h-9 rounded-lg bg-sage-100 text-sage-800 font-bold flex items-center justify-center group-hover:bg-sage-600 group-hover:text-white transition">
+                            ${OPTION_LABELS[idx]}
+                        </span>
+                        <span class="text-base sm:text-lg font-medium text-ink-800 leading-snug">
+                            ${optText}
+                        </span>
+                    </div>
+                    <span class="option-status-icon flex-shrink-0 ml-2"></span>
+                `;
+
+                btn.addEventListener("click", () => handleOptionSelect(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // 處理學生點選選項
+        function handleOptionSelect(selectedIndex) {
+            if (state.hasAnsweredCurrent) return;
+            state.hasAnsweredCurrent = true;
+
+            const currentQ = state.questions[state.currentIndex];
+            const isCorrect = selectedIndex === currentQ.answerIndex;
+
+            if (isCorrect) {
+                state.score++;
+                currentScoreEl.textContent = state.score;
+            }
+
+            // 記錄作答結果
+            state.userAnswers.push({
+                questionObj: currentQ,
+                selectedIndex: selectedIndex,
+                isCorrect: isCorrect
+            });
+
+            // 更新所有選項按鈕樣式（鎖定點擊並標示對錯）
+            const allBtns = optionsContainer.querySelectorAll(".option-btn");
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove("hover:border-sage-500", "hover:bg-sage-50/70");
+                const badge = btn.querySelector(".option-badge");
+                const statusIcon = btn.querySelector(".option-status-icon");
+
+                if (idx === currentQ.answerIndex) {
+                    // 正確答案標示綠色
+                    btn.classList.remove("border-sage-200", "bg-white");
+                    btn.classList.add("border-emerald-500", "bg-emerald-50/90");
+                    badge.classList.remove("bg-sage-100", "text-sage-800", "group-hover:bg-sage-600");
+                    badge.classList.add("bg-emerald-600", "text-white");
+                    statusIcon.innerHTML = `
+                        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    `;
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // 學生選錯的選項標示紅色
+                    btn.classList.remove("border-sage-200", "bg-white");
+                    btn.classList.add("border-rose-500", "bg-rose-50/90");
+                    badge.classList.remove("bg-sage-100", "text-sage-800", "group-hover:bg-sage-600");
+                    badge.classList.add("bg-rose-600", "text-white");
+                    statusIcon.innerHTML = `
+                        <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    `;
+                } else {
+                    // 其他未選選項淡化
+                    btn.classList.add("opacity-60");
+                }
+            });
+
+            // 顯示即時解析卡片
+            feedbackBox.classList.remove("hidden", "border-emerald-300", "bg-emerald-50", "border-rose-300", "bg-rose-50");
+            feedbackIcon.classList.remove("bg-emerald-600", "bg-rose-600", "text-white");
+
+            if (isCorrect) {
+                feedbackBox.classList.add("border-emerald-300", "bg-emerald-50");
+                feedbackIcon.classList.add("bg-emerald-600", "text-white");
+                feedbackIcon.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                `;
+                feedbackTitle.textContent = "答對了！";
+                feedbackTitle.className = "font-bold text-base sm:text-lg mb-1 text-emerald-800";
+            } else {
+                const correctLabel = OPTION_LABELS[currentQ.answerIndex];
+                const correctText = currentQ.options[currentQ.answerIndex];
+                feedbackBox.classList.add("border-rose-300", "bg-rose-50");
+                feedbackIcon.classList.add("bg-rose-600", "text-white");
+                feedbackIcon.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                `;
+                feedbackTitle.textContent = `答錯了！正確答案是 ${correctLabel}. ${correctText}`;
+                feedbackTitle.className = "font-bold text-base sm:text-lg mb-1 text-rose-800";
+            }
+
+            feedbackExplanation.innerHTML = `<strong>【修辭解析】</strong>${currentQ.explanation}`;
+
+            // 更新「下一題」按鈕文字
+            if (state.currentIndex === state.questions.length - 1) {
+                nextBtnText.textContent = "查看成績單";
+            } else {
+                nextBtnText.textContent = "下一題";
+            }
+            nextBtnContainer.classList.remove("hidden");
+        }
+
+        // 前往下一題或結束測驗
+        function handleNextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // 結束測驗並計算總結成績
+        function finishQuiz() {
+            stopTimer();
+            showScreen("result");
+
+            const total = state.questions.length;
+            const score = state.score;
+            const percentage = Math.round((score / total) * 100);
+            const wrongRecords = state.userAnswers.filter(item => !item.isCorrect);
+
+            // 填入成績單學生姓名與日期
+            document.getElementById("report-student-name").textContent = 
+                state.studentName ? state.studentName : "中一級同學（未填寫姓名）";
+            
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
+            document.getElementById("report-date").textContent = `完成時間：${dateStr}`;
+            document.getElementById("report-mode-label").textContent = state.isRetryWrongMode 
+                ? `模式：錯題重溫練習（${total}題）` 
+                : `模式：完整測驗（${total}題）`;
+
+            // 填入分數統計
+            document.getElementById("final-score").textContent = score;
+            document.getElementById("final-total").textContent = total;
+            document.getElementById("final-percentage").textContent = `${percentage}%`;
+            document.getElementById("final-time").textContent = formatTime(state.elapsedSeconds);
+
+            // 評級徽章與學習評語
+            const gradeBadge = document.getElementById("grade-badge");
+            const teacherComment = document.getElementById("teacher-comment");
+
+            gradeBadge.className = "px-4 py-1.5 rounded-full font-bold text-sm sm:text-base border";
+            if (percentage === 100) {
+                gradeBadge.textContent = "滿分達人・出類拔萃";
+                gradeBadge.classList.add("bg-emerald-100", "text-emerald-800", "border-emerald-300");
+                teacherComment.textContent = "太厲害了！你完全掌握了風景描寫中的各類修辭技巧，能夠精準分辨明喻、暗喻、借喻、擬人、對偶、通感等手法，請繼續保持！";
+            } else if (percentage >= 80) {
+                gradeBadge.textContent = "成績優異・基礎穩固";
+                gradeBadge.classList.add("bg-sage-100", "text-sage-800", "border-sage-300");
+                teacherComment.textContent = "表現非常出色！你對大部分風景描寫修辭已有清晰的認識，建議點選下方「只看錯題」檢視少數失分題目，便能更上一層樓。";
+            } else if (percentage >= 60) {
+                gradeBadge.textContent = "表現良好・繼續進步";
+                gradeBadge.classList.add("bg-amber-100", "text-amber-800", "border-amber-300");
+                teacherComment.textContent = "已達到及格水平！在辨析相似修辭（如明喻與暗喻、排比與對偶、設問與反問）時可多留意關鍵字眼。建議使用「只重做錯題」功能鞏固記憶。";
+            } else {
+                gradeBadge.textContent = "尚需努力・多加溫習";
+                gradeBadge.classList.add("bg-rose-100", "text-rose-800", "border-rose-300");
+                teacherComment.textContent = "別灰心！修辭辨析需要多讀多練。請仔細閱讀下方每道錯題的【修辭解析】，掌握各類修辭的特徵後，再按「只重做錯題」挑戰一次！";
+            }
+
+            // 設定「只重做錯題」按鈕顯示與否
+            if (wrongRecords.length > 0) {
+                retryWrongBtn.classList.remove("hidden");
+                document.getElementById("wrong-count-btn").textContent = wrongRecords.length;
+            } else {
+                retryWrongBtn.classList.add("hidden");
+            }
+
+            // 更新篩選器計數
+            document.getElementById("filter-all-count").textContent = total;
+            document.getElementById("filter-wrong-count").textContent = wrongRecords.length;
+
+            // 預設顯示全部題目回顧
+            setReviewFilter("all");
+        }
+
+        // 設定並渲染回顧列表
+        function setReviewFilter(filterType) {
+            if (filterType === "all") {
+                filterAllBtn.className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-sage-800 shadow-2xs transition";
+                filterWrongBtn.className = "px-4 py-1.5 rounded-lg text-sm font-bold text-sage-700 hover:text-sage-900 transition";
+            } else {
+                filterWrongBtn.className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-white text-rose-700 shadow-2xs transition";
+                filterAllBtn.className = "px-4 py-1.5 rounded-lg text-sm font-bold text-sage-700 hover:text-sage-900 transition";
+            }
+
+            const recordsToShow = filterType === "wrong" 
+                ? state.userAnswers.filter(item => !item.isCorrect) 
+                : state.userAnswers;
+
+            reviewList.innerHTML = "";
+
+            if (recordsToShow.length === 0) {
+                reviewList.innerHTML = `
+                    <div class="text-center py-8 text-sage-700 bg-sage-50/70 rounded-xl border border-sage-200">
+                        <p class="font-bold text-base">太棒了！本次練習沒有任何錯題！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            recordsToShow.forEach((record, index) => {
+                const q = record.questionObj;
+                const userLabel = OPTION_LABELS[record.selectedIndex];
+                const userText = q.options[record.selectedIndex];
+                const correctLabel = OPTION_LABELS[q.answerIndex];
+                const correctText = q.options[q.answerIndex];
+
+                const card = document.createElement("div");
+                card.className = `p-4 sm:p-5 rounded-xl border-l-4 bg-white shadow-2xs border ${
+                    record.isCorrect ? "border-sage-200 border-l-emerald-500" : "border-rose-200 border-l-rose-500"
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${
+                            record.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                        }">
+                            題庫第 ${q.id} 題・${record.isCorrect ? "答對" : "答錯"}
+                        </span>
+                    </div>
+                    <p class="font-serif font-bold text-ink-800 text-base sm:text-lg mb-3 leading-relaxed">
+                        ${q.question}
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm mb-3">
+                        <div class="px-3 py-2 rounded-lg ${
+                            record.isCorrect ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"
+                        }">
+                            <span class="font-bold">你的選擇：</span>${userLabel}. ${userText}
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-sage-50 text-sage-900">
+                            <span class="font-bold">正確答案：</span>${correctLabel}. ${correctText}
+                        </div>
+                    </div>
+                    <div class="text-xs sm:text-sm text-ink-600 bg-cream-50 p-3 rounded-lg border border-cream-200 leading-relaxed">
+                        <strong class="text-sage-700">解析：</strong>${q.explanation}
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        // 綁定事件監聽器
+        startBtn.addEventListener("click", () => initQuiz(null, false));
+        nextBtn.addEventListener("click", handleNextQuestion);
+
+        retryWrongBtn.addEventListener("click", () => {
+            const wrongQuestions = state.userAnswers
+                .filter(item => !item.isCorrect)
+                .map(item => item.questionObj);
+            if (wrongQuestions.length > 0) {
+                initQuiz(wrongQuestions, true);
+            }
+        });
+
+        restartAllBtn.addEventListener("click", () => {
+            initQuiz(null, false);
+        });
+
+        filterAllBtn.addEventListener("click", () => setReviewFilter("all"));
+        filterWrongBtn.addEventListener("click", () => setReviewFilter("wrong"));
+    </script>
+
+</body></html>

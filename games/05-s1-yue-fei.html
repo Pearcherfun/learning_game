@@ -1,0 +1,2069 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《岳飛之少年時代》中一互動閱讀理解學習網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            paper: {
+              50: '#FCFBF8',
+              100: '#F9F6F0',
+              200: '#EFE9DC',
+              300: '#E0D6C3',
+            },
+            ink: {
+              800: '#2C2A29',
+              900: '#1A1918',
+            },
+            indigoSong: {
+              600: '#355C7A',
+              700: '#2B4C65',
+              800: '#1F394D',
+              100: '#E6EEF4',
+            },
+            cinnabar: {
+              600: '#A63429',
+              700: '#8A281E',
+              100: '#F8E6E4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 典雅宋代書卷米白宣紙紋理與自訂捲軸 */
+    body {
+      background-color: #F9F6F0;
+      background-image: radial-gradient(#E0D6C3 0.65px, transparent 0.65px);
+      background-size: 20px 20px;
+      color: #2C2A29;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE9DC;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8AD98;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C816D;
+    }
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.right-6{right:1.5rem}.top-0{top:0px}.top-1{top:0.25rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-10{margin-top:2.5rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mb-4{margin-bottom:1rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.max-h-\[78vh\]{max-height:78vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.w-px{width:1px}.w-6{width:1.5rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-cinnabar-600{--tw-border-opacity:1;border-color:rgb(166 52 41 / var(--tw-border-opacity, 1))}.border-cinnabar-600\/20{border-color:rgb(166 52 41 / 0.2)}.border-indigoSong-600{--tw-border-opacity:1;border-color:rgb(53 92 122 / var(--tw-border-opacity, 1))}.border-indigoSong-600\/20{border-color:rgb(53 92 122 / 0.2)}.border-paper-300{--tw-border-opacity:1;border-color:rgb(224 214 195 / var(--tw-border-opacity, 1))}.border-paper-300\/50{border-color:rgb(224 214 195 / 0.5)}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-cinnabar-100{--tw-bg-opacity:1;background-color:rgb(248 230 228 / var(--tw-bg-opacity, 1))}.bg-cinnabar-600{--tw-bg-opacity:1;background-color:rgb(166 52 41 / var(--tw-bg-opacity, 1))}.bg-indigoSong-100{--tw-bg-opacity:1;background-color:rgb(230 238 244 / var(--tw-bg-opacity, 1))}.bg-indigoSong-100\/70{background-color:rgb(230 238 244 / 0.7)}.bg-indigoSong-600{--tw-bg-opacity:1;background-color:rgb(53 92 122 / var(--tw-bg-opacity, 1))}.bg-indigoSong-700{--tw-bg-opacity:1;background-color:rgb(43 76 101 / var(--tw-bg-opacity, 1))}.bg-indigoSong-800{--tw-bg-opacity:1;background-color:rgb(31 57 77 / var(--tw-bg-opacity, 1))}.bg-ink-900{--tw-bg-opacity:1;background-color:rgb(26 25 24 / var(--tw-bg-opacity, 1))}.bg-paper-100{--tw-bg-opacity:1;background-color:rgb(249 246 240 / var(--tw-bg-opacity, 1))}.bg-paper-200{--tw-bg-opacity:1;background-color:rgb(239 233 220 / var(--tw-bg-opacity, 1))}.bg-paper-200\/80{background-color:rgb(239 233 220 / 0.8)}.bg-paper-300{--tw-bg-opacity:1;background-color:rgb(224 214 195 / var(--tw-bg-opacity, 1))}.bg-paper-50{--tw-bg-opacity:1;background-color:rgb(252 251 248 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-cinnabar-100\/80{background-color:rgb(248 230 228 / 0.8)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pl-7{padding-left:1.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-8{line-height:2rem}.leading-relaxed{line-height:1.625}.tracking-tighter{letter-spacing:-0.05em}.tracking-wide{letter-spacing:0.025em}.text-cinnabar-600{--tw-text-opacity:1;color:rgb(166 52 41 / var(--tw-text-opacity, 1))}.text-cinnabar-700{--tw-text-opacity:1;color:rgb(138 40 30 / var(--tw-text-opacity, 1))}.text-indigoSong-700{--tw-text-opacity:1;color:rgb(43 76 101 / var(--tw-text-opacity, 1))}.text-indigoSong-800{--tw-text-opacity:1;color:rgb(31 57 77 / var(--tw-text-opacity, 1))}.text-ink-800{--tw-text-opacity:1;color:rgb(44 42 41 / var(--tw-text-opacity, 1))}.text-ink-900{--tw-text-opacity:1;color:rgb(26 25 24 / var(--tw-text-opacity, 1))}.text-paper-200{--tw-text-opacity:1;color:rgb(239 233 220 / var(--tw-text-opacity, 1))}.text-paper-200\/90{color:rgb(239 233 220 / 0.9)}.text-paper-50{--tw-text-opacity:1;color:rgb(252 251 248 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-indigoSong-600:hover{--tw-border-opacity:1;border-color:rgb(53 92 122 / var(--tw-border-opacity, 1))}.hover\:bg-cinnabar-700:hover{--tw-bg-opacity:1;background-color:rgb(138 40 30 / var(--tw-bg-opacity, 1))}.hover\:bg-indigoSong-100:hover{--tw-bg-opacity:1;background-color:rgb(230 238 244 / var(--tw-bg-opacity, 1))}.hover\:bg-indigoSong-800:hover{--tw-bg-opacity:1;background-color:rgb(31 57 77 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-200:hover{--tw-bg-opacity:1;background-color:rgb(239 233 220 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-300:hover{--tw-bg-opacity:1;background-color:rgb(224 214 195 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-100:hover{--tw-bg-opacity:1;background-color:rgb(249 246 240 / var(--tw-bg-opacity, 1))}.hover\:text-cinnabar-700:hover{--tw-text-opacity:1;color:rgb(138 40 30 / var(--tw-text-opacity, 1))}.hover\:text-indigoSong-800:hover{--tw-text-opacity:1;color:rgb(31 57 77 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-24{top:6rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:max-h-\[calc\(100vh-7\.5rem\)\]{max-height:calc(100vh - 7.5rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部導航列 -->
+  <header class="bg-indigoSong-800 text-paper-50 shadow-md sticky top-0 z-30 border-b-2 border-cinnabar-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- 朱砂印章徽標 -->
+        <div class="w-10 h-10 rounded-lg bg-cinnabar-600 flex items-center justify-center font-serif font-bold text-xl text-paper-50 shadow-inner border border-paper-300/50 shrink-0 tracking-tighter">
+          岳飛
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide text-paper-50">
+            《岳飛之少年時代》閱讀理解特訓
+          </h1>
+          <p class="text-xs text-paper-200/90">香港中一中國語文科 · 文言經典賞析（共20題 · 滿分100分）</p>
+        </div>
+      </div>
+
+      <!-- 模式切換與工具列 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 學習模式切換器 -->
+        <div class="bg-indigoSong-700 p-1 rounded-xl flex items-center border border-indigoSong-600" role="group" aria-label="學習模式">
+          <button id="btn-mode-practice" onclick="switchMode('practice')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-paper-50 text-indigoSong-800 shadow-sm">
+            即時練習
+          </button>
+          <button id="btn-mode-exam" onclick="switchMode('exam')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-paper-200 hover:text-white">
+            模擬測驗
+          </button>
+        </div>
+
+        <!-- 展開/收合原文按鈕 -->
+        <button id="btn-toggle-article" onclick="toggleArticlePanel()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cinnabar-600 hover:bg-cinnabar-700 text-white text-xs sm:text-sm font-medium shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span id="toggle-article-text">收合文章</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 進度條 -->
+    <div class="w-full bg-indigoSong-700 h-1.5">
+      <div id="top-progress-bar" class="bg-cinnabar-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- 模式提示橫幅 -->
+  <div id="mode-banner" class="bg-indigoSong-100 border-b border-indigoSong-600/20 px-4 py-2 text-xs sm:text-sm text-indigoSong-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-cinnabar-600"></span>
+        <span id="mode-description"><strong>即時練習模式：</strong>點擊選項後立即顯示正確答案與詳細解析，適合課後自主學習。</span>
+      </div>
+      <div class="font-medium text-indigoSong-700">
+        作答進度：<span id="progress-count" class="font-bold text-cinnabar-700">0</span> / 20 題
+      </div>
+    </div>
+  </div>
+
+  <!-- 主內容雙欄佈局 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- 左側：原文閱讀區 (預設佔 5 欄) -->
+    <aside id="article-column" class="lg:col-span-5 bg-paper-50 rounded-2xl shadow-md border border-paper-300 overflow-hidden lg:sticky lg:top-24 flex flex-col max-h-[78vh] lg:max-h-[calc(100vh-7.5rem)]">
+      <!-- 文章標題與控制列 -->
+      <div class="bg-paper-200/80 px-4 sm:px-5 py-3.5 border-b border-paper-300 space-y-2.5 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif font-bold text-lg text-ink-900">《岳飛之少年時代》</h2>
+            <p class="text-xs text-stone-600">節選自《宋史·岳飛傳》 · 全文共 4 段</p>
+          </div>
+          <!-- 字體大小切換 -->
+          <div class="flex items-center gap-1 bg-paper-50 p-1 rounded-xl border border-paper-300" title="調整文章字體大小">
+            <button onclick="setFontSize('sm')" id="font-sm" class="px-2 py-1 text-xs rounded-lg text-stone-600 hover:bg-paper-200 transition">小</button>
+            <button onclick="setFontSize('base')" id="font-base" class="px-2 py-1 text-xs rounded-lg bg-indigoSong-700 text-white font-medium transition">中</button>
+            <button onclick="setFontSize('lg')" id="font-lg" class="px-2 py-1 text-xs rounded-lg text-stone-600 hover:bg-paper-200 transition">大</button>
+          </div>
+        </div>
+
+        <!-- 原文 / 白話對照切換開關 -->
+        <div class="flex items-center justify-between bg-paper-50 px-3 py-2 rounded-xl border border-paper-300">
+          <span class="text-xs font-medium text-indigoSong-800 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-cinnabar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+            文言閱讀輔助
+          </span>
+          <button id="btn-toggle-translation" onclick="toggleTranslation()" class="px-3 py-1 rounded-lg text-xs font-bold transition-all bg-paper-200 text-ink-800 hover:bg-indigoSong-100 hover:text-indigoSong-800 border border-paper-300">
+            顯示白話文對照：關
+          </button>
+        </div>
+      </div>
+
+      <!-- 文章正文捲動區域 -->
+      <div id="article-content" class="p-5 sm:p-6 overflow-y-auto font-serif text-base leading-8 text-ink-800 space-y-5">
+        <!-- 第 01 段 -->
+        <div class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-cinnabar-700 bg-cinnabar-100 px-1.5 py-0.5 rounded border border-cinnabar-600/20">01</span>
+          <p>飛生時，有大禽若鵠，飛鳴室上，因以為名。未彌月，河決內黃，水暴至，母姚抱飛坐甕中，衝濤及岸得免，人異之。</p>
+          <div class="translation-box hidden mt-2.5 p-3 rounded-xl bg-indigoSong-100/70 border-l-4 border-indigoSong-600 font-sans text-xs sm:text-sm leading-relaxed text-indigoSong-800">
+            <span class="font-bold text-indigoSong-700">【白話譯文】</span>岳飛出生時，有一隻像天鵝般的大鳥在屋頂上飛翔鳴叫，父親因此給他取名為「飛」（字鵬舉）。還未滿一個月，黃河在內黃縣決堤，洪水突然湧到，母親姚氏抱著岳飛坐在大水缸中，被波濤衝到岸邊才得以倖免於難，鄉里的人都覺得這件事很奇異。
+          </div>
+        </div>
+
+        <!-- 第 02 段 -->
+        <div class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-cinnabar-700 bg-cinnabar-100 px-1.5 py-0.5 rounded border border-cinnabar-600/20">02</span>
+          <p>少負氣節，沈厚寡言，家貧力學，尤好《左氏春秋》、孫吳兵法。生有神力，未冠，挽弓三百斤，弩八石，學射於周同，盡其術，能左右射。同死，朔望設祭於其塚。父義之，曰：「汝為時用，其徇國死義乎！」</p>
+          <div class="translation-box hidden mt-2.5 p-3 rounded-xl bg-indigoSong-100/70 border-l-4 border-indigoSong-600 font-sans text-xs sm:text-sm leading-relaxed text-indigoSong-800">
+            <span class="font-bold text-indigoSong-700">【白話譯文】</span>岳飛少年時就懷有志氣和節操，性格沉穩忠厚、不多說話。雖然家境貧寒卻努力學習，尤其喜愛《左氏春秋》以及孫武、吳起的兵法。他天生具有神力，未滿二十歲（行冠禮之前），就能拉開三百斤的弓、八石重的弩；他向周同學習射箭，完全掌握了周同的射箭技藝，能夠左右開弓射擊。周同去世後，岳飛每逢農曆初一和十五都在周同的墳墓前擺設祭品祭拜。父親認為他很有義氣，說：「你將來如果被朝廷重用，大概會為國家大義而獻身吧！」
+          </div>
+        </div>
+
+        <!-- 第 03 段 -->
+        <div class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-cinnabar-700 bg-cinnabar-100 px-1.5 py-0.5 rounded border border-cinnabar-600/20">03</span>
+          <p>宣和四年，真定宣撫劉韐募敢戰士，飛應募。相有劇賊陶俊、賈進和，飛請百騎滅之。遣卒偽為商人入賊境，賊掠以充部伍。飛遣百人伏山下，自領數十騎逼賊壘。賊出戰，飛陽北，賊來追之，伏兵起，先所遣卒亦自內出，合擊賊，悉擒之。</p>
+          <div class="translation-box hidden mt-2.5 p-3 rounded-xl bg-indigoSong-100/70 border-l-4 border-indigoSong-600 font-sans text-xs sm:text-sm leading-relaxed text-indigoSong-800">
+            <span class="font-bold text-indigoSong-700">【白話譯文】</span>宋徽宗宣和四年，真定府宣撫使劉韐招募勇敢善戰的士兵，岳飛前去應徵入伍。相州有大盜賊陶俊、賈進和作亂，岳飛請求率領一百名騎兵去消滅他們。他先派遣士兵假扮成商人進入賊兵境內，賊兵果然把他們劫掠去充當部下。接著岳飛派一百人在山下埋伏，自己親率幾十名騎兵逼近賊兵營壘。賊兵出營迎戰，岳飛假裝戰敗逃跑，賊兵前來追擊，此時山下的伏兵四起，先前派去的假商人也從賊營內部殺出，內外夾擊賊兵，把賊寇全部生擒了。
+          </div>
+        </div>
+
+        <!-- 第 04 段 -->
+        <div class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-cinnabar-700 bg-cinnabar-100 px-1.5 py-0.5 rounded border border-cinnabar-600/20">04</span>
+          <p>魯公宗澤見而奇之，曰：「爾勇智才藝，古良將不能過；然好野戰，非萬全計。」因授以陣圖。飛曰：「陣而後戰，兵法之常，運用之妙，存乎一心。」澤是其言。</p>
+          <div class="translation-box hidden mt-2.5 p-3 rounded-xl bg-indigoSong-100/70 border-l-4 border-indigoSong-600 font-sans text-xs sm:text-sm leading-relaxed text-indigoSong-800">
+            <span class="font-bold text-indigoSong-700">【白話譯文】</span>魯國公宗澤見到岳飛後認為他很奇特（與眾不同），說：「你的勇氣、智謀和才能技藝，連古代的優秀將領也無法超過；然而你喜歡在野外無陣法地作戰，這並不是萬全的計策。」於是把排兵布陣的陣圖傳授給他。岳飛說：「先排好陣勢然後再出戰，這是兵法的常規；但如何巧妙地運用兵法，全在於將領內心的靈活應變。」宗澤十分贊同他的話。
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側：互動答題與成績分析區 (預設佔 7 欄) -->
+    <section id="quiz-column" class="lg:col-span-7 space-y-5">
+
+      <!-- 成績分析報告面板 (交卷後顯示) -->
+      <div id="result-panel" class="hidden bg-paper-50 rounded-2xl shadow-lg border-2 border-cinnabar-600 p-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-300 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-cinnabar-100 text-cinnabar-700 mb-1">學習評估報告</span>
+            <h2 class="font-serif font-bold text-2xl text-ink-900">《岳飛之少年時代》測驗成績單</h2>
+          </div>
+          <div class="flex items-center gap-4 bg-paper-100 px-5 py-3 rounded-2xl border border-paper-300">
+            <div class="text-center">
+              <div class="text-xs text-stone-500">總得分（每題5分）</div>
+              <div class="text-3xl font-bold text-indigoSong-700"><span id="score-total">0</span><span class="text-base text-stone-400 font-normal"> / 100</span></div>
+              <div class="text-[11px] text-stone-500 mt-0.5">答對 <span id="score-correct" class="font-bold text-indigoSong-800">0</span> / 20 題</div>
+            </div>
+            <div class="h-12 w-px bg-paper-300"></div>
+            <div class="text-center">
+              <div class="text-xs text-stone-500">榮譽稱號</div>
+              <div id="score-grade" class="text-xl sm:text-2xl font-serif font-bold text-cinnabar-600">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 評語區 -->
+        <div id="score-comment" class="mt-4 p-4 rounded-xl bg-indigoSong-100/70 text-indigoSong-800 text-sm leading-relaxed border border-indigoSong-600/20">
+        </div>
+
+        <!-- 四大能力範疇得分分析 -->
+        <div class="mt-5">
+          <h3 class="text-sm font-bold text-ink-800 mb-3 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-cinnabar-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            四大閱讀能力範疇表現分析
+          </h3>
+          <div id="category-stats" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 動態生成進度條 -->
+          </div>
+        </div>
+
+        <!-- 操作按鈕列 -->
+        <div class="mt-6 pt-4 border-t border-paper-300 flex flex-wrap items-center gap-3">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-cinnabar-600 hover:bg-cinnabar-700 text-white text-sm font-medium shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            一鍵重做錯題 (<span id="wrong-count-label">0</span>)
+          </button>
+          <button onclick="resetAllQuiz()" class="px-4 py-2.5 rounded-xl bg-indigoSong-700 hover:bg-indigoSong-800 text-white text-sm font-medium shadow-sm transition">
+            重新開始測驗
+          </button>
+          <button onclick="scrollToFirstWrong()" id="btn-review-wrong" class="px-4 py-2.5 rounded-xl bg-paper-200 hover:bg-paper-300 text-ink-800 text-sm font-medium transition">
+            查看錯題解析
+          </button>
+        </div>
+      </div>
+
+      <!-- 篩選器與題號快速導航面板 -->
+      <div class="bg-paper-50 rounded-2xl shadow-sm border border-paper-300 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- 分類篩選按鈕 -->
+          <div class="flex flex-wrap items-center gap-1.5" id="category-filters">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-indigoSong-700 text-white shadow-sm transition">全部 (20)</button>
+            <button onclick="filterCategory('字詞與基礎理解')" data-cat="字詞與基礎理解" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">字詞與基礎理解 (8)</button>
+            <button onclick="filterCategory('寫作手法與結構')" data-cat="寫作手法與結構" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">寫作手法與結構 (6)</button>
+            <button onclick="filterCategory('語言賞析與句子')" data-cat="語言賞析與句子" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">語言賞析與句子 (3)</button>
+            <button onclick="filterCategory('思辨延伸與品德')" data-cat="思辨延伸與品德" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">思辨延伸與品德 (3)</button>
+          </div>
+
+          <button onclick="resetAllQuiz()" class="text-xs text-stone-500 hover:text-cinnabar-700 underline transition">
+            重置作答紀錄
+          </button>
+        </div>
+
+        <!-- 題號快速跳轉網格 -->
+        <div>
+          <div class="text-xs text-stone-500 mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span>題號快速跳轉：</span>
+            <span class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-paper-200 border border-paper-300 inline-block"></i>未答</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-indigoSong-600 inline-block"></i>已答/正確</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-red-600 inline-block"></i>答錯</span>
+            </span>
+          </div>
+          <div id="question-nav-grid" class="grid grid-cols-10 gap-1.5"><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 1 題 (字詞與基礎理解)">1</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 2 題 (字詞與基礎理解)">2</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 3 題 (字詞與基礎理解)">3</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 4 題 (字詞與基礎理解)">4</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 5 題 (字詞與基礎理解)">5</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 6 題 (字詞與基礎理解)">6</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 7 題 (字詞與基礎理解)">7</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 8 題 (字詞與基礎理解)">8</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 9 題 (寫作手法與結構)">9</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 10 題 (寫作手法與結構)">10</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 11 題 (寫作手法與結構)">11</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 12 題 (寫作手法與結構)">12</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 13 題 (寫作手法與結構)">13</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 14 題 (寫作手法與結構)">14</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 15 題 (語言賞析與句子)">15</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 16 題 (語言賞析與句子)">16</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 17 題 (語言賞析與句子)">17</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 18 題 (思辨延伸與品德)">18</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 19 題 (思辨延伸與品德)">19</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 20 題 (思辨延伸與品德)">20</button></div>
+        </div>
+      </div>
+
+      <!-- 題目列表容器 -->
+      <div id="questions-container" class="space-y-5"><article id="question-card-1" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 1 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 1 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第一段中「未彌月，河決內黃，水暴至」的「彌月」和「暴」分別是甚麼意思？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(1, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">彌月：滿一個月；暴：突然、猛烈</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">彌月：幾個月後；暴：暴露、顯現</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">彌月：滿一年；暴：殘暴、兇惡</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">彌月：月亮圓滿之夜；暴：暴雨、大雨</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-2" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 2 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 1 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">根據第一段，岳飛名字的由來以及他嬰兒時期脫險的經歷分別是怎樣的？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(2, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">出生時有大雁飛入屋內，因而取名「飛」；洪水來臨時他自己游泳上岸。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">出生時有像天鵝的大鳥在屋頂飛翔鳴叫，因而取名「飛」；黃河決堤時母親抱他坐在大水缸中漂流至岸邊而脫險。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">出生時天降大雪，父親希望他志向高遠而取名「飛」；洪水時鄰居划船把母子救起。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">師父周同為他改名為「飛」；黃河決堤時他躲在屋頂上避過一劫。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-3" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 3 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第二段「少負氣節……未冠，挽弓三百斤」中，「負」和「未冠」在文中的解釋是甚麼？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(3, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">負：背負重物；未冠：還沒有戴上官帽</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">負：辜負、對不起；未冠：學業還未取得第一名</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">負：懷有、具有；未冠：未滿二十歲（古代男子二十歲行冠禮表示成年）</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">負：失敗、戰敗；未冠：還沒有買得起帽子</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-4" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 4 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">關於岳飛少年時期的學習與習武情況，下列哪一項符合第二段的描述？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(4, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">雖然家境富裕，但岳飛只喜歡舞刀弄槍，從不肯閱讀任何史書和兵法。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">岳飛家境貧寒卻努力讀書，尤其喜愛《左氏春秋》和孫吳兵法，並向周同學得全套射箭本領，能左右開弓。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">岳飛天生體弱多病，經過周同十年訓練後，才勉強能拉開三百斤的弓。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">周同認為岳飛天資有限，只教了他左邊拉弓的技巧便不再教他。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-5" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 5 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第二段「同死，朔望設祭於其塚。父義之，曰：『汝為時用，其徇國死義乎！』」中，「朔望」和「徇國死義」分別指甚麼？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(5, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">朔望：農曆每月初一和十五；徇國死義：為國家和大義獻出生命</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">朔望：春天和秋天；徇國死義：在國都裡巡邏守衛</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">朔望：每天清晨和黃昏；徇國死義：遵守國家的法律和禮儀</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">朔望：每年的清明和重陽；徇國死義：為國君管理財政和物資</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-6" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 6 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 3 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第三段「賊出戰，飛陽北，賊來追之」中，「陽北」的意思是甚麼？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(6, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">向著太陽和北方前進</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">假裝戰敗逃跑（「陽」通「佯」，假裝；「北」指敗逃）</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">在山坡的南面擊敗敵人</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">白天向北方的敵軍發動總攻</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-7" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 7 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 3 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">在平定相州劇賊陶俊、賈進和的戰役中，岳飛只用了一百名騎兵便生擒全部賊寇。他運用了哪三個步驟的作戰計謀？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(7, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①火攻賊營 → ②切斷水源 → ③勸降賊首</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①派兵假扮商人混入賊營作內應 → ②派百人埋伏山下 → ③親率數十騎引誘賊兵出戰並假裝敗逃，最後內外夾擊</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①半夜偷襲賊營 → ②假裝求和談判 → ③在酒席上生擒賊首</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①請求朝廷增援大軍 → ②正面強攻山寨 → ③追擊逃跑的賊兵</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-8" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 8 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-900 border-sky-200">字詞與基礎理解</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第四段中，宗澤「見而奇之」並「授以陣圖」，以及結尾「澤是其言」分別表現了宗澤對岳飛怎樣的態度？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(8, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">認為岳飛行為古怪（「奇之」），並認為岳飛說的話只是紙上談兵（「是其言」）。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">認為岳飛才智出眾、與眾不同（「奇之」），既賞識他的勇智又指出他好野戰的不足，最後十分贊同他的兵法見解（「是其言」）。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">嫉妒岳飛的軍事才能，故意送他過時的陣圖想害他打敗仗。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">認為岳飛只適合做普通士兵，不配學習古代名將的排兵陣法。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-9" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 9 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-900 border-amber-200">寫作手法與結構</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：全文結構</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">本文題為《岳飛之少年時代》，作者按照時間與成長軌跡選取材料。下列哪一項最準確概括了四個段落的敘事脈絡？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(9, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">出生奇徵（第1段） → 少時立志勤學與尊師重義（第2段） → 從軍智擒劇賊初露鋒芒（第3段） → 獲名將宗澤賞識與論兵法（第4段）</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">從軍立功（第1段） → 拜師學藝（第2段） → 童年遇險（第3段） → 晚年歸隱（第4段）</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">家庭背景（第1段） → 戰場細節（第2段） → 朝廷封賞（第3段） → 百姓哀悼（第4段）</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">宗澤評價（第1段） → 智取賊寇（第2段） → 勤奮讀書（第3段） → 出生異象（第4段）</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-10" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 10 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-900 border-amber-200">寫作手法與結構</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 1–3 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">本文在材料安排上採用了「詳略得當」的剪裁手法。下列哪一事件寫得最為「詳細」？這樣安排有甚麼作用？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(10, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">詳細描寫母親姚氏在洪水中照顧嬰兒的心理活動，突出母愛的偉大。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">詳細描寫岳飛「百騎滅劇賊」的排兵布陣與作戰過程（第3段），具體展現他年少時已具備足智多謀、勇冠三軍的將帥之才。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">詳細描寫岳飛閱讀《左氏春秋》的具體章節內容，突顯他的文學造詣。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">詳細描寫周同生病去世的經過，渲染悲傷淒涼的氣氛。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-11" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 11 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-900 border-amber-200">寫作手法與結構</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 1、2、4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">文中寫鄉人「異之」（第1段）、父親「義之」（第2段）以及宗澤「見而奇之」（第4段），這在寫作手法上屬於甚麼？有甚麼作用？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(11, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">直接描寫（心理描寫）；直接剖白岳飛內心驕傲自滿的想法。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">側面烘托（側面描寫）；透過旁人、親父與名將的驚異、讚許與賞識，從側面突出岳飛自幼不凡、重情重義及才智過人的英雄形象。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">反襯手法；用鄉人、父親與宗澤的平庸無能，反襯岳飛的聰明才智。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">借景抒情；透過描寫周圍人物的表情來抒發作者懷才不遇的感慨。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-12" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 12 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-900 border-amber-200">寫作手法與結構</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第二段寫道：「未冠，挽弓三百斤，弩八石，學射於周同，盡其術，能左右射。」這裡運用了哪兩種描寫方法來刻劃岳飛？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(12, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">外貌描寫與環境描寫</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">動作描寫與細節（數據）描寫；透過「挽弓三百斤、弩八石」的具體數據及「左右射」的高難度動作，具體展現岳飛天生神力與精湛武藝。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">神態描寫與心理描寫</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">語言描寫與景物描寫</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-13" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 13 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-900 border-amber-200">寫作手法與結構</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 1 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">在史傳文學（如《史記》、《宋史》）中，常在英雄人物出生時記述奇異天象或大難不死的經歷（如大禽飛鳴、坐甕避水）。作者在第一段寫這些內容的主要目的是甚麼？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(13, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">為了向讀者普及古代氣象學與水利工程的歷史知識。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">為岳飛的出場增添傳奇色彩，暗示他自出生起便異於常人、命不該絕，日後必成擔當大任的棟樑之才。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">批評宋代官府沒有修好黃河堤壩，導致百姓經常遭受水災。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明岳飛從小就喜歡飼養大型鳥類和收集陶器水缸。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-14" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 14 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-900 border-amber-200">寫作手法與結構</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第四段中，宗澤先說「然好野戰，非萬全計」，並授以陣圖；接著寫岳飛回答「運用之妙，存乎一心」。這樣的對話設計有何結構與表達作用？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(14, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">製造師徒決裂的衝突，暗示岳飛從此不再聽從任何上司的命令。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">形成「先抑後揚」與「問答交鋒」的效果——藉名將宗澤的指點引出岳飛更深一層的兵法悟性，使岳飛的軍事才華在對話中得到昇華。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明宗澤的兵法知識已經落後，完全比不上年輕的岳飛。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">以輕鬆幽默的笑話結束全文，緩和前文戰爭場面的緊張氣氛。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-15" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 15 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-900 border-emerald-200">語言賞析與句子</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">賞析第二段父親對岳飛說的話：「汝為時用，其徇國死義乎！」句末的「其……乎！」在語氣和情感表達上有何妙處？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(15, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">表示嚴厲的責罵與反問，父親反對岳飛去祭拜已經去世的師父。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">「其……乎！」表示推測與感歎的語氣（大概……吧！），既流露出父親對兒子重情重義的欣慰與讚許，也為岳飛日後精忠報國、以身殉國的一生埋下悲壯的預言。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">表示毫無把握的懷疑，父親認為岳飛膽小怕事，絕不可能為國犧牲。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">表示命令與強迫，父親逼迫岳飛一定要在戰場上戰死以換取家族榮譽。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-16" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 16 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-900 border-emerald-200">語言賞析與句子</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 3 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">賞析第三段：「賊出戰，飛陽北，賊來追之，伏兵起，先所遣卒亦自內出，合擊賊，悉擒之。」這組句子的語言特色與表達效果是甚麼？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(16, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">多用長句與華麗詞藻，細膩描繪戰場上的風景與天氣變化。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">連用三、四字短句（如「賊出戰」、「飛陽北」、「伏兵起」、「悉擒之」），節奏急促明快、乾脆俐落，生動展現戰況瞬息萬變及岳飛指揮若定、迅速制勝的軍事才能。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">運用大量排比與反問句，表達對賊兵殘暴行為的強烈憤怒。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">語氣緩慢拖沓，反映這場戰役打了好幾年才分出勝負。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-17" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 17 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-900 border-emerald-200">語言賞析與句子</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">賞析第四段名句：「陣而後戰，兵法之常，運用之妙，存乎一心。」這兩句對比鮮明，表現了少年岳飛怎樣的見識與氣度？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(17, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">表現岳飛認為古代兵法完全無用，主張打仗不需要任何計劃與紀律。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">前句承認排陣是兵法常規，後句指出「靈活運用全靠人心」，既尊重傳統法度又不拘泥於死板的教條，展現出少年岳飛卓越的軍事悟性與自信從容的大家氣度。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">表現岳飛在名將宗澤面前故意賣弄學問，態度十分狂妄無禮。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明岳飛因為看不懂宗澤送的陣圖，所以找藉口推託不肯學習。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-18" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 18 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-purple-100 text-purple-900 border-purple-200">思辨延伸與品德</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">周同去世後，岳飛「朔望設祭於其塚」，每逢初一、十五都前往師父墳前祭拜。這一行為體現了中華傳統文化中的哪種美德？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(18, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">勤儉節約、愛惜糧食的家庭美德</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">尊師重道、飲水思源與重情重義的高尚品德</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">謙虛謹慎、不恥下問的讀書態度</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">愛護自然、保護環境的生態意識</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-19" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 19 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-purple-100 text-purple-900 border-purple-200">思辨延伸與品德</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">少年岳飛「家貧力學」且學射能「盡其術」。這對現代香港中一學生在面對學業困難或培養興趣時有甚麼啟發？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(19, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">只要家境富裕，不用努力學習也能自然成為各個領域的頂尖人才。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">學習時只要稍微懂得皮毛就足夠了，不需要花時間深入鑽研。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">學習成效不取決於物質條件是否優越，而在于個人的志向與毅力；無論求學或發展專長，都應克難勤奮、專心致志，力求精益求精。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">中學生應該放棄所有文化課堂學習，把全部時間用來練習射箭和武術。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-20" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 20 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-purple-100 text-purple-900 border-purple-200">思辨延伸與品德</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">「陣而後戰，兵法之常；運用之妙，存乎一心」已演變為後世名言。如果把這句話應用到中一學生的日常學習（例如寫作或解數學題）中，下列哪一項理解最貼切？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(20, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">寫作或做數學題時完全不需要學習任何格式或公式，全靠臨場隨意發揮即可。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(20, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">只要死記硬背所有作文範文和數學公式，考試時原封不動抄寫上去就能拿滿分。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(20, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">學習既要紮實掌握基本功與規則（「兵法之常」），更要學會理解原理、舉一反三，根據不同題目靈活變通（「運用之妙，存乎一心」）。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(20, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">只有天生聰明的人才能學會靈活運用知識，普通學生只能靠死記硬背。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article></div>
+
+      <!-- 底部交卷 / 總結按鈕區 -->
+      <div id="bottom-action-bar" class="bg-paper-50 rounded-2xl shadow-md border border-paper-300 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm text-stone-600">
+          已作答 <strong id="bottom-answered-count" class="text-indigoSong-700 text-base">0</strong> / 20 題
+          <span id="unanswered-hint" class="text-xs text-cinnabar-600 ml-2">（尚餘 20 題未作答）</span>
+        </div>
+        <button id="btn-submit-quiz" onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-indigoSong-700 hover:bg-indigoSong-800 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>提交試卷並查看成績報告</span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 自訂通知提示框 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-ink-900 text-paper-50 px-4 py-3 rounded-xl shadow-xl border border-cinnabar-600 text-sm flex items-center gap-3 animate-fade-in">
+    <span id="toast-icon" class="text-cinnabar-600 font-bold text-lg">!</span>
+    <span id="toast-message">提示訊息</span>
+  </div>
+
+  <!-- 自訂確認對話框 (取代 confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-paper-50 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-paper-300 animate-fade-in">
+      <h3 id="confirm-title" class="font-serif font-bold text-lg text-ink-900 mb-2">確認操作</h3>
+      <p id="confirm-desc" class="text-sm text-stone-600 leading-relaxed mb-5">確定要執行此操作嗎？</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-paper-200 hover:bg-paper-300 text-ink-800 text-sm font-medium transition">取消</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-cinnabar-600 hover:bg-cinnabar-700 text-white text-sm font-medium shadow-sm transition">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-paper-200 border-t border-paper-300 py-4 mt-10 text-center text-xs text-stone-600">
+    <p>香港中一中國語文科文言文互動學習教材 · 篇目：《岳飛之少年時代》（節選自《宋史·岳飛傳》）</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 題庫資料：《岳飛之少年時代》完整 20 道適合中一程度的四選一選擇題
+    // ==========================================
+    const QUIZ_DATA = [
+      // 第一部分：字詞與基礎理解（第1至8題）
+      {
+        id: 1,
+        category: '字詞與基礎理解',
+        paraRef: '第 1 段',
+        question: '第一段中「未彌月，河決內黃，水暴至」的「彌月」和「暴」分別是甚麼意思？',
+        options: [
+          '彌月：滿一個月；暴：突然、猛烈',
+          '彌月：幾個月後；暴：暴露、顯現',
+          '彌月：滿一年；暴：殘暴、兇惡',
+          '彌月：月亮圓滿之夜；暴：暴雨、大雨'
+        ],
+        answer: 0,
+        explanation: '「彌」是滿、遍的意思，「彌月」即嬰兒出生滿一個月；「暴」解作突然、急驟，「水暴至」指洪水突然猛烈地湧到。故選項 A 正確。'
+      },
+      {
+        id: 2,
+        category: '字詞與基礎理解',
+        paraRef: '第 1 段',
+        question: '根據第一段，岳飛名字的由來以及他嬰兒時期脫險的經歷分別是怎樣的？',
+        options: [
+          '出生時有大雁飛入屋內，因而取名「飛」；洪水來臨時他自己游泳上岸。',
+          '出生時有像天鵝的大鳥在屋頂飛翔鳴叫，因而取名「飛」；黃河決堤時母親抱他坐在大水缸中漂流至岸邊而脫險。',
+          '出生時天降大雪，父親希望他志向高遠而取名「飛」；洪水時鄰居划船把母子救起。',
+          '師父周同為他改名為「飛」；黃河決堤時他躲在屋頂上避過一劫。'
+        ],
+        answer: 1,
+        explanation: '原文寫道：「飛生時，有大禽若鵠，飛鳴室上，因以為名。」（鵠即天鵝）；又寫「母姚抱飛坐甕中，衝濤及岸得免」（甕即大水缸）。故選項 B 正確。'
+      },
+      {
+        id: 3,
+        category: '字詞與基礎理解',
+        paraRef: '第 2 段',
+        question: '第二段「少負氣節……未冠，挽弓三百斤」中，「負」和「未冠」在文中的解釋是甚麼？',
+        options: [
+          '負：背負重物；未冠：還沒有戴上官帽',
+          '負：辜負、對不起；未冠：學業還未取得第一名',
+          '負：懷有、具有；未冠：未滿二十歲（古代男子二十歲行冠禮表示成年）',
+          '負：失敗、戰敗；未冠：還沒有買得起帽子'
+        ],
+        answer: 2,
+        explanation: '「負」在此解作懷有、具有（「負氣節」即懷有志氣和節操）；古代男子二十歲行「冠禮」以示成年，「未冠」即指未滿二十歲。故選項 C 正確。'
+      },
+      {
+        id: 4,
+        category: '字詞與基礎理解',
+        paraRef: '第 2 段',
+        question: '關於岳飛少年時期的學習與習武情況，下列哪一項符合第二段的描述？',
+        options: [
+          '雖然家境富裕，但岳飛只喜歡舞刀弄槍，從不肯閱讀任何史書和兵法。',
+          '岳飛家境貧寒卻努力讀書，尤其喜愛《左氏春秋》和孫吳兵法，並向周同學得全套射箭本領，能左右開弓。',
+          '岳飛天生體弱多病，經過周同十年訓練後，才勉強能拉開三百斤的弓。',
+          '周同認為岳飛天資有限，只教了他左邊拉弓的技巧便不再教他。'
+        ],
+        answer: 1,
+        explanation: '第二段清楚交代岳飛「家貧力學，尤好《左氏春秋》、孫吳兵法」，而且「生有神力……學射於周同，盡其術，能左右射」，可見他文武兼修。故選項 B 正確。'
+      },
+      {
+        id: 5,
+        category: '字詞與基礎理解',
+        paraRef: '第 2 段',
+        question: '第二段「同死，朔望設祭於其塚。父義之，曰：『汝為時用，其徇國死義乎！』」中，「朔望」和「徇國死義」分別指甚麼？',
+        options: [
+          '朔望：農曆每月初一和十五；徇國死義：為國家和大義獻出生命',
+          '朔望：春天和秋天；徇國死義：在國都裡巡邏守衛',
+          '朔望：每天清晨和黃昏；徇國死義：遵守國家的法律和禮儀',
+          '朔望：每年的清明和重陽；徇國死義：為國君管理財政和物資'
+        ],
+        answer: 0,
+        explanation: '「朔」指農曆每月初一，「望」指農曆每月十五（月圓之日）；「徇」通「殉」，「徇國死義」意指為國家和大義犧牲生命。故選項 A 正確。'
+      },
+      {
+        id: 6,
+        category: '字詞與基礎理解',
+        paraRef: '第 3 段',
+        question: '第三段「賊出戰，飛陽北，賊來追之」中，「陽北」的意思是甚麼？',
+        options: [
+          '向著太陽和北方前進',
+          '假裝戰敗逃跑（「陽」通「佯」，假裝；「北」指敗逃）',
+          '在山坡的南面擊敗敵人',
+          '白天向北方的敵軍發動總攻'
+        ],
+        answer: 1,
+        explanation: '「陽」是通假字，通「佯」，解作假裝；「北」在古代軍事用語中指敗逃、敗走。「飛陽北」指岳飛假裝戰敗逃跑，以誘使賊兵追擊中伏。故選項 B 正確。'
+      },
+      {
+        id: 7,
+        category: '字詞與基礎理解',
+        paraRef: '第 3 段',
+        question: '在平定相州劇賊陶俊、賈進和的戰役中，岳飛只用了一百名騎兵便生擒全部賊寇。他運用了哪三個步驟的作戰計謀？',
+        options: [
+          '①火攻賊營 → ②切斷水源 → ③勸降賊首',
+          '①派兵假扮商人混入賊營作內應 → ②派百人埋伏山下 → ③親率數十騎引誘賊兵出戰並假裝敗逃，最後內外夾擊',
+          '①半夜偷襲賊營 → ②假裝求和談判 → ③在酒席上生擒賊首',
+          '①請求朝廷增援大軍 → ②正面強攻山寨 → ③追擊逃跑的賊兵'
+        ],
+        answer: 1,
+        explanation: '第三段詳細記述了岳飛的妙計：先「遣卒偽為商人入賊境」作為內應，再「遣百人伏山下」設伏，最後「自領數十騎逼賊壘」並「陽北」誘敵，使伏兵與內應「合擊賊，悉擒之」。故選項 B 正確。'
+      },
+      {
+        id: 8,
+        category: '字詞與基礎理解',
+        paraRef: '第 4 段',
+        question: '第四段中，宗澤「見而奇之」並「授以陣圖」，以及結尾「澤是其言」分別表現了宗澤對岳飛怎樣的態度？',
+        options: [
+          '認為岳飛行為古怪（「奇之」），並認為岳飛說的話只是紙上談兵（「是其言」）。',
+          '認為岳飛才智出眾、與眾不同（「奇之」），既賞識他的勇智又指出他好野戰的不足，最後十分贊同他的兵法見解（「是其言」）。',
+          '嫉妒岳飛的軍事才能，故意送他過時的陣圖想害他打敗仗。',
+          '認為岳飛只適合做普通士兵，不配學習古代名將的排兵陣法。'
+        ],
+        answer: 1,
+        explanation: '「奇之」是意動用法，認為他奇特出眾；宗澤先稱讚岳飛勇智過人，再提醒「好野戰，非萬全計」並贈陣圖以期勉，聽完岳飛精闢的見解後「是其言」（認為他的話很對），體現了愛才與賞識之情。故選項 B 正確。'
+      },
+
+      // 第二部分：寫作手法與結構分析（第9至14題）
+      {
+        id: 9,
+        category: '寫作手法與結構',
+        paraRef: '全文結構',
+        question: '本文題為《岳飛之少年時代》，作者按照時間與成長軌跡選取材料。下列哪一項最準確概括了四個段落的敘事脈絡？',
+        options: [
+          '出生奇徵（第1段） → 少時立志勤學與尊師重義（第2段） → 從軍智擒劇賊初露鋒芒（第3段） → 獲名將宗澤賞識與論兵法（第4段）',
+          '從軍立功（第1段） → 拜師學藝（第2段） → 童年遇險（第3段） → 晚年歸隱（第4段）',
+          '家庭背景（第1段） → 戰場細節（第2段） → 朝廷封賞（第3段） → 百姓哀悼（第4段）',
+          '宗澤評價（第1段） → 智取賊寇（第2段） → 勤奮讀書（第3段） → 出生異象（第4段）'
+        ],
+        answer: 0,
+        explanation: '文章以時間先後為序，層層推進：第1段寫出生異象與大水脫險，暗示其不凡；第2段寫少年勤學習武與重情義；第3段寫應募從軍、智擒劇賊；第4段寫獲宗澤賞識並展現兵法見解，完整勾勒出少年英雄的成長軌跡。故選項 A 正確。'
+      },
+      {
+        id: 10,
+        category: '寫作手法與結構',
+        paraRef: '第 1–3 段',
+        question: '本文在材料安排上採用了「詳略得當」的剪裁手法。下列哪一事件寫得最為「詳細」？這樣安排有甚麼作用？',
+        options: [
+          '詳細描寫母親姚氏在洪水中照顧嬰兒的心理活動，突出母愛的偉大。',
+          '詳細描寫岳飛「百騎滅劇賊」的排兵布陣與作戰過程（第3段），具體展現他年少時已具備足智多謀、勇冠三軍的將帥之才。',
+          '詳細描寫岳飛閱讀《左氏春秋》的具體章節內容，突顯他的文學造詣。',
+          '詳細描寫周同生病去世的經過，渲染悲傷淒涼的氣氛。'
+        ],
+        answer: 1,
+        explanation: '第1、2段對出生、讀書、習武均採用高度概括的略寫（如僅用「家貧力學」、「盡其術」帶過），唯獨第3段對「智擒陶俊、賈進和」進行詳細敘述，因為這一戰役最能具體證明岳飛有勇有謀、兵法純熟，為下文宗澤的讚賞作有力鋪墊。故選項 B 正確。'
+      },
+      {
+        id: 11,
+        category: '寫作手法與結構',
+        paraRef: '第 1、2、4 段',
+        question: '文中寫鄉人「異之」（第1段）、父親「義之」（第2段）以及宗澤「見而奇之」（第4段），這在寫作手法上屬於甚麼？有甚麼作用？',
+        options: [
+          '直接描寫（心理描寫）；直接剖白岳飛內心驕傲自滿的想法。',
+          '側面烘托（側面描寫）；透過旁人、親父與名將的驚異、讚許與賞識，從側面突出岳飛自幼不凡、重情重義及才智過人的英雄形象。',
+          '反襯手法；用鄉人、父親與宗澤的平庸無能，反襯岳飛的聰明才智。',
+          '借景抒情；透過描寫周圍人物的表情來抒發作者懷才不遇的感慨。'
+        ],
+        answer: 1,
+        explanation: '不直接由作者誇讚岳飛，而是借鄉鄰（「人異之」）、父親（「父義之」）及抗金名將宗澤（「見而奇之」）的反應與評價來襯托主角，這是典型的「側面烘托」手法，使人物形象更客觀真實、更具說服力。故選項 B 正確。'
+      },
+      {
+        id: 12,
+        category: '寫作手法與結構',
+        paraRef: '第 2 段',
+        question: '第二段寫道：「未冠，挽弓三百斤，弩八石，學射於周同，盡其術，能左右射。」這裡運用了哪兩種描寫方法來刻劃岳飛？',
+        options: [
+          '外貌描寫與環境描寫',
+          '動作描寫與細節（數據）描寫；透過「挽弓三百斤、弩八石」的具體數據及「左右射」的高難度動作，具體展現岳飛天生神力與精湛武藝。',
+          '神態描寫與心理描寫',
+          '語言描寫與景物描寫'
+        ],
+        answer: 1,
+        explanation: '「挽弓」、「左右射」是精準的動作描寫，而「三百斤」、「八石」則是具體的細節與數據描寫，兩者結合讓讀者直觀感受到少年岳飛驚人的臂力與高超的射術。故選項 B 正確。'
+      },
+      {
+        id: 13,
+        category: '寫作手法與結構',
+        paraRef: '第 1 段',
+        question: '在史傳文學（如《史記》、《宋史》）中，常在英雄人物出生時記述奇異天象或大難不死的經歷（如大禽飛鳴、坐甕避水）。作者在第一段寫這些內容的主要目的是甚麼？',
+        options: [
+          '為了向讀者普及古代氣象學與水利工程的歷史知識。',
+          '為岳飛的出場增添傳奇色彩，暗示他自出生起便異於常人、命不該絕，日後必成擔當大任的棟樑之才。',
+          '批評宋代官府沒有修好黃河堤壩，導致百姓經常遭受水災。',
+          '說明岳飛從小就喜歡飼養大型鳥類和收集陶器水缸。'
+        ],
+        answer: 1,
+        explanation: '史傳開篇記「奇徵」是傳統寫作手法，大禽飛鳴與洪水坐甕脫險既解釋了名字由來，更賦予少年岳飛天命所歸的傳奇色彩，為下文寫他成為一代名將作鋪墊。故選項 B 正確。'
+      },
+      {
+        id: 14,
+        category: '寫作手法與結構',
+        paraRef: '第 4 段',
+        question: '第四段中，宗澤先說「然好野戰，非萬全計」，並授以陣圖；接著寫岳飛回答「運用之妙，存乎一心」。這樣的對話設計有何結構與表達作用？',
+        options: [
+          '製造師徒決裂的衝突，暗示岳飛從此不再聽從任何上司的命令。',
+          '形成「先抑後揚」與「問答交鋒」的效果——藉名將宗澤的指點引出岳飛更深一層的兵法悟性，使岳飛的軍事才華在對話中得到昇華。',
+          '說明宗澤的兵法知識已經落後，完全比不上年輕的岳飛。',
+          '以輕鬆幽默的笑話結束全文，緩和前文戰爭場面的緊張氣氛。'
+        ],
+        answer: 1,
+        explanation: '宗澤是當時德高望重的抗金名將，他的指點（「好野戰，非萬全計」）本已極有見地，但岳飛一句「運用之妙，存乎一心」更道出兵法靈活應變的最高境界，連宗澤都「是其言」，這種對話設計將岳飛的形象推向高峰。故選項 B 正確。'
+      },
+
+      // 第三部分：語言賞析與句子理解（第15至17題）
+      {
+        id: 15,
+        category: '語言賞析與句子',
+        paraRef: '第 2 段',
+        question: '賞析第二段父親對岳飛說的話：「汝為時用，其徇國死義乎！」句末的「其……乎！」在語氣和情感表達上有何妙處？',
+        options: [
+          '表示嚴厲的責罵與反問，父親反對岳飛去祭拜已經去世的師父。',
+          '「其……乎！」表示推測與感歎的語氣（大概……吧！），既流露出父親對兒子重情重義的欣慰與讚許，也為岳飛日後精忠報國、以身殉國的一生埋下悲壯的預言。',
+          '表示毫無把握的懷疑，父親認為岳飛膽小怕事，絕不可能為國犧牲。',
+          '表示命令與強迫，父親逼迫岳飛一定要在戰場上戰死以換取家族榮譽。'
+        ],
+        answer: 1,
+        explanation: '文言虛詞「其……乎！」表推測與讚歎語氣，父親從兒子「朔望設祭」的忠義之舉，預見到他將來必能為國盡忠；讀者在知曉岳飛後來精忠報國、冤死風波亭的歷史背景下讀此句，更覺充滿宿命感與悲壯色彩。故選項 B 正確。'
+      },
+      {
+        id: 16,
+        category: '語言賞析與句子',
+        paraRef: '第 3 段',
+        question: '賞析第三段：「賊出戰，飛陽北，賊來追之，伏兵起，先所遣卒亦自內出，合擊賊，悉擒之。」這組句子的語言特色與表達效果是甚麼？',
+        options: [
+          '多用長句與華麗詞藻，細膩描繪戰場上的風景與天氣變化。',
+          '連用三、四字短句（如「賊出戰」、「飛陽北」、「伏兵起」、「悉擒之」），節奏急促明快、乾脆俐落，生動展現戰況瞬息萬變及岳飛指揮若定、迅速制勝的軍事才能。',
+          '運用大量排比與反問句，表達對賊兵殘暴行為的強烈憤怒。',
+          '語氣緩慢拖沓，反映這場戰役打了好幾年才分出勝負。'
+        ],
+        answer: 1,
+        explanation: '這幾句全由三至五字的短句緊密相連，無一字多餘，讀來節奏緊湊、一氣呵成，完美契合突襲伏擊戰「兵貴神速」的特點，把岳飛誘敵、伏擊、內應、全殲的過程寫得生動傳神。故選項 B 正確。'
+      },
+      {
+        id: 17,
+        category: '語言賞析與句子',
+        paraRef: '第 4 段',
+        question: '賞析第四段名句：「陣而後戰，兵法之常，運用之妙，存乎一心。」這兩句對比鮮明，表現了少年岳飛怎樣的見識與氣度？',
+        options: [
+          '表現岳飛認為古代兵法完全無用，主張打仗不需要任何計劃與紀律。',
+          '前句承認排陣是兵法常規，後句指出「靈活運用全靠人心」，既尊重傳統法度又不拘泥於死板的教條，展現出少年岳飛卓越的軍事悟性與自信從容的大家氣度。',
+          '表現岳飛在名將宗澤面前故意賣弄學問，態度十分狂妄無禮。',
+          '說明岳飛因為看不懂宗澤送的陣圖，所以找藉口推託不肯學習。'
+        ],
+        answer: 1,
+        explanation: '岳飛先肯定「陣而後戰」是「兵法之常」（尊重前輩與兵法基礎），隨即筆鋒一轉指出「運用之妙，存乎一心」（強調實戰中因地制宜、靈活變通），言語簡練而哲理深刻，不卑不亢，盡顯少年名將的氣度。故選項 B 正確。'
+      },
+
+      // 第四部分：思辨延伸與品德情意（第18至20題）
+      {
+        id: 18,
+        category: '思辨延伸與品德',
+        paraRef: '第 2 段',
+        question: '周同去世後，岳飛「朔望設祭於其塚」，每逢初一、十五都前往師父墳前祭拜。這一行為體現了中華傳統文化中的哪種美德？',
+        options: [
+          '勤儉節約、愛惜糧食的家庭美德',
+          '尊師重道、飲水思源與重情重義的高尚品德',
+          '謙虛謹慎、不恥下問的讀書態度',
+          '愛護自然、保護環境的生態意識'
+        ],
+        answer: 1,
+        explanation: '師父周同雖已離世，岳飛仍堅持每月初一、十五親自前往墳前祭拜，始終銘記師恩，這正體現了中華民族「尊師重道」、「飲水思源」與重情重義的傳統美德。故選項 B 正確。'
+      },
+      {
+        id: 19,
+        category: '思辨延伸與品德',
+        paraRef: '第 2 段',
+        question: '少年岳飛「家貧力學」且學射能「盡其術」。這對現代香港中一學生在面對學業困難或培養興趣時有甚麼啟發？',
+        options: [
+          '只要家境富裕，不用努力學習也能自然成為各個領域的頂尖人才。',
+          '學習時只要稍微懂得皮毛就足夠了，不需要花時間深入鑽研。',
+          '學習成效不取決於物質條件是否優越，而在于個人的志向與毅力；無論求學或發展專長，都應克難勤奮、專心致志，力求精益求精。',
+          '中學生應該放棄所有文化課堂學習，把全部時間用來練習射箭和武術。'
+        ],
+        answer: 2,
+        explanation: '岳飛在「家貧」的艱苦環境下仍堅持「力學」，向師父學習時更能「盡其術」（完全掌握精髓），啟發我們在求學路上不應受外在條件限制，而要立定志向、刻苦鑽研、追求卓越。故選項 C 正確。'
+      },
+      {
+        id: 20,
+        category: '思辨延伸與品德',
+        paraRef: '第 4 段',
+        question: '「陣而後戰，兵法之常；運用之妙，存乎一心」已演變為後世名言。如果把這句話應用到中一學生的日常學習（例如寫作或解數學題）中，下列哪一項理解最貼切？',
+        options: [
+          '寫作或做數學題時完全不需要學習任何格式或公式，全靠臨場隨意發揮即可。',
+          '只要死記硬背所有作文範文和數學公式，考試時原封不動抄寫上去就能拿滿分。',
+          '學習既要紮實掌握基本功與規則（「兵法之常」），更要學會理解原理、舉一反三，根據不同題目靈活變通（「運用之妙，存乎一心」）。',
+          '只有天生聰明的人才能學會靈活運用知識，普通學生只能靠死記硬背。'
+        ],
+        answer: 2,
+        explanation: '「陣而後戰」好比學習中的基礎知識、文法規則與公式定理，「運用之妙，存乎一心」則是融會貫通、靈活應變的能力。兩者相輔相成，缺一不可，這正是「活學活用」的真諦。故選項 C 正確。'
+      }
+    ];
+
+    // ==========================================
+    // 狀態管理
+    // ==========================================
+    let state = {
+      mode: 'practice', // 'practice' (即時練習) | 'exam' (模擬測驗)
+      userAnswers: {}, // { questionId: optionIndex }
+      submitted: false, // 模擬測驗是否已交卷
+      currentFilter: 'all',
+      articleVisible: true,
+      showTranslation: false,
+      fontSize: 'base'
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // ==========================================
+    // 初始化與渲染函數
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavGrid();
+      renderQuestions();
+      updateProgressUI();
+    });
+
+    // 切換文言 / 白話對照顯示
+    function toggleTranslation() {
+      state.showTranslation = !state.showTranslation;
+      const boxes = document.querySelectorAll('.translation-box');
+      const btn = document.getElementById('btn-toggle-translation');
+
+      boxes.forEach(box => {
+        if (state.showTranslation) {
+          box.classList.remove('hidden');
+          box.classList.add('animate-fade-in');
+        } else {
+          box.classList.add('hidden');
+        }
+      });
+
+      if (state.showTranslation) {
+        btn.textContent = '顯示白話文對照：開';
+        btn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-indigoSong-700 text-white shadow-xs';
+        showToast('已開啟逐段白話文對照，方便理解文言文意！');
+      } else {
+        btn.textContent = '顯示白話文對照：關';
+        btn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-paper-200 text-ink-800 hover:bg-indigoSong-100 hover:text-indigoSong-800 border border-paper-300';
+      }
+    }
+
+    // 切換學習模式
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+
+      const doSwitch = () => {
+        state.mode = newMode;
+        state.userAnswers = {};
+        state.submitted = false;
+        state.currentFilter = 'all';
+
+        const btnPractice = document.getElementById('btn-mode-practice');
+        const btnExam = document.getElementById('btn-mode-exam');
+        const bannerDesc = document.getElementById('mode-description');
+
+        if (newMode === 'practice') {
+          btnPractice.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-paper-50 text-indigoSong-800 shadow-sm';
+          btnExam.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-paper-200 hover:text-white';
+          bannerDesc.innerHTML = '<strong>即時練習模式：</strong>點擊選項後立即顯示正確答案與詳細解析，適合課後自主學習。';
+        } else {
+          btnExam.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-paper-50 text-indigoSong-800 shadow-sm';
+          btnPractice.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-paper-200 hover:text-white';
+          bannerDesc.innerHTML = '<strong>模擬測驗模式：</strong>模擬正式測驗環境，作答時隱藏答案，完成全部20題後統一交卷計分（滿分100分）。';
+        }
+
+        document.getElementById('result-panel').classList.add('hidden');
+        updateCategoryFilterButtons();
+        renderNavGrid();
+        renderQuestions();
+        updateProgressUI();
+        showToast(newMode === 'practice' ? '已切換至「即時練習模式」' : '已切換至「模擬測驗模式」');
+      };
+
+      if (Object.keys(state.userAnswers).length > 0) {
+        openConfirmModal(
+          '切換學習模式',
+          '切換模式將會清空目前的作答紀錄，確定要切換嗎？',
+          doSwitch
+        );
+      } else {
+        doSwitch();
+      }
+    }
+
+    // 展開/收合原文側邊欄
+    function toggleArticlePanel() {
+      state.articleVisible = !state.articleVisible;
+      const articleCol = document.getElementById('article-column');
+      const quizCol = document.getElementById('quiz-column');
+      const toggleText = document.getElementById('toggle-article-text');
+
+      if (state.articleVisible) {
+        articleCol.classList.remove('hidden');
+        quizCol.classList.remove('lg:col-span-12');
+        quizCol.classList.add('lg:col-span-7');
+        toggleText.textContent = '收合文章';
+      } else {
+        articleCol.classList.add('hidden');
+        quizCol.classList.remove('lg:col-span-7');
+        quizCol.classList.add('lg:col-span-12');
+        toggleText.textContent = '展開文章';
+      }
+    }
+
+    // 調整原文閱讀字體大小
+    function setFontSize(size) {
+      state.fontSize = size;
+      const content = document.getElementById('article-content');
+      content.classList.remove('text-sm', 'leading-7', 'text-base', 'leading-8', 'text-lg', 'leading-9');
+
+      ['sm', 'base', 'lg'].forEach(s => {
+        const btn = document.getElementById(`font-${s}`);
+        if (s === size) {
+          btn.className = 'px-2 py-1 text-xs rounded-lg bg-indigoSong-700 text-white font-medium transition';
+        } else {
+          btn.className = 'px-2 py-1 text-xs rounded-lg text-stone-600 hover:bg-paper-200 transition';
+        }
+      });
+
+      if (size === 'sm') content.classList.add('text-sm', 'leading-7');
+      if (size === 'base') content.classList.add('text-base', 'leading-8');
+      if (size === 'lg') content.classList.add('text-lg', 'leading-9');
+    }
+
+    // 篩選題目分類
+    function filterCategory(cat) {
+      state.currentFilter = cat;
+      updateCategoryFilterButtons();
+      renderQuestions();
+    }
+
+    function updateCategoryFilterButtons() {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === state.currentFilter) {
+          btn.className = 'cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-indigoSong-700 text-white shadow-sm transition';
+        } else {
+          btn.className = 'cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition';
+        }
+      });
+    }
+
+    // 渲染題號快速導航網格
+    function renderNavGrid() {
+      const grid = document.getElementById('question-nav-grid');
+      grid.innerHTML = '';
+
+      QUIZ_DATA.forEach(q => {
+        const userAns = state.userAnswers[q.id];
+        const isAnswered = userAns !== undefined;
+        const showResult = (state.mode === 'practice' && isAnswered) || (state.mode === 'exam' && state.submitted);
+
+        let btnStyle = 'bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300';
+        if (showResult) {
+          if (isAnswered && userAns === q.answer) {
+            btnStyle = 'bg-indigoSong-600 text-white border-indigoSong-700';
+          } else if (isAnswered && userAns !== q.answer) {
+            btnStyle = 'bg-red-600 text-white border-red-700';
+          } else {
+            btnStyle = 'bg-amber-500 text-white border-amber-600';
+          }
+        } else if (isAnswered) {
+          btnStyle = 'bg-indigoSong-600 text-white border-indigoSong-700';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        btn.className = `h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${btnStyle}`;
+        btn.title = `跳至第 ${q.id} 題 (${q.category})`;
+        btn.onclick = () => scrollToQuestion(q.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    // 渲染所有篩選後的題目卡片
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      const filtered = QUIZ_DATA.filter(q => {
+        if (state.currentFilter === 'all') return true;
+        if (state.currentFilter === 'wrong_only') {
+          const ans = state.userAnswers[q.id];
+          return ans === undefined || ans !== q.answer;
+        }
+        return q.category === state.currentFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-paper-50 rounded-2xl p-8 text-center border border-paper-300 text-stone-600">
+            <p class="font-serif text-lg font-bold text-indigoSong-800 mb-1">太棒了！此篩選條件下沒有錯題</p>
+            <p class="text-sm mb-4">你已經掌握了這部分的閱讀理解內容。</p>
+            <button onclick="filterCategory('all')" class="px-4 py-2 rounded-xl bg-indigoSong-700 text-white text-sm font-medium">顯示全部題目</button>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const userAns = state.userAnswers[q.id];
+        const isAnswered = userAns !== undefined;
+        const showFeedback = (state.mode === 'practice' && isAnswered) || (state.mode === 'exam' && state.submitted);
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        const badgeColors = {
+          '字詞與基礎理解': 'bg-sky-100 text-sky-900 border-sky-200',
+          '寫作手法與結構': 'bg-amber-100 text-amber-900 border-amber-200',
+          '語言賞析與句子': 'bg-emerald-100 text-emerald-900 border-emerald-200',
+          '思辨延伸與品德': 'bg-purple-100 text-purple-900 border-purple-200'
+        };
+
+        const card = document.createElement('article');
+        card.id = `question-card-${q.id}`;
+        card.className = `bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 ${
+          showFeedback
+            ? (isCorrect ? 'border-indigoSong-600/60' : 'border-red-400')
+            : 'border-paper-300'
+        }`;
+
+        // 構建選項 HTML
+        const optionsHtml = q.options.map((optText, idx) => {
+          let optClass = 'bg-white border-paper-300 text-ink-800 hover:border-indigoSong-600 hover:bg-paper-100';
+          let badgeClass = 'bg-paper-200 text-ink-800';
+          let statusIcon = '';
+
+          if (showFeedback) {
+            if (idx === q.answer) {
+              optClass = 'bg-emerald-50 border-emerald-600 text-emerald-950 font-medium ring-1 ring-emerald-600';
+              badgeClass = 'bg-emerald-600 text-white';
+              statusIcon = `<span class="ml-auto text-emerald-700 font-bold text-xs shrink-0 flex items-center gap-1">✓ 正確答案</span>`;
+            } else if (idx === userAns && userAns !== q.answer) {
+              optClass = 'bg-red-50 border-red-500 text-red-950 ring-1 ring-red-500';
+              badgeClass = 'bg-red-600 text-white';
+              statusIcon = `<span class="ml-auto text-red-700 font-bold text-xs shrink-0 flex items-center gap-1">✗ 你的選擇</span>`;
+            } else {
+              optClass = 'bg-paper-100/60 border-paper-200 text-stone-500 opacity-75';
+            }
+          } else if (userAns === idx) {
+            optClass = 'bg-indigoSong-100 border-indigoSong-700 text-indigoSong-900 font-medium ring-1 ring-indigoSong-700';
+            badgeClass = 'bg-indigoSong-700 text-white';
+          }
+
+          const disabledAttr = (state.mode === 'exam' && state.submitted) ? 'disabled' : '';
+
+          return `
+            <button type="button" ${disabledAttr} onclick="selectOption(${q.id}, ${idx})"
+              class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 ${optClass}">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClass}">
+                ${LETTERS[idx]}
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        // 構建詳解區塊 HTML
+        let explanationHtml = '';
+        if (showFeedback) {
+          const statusBanner = isCorrect
+            ? `<div class="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-1.5">
+                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">✓</span>
+                 <span>回答正確！（+5分）</span>
+               </div>`
+            : `<div class="flex items-center gap-2 text-red-800 font-bold text-sm mb-1.5">
+                 <span class="w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-xs">✗</span>
+                 <span>${isAnswered ? `回答錯誤（你的選擇：${LETTERS[userAns]}，正確答案：${LETTERS[q.answer]}）` : `未作答（正確答案：${LETTERS[q.answer]}）`}</span>
+               </div>`;
+
+          explanationHtml = `
+            <div class="mt-4 p-4 rounded-xl bg-paper-100 border border-paper-300 animate-fade-in">
+              ${statusBanner}
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <strong class="text-indigoSong-800">【題目解析】</strong>${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigoSong-800 text-paper-50 font-bold text-xs">第 ${q.id} 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColors[q.category]}">${q.category}</span>
+            </div>
+            <span class="text-xs text-cinnabar-700 bg-cinnabar-100/80 border border-cinnabar-600/20 px-2.5 py-1 rounded-lg font-medium">對應原文：${q.paraRef}</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">${q.question}</h3>
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // 選擇某題的選項
+    function selectOption(questionId, optionIndex) {
+      if (state.mode === 'exam' && state.submitted) return;
+
+      state.userAnswers[questionId] = optionIndex;
+      renderNavGrid();
+      renderQuestions();
+      updateProgressUI();
+
+      if (state.mode === 'practice' && Object.keys(state.userAnswers).length === QUIZ_DATA.length) {
+        showToast('你已完成全部 20 題！可點擊下方「提交試卷並查看成績報告」檢視能力分析。');
+      }
+    }
+
+    // 更新進度條與計數器
+    function updateProgressUI() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const total = QUIZ_DATA.length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = answeredCount;
+      document.getElementById('bottom-answered-count').textContent = answeredCount;
+
+      const remaining = total - answeredCount;
+      const hintEl = document.getElementById('unanswered-hint');
+      hintEl.textContent = remaining > 0 ? `（尚餘 ${remaining} 題未作答）` : '（已全部作答完畢！）';
+    }
+
+    // 滾動至指定題目
+    function scrollToQuestion(qId) {
+      const targetQ = QUIZ_DATA.find(item => item.id === qId);
+      if (state.currentFilter !== 'all' && targetQ.category !== state.currentFilter) {
+        state.currentFilter = 'all';
+        updateCategoryFilterButtons();
+        renderQuestions();
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(`question-card-${qId}`);
+        if (el) {
+          const yOffset = -90;
+          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 50);
+    }
+
+    // 提交試卷並生成成績分析
+    function submitQuiz() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const remaining = QUIZ_DATA.length - answeredCount;
+
+      const finalizeSubmit = () => {
+        state.submitted = true;
+        renderNavGrid();
+        renderQuestions();
+        generateResultReport();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      if (remaining > 0) {
+        openConfirmModal(
+          '尚有未作答題目',
+          `你還有 ${remaining} 道題目尚未作答，確定現在要提前交卷並查看成績報告嗎？`,
+          finalizeSubmit
+        );
+      } else {
+        finalizeSubmit();
+      }
+    }
+
+    // 生成四大能力範疇統計與總成績報告（滿分 100 分）
+    function generateResultReport() {
+      let totalCorrect = 0;
+      const catStats = {
+        '字詞與基礎理解': { correct: 0, total: 0 },
+        '寫作手法與結構': { correct: 0, total: 0 },
+        '語言賞析與句子': { correct: 0, total: 0 },
+        '思辨延伸與品德': { correct: 0, total: 0 }
+      };
+
+      QUIZ_DATA.forEach(q => {
+        catStats[q.category].total++;
+        if (state.userAnswers[q.id] === q.answer) {
+          totalCorrect++;
+          catStats[q.category].correct++;
+        }
+      });
+
+      const totalScore = totalCorrect * 5;
+      const wrongCount = QUIZ_DATA.length - totalCorrect;
+
+      document.getElementById('score-total').textContent = totalScore;
+      document.getElementById('score-correct').textContent = totalCorrect;
+      document.getElementById('wrong-count-label').textContent = wrongCount;
+
+      // 中一專屬榮譽稱號與評語
+      let grade = '';
+      let comment = '';
+      if (totalScore >= 90) {
+        grade = '文武雙全 · 少年英才';
+        comment = '表現極為卓越！你不僅精準掌握了「彌月」、「未冠」、「朔望」、「陽北」等中一核心文言字詞，更能深入剖析側面烘托、詳略剪裁與短句節奏等寫作技巧，展現出如少年岳飛般的過人悟性！';
+      } else if (totalScore >= 70) {
+        grade = '出類拔萃 · 智勇兼備';
+        comment = '表現十分理想！你已掌握《岳飛之少年時代》的主要情節與文言文意，建議重點檢視答錯的題目，進一步鞏固史傳寫作手法（如側面烘托）與名句賞析的能力。';
+      } else if (totalScore >= 50) {
+        grade = '潛心向學 · 穩步向前';
+        comment = '已達到基本理解水平！文言文閱讀需要日積月累，建議開啟左側文章上方的「顯示白話文對照」功能，逐段對照文言字詞與白話譯文，重新細讀錯題解析。';
+      } else {
+        grade = '初窺門徑 · 再接再厲';
+        comment = '文言文是中一語文的重要挑戰！建議先開啟左側「顯示白話文對照：開」，並切換至「即時練習模式」，一邊對照白話譯文理解故事情節，一邊逐題練習，你一定會大有進步！';
+      }
+
+      document.getElementById('score-grade').textContent = grade;
+      document.getElementById('score-comment').innerHTML = `<strong>老師評語：</strong>${comment}`;
+
+      // 渲染四大能力範疇進度條
+      const statsContainer = document.getElementById('category-stats');
+      statsContainer.innerHTML = Object.entries(catStats).map(([catName, data]) => {
+        const pct = Math.round((data.correct / data.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-600' : (pct >= 50 ? 'bg-indigoSong-600' : 'bg-cinnabar-600');
+        return `
+          <div class="bg-white p-3.5 rounded-xl border border-paper-300">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-ink-800">${catName}</span>
+              <span class="text-indigoSong-800">${data.correct} / ${data.total} 題 (${pct}%)</span>
+            </div>
+            <div class="w-full bg-paper-200 rounded-full h-2 overflow-hidden">
+              <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const reviewBtn = document.getElementById('btn-review-wrong');
+      if (wrongCount === 0) {
+        retryBtn.classList.add('hidden');
+        reviewBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        reviewBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('result-panel').classList.remove('hidden');
+    }
+
+    // 一鍵重做錯題
+    function retryWrongQuestions() {
+      const wrongIds = QUIZ_DATA.filter(q => state.userAnswers[q.id] !== q.answer).map(q => q.id);
+      if (wrongIds.length === 0) return;
+
+      wrongIds.forEach(id => {
+        delete state.userAnswers[id];
+      });
+
+      state.submitted = false;
+      state.currentFilter = 'wrong_only';
+      document.getElementById('result-panel').classList.add('hidden');
+      updateCategoryFilterButtons();
+      renderNavGrid();
+      renderQuestions();
+      updateProgressUI();
+      showToast(`已篩選出 ${wrongIds.length} 道錯題，請重新作答！`);
+    }
+
+    // 查看第一道錯題
+    function scrollToFirstWrong() {
+      const firstWrong = QUIZ_DATA.find(q => state.userAnswers[q.id] !== q.answer);
+      if (firstWrong) {
+        scrollToQuestion(firstWrong.id);
+      }
+    }
+
+    // 重置全部測驗
+    function resetAllQuiz() {
+      openConfirmModal(
+        '重置作答紀錄',
+        '確定要清除所有已作答的選項與成績紀錄，重新開始嗎？',
+        () => {
+          state.userAnswers = {};
+          state.submitted = false;
+          state.currentFilter = 'all';
+          document.getElementById('result-panel').classList.add('hidden');
+          updateCategoryFilterButtons();
+          renderNavGrid();
+          renderQuestions();
+          updateProgressUI();
+          showToast('已重置全部作答紀錄');
+        }
+      );
+    }
+
+    // ==========================================
+    // 自訂通知與確認框工具函數
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') {
+        confirmCallback();
+      }
+      closeConfirmModal();
+    });
+  </script>
+
+</body></html>

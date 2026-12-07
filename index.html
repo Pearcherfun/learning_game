@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鴨梨中文互動學習樂園｜閱讀理解・修辭辨析・文言特訓</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF8',
+              100: '#FDF7EA',
+              200: '#F8EBD2',
+            },
+            pear: {
+              500: '#65A30D',
+              600: '#4D7C0F',
+              700: '#3F6212',
+            },
+            ink: {
+              700: '#44362C',
+              900: '#231A14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF8;
+      color: #231A14;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(251, 191, 36, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 15%, rgba(132, 204, 22, 0.12), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(249, 115, 22, 0.08), transparent 40%);
+    }
+    .card-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -10px rgba(35, 26, 20, 0.12);
+    }
+    .player-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部橫幅 -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-amber-200/70 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-lime-400 to-amber-400 flex items-center justify-center text-2xl shadow-sm border border-amber-200 shrink-0" aria-hidden="true">
+          🍐
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-xl sm:text-2xl text-ink-900 tracking-tight">
+            鴨梨中文互動學習樂園
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-600">
+            小二至中三中國語文科 · 12 個精選互動遊戲（閱讀理解、修辭辨析、文言特訓）
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm" aria-hidden="true">🔍</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜尋課題、年級或關鍵字..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-cream-50 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500/40 focus:border-lime-600"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- 篩選按鈕 + 統計 -->
+    <section class="mb-7 flex flex-wrap items-center justify-between gap-4">
+      <div id="filter-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="年級及類別篩選">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-bold transition-all bg-ink-900 text-white shadow-sm">
+          全部遊戲 (12)
+        </button>
+        <button data-filter="junior-pri" class="filter-btn px-4 py-2 rounded-full text-sm font-bold transition-all bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">
+          小二至小四 (2)
+        </button>
+        <button data-filter="p6" class="filter-btn px-4 py-2 rounded-full text-sm font-bold transition-all bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">
+          小六 P6 (5)
+        </button>
+        <button data-filter="secondary" class="filter-btn px-4 py-2 rounded-full text-sm font-bold transition-all bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">
+          中一至中三 (5)
+        </button>
+      </div>
+
+      <p id="result-count" class="text-sm text-stone-500 font-medium">
+        顯示 12 / 12 個互動遊戲
+      </p>
+    </section>
+
+    <!-- 遊戲卡片網格 -->
+    <section id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </section>
+
+    <!-- 無搜尋結果提示 -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-stone-300">
+      <div class="text-4xl mb-3">📚</div>
+      <p class="text-lg font-bold text-stone-700 mb-1">搵唔到相關遊戲</p>
+      <p class="text-sm text-stone-500">試吓清除搜尋關鍵字或者切換其他年級分類。</p>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-amber-200/60 bg-white/70 py-5 text-center text-xs sm:text-sm text-stone-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>🍐 鴨梨中文互動學習樂園 · 共收錄 12 個互動練習與閱讀理解遊戲</span>
+      <span>點擊「站內遊玩」即時切換，或點擊「新分頁開啟」全螢幕體驗</span>
+    </div>
+  </footer>
+
+  <!-- 站內遊戲播放器（全螢幕覆蓋層，方便在同一網頁內遊玩所有遊戲） -->
+  <div id="game-player-modal" class="fixed inset-0 z-50 hidden flex-col bg-stone-900">
+    <div class="bg-ink-900 text-white px-4 py-2.5 flex items-center justify-between gap-3 border-b border-stone-700 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-close-player" class="px-3 py-1.5 rounded-lg bg-stone-700 hover:bg-stone-600 text-xs sm:text-sm font-bold shrink-0 transition-colors">
+          ← 返回目錄
+        </button>
+        <div class="min-w-0">
+          <div id="player-title" class="font-bold text-sm sm:text-base truncate"></div>
+          <div id="player-meta" class="text-xs text-stone-300 truncate"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="player-switcher" aria-label="快速切換遊戲" class="hidden md:block bg-stone-800 text-white text-xs rounded-lg px-2.5 py-1.5 border border-stone-600 max-w-[230px]">
+        </select>
+        <a id="player-newtab" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-lime-600 hover:bg-lime-500 text-white text-xs sm:text-sm font-bold transition-colors">
+          新分頁開啟 ↗
+        </a>
+      </div>
+    </div>
+    <iframe id="player-iframe" src="about:blank" class="w-full flex-1 bg-white border-0" title="互動遊戲視窗"></iframe>
+  </div>
+
+  <script>
+    const GAMES = [
+      {
+        id: 'winter-magic-pot',
+        order: 1,
+        title: '《冬日魔法鍋》互動閱讀理解學習網',
+        shortTitle: '冬日魔法鍋',
+        grade: '小二・小三',
+        group: 'junior-pri',
+        category: '現代散文賞析',
+        badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
+        accent: 'from-orange-400 to-amber-400',
+        emoji: '🍲',
+        info: '共 20 題 · 即時練習 / 模擬測驗雙模式',
+        description: '配合溫馨冬日故事，設字體大小調校、即時回饋與測驗評分功能，適合初小同學培養閱讀理解能力。',
+        file: 'games/01-winter-magic-pot.html'
+      },
+      {
+        id: 'treasure-grandpa',
+        order: 2,
+        title: '《社區裡的「百寶箱」爺爺》',
+        shortTitle: '社區裡的「百寶箱」爺爺',
+        grade: '小四 (P4)',
+        group: 'junior-pri',
+        category: '限時閱讀理解',
+        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        accent: 'from-emerald-400 to-teal-400',
+        emoji: '🧰',
+        info: '限時訓練 · 原文定位提示與詳解',
+        description: '以社區人物描寫為主題的小四中文閱讀理解訓練，提供限時作答與逐題原文定位解析。',
+        file: 'games/12-p4-treasure-grandpa.html'
+      },
+      {
+        id: 'paragraph-main-idea',
+        order: 3,
+        title: '理解段落大意闖關賽',
+        shortTitle: '理解段落大意闖關賽',
+        grade: '小六 (P6)',
+        group: 'p6',
+        category: '閱讀策略專項',
+        badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+        accent: 'from-sky-400 to-indigo-400',
+        emoji: '🎯',
+        info: '互動問答闖關 · 能力統計分析',
+        description: '專為小學六年級設計的段落大意提煉訓練，透過闖關題型掌握歸納中心句與段意技巧。',
+        file: 'games/02-paragraph-main-idea.html'
+      },
+      {
+        id: 'p6-narrative-rhetoric',
+        order: 4,
+        title: '小六敍事修辭技巧辨析互動練習',
+        shortTitle: '小六敍事修辭辨析',
+        grade: '小六 (P6)',
+        group: 'p6',
+        category: '修辭技巧辨析',
+        badgeColor: 'bg-violet-100 text-violet-800 border-violet-200',
+        accent: 'from-violet-400 to-purple-400',
+        emoji: '✍️',
+        info: '共 20 題 · 錯題重溫本',
+        description: '貼近校園與生活情境，系統辨析敍事文章常見修辭手法，內置錯題回顧與講解。',
+        file: 'games/03-p6-narrative-rhetoric.html'
+      },
+      {
+        id: 'p6-watchmaker',
+        order: 5,
+        title: '《老街角的修錶匠》',
+        shortTitle: '老街角的修錶匠',
+        grade: '小六 (P6)',
+        group: 'p6',
+        category: '10 分鐘限時訓練',
+        badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
+        accent: 'from-amber-400 to-yellow-500',
+        emoji: '⌚',
+        info: '10 分鐘限時 · 考點標籤詳解',
+        description: '小六記敍描寫閱讀理解限時特訓，訓練在時間壓力下準確把握人物細節與文章主旨。',
+        file: 'games/09-p6-watchmaker.html'
+      },
+      {
+        id: 'p6-fast-pace',
+        order: 6,
+        title: '《莫讓「快節奏」偷走思考的深度》',
+        shortTitle: '莫讓「快節奏」偷走思考的深度',
+        grade: '小六 (P6)',
+        group: 'p6',
+        category: '議論文限時訓練',
+        badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
+        accent: 'from-blue-500 to-cyan-500',
+        emoji: '🧠',
+        info: '10 分鐘限時 · 議論文結構與論證',
+        description: '針對小六議論文閱讀理解設計的限時特訓，訓練辨析論點、論據及論證方法。',
+        file: 'games/10-p6-fast-pace-thinking.html'
+      },
+      {
+        id: 'p6-diligence',
+        order: 7,
+        title: '《勤奮，是點亮天賦的火種》',
+        shortTitle: '勤奮，是點亮天賦的火種',
+        grade: '小六 (P6)',
+        group: 'p6',
+        category: '議論文限時訓練',
+        badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+        accent: 'from-rose-400 to-orange-400',
+        emoji: '🔥',
+        info: '10 分鐘限時 · 錯題篩選重溫',
+        description: '小六議論文閱讀理解訓練，設倒數計時、考點標籤及「只看錯題」檢討模式。',
+        file: 'games/11-p6-diligence-talent.html'
+      },
+      {
+        id: 'victoria-harbour',
+        order: 8,
+        title: '《維港光影接力》閱讀理解互動學習網',
+        shortTitle: '維港光影接力',
+        grade: '小六至中一',
+        group: 'secondary',
+        category: '抒情散文賞析',
+        badgeColor: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+        accent: 'from-cyan-500 to-blue-600',
+        emoji: '🌃',
+        info: '共 20 題 · 滿分 100 分 · 雙模式',
+        description: '以香港維港夜景為背景的抒情散文賞析，涵蓋即時練習及模擬測驗，銜接小六至中一程度。',
+        file: 'games/08-s1-victoria-harbour-relay.html'
+      },
+      {
+        id: 's1-scenery-rhetoric',
+        order: 9,
+        title: '中一風景描寫修辭技巧辨析互動練習',
+        shortTitle: '中一風景描寫修辭辨析',
+        grade: '中一 (S1)',
+        group: 'secondary',
+        category: '修辭技巧辨析',
+        badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
+        accent: 'from-teal-400 to-emerald-500',
+        emoji: '🏞️',
+        info: '共 20 題 · 明喻/暗喻/借喻/通感等',
+        description: '全面訓練中一寫景常用修辭：比喻、擬人、誇張、排比、對偶、映襯、通感、設問與反問。',
+        file: 'games/04-s1-scenery-rhetoric.html'
+      },
+      {
+        id: 's1-yue-fei',
+        order: 10,
+        title: '《岳飛之少年時代》閱讀理解特訓',
+        shortTitle: '岳飛之少年時代',
+        grade: '中一 (S1)',
+        group: 'secondary',
+        category: '文言經典賞析',
+        badgeColor: 'bg-red-100 text-red-800 border-red-200',
+        accent: 'from-red-500 to-amber-500',
+        emoji: '📜',
+        info: '共 20 題 · 文言字詞與句意',
+        description: '香港中一文言經典賞析學習網，逐題操練文言詞義、人物性格分析及課文主旨。',
+        file: 'games/05-s1-yue-fei.html'
+      },
+      {
+        id: 's1-yanzi',
+        order: 11,
+        title: '《晏子使楚》閱讀理解特訓',
+        shortTitle: '晏子使楚',
+        grade: '中一 / 中三',
+        group: 'secondary',
+        category: '文言經典賞析',
+        badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        accent: 'from-indigo-500 to-violet-500',
+        emoji: '🏛️',
+        info: '共 20 題 · 春秋外交智慧賞析',
+        description: '精選文言名篇《晏子使楚》互動特訓，深入解析論辯技巧、古今詞義及人物形象。',
+        file: 'games/06-s1-yanzi-chu.html'
+      },
+      {
+        id: 's3-wu-pi',
+        order: 12,
+        title: '《人不可以無癖》閱讀理解特訓',
+        shortTitle: '人不可以無癖',
+        grade: '中三 (S3)',
+        group: 'secondary',
+        category: '名家散文賞析',
+        badgeColor: 'bg-stone-200 text-stone-800 border-stone-300',
+        accent: 'from-stone-600 to-amber-700',
+        emoji: '🍵',
+        info: '共 20 題 · 楊俊毓散文賞析',
+        description: '香港中三中國語文科《人不可以無癖》互動學習網，設即時回饋及模擬測驗評分模式。',
+        file: 'games/07-s3-ren-bu-ke-yi-wu-pi.html'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    const gridEl = document.getElementById('games-grid');
+    const emptyEl = document.getElementById('empty-state');
+    const countEl = document.getElementById('result-count');
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    const modalEl = document.getElementById('game-player-modal');
+    const iframeEl = document.getElementById('player-iframe');
+    const playerTitleEl = document.getElementById('player-title');
+    const playerMetaEl = document.getElementById('player-meta');
+    const playerNewTabEl = document.getElementById('player-newtab');
+    const playerSwitcherEl = document.getElementById('player-switcher');
+    const closePlayerBtn = document.getElementById('btn-close-player');
+
+    // Populate quick switcher inside player
+    GAMES.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = `${g.emoji} [${g.grade}] ${g.shortTitle}`;
+      playerSwitcherEl.appendChild(opt);
+    });
+
+    function renderGames() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = GAMES.filter(g => {
+        const matchGroup = activeFilter === 'all' || g.group === activeFilter;
+        const matchSearch = !q ||
+          g.title.toLowerCase().includes(q) ||
+          g.grade.toLowerCase().includes(q) ||
+          g.category.toLowerCase().includes(q) ||
+          g.description.toLowerCase().includes(q);
+        return matchGroup && matchSearch;
+      });
+
+      countEl.textContent = `顯示 ${filtered.length} / ${GAMES.length} 個互動遊戲`;
+      gridEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      filtered.forEach(game => {
+        const card = document.createElement('article');
+        card.className = 'card-hover bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="h-2 bg-gradient-to-r ${game.accent}"></div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-3 mb-3.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${game.badgeColor}">
+                  ${game.grade}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
+                  ${game.category}
+                </span>
+              </div>
+              <span class="text-2xl leading-none select-none" aria-hidden="true">${game.emoji}</span>
+            </div>
+
+            <h2 class="font-serif font-bold text-lg text-ink-900 leading-snug mb-2">
+              ${game.title}
+            </h2>
+
+            <p class="text-xs font-semibold text-lime-700 mb-2.5">
+              ${game.info}
+            </p>
+
+            <p class="text-sm text-stone-600 leading-relaxed flex-1 mb-5">
+              ${game.description}
+            </p>
+
+            <div class="flex items-center gap-2.5 pt-3 border-t border-stone-100">
+              <button
+                type="button"
+                data-play="${game.id}"
+                class="flex-1 px-4 py-2.5 rounded-xl bg-ink-900 hover:bg-stone-800 text-white text-sm font-bold transition-colors cursor-pointer"
+              >
+                ▶ 站內遊玩
+              </button>
+              <a
+                href="${game.file}"
+                target="_blank"
+                rel="noopener"
+                class="px-3.5 py-2.5 rounded-xl bg-cream-100 hover:bg-amber-100 text-ink-900 border border-amber-200 text-sm font-bold transition-colors whitespace-nowrap"
+                title="在新分頁打開完整遊戲"
+              >
+                新分頁 ↗
+              </a>
+            </div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openPlayer(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+      playerTitleEl.textContent = `${game.emoji} ${game.title}`;
+      playerMetaEl.textContent = `${game.grade} · ${game.category} · ${game.info}`;
+      playerNewTabEl.href = game.file;
+      playerSwitcherEl.value = game.id;
+      iframeEl.src = game.file;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      document.body.classList.add('player-open');
+      history.replaceState(null, '', `#${game.id}`);
+    }
+
+    function closePlayer() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      iframeEl.src = 'about:blank';
+      document.body.classList.remove('player-open');
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    gridEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-play]');
+      if (btn) {
+        openPlayer(btn.getAttribute('data-play'));
+      }
+    });
+
+    closePlayerBtn.addEventListener('click', closePlayer);
+    playerSwitcherEl.addEventListener('change', e => openPlayer(e.target.value));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        closePlayer();
+      }
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => {
+          const isSelected = b === btn;
+          b.className = isSelected
+            ? 'filter-btn px-4 py-2 rounded-full text-sm font-bold transition-all bg-ink-900 text-white shadow-sm'
+            : 'filter-btn px-4 py-2 rounded-full text-sm font-bold transition-all bg-white text-stone-700 border border-stone-200 hover:bg-amber-50';
+        });
+        renderGames();
+      });
+    });
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    renderGames();
+
+    // Support direct deep link like #winter-magic-pot
+    if (window.location.hash) {
+      const hashId = window.location.hash.slice(1);
+      if (GAMES.some(g => g.id === hashId)) {
+        openPlayer(hashId);
+      }
+    }
+  </script>
+</body>
+</html>

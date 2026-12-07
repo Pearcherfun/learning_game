@@ -1,0 +1,1831 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小六（P6）10 分鐘限時中文閱讀理解訓練：《老街角的修錶匠》</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文 Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F2',
+            cardWhite: '#FFFFFF',
+            mintSoft: '#E3F2EC',
+            mintPrimary: '#237A63',
+            mintDark: '#175444',
+            amberWarm: '#EAB308',
+            amberSoft: '#FEF9C3',
+            ink: '#262B29'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Noto Sans TC"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F2;
+      color: #262B29;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-article-title {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+    }
+    /* 桌面版雙欄獨立捲動 */
+    @media (min-width: 1024px) {
+      .reading-pane {
+        height: calc(100vh - 118px);
+        overflow-y: auto;
+      }
+      .quiz-pane {
+        height: calc(100vh - 118px);
+        overflow-y: auto;
+      }
+    }
+    /* 自訂溫和捲軸 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EFE8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .option-card {
+      transition: all 0.16s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.992);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-5{right:1.25rem}.top-0{top:0px}.top-20{top:5rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-5{margin-bottom:1.25rem}.ml-0\.5{margin-left:0.125rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-6{margin-top:1.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-4{margin-top:1rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-full{height:100%}.h-7{height:1.75rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-\[94\%\]{width:94%}.w-full{width:100%}.w-px{width:1px}.w-7{width:1.75rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-4{column-gap:1rem}.gap-y-1\.5{row-gap:0.375rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-200\/60{border-color:rgb(167 243 208 / 0.6)}.border-emerald-400\/30{border-color:rgb(52 211 153 / 0.3)}.border-mintPrimary{--tw-border-opacity:1;border-color:rgb(35 122 99 / var(--tw-border-opacity, 1))}.border-mintPrimary\/35{border-color:rgb(35 122 99 / 0.35)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200\/90{border-color:rgb(231 229 228 / 0.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-stone-300\/80{border-color:rgb(214 211 209 / 0.8)}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amberSoft{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-cardWhite{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-cream{--tw-bg-opacity:1;background-color:rgb(250 248 242 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-mintDark\/95{background-color:rgb(23 84 68 / 0.95)}.bg-mintPrimary{--tw-bg-opacity:1;background-color:rgb(35 122 99 / var(--tw-bg-opacity, 1))}.bg-mintSoft{--tw-bg-opacity:1;background-color:rgb(227 242 236 / var(--tw-bg-opacity, 1))}.bg-mintSoft\/70{background-color:rgb(227 242 236 / 0.7)}.bg-mintSoft\/80{background-color:rgb(227 242 236 / 0.8)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-300{--tw-bg-opacity:1;background-color:rgb(214 211 209 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amberSoft\/80{background-color:rgb(254 249 195 / 0.8)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-2{padding-right:0.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-\[16px\]{font-size:16px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-\[1\.95\]{line-height:1.95}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-mintDark{--tw-text-opacity:1;color:rgb(23 84 68 / var(--tw-text-opacity, 1))}.text-mintPrimary{--tw-text-opacity:1;color:rgb(35 122 99 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-emerald-100 *::selection{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-900 *::selection{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-100::selection{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-900::selection{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.hover\:border-mintPrimary\/60:hover{border-color:rgb(35 122 99 / 0.6)}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-mintDark:hover{--tw-bg-opacity:1;background-color:rgb(23 84 68 / var(--tw-bg-opacity, 1))}.hover\:bg-mintSoft:hover{--tw-bg-opacity:1;background-color:rgb(227 242 236 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-200\/70:hover{background-color:rgb(231 229 228 / 0.7)}.hover\:bg-mintSoft\/30:hover{background-color:rgb(227 242 236 / 0.3)}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.hover\:text-stone-800:hover{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.hover\:text-stone-900:hover{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:ring-mintPrimary:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(35 122 99 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:h-11{height:2.75rem}.sm\:h-5{height:1.25rem}.sm\:w-11{width:2.75rem}.sm\:w-5{width:1.25rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:gap-3{gap:0.75rem}.sm\:p-7{padding:1.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[17px\]{font-size:17px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:flex{display:flex}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- 頂部固定（Sticky）標題與 10 分鐘倒數計時器列 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 品牌標題區 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-mintSoft text-mintPrimary flex items-center justify-center shadow-inner shrink-0 border border-emerald-200/60">
+          <!-- 懷錶 / 齒輪 SVG 圖示 -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 2.5M9 2h6M12 2v3"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-mintPrimary text-white tracking-wide shadow-xs">小六 P6 · 呈分試備戰</span>
+            <h1 class="text-base sm:text-lg font-bold text-stone-800 tracking-tight">小六（P6）10 分鐘限時中文閱讀理解訓練</h1>
+          </div>
+          <p class="text-xs text-stone-500 mt-0.5 hidden sm:block">
+            高小時間分配標準：速讀與標記 <span class="font-semibold text-mintPrimary">3 分鐘</span> ＋ 精準作答 15 題 <span class="font-semibold text-mintPrimary">7 分鐘</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 計時器與進度顯示控制區 -->
+      <div class="flex items-center gap-2 sm:gap-3 bg-cream px-3 py-1.5 rounded-2xl border border-stone-200/90">
+        <!-- 實時作答進度小徽章 -->
+        <div class="hidden md:flex items-center gap-1.5 pr-2 border-r border-stone-300/80 text-xs text-stone-600">
+          <span>已答</span>
+          <span id="header-answered" class="font-bold text-mintPrimary text-sm">0</span>
+          <span>/ 15 題</span>
+        </div>
+
+        <!-- 倒數計時數字 -->
+        <div class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-mintPrimary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timer-display" class="font-mono text-xl sm:text-2xl font-bold text-mintDark tracking-wider select-none">10:00</span>
+        </div>
+
+        <div class="h-5 w-px bg-stone-300 mx-0.5"></div>
+
+        <!-- 開始 / 暫停 按鈕 -->
+        <button id="btn-toggle-timer" type="button" onclick="toggleTimer()" class="px-3 py-1.5 rounded-xl bg-mintPrimary hover:bg-mintDark text-white text-xs sm:text-sm font-medium transition shadow-xs flex items-center gap-1 cursor-pointer">
+          <span id="timer-btn-icon">▶</span>
+          <span id="timer-btn-text">開始計時</span>
+        </button>
+
+        <!-- 重設計時器按鈕 -->
+        <button id="btn-reset-timer" type="button" onclick="resetTimer()" title="重設計時器" class="p-1.5 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-200/70 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版時間分配與進度提示列 -->
+    <div class="sm:hidden bg-mintSoft/80 px-4 py-1.5 flex items-center justify-between text-xs text-mintDark border-t border-emerald-100">
+      <span>閱讀 <strong>3 分鐘</strong> ＋ 作答 <strong>7 分鐘</strong></span>
+      <span>進度：<strong id="mobile-answered">0</strong> / 15 題</span>
+    </div>
+  </header>
+
+  <!-- 柔和提示橫幅（替代 alert，支援直接確認交卷按鈕） -->
+  <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl rounded-2xl shadow-xl border px-4 py-3.5 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span id="toast-icon" class="text-xl leading-none mt-0.5">⏰</span>
+        <div>
+          <h3 id="toast-title" class="font-bold text-sm">提示</h3>
+          <p id="toast-message" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
+          <!-- 確認直接交卷操作按鈕（僅在未答完提醒時出現） -->
+          <div id="toast-actions" class="hidden mt-2.5 flex items-center gap-2">
+            <button type="button" onclick="forceSubmitQuiz()" class="px-3 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              確認直接交卷
+            </button>
+            <button type="button" onclick="hideToast()" class="px-3 py-1 rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 text-xs font-medium cursor-pointer">
+              繼續完成題目
+            </button>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-stone-400 hover:text-stone-700 p-1 rounded-lg cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 主內容區：桌面版左文右題，手機/平板上下排列 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- 左側欄位：小六原創夾敘夾議散文《老街角的修錶匠》 -->
+    <section id="article-section" aria-label="閱讀篇章" class="lg:col-span-6 reading-pane bg-cardWhite rounded-3xl shadow-sm border border-stone-200/90 p-5 sm:p-7">
+      <!-- 文章標題與閱讀工具列 -->
+      <div class="border-b border-stone-100 pb-4 mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-block text-xs font-semibold text-mintPrimary bg-mintSoft px-3 py-1 rounded-full">夾敘夾議散文 · 約 930 字</span>
+            <span class="inline-block text-xs font-medium text-amber-800 bg-amberSoft px-2.5 py-1 rounded-full">建議 3 分鐘內讀完</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-article-title text-stone-800 tracking-wide">《老街角的修錶匠》</h2>
+        </div>
+
+        <!-- 閱讀輔助開關：段落編號開關 + 標準字/大字體切換 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 段落編號顯示開關 -->
+          <button type="button" onclick="toggleParaNumbers()" id="btn-para-toggle" class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-emerald-200 bg-mintSoft/70 text-mintDark hover:bg-mintSoft transition cursor-pointer flex items-center gap-1" title="顯示或隱藏段落編號">
+            <span id="para-toggle-dot" class="w-2 h-2 rounded-full bg-mintPrimary"></span>
+            <span>段落編號</span>
+          </button>
+
+          <!-- 字體大小切換 -->
+          <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl" title="切換閱讀字體大小">
+            <button type="button" onclick="setFontSize('normal')" id="font-normal" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-mintPrimary shadow-xs cursor-pointer">標準字</button>
+            <button type="button" onclick="setFontSize('large')" id="font-large" class="px-2.5 py-1 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 cursor-pointer">大字體</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 段完整篇章內容（約 930 字） -->
+      <article id="article-content" class="space-y-4 text-[16px] sm:text-[17px] leading-[1.95] text-stone-700 tracking-wide">
+        <p class="leading-[1.95]">
+          <span class="para-badge inline-block mr-1.5 px-2 py-0.5 text-xs font-bold rounded-md bg-mintSoft text-mintDark select-none align-middle">[第1段]</span>
+          這座繁華都市的步伐總是快得令人喘不過氣。地鐵站裡，人們像上緊了發條的機器人，低頭滑動著手機螢幕，腳步匆匆地擦肩而過；街道兩旁，霓虹燈牌日夜閃爍，玻璃幕牆大廈拔地而起，彷彿連時間也被按下了快進鍵。然而，只要拐進那條被高樓包圍的老街角，時間便奇妙地慢了下來。在斑駁的紅磚牆下，藏著一間不足兩平方米的修錶攤，攤主是一位頭髮花白的陳伯。
+        </p>
+
+        <p class="leading-[1.95]">
+          <span class="para-badge inline-block mr-1.5 px-2 py-0.5 text-xs font-bold rounded-md bg-mintSoft text-mintDark select-none align-middle">[第2段]</span>
+          在人手一隻智能手錶、隨時能從手機查看精準時間的年代，陳伯這間老舊的修錶攤顯得與周遭環境格格不入。攤位上沒有任何電子設備，只有一盞昏黃的檯燈、幾排整齊擺放的螺絲刀，以及一塊擦得發亮的絨布墊。陳伯總是戴著一副厚重的老花眼鏡，右眼夾著一個黑色的單筒放大鏡，微微佝僂著背，全神貫注地俯身在工作檯前，宛如一位正在雕琢稀世珍寶的藝術家。
+        </p>
+
+        <p class="leading-[1.95]">
+          <span class="para-badge inline-block mr-1.5 px-2 py-0.5 text-xs font-bold rounded-md bg-mintSoft text-mintDark select-none align-middle">[第3段]</span>
+          上個星期六，我帶著祖父留給我的一枚老式機械錶來到攤前。這枚手錶停擺多年，錶盤早已泛黃，幾家大型鐘錶店都勸我直接丟棄。陳伯接過手錶，輕輕放在耳邊傾聽了片刻，隨即點點頭，語氣篤定地說：「機芯里的游絲卡住了，齒輪也積了油垢，不過底子還好，能修。」說罷，他拿起細如髮絲的鑷子，小心翼翼地撬開錶蓋。在放大鏡下，數十個比芝麻還要細小的零件密密麻麻地排列著，陳伯屏住呼吸，手腕穩如磐石，一絲不苟地逐一拆解、清洗、上油。窗外車水馬龍，喇叭聲此起彼落，卻絲毫無法撼動他分毫。
+        </p>
+
+        <p class="leading-[1.95]">
+          <span class="para-badge inline-block mr-1.5 px-2 py-0.5 text-xs font-bold rounded-md bg-mintSoft text-mintDark select-none align-middle">[第4段]</span>
+          這樣繁瑣而精細的工序，陳伯一坐就是兩個多小時。我不禁好奇地問：「陳伯，現在大家看時間都用手機了，花這麼多心思修一隻舊錶，值得嗎？」陳伯沒有立刻回答，他將最後一顆微小的螺絲擰緊，合上錶蓋，然後輕輕轉動錶冠。刹那間，「滴答、滴答……」清脆而有節奏的聲音從錶盤裡傳了出來，彷彿一顆沉睡多年的心臟重新恢復了跳動。
+        </p>
+
+        <p class="leading-[1.95]">
+          <span class="para-badge inline-block mr-1.5 px-2 py-0.5 text-xs font-bold rounded-md bg-mintSoft text-mintDark select-none align-middle">[第5段]</span>
+          陳伯這才摘下放大鏡，揉了揉微紅的眼角，微笑著對我說：「孩子，電子產品壞了可以隨時更換，但這枚機械錶裡，藏著你祖父當年的歲月與牽掛。修錶修的不只是零件，更是人與人之間的念想。再說，做事若總想著走捷徑、求速度，心浮氣躁，又怎能把事情真正做好呢？」他的聲音不大，卻像一記清脆的鐘聲，深深敲進了我的心坎裡。
+        </p>
+
+        <p class="leading-[1.95]">
+          <span class="para-badge inline-block mr-1.5 px-2 py-0.5 text-xs font-bold rounded-md bg-mintSoft text-mintDark select-none align-middle">[第6段]</span>
+          離開老街角時，夕陽的餘暉正溫柔地灑在陳伯的肩頭。我低頭看著手腕上重新走動的機械錶，耳畔聽著那規律的「滴答」聲，忽然明白：這枚小小的機械錶，不僅記錄著分秒的流逝，更見證了一種不被時代洪流沖刷的專注與匠心。在這個凡事講求「快」的時代裡，我們或許更需要像陳伯那樣，學會把腳步放慢，用耐心與敬畏去對待每一件值得珍視的事物。
+        </p>
+      </article>
+
+      <!-- 閱讀技巧提示 -->
+      <div class="mt-6 pt-4 border-t border-stone-100 flex items-start gap-2 text-xs text-stone-500 leading-relaxed">
+        <span class="text-base shrink-0">🎯</span>
+        <span><strong>小六速讀策略：</strong>先留意每段開頭與結尾句，找出從「敘事」（第1-4段）過渡到「抒情議論」（第5-6段）的轉折點，作答時可善用段落編號快速回文定位！</span>
+      </div>
+    </section>
+
+    <!-- 右側欄位：15 道小六選擇題與即時批改解析區 -->
+    <section aria-label="閱讀理解題目" class="lg:col-span-6 quiz-pane space-y-5 pb-10">
+
+      <!-- 成績報告卡片（提交後顯示） -->
+      <div id="result-card" class="hidden bg-white rounded-3xl shadow-md border-2 border-mintPrimary/35 p-6 transition-all">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-stone-100">
+          <div class="text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
+              <span class="px-3 py-0.5 rounded-full bg-mintSoft text-mintDark text-xs font-bold">評估報告</span>
+              <span id="time-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-800" id="result-greeting">完成挑戰！</h2>
+            <p class="text-sm text-stone-600 mt-1 leading-relaxed" id="result-comment"></p>
+          </div>
+
+          <!-- 百分制總分徽章 -->
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="w-24 h-24 rounded-full bg-mintSoft border-4 border-mintPrimary flex flex-col items-center justify-center shadow-inner">
+              <span class="text-[11px] text-mintDark font-bold">換算總分</span>
+              <div class="flex items-baseline">
+                <span id="score-number" class="text-3xl font-extrabold text-mintPrimary">0</span>
+                <span class="text-xs font-bold text-mintDark ml-0.5">/100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 數據統計與「只看錯題」/「重新練習」控制列 -->
+        <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-stone-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>答對：<strong id="correct-count" class="text-stone-800">0</strong> / 15 題</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>🎯 準確率：<strong id="accuracy-rate" class="text-mintPrimary">0%</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>⏱️ 用時：<strong id="time-spent" class="text-stone-800">0 分 0 秒</strong></span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <!-- 只看錯題篩選開關 -->
+            <button type="button" id="btn-filter-wrong" onclick="toggleWrongFilter()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+              <span>🔍</span>
+              <span id="filter-wrong-text">只看錯題</span>
+            </button>
+
+            <!-- 重新練習按鈕 -->
+            <button type="button" onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5">
+              <span>🔄</span>
+              <span>重新練習</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 作答進度條卡片 -->
+      <div class="bg-white rounded-2xl px-5 py-3.5 shadow-xs border border-stone-200/90 flex items-center justify-between gap-4">
+        <div class="text-sm font-medium text-stone-700 shrink-0">
+          作答進度：<span id="answered-count" class="font-bold text-mintPrimary">0</span> / 15 題
+        </div>
+        <div class="flex-1 bg-stone-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-mintPrimary h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span class="text-xs text-stone-500 hidden sm:inline shrink-0">滿分 100 分</span>
+      </div>
+
+      <!-- 15 道題目列表容器 -->
+      <form id="quiz-form" class="space-y-4"><div id="question-card-1" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                1
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【詞語深層含義】
+              </span>
+            </div>
+            <span id="status-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 2 段提到陳伯的修錶攤「與周遭環境格格不入」，「格格不入」在文中具體指甚麼情況？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q1-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q1" value="A" onchange="handleOptionChange(1, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">陳伯性格孤僻，拒絕與街坊鄰居來往</span>
+            <span id="opt-icon-q1-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q1-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q1" value="B" onchange="handleOptionChange(1, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">修錶攤面積太小，無法容納現代化的電子儀器</span>
+            <span id="opt-icon-q1-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q1-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q1" value="C" onchange="handleOptionChange(1, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">傳統簡陋的手工修錶攤與現代快節奏的數碼都市形成強烈反差</span>
+            <span id="opt-icon-q1-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q1-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q1" value="D" onchange="handleOptionChange(1, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">老街角的紅磚牆建築風格過於陳舊，影響市容</span>
+            <span id="opt-icon-q1-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-1" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【詞語深層含義】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【定位第 2 段】「格格不入」指彼此不協調、不相容。上文交代人們普遍使用智能手錶與手機，而陳伯的攤位沒有任何電子設備，只有昏黃檯燈與傳統工具，突顯傳統手藝與現代數碼都市的反差。</p>
+          </div>
+        </div><div id="question-card-2" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                2
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【詞語深層含義】
+              </span>
+            </div>
+            <span id="status-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 3 段形容陳伯「一絲不苟地逐一拆解、清洗、上油」，其中「一絲不苟」展現了陳伯怎樣的處事態度？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q2-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q2" value="A" onchange="handleOptionChange(2, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">動作非常迅速，務求在最短時間內完成工作</span>
+            <span id="opt-icon-q2-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q2-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q2" value="B" onchange="handleOptionChange(2, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">連最細微的環節也毫不馬虎，極度認真嚴謹</span>
+            <span id="opt-icon-q2-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q2-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q2" value="C" onchange="handleOptionChange(2, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為零件太小而感到緊張，生怕弄壞手錶</span>
+            <span id="opt-icon-q2-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q2-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q2" value="D" onchange="handleOptionChange(2, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">墨守成規，不願意嘗試新的修理方法</span>
+            <span id="opt-icon-q2-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-2" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【詞語深層含義】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 3 段】「一絲不苟」形容辦事認真，連最細微的地方也不馬虎。文中寫零件「比芝麻還要細小」，陳伯「屏住呼吸，手腕穩如磐石」，正體現他對每個細節都極致嚴謹。</p>
+          </div>
+        </div><div id="question-card-3" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                3
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【句式與關聯詞】
+              </span>
+            </div>
+            <span id="status-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 5 段陳伯說：「做事若總想著走捷徑、求速度，心浮氣躁，又怎能把事情真正做好呢？」這句運用了甚麼句式，有甚麼表達效果？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q3-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q3" value="A" onchange="handleOptionChange(3, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">設問句；自問自答，引發讀者思考做事的速度問題</span>
+            <span id="opt-icon-q3-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q3-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q3" value="B" onchange="handleOptionChange(3, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">反問句；加強語氣，強調心浮氣躁、只求速度絕對無法把事情做好</span>
+            <span id="opt-icon-q3-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q3-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q3" value="C" onchange="handleOptionChange(3, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">感歎句；抒發陳伯對現代人不懂珍惜舊物的無奈之情</span>
+            <span id="opt-icon-q3-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q3-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q3" value="D" onchange="handleOptionChange(3, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">祈使句；勸告主角以後不要再依賴手機查看時間</span>
+            <span id="opt-icon-q3-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-3" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【句式與關聯詞】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 5 段】「又怎能……呢？」是無疑而問的「反問句」，答案已包含在問句之中（即「不能把事情真正做好」），語氣比直接陳述更強烈、更有說服力。</p>
+          </div>
+        </div><div id="question-card-4" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                4
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【修辭辨析與作用】
+              </span>
+            </div>
+            <span id="status-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 1 段「地鐵站裡，人們像上緊了發條的機器人，低頭滑動著手機螢幕」運用了甚麼修辭手法，有甚麼作用？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q4-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q4" value="A" onchange="handleOptionChange(4, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">比喻；生動描繪都市人生活節奏急促、機械化地奔忙的狀態</span>
+            <span id="opt-icon-q4-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q4-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q4" value="B" onchange="handleOptionChange(4, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">擬人；賦予機器人人類的思想與情感</span>
+            <span id="opt-icon-q4-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q4-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q4" value="C" onchange="handleOptionChange(4, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">誇張；故意放大地鐵站裡人潮擁擠的程度</span>
+            <span id="opt-icon-q4-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q4-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q4" value="D" onchange="handleOptionChange(4, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">借代；用「機器人」代指所有使用智能手機的乘客</span>
+            <span id="opt-icon-q4-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-4" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【修辭辨析與作用】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：A</span>
+            </div>
+            <p class="text-stone-700">【定位第 1 段】句中把「急促奔忙的人們」比喻為「上緊了發條的機器人」，形象地突出都市人受快節奏生活驅使、機械而忙碌的狀態。</p>
+          </div>
+        </div><div id="question-card-5" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                5
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【修辭辨析與作用】
+              </span>
+            </div>
+            <span id="status-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 4 段寫機械錶恢復走動時，「彷彿一顆沉睡多年的心臟重新恢復了跳動」，這句運用了哪兩種修辭手法？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q5-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q5" value="A" onchange="handleOptionChange(5, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">排比、對偶</span>
+            <span id="opt-icon-q5-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q5-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q5" value="B" onchange="handleOptionChange(5, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">反問、誇張</span>
+            <span id="opt-icon-q5-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q5-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q5" value="C" onchange="handleOptionChange(5, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">比喻、擬人</span>
+            <span id="opt-icon-q5-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q5-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q5" value="D" onchange="handleOptionChange(5, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">設問、反復</span>
+            <span id="opt-icon-q5-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-5" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【修辭辨析與作用】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【定位第 4 段】作者把機械錶清脆的「滴答」聲比作「心臟的跳動」（比喻），並用「沉睡多年」賦予手錶人的生命狀態（擬人），生動寫出舊錶重獲生機的感動。</p>
+          </div>
+        </div><div id="question-card-6" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                6
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【寫作手法（對比）】
+              </span>
+            </div>
+            <span id="status-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            作者在文章開頭先寫都市的繁華與急促，再寫老街角修錶攤的緩慢與寧靜，這樣寫運用了甚麼寫作手法？有甚麼作用？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q6-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q6" value="A" onchange="handleOptionChange(6, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">首尾呼應；使文章結構更加完整嚴密</span>
+            <span id="opt-icon-q6-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q6-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q6" value="B" onchange="handleOptionChange(6, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先抑後揚；先批評都市生活，再讚美老街風光</span>
+            <span id="opt-icon-q6-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q6-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q6" value="C" onchange="handleOptionChange(6, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">對比襯托；突出老街角與陳伯不受外界浮躁影響的從容與專注</span>
+            <span id="opt-icon-q6-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q6-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q6" value="D" onchange="handleOptionChange(6, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">插敘補充；交代修錶攤在都市發展前的歷史背景</span>
+            <span id="opt-icon-q6-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-6" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【寫作手法（對比）】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【定位第 1-3 段】作者將「都市的快、喧鬧」與「老街角的慢、靜」作鮮明對比，以環境的喧囂反襯陳伯內心的沉靜與專注（如第 3 段「窗外車水馬龍……卻絲毫無法撼動他分毫」）。</p>
+          </div>
+        </div><div id="question-card-7" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                7
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【人物描寫方法】
+              </span>
+            </div>
+            <span id="status-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 2 段「戴著一副厚重的老花眼鏡，右眼夾著一個黑色的單筒放大鏡，微微佝僂著背，全神貫注地俯身在工作檯前」主要運用了哪兩種人物描寫方法？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q7-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q7" value="A" onchange="handleOptionChange(7, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">語言描寫、心理描寫</span>
+            <span id="opt-icon-q7-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q7-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q7" value="B" onchange="handleOptionChange(7, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">外貌描寫、動作（神態）描寫</span>
+            <span id="opt-icon-q7-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q7-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q7" value="C" onchange="handleOptionChange(7, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">側面描寫、環境描寫</span>
+            <span id="opt-icon-q7-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q7-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q7" value="D" onchange="handleOptionChange(7, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">心理描寫、細節描寫</span>
+            <span id="opt-icon-q7-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-7" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【人物描寫方法】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 2 段】「厚重的老花眼鏡、黑色單筒放大鏡、微微佝僂著背」屬於外貌（肖像）描寫；「全神貫注地俯身在工作檯前」屬於動作與神態描寫，刻畫出老匠人的專業形象。</p>
+          </div>
+        </div><div id="question-card-8" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                8
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【段落結構作用】
+              </span>
+            </div>
+            <span id="status-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 4 段主角向陳伯發問：「花這麼多心思修一隻舊錶，值得嗎？」這段在全文結構上起了甚麼關鍵作用？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q8-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q8" value="A" onchange="handleOptionChange(8, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">總結全文，點明主角對祖父的深厚懷念</span>
+            <span id="opt-icon-q8-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q8-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q8" value="B" onchange="handleOptionChange(8, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">承上啟下，由前文的修錶過程自然過渡到下文陳伯對「念想與匠心」的議論</span>
+            <span id="opt-icon-q8-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q8-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q8" value="C" onchange="handleOptionChange(8, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">設置懸念，暗示陳伯其實並不願意修理這枚舊錶</span>
+            <span id="opt-icon-q8-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q8-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q8" value="D" onchange="handleOptionChange(8, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">點明題旨，直接交代文章《老街角的修錶匠》的中心思想</span>
+            <span id="opt-icon-q8-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-8" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【段落結構作用】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 4 段】本篇為「夾敘夾議」散文。第 1-3 段記敘修錶經過，第 4 段透過主角的提問承接上文，並引出第 5-6 段陳伯的哲理回應與作者感悟，起「承上啟下」的過渡作用。</p>
+          </div>
+        </div><div id="question-card-9" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                9
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【細節理解與原因】
+              </span>
+            </div>
+            <span id="status-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            根據第 3 段，大型鐘錶店勸主角丟棄那枚機械錶，但陳伯卻願意修理，原因何在？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q9-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q9" value="A" onchange="handleOptionChange(9, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">大型鐘錶店缺乏修理機械錶的電子儀器</span>
+            <span id="opt-icon-q9-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q9-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q9" value="B" onchange="handleOptionChange(9, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">手錶只是游絲卡住和齒輪積了油垢，機芯底子仍然良好</span>
+            <span id="opt-icon-q9-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q9-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q9" value="C" onchange="handleOptionChange(9, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">陳伯想向主角收取高昂的古董維修費用</span>
+            <span id="opt-icon-q9-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q9-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q9" value="D" onchange="handleOptionChange(9, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">陳伯平時生意冷清，正愁沒有手錶可修</span>
+            <span id="opt-icon-q9-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-9" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【細節理解與原因】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 3 段】陳伯傾聽後篤定地說：「機芯里的游絲卡住了，齒輪也積了油垢，不過底子還好，能修。」可見他憑豐富經驗判斷手錶核心結構完好，只是需要耐心清理與調整。</p>
+          </div>
+        </div><div id="question-card-10" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                10
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【句意深層理解】
+              </span>
+            </div>
+            <span id="status-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 5 段陳伯說：「修錶修的不只是零件，更是人與人之間的念想。」這句話的含義是甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q10-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q10" value="A" onchange="handleOptionChange(10, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">修理舊錶能讓陳伯結識更多老街坊，增進鄰里感情</span>
+            <span id="opt-icon-q10-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q10-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q10" value="B" onchange="handleOptionChange(10, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">舊手錶承載著親人的歲月與情感回憶，修復它能延續珍貴的親情牽掛</span>
+            <span id="opt-icon-q10-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q10-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q10" value="C" onchange="handleOptionChange(10, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">只有懂得修理機械錶的人，才真正懂得珍惜人際關係</span>
+            <span id="opt-icon-q10-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q10-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q10" value="D" onchange="handleOptionChange(10, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">電子手錶價格便宜，無法體現送禮者的心意</span>
+            <span id="opt-icon-q10-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-10" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【句意深層理解】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 5 段】結合上文「這枚機械錶裡，藏著你祖父當年的歲月與牽掛」，可知舊物背後寄託著親情與回憶，陳伯用心修復手錶，也是在守護這份情感寄託。</p>
+          </div>
+        </div><div id="question-card-11" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                11
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【借物抒情與象徵】
+              </span>
+            </div>
+            <span id="status-badge-11" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            在文章結尾（第 6 段），這枚重新走動的「老式機械錶」象徵了甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q11-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q11" value="A" onchange="handleOptionChange(11, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">傳統手工業終將被數碼科技取代的無奈</span>
+            <span id="opt-icon-q11-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q11-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q11" value="B" onchange="handleOptionChange(11, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">都市生活節奏過快，令人無法喘息的壓力</span>
+            <span id="opt-icon-q11-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q11-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q11" value="C" onchange="handleOptionChange(11, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">一種不被時代洪流沖刷的專注、耐心與匠心精神</span>
+            <span id="opt-icon-q11-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q11-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q11" value="D" onchange="handleOptionChange(11, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">祖父年輕時勤奮工作的艱辛歲月</span>
+            <span id="opt-icon-q11-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-11" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【借物抒情與象徵】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【定位第 6 段】原文點明：「這枚小小的機械錶，不僅記錄著分秒的流逝，更見證了一種不被時代洪流沖刷的專注與匠心。」這是典型的「借物抒情／託物言志」寫法。</p>
+          </div>
+        </div><div id="question-card-12" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                12
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【詞語理解與感受】
+              </span>
+            </div>
+            <span id="status-badge-12" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第 5 段寫陳伯的話「像一記清脆的鐘聲，深深敲進了我的心坎裡」，這表現了主角當時怎樣的內心感受？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q12-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q12" value="A" onchange="handleOptionChange(12, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">感到非常慚愧，後悔自己不該質疑陳伯的工作</span>
+            <span id="opt-icon-q12-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q12-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q12" value="B" onchange="handleOptionChange(12, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">深受觸動與啟發，內心產生強烈的共鳴與醒悟</span>
+            <span id="opt-icon-q12-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q12-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q12" value="C" onchange="handleOptionChange(12, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">被陳伯嚴厲的語氣嚇了一跳，不敢再繼續發問</span>
+            <span id="opt-icon-q12-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q12-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q12" value="D" onchange="handleOptionChange(12, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">覺得陳伯的想法過於守舊，無法認同他的觀點</span>
+            <span id="opt-icon-q12-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-12" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【詞語理解與感受】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 5 段】把陳伯平實卻富有哲理的話比作「清脆的鐘聲敲進心坎」，形象地表現主角原本的疑惑被點醒，內心受到深刻的震動與啟發。</p>
+          </div>
+        </div><div id="question-card-13" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                13
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【跨段資訊整合】
+              </span>
+            </div>
+            <span id="status-badge-13" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            下列哪一項<strong>不符合</strong>文章內容？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q13-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q13" value="A" onchange="handleOptionChange(13, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">陳伯的修錶攤位於被高樓包圍的老街角，面積不足兩平方米</span>
+            <span id="opt-icon-q13-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q13-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q13" value="B" onchange="handleOptionChange(13, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">陳伯修理機械錶時使用單筒放大鏡和細如髮絲的鑷子</span>
+            <span id="opt-icon-q13-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q13-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q13" value="C" onchange="handleOptionChange(13, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">陳伯花了超過兩小時才把主角的機械錶完全修復</span>
+            <span id="opt-icon-q13-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q13-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q13" value="D" onchange="handleOptionChange(13, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">大型鐘錶店因為缺乏零件，才建議主角把舊錶丟棄</span>
+            <span id="opt-icon-q13-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-13" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【跨段資訊整合】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：D</span>
+            </div>
+            <p class="text-stone-700">【跨段整合】A 項見第 1 段；B 項見第 2、3 段；C 項見第 4 段（「一坐就是兩個多小時」）。D 項錯誤，第 3 段只說「幾家大型鐘錶店都勸我直接丟棄」，文中並未提及「缺乏零件」的原因。</p>
+          </div>
+        </div><div id="question-card-14" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                14
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【人物性格推論】
+              </span>
+            </div>
+            <span id="status-badge-14" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            綜合全文，下列哪一組詞語最能全面概括修錶匠陳伯的性格特點？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q14-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q14" value="A" onchange="handleOptionChange(14, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">沉穩專注、念舊重情、有匠心精神</span>
+            <span id="opt-icon-q14-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q14-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q14" value="B" onchange="handleOptionChange(14, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">能言善辯、熱情好客、精明能幹</span>
+            <span id="opt-icon-q14-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q14-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q14" value="C" onchange="handleOptionChange(14, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">固執己見、不思進取、孤僻冷漠</span>
+            <span id="opt-icon-q14-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q14-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q14" value="D" onchange="handleOptionChange(14, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">謙虛謹慎、博學多才、幽默風趣</span>
+            <span id="opt-icon-q14-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-14" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【人物性格推論】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：A</span>
+            </div>
+            <p class="text-stone-700">【全篇人物分析】陳伯面對細小零件屏息操作、不受外界干擾，體現「沉穩專注與匠心」；他重視手錶背後的親情記憶，體現「念舊重情」。</p>
+          </div>
+        </div><div id="question-card-15" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                15
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【文章主旨概括】
+              </span>
+            </div>
+            <span id="status-badge-15" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            作者寫作《老街角的修錶匠》一文，最主要的目的是甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q15-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q15" value="A" onchange="handleOptionChange(15, 'A')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">呼籲政府保育老街區的傳統手工藝店舖，以免它們消失</span>
+            <span id="opt-icon-q15-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q15-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q15" value="B" onchange="handleOptionChange(15, 'B')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">讚揚老修錶匠的精湛技藝，並啟發人們在快節奏時代中保持專注、耐心與敬畏之心</span>
+            <span id="opt-icon-q15-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q15-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q15" value="C" onchange="handleOptionChange(15, 'C')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">比較機械錶與智能手錶的優缺點，鼓勵大家佩帶機械錶</span>
+            <span id="opt-icon-q15-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q15-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input type="radio" name="q15" value="D" onchange="handleOptionChange(15, 'D')" class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer">
+            <span class="font-bold text-mintDark text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">記錄自己修理祖父遺物的經過，表達對祖父的深切思念</span>
+            <span id="opt-icon-q15-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-15" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【文章主旨概括】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【定位第 6 段主旨句】文章由修錶一事昇華到人生哲理：讚美陳伯的專注與匠心，並點明在凡事求「快」的時代裡，我們更要「學會把腳步放慢，用耐心與敬畏去對待每一件值得珍視的事物」。</p>
+          </div>
+        </div></form>
+
+      <!-- 全部答對時「只看錯題」提示訊息 -->
+      <div id="no-wrong-msg" class="hidden bg-emerald-50 border border-emerald-200 rounded-3xl p-6 text-center text-emerald-800">
+        <p class="text-base font-bold">🎉 恭喜你！15 題全部答對，沒有任何錯題！</p>
+        <p class="text-xs mt-1 text-emerald-700">你可以點擊「顯示全部題目」再次溫習每題的詳細解析。</p>
+      </div>
+
+      <!-- 底部提交與重設操作列 -->
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-stone-500 text-center sm:text-left">
+          建議作答後預留 1 分鐘覆查答案，再點擊提交試卷。
+        </p>
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+          <button type="button" onclick="resetQuiz()" class="px-4 py-2.5 rounded-2xl border border-stone-300 text-stone-600 hover:bg-stone-100 font-medium text-sm transition cursor-pointer">
+            重置選項
+          </button>
+          <button id="btn-submit" type="button" onclick="submitQuiz()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-2xl bg-mintPrimary hover:bg-mintDark text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition cursor-pointer">
+            提交試卷並查看分數
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 手機與平板浮動「返回文章」快捷按鈕 -->
+  <button type="button" onclick="scrollToArticle()" class="lg:hidden fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-mintDark/95 text-white text-xs font-bold shadow-lg border border-emerald-400/30 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+    <span>📖</span>
+    <span>返回文章</span>
+  </button>
+
+  <script>
+    // ==========================================
+    // 1. 小六（P6）15 道高階選擇題題庫與解析
+    // ==========================================
+    const quizData = [
+      {
+        id: 1,
+        category: "詞語深層含義",
+        question: "第 2 段提到陳伯的修錶攤「與周遭環境格格不入」，「格格不入」在文中具體指甚麼情況？",
+        options: [
+          { key: "A", text: "陳伯性格孤僻，拒絕與街坊鄰居來往" },
+          { key: "B", text: "修錶攤面積太小，無法容納現代化的電子儀器" },
+          { key: "C", text: "傳統簡陋的手工修錶攤與現代快節奏的數碼都市形成強烈反差" },
+          { key: "D", text: "老街角的紅磚牆建築風格過於陳舊，影響市容" }
+        ],
+        answer: "C",
+        explanation: "【定位第 2 段】「格格不入」指彼此不協調、不相容。上文交代人們普遍使用智能手錶與手機，而陳伯的攤位沒有任何電子設備，只有昏黃檯燈與傳統工具，突顯傳統手藝與現代數碼都市的反差。"
+      },
+      {
+        id: 2,
+        category: "詞語深層含義",
+        question: "第 3 段形容陳伯「一絲不苟地逐一拆解、清洗、上油」，其中「一絲不苟」展現了陳伯怎樣的處事態度？",
+        options: [
+          { key: "A", text: "動作非常迅速，務求在最短時間內完成工作" },
+          { key: "B", text: "連最細微的環節也毫不馬虎，極度認真嚴謹" },
+          { key: "C", text: "因為零件太小而感到緊張，生怕弄壞手錶" },
+          { key: "D", text: "墨守成規，不願意嘗試新的修理方法" }
+        ],
+        answer: "B",
+        explanation: "【定位第 3 段】「一絲不苟」形容辦事認真，連最細微的地方也不馬虎。文中寫零件「比芝麻還要細小」，陳伯「屏住呼吸，手腕穩如磐石」，正體現他對每個細節都極致嚴謹。"
+      },
+      {
+        id: 3,
+        category: "句式與關聯詞",
+        question: "第 5 段陳伯說：「做事若總想著走捷徑、求速度，心浮氣躁，又怎能把事情真正做好呢？」這句運用了甚麼句式，有甚麼表達效果？",
+        options: [
+          { key: "A", text: "設問句；自問自答，引發讀者思考做事的速度問題" },
+          { key: "B", text: "反問句；加強語氣，強調心浮氣躁、只求速度絕對無法把事情做好" },
+          { key: "C", text: "感歎句；抒發陳伯對現代人不懂珍惜舊物的無奈之情" },
+          { key: "D", text: "祈使句；勸告主角以後不要再依賴手機查看時間" }
+        ],
+        answer: "B",
+        explanation: "【定位第 5 段】「又怎能……呢？」是無疑而問的「反問句」，答案已包含在問句之中（即「不能把事情真正做好」），語氣比直接陳述更強烈、更有說服力。"
+      },
+      {
+        id: 4,
+        category: "修辭辨析與作用",
+        question: "第 1 段「地鐵站裡，人們像上緊了發條的機器人，低頭滑動著手機螢幕」運用了甚麼修辭手法，有甚麼作用？",
+        options: [
+          { key: "A", text: "比喻；生動描繪都市人生活節奏急促、機械化地奔忙的狀態" },
+          { key: "B", text: "擬人；賦予機器人人類的思想與情感" },
+          { key: "C", text: "誇張；故意放大地鐵站裡人潮擁擠的程度" },
+          { key: "D", text: "借代；用「機器人」代指所有使用智能手機的乘客" }
+        ],
+        answer: "A",
+        explanation: "【定位第 1 段】句中把「急促奔忙的人們」比喻為「上緊了發條的機器人」，形象地突出都市人受快節奏生活驅使、機械而忙碌的狀態。"
+      },
+      {
+        id: 5,
+        category: "修辭辨析與作用",
+        question: "第 4 段寫機械錶恢復走動時，「彷彿一顆沉睡多年的心臟重新恢復了跳動」，這句運用了哪兩種修辭手法？",
+        options: [
+          { key: "A", text: "排比、對偶" },
+          { key: "B", text: "反問、誇張" },
+          { key: "C", text: "比喻、擬人" },
+          { key: "D", text: "設問、反復" }
+        ],
+        answer: "C",
+        explanation: "【定位第 4 段】作者把機械錶清脆的「滴答」聲比作「心臟的跳動」（比喻），並用「沉睡多年」賦予手錶人的生命狀態（擬人），生動寫出舊錶重獲生機的感動。"
+      },
+      {
+        id: 6,
+        category: "寫作手法（對比）",
+        question: "作者在文章開頭先寫都市的繁華與急促，再寫老街角修錶攤的緩慢與寧靜，這樣寫運用了甚麼寫作手法？有甚麼作用？",
+        options: [
+          { key: "A", text: "首尾呼應；使文章結構更加完整嚴密" },
+          { key: "B", text: "先抑後揚；先批評都市生活，再讚美老街風光" },
+          { key: "C", text: "對比襯托；突出老街角與陳伯不受外界浮躁影響的從容與專注" },
+          { key: "D", text: "插敘補充；交代修錶攤在都市發展前的歷史背景" }
+        ],
+        answer: "C",
+        explanation: "【定位第 1-3 段】作者將「都市的快、喧鬧」與「老街角的慢、靜」作鮮明對比，以環境的喧囂反襯陳伯內心的沉靜與專注（如第 3 段「窗外車水馬龍……卻絲毫無法撼動他分毫」）。"
+      },
+      {
+        id: 7,
+        category: "人物描寫方法",
+        question: "第 2 段「戴著一副厚重的老花眼鏡，右眼夾著一個黑色的單筒放大鏡，微微佝僂著背，全神貫注地俯身在工作檯前」主要運用了哪兩種人物描寫方法？",
+        options: [
+          { key: "A", text: "語言描寫、心理描寫" },
+          { key: "B", text: "外貌描寫、動作（神態）描寫" },
+          { key: "C", text: "側面描寫、環境描寫" },
+          { key: "D", text: "心理描寫、細節描寫" }
+        ],
+        answer: "B",
+        explanation: "【定位第 2 段】「厚重的老花眼鏡、黑色單筒放大鏡、微微佝僂著背」屬於外貌（肖像）描寫；「全神貫注地俯身在工作檯前」屬於動作與神態描寫，刻畫出老匠人的專業形象。"
+      },
+      {
+        id: 8,
+        category: "段落結構作用",
+        question: "第 4 段主角向陳伯發問：「花這麼多心思修一隻舊錶，值得嗎？」這段在全文結構上起了甚麼關鍵作用？",
+        options: [
+          { key: "A", text: "總結全文，點明主角對祖父的深厚懷念" },
+          { key: "B", text: "承上啟下，由前文的修錶過程自然過渡到下文陳伯對「念想與匠心」的議論" },
+          { key: "C", text: "設置懸念，暗示陳伯其實並不願意修理這枚舊錶" },
+          { key: "D", text: "點明題旨，直接交代文章《老街角的修錶匠》的中心思想" }
+        ],
+        answer: "B",
+        explanation: "【定位第 4 段】本篇為「夾敘夾議」散文。第 1-3 段記敘修錶經過，第 4 段透過主角的提問承接上文，並引出第 5-6 段陳伯的哲理回應與作者感悟，起「承上啟下」的過渡作用。"
+      },
+      {
+        id: 9,
+        category: "細節理解與原因",
+        question: "根據第 3 段，大型鐘錶店勸主角丟棄那枚機械錶，但陳伯卻願意修理，原因何在？",
+        options: [
+          { key: "A", text: "大型鐘錶店缺乏修理機械錶的電子儀器" },
+          { key: "B", text: "手錶只是游絲卡住和齒輪積了油垢，機芯底子仍然良好" },
+          { key: "C", text: "陳伯想向主角收取高昂的古董維修費用" },
+          { key: "D", text: "陳伯平時生意冷清，正愁沒有手錶可修" }
+        ],
+        answer: "B",
+        explanation: "【定位第 3 段】陳伯傾聽後篤定地說：「機芯里的游絲卡住了，齒輪也積了油垢，不過底子還好，能修。」可見他憑豐富經驗判斷手錶核心結構完好，只是需要耐心清理與調整。"
+      },
+      {
+        id: 10,
+        category: "句意深層理解",
+        question: "第 5 段陳伯說：「修錶修的不只是零件，更是人與人之間的念想。」這句話的含義是甚麼？",
+        options: [
+          { key: "A", text: "修理舊錶能讓陳伯結識更多老街坊，增進鄰里感情" },
+          { key: "B", text: "舊手錶承載著親人的歲月與情感回憶，修復它能延續珍貴的親情牽掛" },
+          { key: "C", text: "只有懂得修理機械錶的人，才真正懂得珍惜人際關係" },
+          { key: "D", text: "電子手錶價格便宜，無法體現送禮者的心意" }
+        ],
+        answer: "B",
+        explanation: "【定位第 5 段】結合上文「這枚機械錶裡，藏著你祖父當年的歲月與牽掛」，可知舊物背後寄託著親情與回憶，陳伯用心修復手錶，也是在守護這份情感寄託。"
+      },
+      {
+        id: 11,
+        category: "借物抒情與象徵",
+        question: "在文章結尾（第 6 段），這枚重新走動的「老式機械錶」象徵了甚麼？",
+        options: [
+          { key: "A", text: "傳統手工業終將被數碼科技取代的無奈" },
+          { key: "B", text: "都市生活節奏過快，令人無法喘息的壓力" },
+          { key: "C", text: "一種不被時代洪流沖刷的專注、耐心與匠心精神" },
+          { key: "D", text: "祖父年輕時勤奮工作的艱辛歲月" }
+        ],
+        answer: "C",
+        explanation: "【定位第 6 段】原文點明：「這枚小小的機械錶，不僅記錄著分秒的流逝，更見證了一種不被時代洪流沖刷的專注與匠心。」這是典型的「借物抒情／託物言志」寫法。"
+      },
+      {
+        id: 12,
+        category: "詞語理解與感受",
+        question: "第 5 段寫陳伯的話「像一記清脆的鐘聲，深深敲進了我的心坎裡」，這表現了主角當時怎樣的內心感受？",
+        options: [
+          { key: "A", text: "感到非常慚愧，後悔自己不該質疑陳伯的工作" },
+          { key: "B", text: "深受觸動與啟發，內心產生強烈的共鳴與醒悟" },
+          { key: "C", text: "被陳伯嚴厲的語氣嚇了一跳，不敢再繼續發問" },
+          { key: "D", text: "覺得陳伯的想法過於守舊，無法認同他的觀點" }
+        ],
+        answer: "B",
+        explanation: "【定位第 5 段】把陳伯平實卻富有哲理的話比作「清脆的鐘聲敲進心坎」，形象地表現主角原本的疑惑被點醒，內心受到深刻的震動與啟發。"
+      },
+      {
+        id: 13,
+        category: "跨段資訊整合",
+        question: "下列哪一項<strong>不符合</strong>文章內容？",
+        options: [
+          { key: "A", text: "陳伯的修錶攤位於被高樓包圍的老街角，面積不足兩平方米" },
+          { key: "B", text: "陳伯修理機械錶時使用單筒放大鏡和細如髮絲的鑷子" },
+          { key: "C", text: "陳伯花了超過兩小時才把主角的機械錶完全修復" },
+          { key: "D", text: "大型鐘錶店因為缺乏零件，才建議主角把舊錶丟棄" }
+        ],
+        answer: "D",
+        explanation: "【跨段整合】A 項見第 1 段；B 項見第 2、3 段；C 項見第 4 段（「一坐就是兩個多小時」）。D 項錯誤，第 3 段只說「幾家大型鐘錶店都勸我直接丟棄」，文中並未提及「缺乏零件」的原因。"
+      },
+      {
+        id: 14,
+        category: "人物性格推論",
+        question: "綜合全文，下列哪一組詞語最能全面概括修錶匠陳伯的性格特點？",
+        options: [
+          { key: "A", text: "沉穩專注、念舊重情、有匠心精神" },
+          { key: "B", text: "能言善辯、熱情好客、精明能幹" },
+          { key: "C", text: "固執己見、不思進取、孤僻冷漠" },
+          { key: "D", text: "謙虛謹慎、博學多才、幽默風趣" }
+        ],
+        answer: "A",
+        explanation: "【全篇人物分析】陳伯面對細小零件屏息操作、不受外界干擾，體現「沉穩專注與匠心」；他重視手錶背後的親情記憶，體現「念舊重情」。"
+      },
+      {
+        id: 15,
+        category: "文章主旨概括",
+        question: "作者寫作《老街角的修錶匠》一文，最主要的目的是甚麼？",
+        options: [
+          { key: "A", text: "呼籲政府保育老街區的傳統手工藝店舖，以免它們消失" },
+          { key: "B", text: "讚揚老修錶匠的精湛技藝，並啟發人們在快節奏時代中保持專注、耐心與敬畏之心" },
+          { key: "C", text: "比較機械錶與智能手錶的優缺點，鼓勵大家佩帶機械錶" },
+          { key: "D", text: "記錄自己修理祖父遺物的經過，表達對祖父的深切思念" }
+        ],
+        answer: "B",
+        explanation: "【定位第 6 段主旨句】文章由修錶一事昇華到人生哲理：讚美陳伯的專注與匠心，並點明在凡事求「快」的時代裡，我們更要「學會把腳步放慢，用耐心與敬畏去對待每一件值得珍視的事物」。"
+      }
+    ];
+
+    // ==========================================
+    // 2. 計時器與狀態變數
+    // ==========================================
+    const TOTAL_SECONDS = 600; // 10 分鐘 = 600 秒
+    const READING_LIMIT_SECONDS = 420; // 剩餘 07:00 時（即已過 3 分鐘閱讀時間）
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isRunning = false;
+    let isSubmitted = false;
+    let isWrongFilterOn = false;
+    let showParaBadges = true;
+    let toastTimeout = null;
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 60 && remainingSeconds > 0) {
+        display.classList.remove('text-mintDark', 'text-rose-600');
+        display.classList.add('text-amber-600');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-mintDark', 'text-amber-600');
+        display.classList.add('text-rose-600');
+      } else {
+        display.classList.remove('text-amber-600', 'text-rose-600');
+        display.classList.add('text-mintDark');
+      }
+    }
+
+    function toggleTimer() {
+      if (isSubmitted) return;
+
+      const btnText = document.getElementById('timer-btn-text');
+      const btnIcon = document.getElementById('timer-btn-icon');
+      const btnToggle = document.getElementById('btn-toggle-timer');
+
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        btnText.textContent = '繼續計時';
+        btnIcon.textContent = '▶';
+        btnToggle.classList.replace('bg-amber-500', 'bg-mintPrimary');
+        btnToggle.classList.replace('hover:bg-amber-600', 'hover:bg-mintDark');
+      } else {
+        if (remainingSeconds === 0) {
+          remainingSeconds = TOTAL_SECONDS;
+        }
+        isRunning = true;
+        btnText.textContent = '暫停計時';
+        btnIcon.textContent = '⏸';
+        btnToggle.classList.replace('bg-mintPrimary', 'bg-amber-500');
+        btnToggle.classList.replace('hover:bg-mintDark', 'hover:bg-amber-600');
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+
+            // 倒數至 07:00（已過 3 分鐘閱讀時間）提醒開始作答
+            if (remainingSeconds === READING_LIMIT_SECONDS) {
+              showToast(
+                '📖 建議閱讀時間結束（已過 3 分鐘）',
+                '建議閱讀時間結束，請開始作答題目！餘下 7 分鐘請平均分配給 15 道題目。',
+                'info',
+                false
+              );
+            }
+
+            // 00:00 時間結束提示
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isRunning = false;
+              btnText.textContent = '限時已到';
+              btnIcon.textContent = '⏰';
+              btnToggle.classList.replace('bg-amber-500', 'bg-stone-400');
+              showToast(
+                '⏰ 10 分鐘限時已到！',
+                '10 分鐘限時已到！系統已記錄限時，你仍可繼續完成餘下題目，完成後點擊「提交試卷並查看分數」。',
+                'warning',
+                false
+              );
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerUI();
+
+      const btnText = document.getElementById('timer-btn-text');
+      const btnIcon = document.getElementById('timer-btn-icon');
+      const btnToggle = document.getElementById('btn-toggle-timer');
+      btnText.textContent = '開始計時';
+      btnIcon.textContent = '▶';
+      btnToggle.className = 'px-3 py-1.5 rounded-xl bg-mintPrimary hover:bg-mintDark text-white text-xs sm:text-sm font-medium transition shadow-xs flex items-center gap-1 cursor-pointer';
+    }
+
+    // ==========================================
+    // 3. 柔和提示橫幅系統（替代 alert）
+    // ==========================================
+    function showToast(title, message, type = 'info', showConfirmActions = false) {
+      const banner = document.getElementById('toast-banner');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+      const actionsEl = document.getElementById('toast-actions');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl rounded-2xl shadow-xl border px-4 py-3.5 transition-all duration-300';
+
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+        iconEl.textContent = '⏰';
+      } else if (type === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+        iconEl.textContent = '📝';
+      } else {
+        banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        iconEl.textContent = '💡';
+      }
+
+      if (showConfirmActions) {
+        actionsEl.classList.remove('hidden');
+      } else {
+        actionsEl.classList.add('hidden');
+      }
+
+      banner.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      if (!showConfirmActions) {
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, 7000);
+      }
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. 閱讀輔助工具（字體大小與段落編號開關）
+    // ==========================================
+    function setFontSize(size) {
+      const article = document.getElementById('article-content');
+      const btnNormal = document.getElementById('font-normal');
+      const btnLarge = document.getElementById('font-large');
+
+      if (size === 'large') {
+        article.classList.remove('text-[16px]', 'sm:text-[17px]');
+        article.classList.add('text-[18px]', 'sm:text-[20px]');
+        btnLarge.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-mintPrimary shadow-xs cursor-pointer';
+        btnNormal.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 cursor-pointer';
+      } else {
+        article.classList.remove('text-[18px]', 'sm:text-[20px]');
+        article.classList.add('text-[16px]', 'sm:text-[17px]');
+        btnNormal.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-mintPrimary shadow-xs cursor-pointer';
+        btnLarge.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 cursor-pointer';
+      }
+    }
+
+    function toggleParaNumbers() {
+      showParaBadges = !showParaBadges;
+      const badges = document.querySelectorAll('.para-badge');
+      const btn = document.getElementById('btn-para-toggle');
+      const dot = document.getElementById('para-toggle-dot');
+
+      badges.forEach(badge => {
+        if (showParaBadges) {
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+
+      if (showParaBadges) {
+        btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-xl border border-emerald-200 bg-mintSoft/70 text-mintDark hover:bg-mintSoft transition cursor-pointer flex items-center gap-1';
+        dot.className = 'w-2 h-2 rounded-full bg-mintPrimary';
+      } else {
+        btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-xl border border-stone-200 bg-stone-100 text-stone-500 hover:bg-stone-200/70 transition cursor-pointer flex items-center gap-1';
+        dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+      }
+    }
+
+    function scrollToArticle() {
+      const articleSec = document.getElementById('article-section');
+      if (articleSec) {
+        articleSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ==========================================
+    // 5. 渲染 15 道題目與作答進度更新
+    // ==========================================
+    function renderQuestions() {
+      const form = document.getElementById('quiz-form');
+      form.innerHTML = '';
+
+      quizData.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `question-card-${item.id}`;
+        card.dataset.correct = 'false';
+        card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all';
+
+        const headerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-mintSoft text-mintDark font-bold text-sm flex items-center justify-center">
+                ${item.id}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amberSoft/80 text-amber-900 text-xs font-semibold">
+                【${item.category}】
+              </span>
+            </div>
+            <span id="status-badge-${item.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            ${item.question}
+          </h3>
+        `;
+
+        const optionsHTML = item.options.map(opt => `
+          <label id="label-q${item.id}-${opt.key}" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-mintPrimary/60 hover:bg-mintSoft/30 cursor-pointer select-none">
+            <input 
+              type="radio" 
+              name="q${item.id}" 
+              value="${opt.key}" 
+              onchange="handleOptionChange(${item.id}, '${opt.key}')"
+              class="mt-1 w-4 h-4 text-mintPrimary focus:ring-mintPrimary border-stone-300 cursor-pointer"
+            />
+            <span class="font-bold text-mintDark text-sm sm:text-base">${opt.key}.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+            <span id="opt-icon-q${item.id}-${opt.key}" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        `).join('');
+
+        const explanationHTML = `
+          <div id="explanation-${item.id}" class="hidden mt-4 p-4 rounded-2xl bg-cream border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-mintDark mb-1.5">
+              <span>📌 考點標籤：【${item.category}】</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：${item.answer}</span>
+            </div>
+            <p class="text-stone-700">${item.explanation}</p>
+          </div>
+        `;
+
+        card.innerHTML = headerHTML + `<div class="space-y-2.5">${optionsHTML}</div>` + explanationHTML;
+        form.appendChild(card);
+      });
+    }
+
+    function handleOptionChange(questionId, selectedKey) {
+      if (isSubmitted) return;
+
+      // 首次點擊選項自動啟動計時器
+      if (!isRunning && remainingSeconds === TOTAL_SECONDS) {
+        toggleTimer();
+      }
+
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const label = document.getElementById(`label-q${questionId}-${key}`);
+        if (key === selectedKey) {
+          label.classList.add('border-mintPrimary', 'bg-mintSoft/60', 'ring-1', 'ring-mintPrimary');
+          label.classList.remove('border-stone-200');
+        } else {
+          label.classList.remove('border-mintPrimary', 'bg-mintSoft/60', 'ring-1', 'ring-mintPrimary');
+          label.classList.add('border-stone-200');
+        }
+      });
+
+      const card = document.getElementById(`question-card-${questionId}`);
+      card.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      quizData.forEach(item => {
+        const checked = document.querySelector(`input[name="q${item.id}"]:checked`);
+        if (checked) answered++;
+      });
+
+      document.getElementById('answered-count').textContent = answered;
+      document.getElementById('header-answered').textContent = answered;
+      document.getElementById('mobile-answered').textContent = answered;
+      document.getElementById('progress-bar').style.width = `${(answered / quizData.length) * 100}%`;
+    }
+
+    // ==========================================
+    // 6. 提交試卷、即時計算分數與批改解析
+    // ==========================================
+    function submitQuiz() {
+      if (isSubmitted) return;
+
+      const unansweredIds = [];
+      quizData.forEach(item => {
+        const checked = document.querySelector(`input[name="q${item.id}"]:checked`);
+        if (!checked) {
+          unansweredIds.push(item.id);
+        }
+      });
+
+      if (unansweredIds.length > 0) {
+        unansweredIds.forEach(id => {
+          const card = document.getElementById(`question-card-${id}`);
+          card.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
+        });
+
+        const firstMissing = document.getElementById(`question-card-${unansweredIds[0]}`);
+        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        showToast(
+          '📝 尚有未作答題目',
+          `你還有第 ${unansweredIds.join('、')} 題尚未選擇答案。已為你定位至第 ${unansweredIds[0]} 題，你也可以選擇直接交卷。`,
+          'error',
+          true
+        );
+        return;
+      }
+
+      forceSubmitQuiz();
+    }
+
+    function forceSubmitQuiz() {
+      if (isSubmitted) return;
+
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+      }
+      isSubmitted = true;
+      hideToast();
+
+      let correctCount = 0;
+
+      quizData.forEach(item => {
+        const selectedInput = document.querySelector(`input[name="q${item.id}"]:checked`);
+        const userAns = selectedInput ? selectedInput.value : null;
+        const isCorrect = userAns === item.answer;
+        if (isCorrect) correctCount++;
+
+        const card = document.getElementById(`question-card-${item.id}`);
+        card.dataset.correct = isCorrect ? 'true' : 'false';
+        card.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+
+        const inputs = document.querySelectorAll(`input[name="q${item.id}"]`);
+        inputs.forEach(inp => inp.disabled = true);
+
+        const badge = document.getElementById(`status-badge-${item.id}`);
+        badge.classList.remove('hidden');
+        if (isCorrect) {
+          badge.textContent = '答對 ✓';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+        } else if (userAns === null) {
+          badge.textContent = '未作答 ✗';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+        } else {
+          badge.textContent = '答錯 ✗';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+        }
+
+        ['A', 'B', 'C', 'D'].forEach(key => {
+          const label = document.getElementById(`label-q${item.id}-${key}`);
+          const icon = document.getElementById(`opt-icon-q${item.id}-${key}`);
+          label.classList.remove('cursor-pointer', 'hover:border-mintPrimary/60', 'hover:bg-mintSoft/30', 'ring-1', 'ring-mintPrimary');
+          label.classList.add('cursor-default');
+
+          if (key === item.answer) {
+            label.classList.remove('border-stone-200', 'bg-mintSoft/60');
+            label.classList.add('border-emerald-500', 'bg-emerald-50/85');
+            icon.textContent = '✓ 正確答案';
+            icon.className = 'font-bold text-xs text-emerald-700 shrink-0 self-center';
+          } else if (key === userAns && !isCorrect) {
+            label.classList.remove('border-stone-200', 'bg-mintSoft/60');
+            label.classList.add('border-rose-400', 'bg-rose-50/85');
+            icon.textContent = '✗ 你的選擇';
+            icon.className = 'font-bold text-xs text-rose-600 shrink-0 self-center';
+          }
+        });
+
+        document.getElementById(`explanation-${item.id}`).classList.remove('hidden');
+      });
+
+      // 計算分數（換算百分制四捨五入）、準確率與時間狀態
+      const totalQuestions = quizData.length;
+      const percentageScore = Math.round((correctCount / totalQuestions) * 100);
+      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+      const spentMins = Math.floor(elapsedSeconds / 60);
+      const spentSecs = elapsedSeconds % 60;
+
+      document.getElementById('score-number').textContent = percentageScore;
+      document.getElementById('correct-count').textContent = correctCount;
+      document.getElementById('accuracy-rate').textContent = `${percentageScore}%`;
+      document.getElementById('time-spent').textContent = elapsedSeconds === 0 ? '未啟動計時' : `${spentMins} 分 ${spentSecs} 秒`;
+
+      // 限時狀態標籤
+      const timeStatusBadge = document.getElementById('time-status-badge');
+      if (remainingSeconds > 0) {
+        timeStatusBadge.textContent = '✓ 限時內完成';
+        timeStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        timeStatusBadge.textContent = '⏰ 超時完成';
+        timeStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      }
+
+      // 分級鼓勵評語
+      const greetingEl = document.getElementById('result-greeting');
+      const commentEl = document.getElementById('result-comment');
+      if (correctCount === 15) {
+        greetingEl.textContent = '滿分表現！具備呈分試頂尖水準！🌟';
+        commentEl.textContent = '你精準掌握了《老街角的修錶匠》的修辭、結構過渡與深層哲理，表現無懈可擊！';
+      } else if (correctCount >= 12) {
+        greetingEl.textContent = '成績優異！高階理解能力非常出色！👏';
+        commentEl.textContent = '你已掌握絕大部分高小閱讀考點，建議點擊「只看錯題」複習微細推論，向滿分邁進！';
+      } else if (correctCount >= 9) {
+        greetingEl.textContent = '順利達標！基礎穩固，繼續加油！💪';
+        commentEl.textContent = '你理解了文章主幹，但部分寫作手法或深層含義題仍有進步空間，請細閱解析重點。';
+      } else {
+        greetingEl.textContent = '完成訓練！每次練習都是進步的階梯！🌱';
+        commentEl.textContent = '高小散文較著重字詞深層含義與寫作目的，建議對照段落編號重讀解析，再重新挑戰一次！';
+      }
+
+      const resultCard = document.getElementById('result-card');
+      resultCard.classList.remove('hidden');
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '已完成批改';
+      submitBtn.className = 'flex-1 sm:flex-initial px-6 py-2.5 rounded-2xl bg-stone-300 text-stone-500 font-bold text-sm sm:text-base cursor-not-allowed';
+
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==========================================
+    // 7. 「只看錯題」篩選開關
+    // ==========================================
+    function toggleWrongFilter() {
+      if (!isSubmitted) return;
+
+      isWrongFilterOn = !isWrongFilterOn;
+      const btn = document.getElementById('btn-filter-wrong');
+      const btnText = document.getElementById('filter-wrong-text');
+      const noWrongMsg = document.getElementById('no-wrong-msg');
+      let wrongCount = 0;
+
+      quizData.forEach(item => {
+        const card = document.getElementById(`question-card-${item.id}`);
+        const isCorrect = card.dataset.correct === 'true';
+        if (!isCorrect) wrongCount++;
+
+        if (isWrongFilterOn && isCorrect) {
+          card.classList.add('hidden');
+        } else {
+          card.classList.remove('hidden');
+        }
+      });
+
+      if (isWrongFilterOn) {
+        btn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        btnText.textContent = '顯示全部題目';
+        if (wrongCount === 0) {
+          noWrongMsg.classList.remove('hidden');
+        } else {
+          noWrongMsg.classList.add('hidden');
+        }
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+        btnText.textContent = '只看錯題';
+        noWrongMsg.classList.add('hidden');
+      }
+    }
+
+    // ==========================================
+    // 8. 重新練習（重置計時器、選項與篩選狀態）
+    // ==========================================
+    function resetQuiz() {
+      isSubmitted = false;
+      isWrongFilterOn = false;
+      resetTimer();
+      hideToast();
+
+      document.getElementById('result-card').classList.add('hidden');
+      document.getElementById('no-wrong-msg').classList.add('hidden');
+
+      const filterBtn = document.getElementById('btn-filter-wrong');
+      filterBtn.className = 'px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+      document.getElementById('filter-wrong-text').textContent = '只看錯題';
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提交試卷並查看分數';
+      submitBtn.className = 'flex-1 sm:flex-initial px-6 py-2.5 rounded-2xl bg-mintPrimary hover:bg-mintDark text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition cursor-pointer';
+
+      renderQuestions();
+      updateProgress();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const quizPane = document.querySelector('.quiz-pane');
+      if (quizPane) quizPane.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 頁面載入初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestions();
+      updateTimerUI();
+    });
+  </script>
+
+</body></html>

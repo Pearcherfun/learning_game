@@ -1,0 +1,2015 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《人不可以無癖》中三互動閱讀理解學習網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            paper: {
+              50: '#FCFBF7',
+              100: '#F7F3E8',
+              200: '#EDE5D2',
+              300: '#DFD2B5',
+            },
+            ink: {
+              800: '#2C2C2C',
+              900: '#1A1A1A',
+            },
+            jade: {
+              600: '#2E5A4C',
+              700: '#23473C',
+              800: '#1A362E',
+              100: '#E5EFEA',
+            },
+            ochre: {
+              600: '#A65E2E',
+              700: '#8A4B22',
+              100: '#F7EBE1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 宣紙細微紋理與自訂捲軸 */
+    body {
+      background-color: #F7F3E8;
+      background-image: radial-gradient(#DFD2B5 0.6px, transparent 0.6px);
+      background-size: 20px 20px;
+      color: #2C2C2C;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDE5D2;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8A98A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C7D62;
+    }
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.right-6{right:1.5rem}.top-0{top:0px}.top-1{top:0.25rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:0.5rem}.mt-10{margin-top:2.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.max-h-\[75vh\]{max-height:75vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.w-px{width:1px}.w-6{width:1.5rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-jade-600{--tw-border-opacity:1;border-color:rgb(46 90 76 / var(--tw-border-opacity, 1))}.border-jade-600\/20{border-color:rgb(46 90 76 / 0.2)}.border-ochre-600{--tw-border-opacity:1;border-color:rgb(166 94 46 / var(--tw-border-opacity, 1))}.border-paper-300{--tw-border-opacity:1;border-color:rgb(223 210 181 / var(--tw-border-opacity, 1))}.border-paper-300\/40{border-color:rgb(223 210 181 / 0.4)}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-ink-900{--tw-bg-opacity:1;background-color:rgb(26 26 26 / var(--tw-bg-opacity, 1))}.bg-jade-100{--tw-bg-opacity:1;background-color:rgb(229 239 234 / var(--tw-bg-opacity, 1))}.bg-jade-100\/70{background-color:rgb(229 239 234 / 0.7)}.bg-jade-600{--tw-bg-opacity:1;background-color:rgb(46 90 76 / var(--tw-bg-opacity, 1))}.bg-jade-700{--tw-bg-opacity:1;background-color:rgb(35 71 60 / var(--tw-bg-opacity, 1))}.bg-jade-800{--tw-bg-opacity:1;background-color:rgb(26 54 46 / var(--tw-bg-opacity, 1))}.bg-ochre-100{--tw-bg-opacity:1;background-color:rgb(247 235 225 / var(--tw-bg-opacity, 1))}.bg-ochre-600{--tw-bg-opacity:1;background-color:rgb(166 94 46 / var(--tw-bg-opacity, 1))}.bg-paper-100{--tw-bg-opacity:1;background-color:rgb(247 243 232 / var(--tw-bg-opacity, 1))}.bg-paper-200{--tw-bg-opacity:1;background-color:rgb(237 229 210 / var(--tw-bg-opacity, 1))}.bg-paper-200\/80{background-color:rgb(237 229 210 / 0.8)}.bg-paper-300{--tw-bg-opacity:1;background-color:rgb(223 210 181 / var(--tw-bg-opacity, 1))}.bg-paper-50{--tw-bg-opacity:1;background-color:rgb(252 251 247 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-paper-200\/70{background-color:rgb(237 229 210 / 0.7)}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pl-7{padding-left:1.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-8{line-height:2rem}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:0.025em}.text-ink-800{--tw-text-opacity:1;color:rgb(44 44 44 / var(--tw-text-opacity, 1))}.text-ink-900{--tw-text-opacity:1;color:rgb(26 26 26 / var(--tw-text-opacity, 1))}.text-jade-700{--tw-text-opacity:1;color:rgb(35 71 60 / var(--tw-text-opacity, 1))}.text-jade-800{--tw-text-opacity:1;color:rgb(26 54 46 / var(--tw-text-opacity, 1))}.text-ochre-600{--tw-text-opacity:1;color:rgb(166 94 46 / var(--tw-text-opacity, 1))}.text-ochre-700{--tw-text-opacity:1;color:rgb(138 75 34 / var(--tw-text-opacity, 1))}.text-paper-200{--tw-text-opacity:1;color:rgb(237 229 210 / var(--tw-text-opacity, 1))}.text-paper-200\/90{color:rgb(237 229 210 / 0.9)}.text-paper-50{--tw-text-opacity:1;color:rgb(252 251 247 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-jade-600:hover{--tw-border-opacity:1;border-color:rgb(46 90 76 / var(--tw-border-opacity, 1))}.hover\:bg-jade-800:hover{--tw-bg-opacity:1;background-color:rgb(26 54 46 / var(--tw-bg-opacity, 1))}.hover\:bg-ochre-700:hover{--tw-bg-opacity:1;background-color:rgb(138 75 34 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-200:hover{--tw-bg-opacity:1;background-color:rgb(237 229 210 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-300:hover{--tw-bg-opacity:1;background-color:rgb(223 210 181 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-100:hover{--tw-bg-opacity:1;background-color:rgb(247 243 232 / var(--tw-bg-opacity, 1))}.hover\:text-ochre-700:hover{--tw-text-opacity:1;color:rgb(138 75 34 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-24{top:6rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:max-h-\[calc\(100vh-7\.5rem\)\]{max-height:calc(100vh - 7.5rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部導航列 -->
+  <header class="bg-jade-800 text-paper-50 shadow-md sticky top-0 z-30 border-b-2 border-ochre-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-ochre-600 flex items-center justify-center font-serif font-bold text-xl text-paper-50 shadow-inner border border-paper-300/40 shrink-0">
+          癖
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-lg sm:text-xl tracking-wide text-paper-50">
+            《人不可以無癖》閱讀理解特訓
+          </h1>
+          <p class="text-xs text-paper-200/90">香港中三中國語文科 · 楊俊毓散文賞析（共20題）</p>
+        </div>
+      </div>
+
+      <!-- 模式切換與工具列 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 學習模式切換器 -->
+        <div class="bg-jade-700 p-1 rounded-xl flex items-center border border-jade-600" role="group" aria-label="學習模式">
+          <button id="btn-mode-practice" onclick="switchMode('practice')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-paper-50 text-jade-800 shadow-sm">
+            即時練習
+          </button>
+          <button id="btn-mode-exam" onclick="switchMode('exam')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-paper-200 hover:text-white">
+            模擬測驗
+          </button>
+        </div>
+
+        <!-- 展開/收合原文按鈕 -->
+        <button id="btn-toggle-article" onclick="toggleArticlePanel()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ochre-600 hover:bg-ochre-700 text-white text-xs sm:text-sm font-medium shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span id="toggle-article-text">收合文章</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 進度條 -->
+    <div class="w-full bg-jade-700 h-1.5">
+      <div id="top-progress-bar" class="bg-ochre-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- 模式提示橫幅 -->
+  <div id="mode-banner" class="bg-jade-100 border-b border-jade-600/20 px-4 py-2 text-xs sm:text-sm text-jade-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-jade-600"></span>
+        <span id="mode-description"><strong>即時練習模式：</strong>點擊選項後立即顯示正誤及詳細解析，適合一邊閱讀原文一邊自主學習。</span>
+      </div>
+      <div class="font-medium text-jade-700">
+        已完成：<span id="progress-count" class="font-bold text-ochre-700">0</span> / 20 題
+      </div>
+    </div>
+  </div>
+
+  <!-- 主內容雙欄佈局 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- 左側：原文閱讀區 (預設佔 5 欄) -->
+    <aside id="article-column" class="lg:col-span-5 bg-paper-50 rounded-2xl shadow-md border border-paper-300 overflow-hidden lg:sticky lg:top-24 flex flex-col max-h-[75vh] lg:max-h-[calc(100vh-7.5rem)]">
+      <!-- 文章標題與字體控制列 -->
+      <div class="bg-paper-200/80 px-5 py-3.5 border-b border-paper-300 flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h2 class="font-serif font-bold text-lg text-ink-900">《人不可以無癖》</h2>
+          <p class="text-xs text-stone-600">作者：楊俊毓 · 段落已標註序號便於對照</p>
+        </div>
+        <!-- 字體大小切換 -->
+        <div class="flex items-center gap-1 bg-paper-50 p-1 rounded-xl border border-paper-300" title="調整文章字體大小">
+          <button onclick="setFontSize('sm')" id="font-sm" class="px-2 py-1 text-xs rounded-lg text-stone-600 hover:bg-paper-200 transition">小</button>
+          <button onclick="setFontSize('base')" id="font-base" class="px-2 py-1 text-xs rounded-lg bg-jade-700 text-white font-medium transition">中</button>
+          <button onclick="setFontSize('lg')" id="font-lg" class="px-2 py-1 text-xs rounded-lg text-stone-600 hover:bg-paper-200 transition">大</button>
+        </div>
+      </div>
+
+      <!-- 文章正文捲動區域 -->
+      <div id="article-content" class="p-5 sm:p-6 overflow-y-auto font-serif text-base leading-8 text-ink-800 space-y-5">
+        <p class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-ochre-700 bg-ochre-100 px-1.5 py-0.5 rounded">01</span>
+          晚明時期著名散文家張岱在其《陶庵夢憶》一書中嘗言「人無癖，不可與交，以其無深情也。」意思是說人如果沒有雅癖嗜好，非性情中人，就不要跟他往來。所謂癖好，是積久成癮而有某種莫名的喜愛或偏好，這是個人的選擇，而從選擇中可以看到人的個性，往往也因為對喜好的事物，過於關注投入，愛一物而不能自已。有著執著，有著真實，而成為平常生活重要的一部分。只要深情沈迷其中都可以是癖，然而能如此，皆因深情之所致。
+        </p>
+        <p class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-ochre-700 bg-ochre-100 px-1.5 py-0.5 rounded">02</span>
+          「事到可傳皆具癖」，人各有好尚，蘭茞蓀蕙之芳眾人之所好，海畔亦有逐臭之夫。嗜好是人個性的象徵，陶淵明獨愛菊，是欣賞到了菊花隱逸的情操，與自己不為五斗米折腰的志氣不謀而合；宋儒周敦頤卻獨愛蓮花，因其「出淤泥而不染，濯清漣而不妖，…可遠觀而不可褻玩焉。」以蓮花比喻自己具君子的美德；讀書以忘情也是癖，孔子以好學自許，學而不厭，他發憤忘食，樂以忘憂，不知老之將至，這就是一種修養，也是一種境界，那份專注，非有讀書做學問的癖好，豈有可能？
+        </p>
+        <p class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-ochre-700 bg-ochre-100 px-1.5 py-0.5 rounded">03</span>
+          戀物是癖，深情愛人也是癖，歐陽修曾說人生自是有情痴，此事無關風與月，張潮《幽夢影》也說情必近於痴始為真，情感到了如痴如醉，不能自已時才是真情，柳永的衣帶漸寬終不悔，為伊消得人憔悴，更是描寫有情人對意中人的專一痴情。除了情人之外，一個人也需要有共同興趣愛好的朋友，就是所謂的趣(氣)味相投的朋友，有共同的癖好很容易變成知音，也因為志趣相投，可以變得無話不說，傾心交往，有相同癖好志同道合的朋友，可以相互鼓勵成為人生的真摰情誼。
+        </p>
+        <p class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-ochre-700 bg-ochre-100 px-1.5 py-0.5 rounded">04</span>
+          人生多苦難，癖好成了寄托之所在，給了心靈一片自在遨遊的天空。宋代大文學家文壇領袖歐陽修，詩詞散文均為一時之冠，生平最愛書，藏書一萬卷；愛收藏金石佚文，編有《集古錄》一千卷；愛彈琴，有琴一張；愛下棋，有棋一局；愛喝酒，常置酒一壼；加上他自己居於其中，因此晚年給自己取一外號，自稱「六一居士」，歐陽修因捲入黨爭，貶到滁州當太守，因酒量不好，稍微喝一點就醉了，所以自號醉翁，醉翁亭之名由此而得，《醉翁亭記》是那段時日留下的不朽散文珍品。歐陽修雖仕途失意，領會在心裡，而寄託在酒中。醉翁之意不在酒，而在於山水之間，觀賞山水的樂趣，當人處逆境時，嗜好就成了精神寄託及精神支柱之所在，可以幫助減輕精神壓力，克服眼前的失意與困境，「癖」的確是以順處逆的治療良方，從而使生活過得更坦蕩灑脫。白居易《山中獨吟》詩云「人各有一癖，我癖在章句，萬緣皆已消，此病獨未去，每逢美風景，或對好親故，高聲詠一篇，恍若與神遇」，可見白居易透過癖好吟詩能獲得好心情，一個人有了癖好，就等於把生活中寂寞的辰光換成巨大享受的時刻，讓生命變得更深刻充實。
+        </p>
+        <p class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-ochre-700 bg-ochre-100 px-1.5 py-0.5 rounded">05</span>
+          人不能夠沒有自己的嗜好，否則無法顯示生活的情趣。聊天除了工作還是工作，日復一日，年復一年，豈不是無趣而單調。《幽夢影》所說的「花不可以無蝶，山不可以無泉，石不可以無苔，水不可以無藻，喬木不可以無藤蘿，人不可以無癖」。花與蝶，山與泉，石與苔，水與藻，喬木與藤蘿，恰是天工巧計，點綴生輝，缺乏這些綴合，便單調索然，缺乏情趣與意境。
+        </p>
+        <p class="relative pl-7">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-ochre-700 bg-ochre-100 px-1.5 py-0.5 rounded">06</span>
+          由吸引力法則來看，「你若盛開，蝴蝶自來」，生命中的一切所願，與其苦苦追求，何不培養自己，而使生命更多彩而富足。讓我們平日多多培養雅趣，增進生活的情趣，與人相交也可增加深度與趣味，友誼長青。嗜好也像自己的知己，世上能得一知己，人生可以不恨矣。
+        </p>
+      </div>
+    </aside>
+
+    <!-- 右側：互動答題與成績分析區 (預設佔 7 欄) -->
+    <section id="quiz-column" class="lg:col-span-7 space-y-5">
+
+      <!-- 成績分析報告面板 (交卷後顯示) -->
+      <div id="result-panel" class="hidden bg-paper-50 rounded-2xl shadow-lg border-2 border-ochre-600 p-6 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-300 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-ochre-100 text-ochre-700 mb-1">學習評估報告</span>
+            <h2 class="font-serif font-bold text-2xl text-ink-900">《人不可以無癖》測驗成績單</h2>
+          </div>
+          <div class="flex items-center gap-4 bg-paper-100 px-5 py-3 rounded-2xl border border-paper-300">
+            <div class="text-center">
+              <div class="text-xs text-stone-500">總得分</div>
+              <div class="text-3xl font-bold text-jade-700"><span id="score-correct">0</span><span class="text-base text-stone-400 font-normal"> / 20</span></div>
+            </div>
+            <div class="h-10 w-px bg-paper-300"></div>
+            <div class="text-center">
+              <div class="text-xs text-stone-500">等級評定</div>
+              <div id="score-grade" class="text-2xl font-serif font-bold text-ochre-600">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 評語區 -->
+        <div id="score-comment" class="mt-4 p-4 rounded-xl bg-jade-100/70 text-jade-800 text-sm leading-relaxed border border-jade-600/20">
+        </div>
+
+        <!-- 四大能力範疇得分分析 -->
+        <div class="mt-5">
+          <h3 class="text-sm font-bold text-ink-800 mb-3 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-ochre-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            四大閱讀能力範疇表現分析
+          </h3>
+          <div id="category-stats" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 動態生成進度條 -->
+          </div>
+        </div>
+
+        <!-- 操作按鈕列 -->
+        <div class="mt-6 pt-4 border-t border-paper-300 flex flex-wrap items-center gap-3">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-ochre-600 hover:bg-ochre-700 text-white text-sm font-medium shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            一鍵重做錯題 (<span id="wrong-count-label">0</span>)
+          </button>
+          <button onclick="resetAllQuiz()" class="px-4 py-2.5 rounded-xl bg-jade-700 hover:bg-jade-800 text-white text-sm font-medium shadow-sm transition">
+            全部重新作答
+          </button>
+          <button onclick="scrollToFirstWrong()" id="btn-review-wrong" class="px-4 py-2.5 rounded-xl bg-paper-200 hover:bg-paper-300 text-ink-800 text-sm font-medium transition">
+            查看錯題解析
+          </button>
+        </div>
+      </div>
+
+      <!-- 篩選器與題號快速導航面板 -->
+      <div class="bg-paper-50 rounded-2xl shadow-sm border border-paper-300 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- 分類篩選按鈕 -->
+          <div class="flex flex-wrap items-center gap-1.5" id="category-filters">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-jade-700 text-white shadow-sm transition">全部 (20)</button>
+            <button onclick="filterCategory('基礎理解')" data-cat="基礎理解" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">基礎理解 (7)</button>
+            <button onclick="filterCategory('寫作手法')" data-cat="寫作手法" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">寫作手法 (7)</button>
+            <button onclick="filterCategory('語言賞析')" data-cat="語言賞析" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">語言賞析 (3)</button>
+            <button onclick="filterCategory('思辨延伸')" data-cat="思辨延伸" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition">思辨延伸 (3)</button>
+          </div>
+
+          <button onclick="resetAllQuiz()" class="text-xs text-stone-500 hover:text-ochre-700 underline transition">
+            重置作答紀錄
+          </button>
+        </div>
+
+        <!-- 題號快速跳轉網格 -->
+        <div>
+          <div class="text-xs text-stone-500 mb-2 flex items-center justify-between">
+            <span>題號快速跳轉：</span>
+            <span class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-paper-200 border border-paper-300 inline-block"></i>未答</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-jade-600 inline-block"></i>已答/正確</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-red-600 inline-block"></i>答錯</span>
+            </span>
+          </div>
+          <div id="question-nav-grid" class="grid grid-cols-10 gap-1.5"><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 1 題 (基礎理解)">1</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 2 題 (基礎理解)">2</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 3 題 (基礎理解)">3</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 4 題 (基礎理解)">4</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 5 題 (基礎理解)">5</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 6 題 (基礎理解)">6</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 7 題 (基礎理解)">7</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 8 題 (寫作手法)">8</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 9 題 (寫作手法)">9</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 10 題 (寫作手法)">10</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 11 題 (寫作手法)">11</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 12 題 (寫作手法)">12</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 13 題 (寫作手法)">13</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 14 題 (寫作手法)">14</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 15 題 (語言賞析)">15</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 16 題 (語言賞析)">16</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 17 題 (語言賞析)">17</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 18 題 (思辨延伸)">18</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 19 題 (思辨延伸)">19</button><button type="button" class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300" title="跳至第 20 題 (思辨延伸)">20</button></div>
+        </div>
+      </div>
+
+      <!-- 題目列表容器 -->
+      <div id="questions-container" class="space-y-5"><article id="question-card-1" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 1 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 1 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">根據第一段，作者引用晚明張岱《陶庵夢憶》的名言「人無癖，不可與交，以其無深情也」，旨在說明「癖好」與「人性」之間有甚麼關係？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(1, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">癖好是為了炫耀個人品味而刻意培養的社交工具，與內心情感無關。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">癖好源自人內心的深情與執著，全情投入喜愛的事物反映出他是真實的性情中人。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">只要是沉迷於任何不良嗜好的人，都必定是重情重義、值得深交的朋友。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">沒有癖好的人生活比較理性客觀，因此比有癖好的人更適合建立長久友誼。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-2" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 2 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">在第二段中，作者列舉了陶淵明、周敦頤和孔子的例子，下列哪一項對他們「癖好」與「品格境界」的配對完全正確？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(2, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">陶淵明愛蓮花（隱逸情操）；周敦頤愛菊花（君子美德）；孔子愛彈琴（樂以忘憂）。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">陶淵明愛菊花（君子美德）；周敦頤愛蓮花（不為五斗米折腰）；孔子愛下棋（學而不厭）。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">陶淵明愛菊花（隱逸情操與氣節）；周敦頤愛蓮花（潔身自愛的君子美德）；孔子愛讀書做學問（好學忘憂的修養境界）。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">陶淵明愛讀書（隱逸情操）；周敦頤愛蓮花（好學不厭）；孔子愛菊花（潔身自愛）。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-3" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 3 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 3 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">根據第三段，除了「戀物」之外，作者認為哪兩種人際情感同樣可以稱之為「癖」？這兩種情感又能帶來甚麼正面影響？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(3, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">對父母的孝順與對師長的尊敬；能使家庭和睦並獲得學業上的成就。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">對愛人的專一痴情與對志同道合朋友的情誼；前者讓人體會真情，後者使人覓得無話不說的知音並相互鼓勵。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">對名利的追求與對權力的渴望；能激發個人上進心並拓展廣泛的社交圈子。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">對陌生人的同情與對弱勢的關懷；能培養博愛精神並消除人際之間的隔閡。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-4" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 4 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">在第四段中，北宋文學家歐陽修晚年自號「六一居士」，請問「六一」具體是指哪六樣事物？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(4, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">藏書一萬卷、《集古錄》一千卷、琴一張、棋一局、酒一壼，以及歐陽修自己一人。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">詩集一冊、散文一篇、古琴一張、圍棋一局、清茶一壼，以及醉翁亭一座。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">藏書一萬卷、書法一幅、古琴一張、酒一壼、山水一幅，以及滁州太守一職。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">《醉翁亭記》一篇、《集古錄》一千卷、琴一張、棋一局、好友一人，以及酒一壼。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-5" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 5 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">根據第四段，歐陽修和白居易分別如何透過各自的「癖好」獲得心靈慰藉？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(5, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修透過收集古玩賺取財富以彌補貶官損失；白居易透過飲酒作樂忘卻人間煩惱。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修在遭貶官失意時寄情於飲酒與觀賞山水，排解精神壓力；白居易透過高聲吟詩獲得好心情，把寂寞化為精神享受。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修透過隱居山林徹底放棄仕途理想；白居易透過與親友日夜對弈消磨平淡時光。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修透過編寫史書以求留名青史；白居易透過遊山玩水尋找寫作靈感。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-6" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 6 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 5 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第五段引用清代張潮《幽夢影》「花不可以無蝶，山不可以無泉……人不可以無癖」，作者認為如果人沒有嗜好，生活會變成怎樣？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(6, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">會使人變得過於孤僻冷漠，完全無法與同事或家人正常溝通。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">會讓人失去工作動力，導致事業一無所成，終日無所事事。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">生活會變得單調索然、日復一日只剩工作，無法展現生活的情趣與意境。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">會令人容易沉迷於物質消費，無法體會大自然的美好風光。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-7" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 7 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-emerald-100 text-emerald-800 border-emerald-200">基礎理解</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：全文綜合</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">綜合全文，下列哪一項最能完整概括作者認為「癖好」對人生的四方面重要意義？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(7, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①象徵個人品格修養；②讓人體會真情與覓得知音；③成為逆境中的精神支柱；④為平淡生活增添情趣意境。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①提升個人社會地位；②幫助累積財富與收藏；③逃避現實生活的責任；④贏得他人的羨慕與讚賞。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①培養高超的藝術技能；②結交權貴以助仕途發展；③消除一切人生苦難；④取代日常繁重的工作。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">①展現與眾不同的怪癖；②證明自己博學多才；③擺脫人際交往的束縛；④追求物質享樂的極致。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-8" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 8 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 1 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">文章開篇（第一段）採用了哪種開頭方法？這種寫法在說理上有甚麼好處？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(8, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">設問開頭法；透過提出疑問製造懸念，引發讀者對「癖好」定義的強烈好奇心。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">引用開頭法；引用張岱《陶庵夢憶》名言，開門見山點出核心論點，並借古人言論增強說服力與文化底蘊。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">比喻開頭法；將「癖好」比作深情的朋友，使抽象的哲理變得生動形象、淺白易懂。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">反面論證開頭法；先批判沒有癖好的人的缺點，再逐步引出本文提倡培養雅趣的主題。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-9" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 9 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 2 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">試分析第二段首句「『事到可傳皆具癖』，人各有好尚，蘭茞蓀蕙之芳眾人之所好，海畔亦有逐臭之夫」在段落中的作用。</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(9, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">總領全段（點明中心句）；指出人人各有不同喜好且皆反映個人性情，自然引出下文陶淵明、周敦頤及孔子的具體事例。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">承上啟下；總結第一段對「深情」的定義，並過渡到第三段對男女愛情的深入探討。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">對比論證；批評世人只愛追求奇特怪異的嗜好，反襯出古代聖賢雅癖的難能可貴。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">借景抒情；透過描寫香草與大海的景色，營造出清雅脫俗的散文意境。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-10" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 10 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">作者在第四段論述「癖好是精神寄託」時，同時舉出歐陽修和白居易的例子。這兩個事例在論證角度上有何不同？並舉兩者有何效果？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(10, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修代表「青年時期的壯志」，白居易代表「晚年時期的悔悟」；兩者形成時間上的鮮明對比。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修側重在「政治被貶的逆境」中排解苦悶，白居易側重在「日常寂寞的時光」中獲得精神享受；兩者從「大逆境」與「日常寂寞」互為補充，使論據更全面充實。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修代表「物質收藏的快樂」，白居易代表「朋友聚會的熱鬧」；兩者說明獨樂樂不如眾樂樂。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">歐陽修是反面例子，說明嗜酒會誤事；白居易是正面例子，說明吟詩才能真正修身養性。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-11" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 11 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 5 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第五段引述《幽夢影》：「花不可以無蝶，山不可以無泉，石不可以無苔，水不可以無藻，喬木不可以無藤蘿，人不可以無癖。」這段文字主要運用了哪兩種修辭手法？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(11, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">誇張、反問</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">排比、類比（比喻）</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">借代、對偶</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">擬人、雙關</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-12" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 12 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 3 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">試分析文章第三段第一句「戀物是癖，深情愛人也是癖」在全文結構上的作用。</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(12, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">開門見山；首次提出全文的中心論點，統領整篇文章的論述方向。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">總結全文；歸納前兩段的所有事例，為文章劃上圓滿的句號。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">承上啟下（過渡）；「戀物是癖」承接上文愛菊、愛蓮等對事物的喜愛，「深情愛人也是癖」則開啟下文對愛情與友誼的論述。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">前後呼應；與第六段結尾的「你若盛開，蝴蝶自來」形成首尾呼應的結構。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-13" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 13 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：全文綜合</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">本文大量引用古典詩文與名言（如張岱、周敦頤、歐陽修、柳永、白居易、張潮等）。這種寫作手法對文章整體風格有甚麼影響？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(13, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">使文章顯得艱深晦澀，刻意賣弄學問，拉遠了作者與現代讀者之間的距離。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">營造出濃厚的書卷氣息與古典文化韻味，使說理散文顯得典雅含蓄、富有文采，與「雅趣」主題高度契合。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">令文章結構變得鬆散凌亂，缺乏作者個人的獨特見解與真情實感。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">使文章具有新聞報道般的客觀嚴謹風格，完全排除主觀情感的流露。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-14" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 14 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-amber-100 text-amber-800 border-amber-200">寫作手法</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 6 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">觀察文章最後一段（第六段）的寫法，作者如何總結全文並昇華主題？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(14, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">透過列舉更多現代科學家的研究數據，客觀證明培養興趣有助於延長壽命。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">批判現代人只顧工作、不懂享受生活的陋習，呼籲大家辭去工作專心培養嗜好。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">結合現代「吸引力法則」鼓勵讀者自我提升，最後把「嗜好」比作人生「知己」，首尾呼應「深情」與「知音」主題，勉勵讀者培養雅趣使人生無憾。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">以歐陽修晚年的遺憾作結，提醒讀者即使有再多癖好也無法真正克服人生的苦難。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-15" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 15 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-800 border-sky-200">語言賞析</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 1、4、5 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">下列各組對文中加點字詞的解釋，哪一項完全正確？
+① 愛一物而不能「自已」（第1段）
+② 「恍若」與神遇（第4段）
+③ 缺乏這些綴合，便單調「索然」（第5段）</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(15, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">① 自己；② 突然；③ 尋找的樣子</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">① 控制自己／停止；② 彷彿／好像；③ 枯燥無味／毫無生趣</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">① 已經；② 清楚明白；③ 繩索纏繞</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">① 自信；② 精神恍惚；③ 孤單寂寞</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-16" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 16 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-800 border-sky-200">語言賞析</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 4 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第四段中寫道：「『癖』的確是以順處逆的治療良方，從而使生活過得更坦蕩灑脫。」試賞析這句話中「治療良方」一詞的表達效果。</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(16, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">運用誇張手法，說明只要擁有嗜好就能治癒身體上的所有疾病。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">運用借代手法，以古代草藥代指文人雅士在山林間的隱居生活。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">運用暗喻（比喻）手法，將「癖好」比作治病的良藥，生動形象地突顯癖好能排解壓力、撫平逆境帶來的心靈創傷。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">運用擬人手法，賦予「癖好」醫生的形象，表現它能主動為人診斷心理問題。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-17" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 17 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-sky-100 text-sky-800 border-sky-200">語言賞析</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 6 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">第六段結尾說：「嗜好也像自己的知己，世上能得一知己，人生可以不恨矣。」作者把「嗜好」比作「知己」，有甚麼深層含義？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(17, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明真正的知己非常難找，因此人應該放棄結交現實中的朋友，只與嗜好為伴。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明嗜好源自人最真實的性情，能在孤獨或逆境時長久陪伴並慰藉心靈，擁有高雅的精神寄託便能自得其樂、人生無憾。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明培養嗜好需要花費大量金錢與時間，就像維持一段友誼一樣需要付出代價。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">說明只有擁有與自己完全相同嗜好的人，才有資格成為自己一生的伴侶。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-18" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 18 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-purple-100 text-purple-800 border-purple-200">思辨延伸</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 2、6 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">作者在第二段提到「蘭茞蓀蕙之芳眾人之所好，海畔亦有逐臭之夫」，又在第六段呼籲大家「多多培養雅趣」。結合本文觀點，下列哪一項對「癖好是否有高雅與低俗之分」的分析最合理？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(18, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">沒有分別；只要是全情投入、積久成癮的嗜好，無論賭博或閱讀都同樣值得提倡。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">有分別；閱讀、賞花、吟詩等「雅趣」能陶冶性情、充實精神世界，而低俗不良的嗜好則會消耗意志、損害身心，故應有意識地培養雅趣。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">有分別；只有古代文人喜愛的琴棋書畫才算高雅，現代人的運動或音樂嗜好都屬於低俗。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">沒有分別；「海畔逐臭」說明每個人的審美標準完全相同，無需刻意區分高下。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-19" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 19 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-purple-100 text-purple-800 border-purple-200">思辨延伸</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：第 4、5 段</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">現代中學生學業繁重，若有同學認為「培養癖好純粹是浪費溫習時間」，下列哪一項最能運用本文的論點來有效勸說他？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(19, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">告訴他考試成績並不重要，只要有個人嗜好就能在社會上取得成功。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">指出培養嗜好可以幫他逃避繁重的功課壓力，從此不用再為考試煩惱。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">指出癖好是減輕壓力的「治療良方」，能調節身心以應對學習壓力；同時雅趣能豐富生活情趣並結識志同道合的知音，使校園生活更充實。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">提醒他如果沒有任何癖好，老師和同學都會認為他是個沒有感情的人而不願與他交往。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article><article id="question-card-20" class="bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 border-paper-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 20 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-purple-100 text-purple-800 border-purple-200">思辨延伸</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：全文思辨</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">本文主張「人不可以無癖」，但俗語又說「玩物喪志」（過分沉迷所好而喪失進取心）。這兩種說法是否矛盾？下列分析哪一項最為精當？</h3>
+          <div class="space-y-2.5">
+            
+            <button type="button" onclick="selectOption(20, 0)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                A
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">完全矛盾；「人不可以無癖」鼓勵人們無節制地沉迷享樂，與儒家積極進取的精神背道而馳。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(20, 1)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                B
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">並不矛盾；關鍵在於嗜好的「性質」與投入的「分寸」——本文提倡的「雅癖」能提升修養與精神境界（玩物養志），而「玩物喪志」則指沉迷低級享樂而荒廢人生責任。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(20, 2)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                C
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">完全矛盾；因為古代文人如歐陽修、白居易正是因為沉迷詩酒才導致仕途失意、被貶官職。</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(20, 3)" class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-paper-200 text-ink-800">
+                D
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">並不矛盾；因為兩者都是用來批評那些對任何事物都缺乏熱情、生活單調無趣的人。</span>
+              
+            </button>
+          
+          </div>
+          
+        </article></div>
+
+      <!-- 底部交卷 / 總結按鈕區 -->
+      <div id="bottom-action-bar" class="bg-paper-50 rounded-2xl shadow-md border border-paper-300 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-sm text-stone-600">
+          已作答 <strong id="bottom-answered-count" class="text-jade-700 text-base">0</strong> / 20 題
+          <span id="unanswered-hint" class="text-xs text-ochre-600 ml-2">（尚餘 20 題未作答）</span>
+        </div>
+        <button id="btn-submit-quiz" onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-jade-700 hover:bg-jade-800 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>提交試卷並查看成績報告</span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 自訂通知提示框 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-ink-900 text-paper-50 px-4 py-3 rounded-xl shadow-xl border border-ochre-600 text-sm flex items-center gap-3 animate-fade-in">
+    <span id="toast-icon" class="text-ochre-600 font-bold text-lg">!</span>
+    <span id="toast-message">提示訊息</span>
+  </div>
+
+  <!-- 自訂確認對話框 (取代 confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-paper-50 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-paper-300 animate-fade-in">
+      <h3 id="confirm-title" class="font-serif font-bold text-lg text-ink-900 mb-2">確認操作</h3>
+      <p id="confirm-desc" class="text-sm text-stone-600 leading-relaxed mb-5">確定要執行此操作嗎？</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-paper-200 hover:bg-paper-300 text-ink-800 text-sm font-medium transition">取消</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-ochre-600 hover:bg-ochre-700 text-white text-sm font-medium shadow-sm transition">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-paper-200 border-t border-paper-300 py-4 mt-10 text-center text-xs text-stone-600">
+    <p>香港中三中國語文科閱讀理解互動學習教材 · 篇目：楊俊毓《人不可以無癖》</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 題庫資料：完整 20 道四選一閱讀理解題目
+    // ==========================================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        category: '基礎理解',
+        paraRef: '第 1 段',
+        question: '根據第一段，作者引用晚明張岱《陶庵夢憶》的名言「人無癖，不可與交，以其無深情也」，旨在說明「癖好」與「人性」之間有甚麼關係？',
+        options: [
+          '癖好是為了炫耀個人品味而刻意培養的社交工具，與內心情感無關。',
+          '癖好源自人內心的深情與執著，全情投入喜愛的事物反映出他是真實的性情中人。',
+          '只要是沉迷於任何不良嗜好的人，都必定是重情重義、值得深交的朋友。',
+          '沒有癖好的人生活比較理性客觀，因此比有癖好的人更適合建立長久友誼。'
+        ],
+        answer: 1,
+        explanation: '第一段指出「所謂癖好，是積久成癮而有某種莫名的喜愛或偏好……愛一物而不能自已。有著執著，有著真實……然而能如此，皆因深情之所致。」可見作者認為癖好源自人的「深情」與執著，有雅癖者才是真實的「性情中人」，故選項 B 正確。'
+      },
+      {
+        id: 2,
+        category: '基礎理解',
+        paraRef: '第 2 段',
+        question: '在第二段中，作者列舉了陶淵明、周敦頤和孔子的例子，下列哪一項對他們「癖好」與「品格境界」的配對完全正確？',
+        options: [
+          '陶淵明愛蓮花（隱逸情操）；周敦頤愛菊花（君子美德）；孔子愛彈琴（樂以忘憂）。',
+          '陶淵明愛菊花（君子美德）；周敦頤愛蓮花（不為五斗米折腰）；孔子愛下棋（學而不厭）。',
+          '陶淵明愛菊花（隱逸情操與氣節）；周敦頤愛蓮花（潔身自愛的君子美德）；孔子愛讀書做學問（好學忘憂的修養境界）。',
+          '陶淵明愛讀書（隱逸情操）；周敦頤愛蓮花（好學不厭）；孔子愛菊花（潔身自愛）。'
+        ],
+        answer: 2,
+        explanation: '根據第二段：陶淵明獨愛菊，欣賞菊花隱逸的情操與自己不為五斗米折腰的志氣；周敦頤獨愛蓮花，以其「出淤泥而不染」比喻君子美德；孔子以好學自許，讀書忘情、發憤忘食、樂以忘憂，展現高尚的修養境界。故選項 C 完全正確。'
+      },
+      {
+        id: 3,
+        category: '基礎理解',
+        paraRef: '第 3 段',
+        question: '根據第三段，除了「戀物」之外，作者認為哪兩種人際情感同樣可以稱之為「癖」？這兩種情感又能帶來甚麼正面影響？',
+        options: [
+          '對父母的孝順與對師長的尊敬；能使家庭和睦並獲得學業上的成就。',
+          '對愛人的專一痴情與對志同道合朋友的情誼；前者讓人體會真情，後者使人覓得無話不說的知音並相互鼓勵。',
+          '對名利的追求與對權力的渴望；能激發個人上進心並拓展廣泛的社交圈子。',
+          '對陌生人的同情與對弱勢的關懷；能培養博愛精神並消除人際之間的隔閡。'
+        ],
+        answer: 1,
+        explanation: '第三段先引歐陽修、張潮、柳永的詞句，說明對意中人如痴如醉的專一深情才是「真情」；接著指出「除了情人之外，一個人也需要有共同興趣愛好的朋友」，志趣相投便容易成為知音並相互鼓勵，成為人生真摯情誼。故選項 B 正確。'
+      },
+      {
+        id: 4,
+        category: '基礎理解',
+        paraRef: '第 4 段',
+        question: '在第四段中，北宋文學家歐陽修晚年自號「六一居士」，請問「六一」具體是指哪六樣事物？',
+        options: [
+          '藏書一萬卷、《集古錄》一千卷、琴一張、棋一局、酒一壼，以及歐陽修自己一人。',
+          '詩集一冊、散文一篇、古琴一張、圍棋一局、清茶一壼，以及醉翁亭一座。',
+          '藏書一萬卷、書法一幅、古琴一張、酒一壼、山水一幅，以及滁州太守一職。',
+          '《醉翁亭記》一篇、《集古錄》一千卷、琴一張、棋一局、好友一人，以及酒一壼。'
+        ],
+        answer: 0,
+        explanation: '第四段明確寫道：「生平最愛書，藏書一萬卷；愛收藏金石佚文，編有《集古錄》一千卷；愛彈琴，有琴一張；愛下棋，有棋一局；愛喝酒，常置酒一壼；加上他自己居於其中，因此晚年給自己取一外號，自稱『六一居士』。」故選項 A 正確。'
+      },
+      {
+        id: 5,
+        category: '基礎理解',
+        paraRef: '第 4 段',
+        question: '根據第四段，歐陽修和白居易分別如何透過各自的「癖好」獲得心靈慰藉？',
+        options: [
+          '歐陽修透過收集古玩賺取財富以彌補貶官損失；白居易透過飲酒作樂忘卻人間煩惱。',
+          '歐陽修在遭貶官失意時寄情於飲酒與觀賞山水，排解精神壓力；白居易透過高聲吟詩獲得好心情，把寂寞化為精神享受。',
+          '歐陽修透過隱居山林徹底放棄仕途理想；白居易透過與親友日夜對弈消磨平淡時光。',
+          '歐陽修透過編寫史書以求留名青史；白居易透過遊山玩水尋找寫作靈感。'
+        ],
+        answer: 1,
+        explanation: '第四段指出歐陽修被貶滁州時，雖仕途失意卻寄託在酒與山水之樂中，減輕精神壓力、過得坦蕩灑脫；白居易則在《山中獨吟》中表明自己癖在章句，透過高聲吟詩獲得好心情，把寂寞辰光換成巨大享受。故選項 B 正確。'
+      },
+      {
+        id: 6,
+        category: '基礎理解',
+        paraRef: '第 5 段',
+        question: '第五段引用清代張潮《幽夢影》「花不可以無蝶，山不可以無泉……人不可以無癖」，作者認為如果人沒有嗜好，生活會變成怎樣？',
+        options: [
+          '會使人變得過於孤僻冷漠，完全無法與同事或家人正常溝通。',
+          '會讓人失去工作動力，導致事業一無所成，終日無所事事。',
+          '生活會變得單調索然、日復一日只剩工作，無法展現生活的情趣與意境。',
+          '會令人容易沉迷於物質消費，無法體會大自然的美好風光。'
+        ],
+        answer: 2,
+        explanation: '第五段指出：「人不能夠沒有自己的嗜好，否則無法顯示生活的情趣。聊天除了工作還是工作，日復一日，年復一年，豈不是無趣而單調……缺乏這些綴合，便單調索然，缺乏情趣與意境。」故選項 C 正確。'
+      },
+      {
+        id: 7,
+        category: '基礎理解',
+        paraRef: '全文綜合',
+        question: '綜合全文，下列哪一項最能完整概括作者認為「癖好」對人生的四方面重要意義？',
+        options: [
+          '①象徵個人品格修養；②讓人體會真情與覓得知音；③成為逆境中的精神支柱；④為平淡生活增添情趣意境。',
+          '①提升個人社會地位；②幫助累積財富與收藏；③逃避現實生活的責任；④贏得他人的羨慕與讚賞。',
+          '①培養高超的藝術技能；②結交權貴以助仕途發展；③消除一切人生苦難；④取代日常繁重的工作。',
+          '①展現與眾不同的怪癖；②證明自己博學多才；③擺脫人際交往的束縛；④追求物質享樂的極致。'
+        ],
+        answer: 0,
+        explanation: '歸納第二至五段主旨：第二段論癖好象徵個性、品格與修養；第三段論癖好讓人體會真愛與覓得志同道合的知音；第四段論癖好是逆境中的精神寄託與治療良方；第五段論癖好為生活增添情趣與意境。故選項 A 最為準確全面。'
+      },
+      {
+        id: 8,
+        category: '寫作手法',
+        paraRef: '第 1 段',
+        question: '文章開篇（第一段）採用了哪種開頭方法？這種寫法在說理上有甚麼好處？',
+        options: [
+          '設問開頭法；透過提出疑問製造懸念，引發讀者對「癖好」定義的強烈好奇心。',
+          '引用開頭法；引用張岱《陶庵夢憶》名言，開門見山點出核心論點，並借古人言論增強說服力與文化底蘊。',
+          '比喻開頭法；將「癖好」比作深情的朋友，使抽象的哲理變得生動形象、淺白易懂。',
+          '反面論證開頭法；先批判沒有癖好的人的缺點，再逐步引出本文提倡培養雅趣的主題。'
+        ],
+        answer: 1,
+        explanation: '第一段開首即引用晚明散文家張岱《陶庵夢憶》中「人無癖，不可與交，以其無深情也」的名言，屬於「引用開頭法」，能開門見山點明「人不可以無癖」的核心論點，並增強文章的文化氣息與說服力。故選項 B 正確。'
+      },
+      {
+        id: 9,
+        category: '寫作手法',
+        paraRef: '第 2 段',
+        question: '試分析第二段首句「『事到可傳皆具癖』，人各有好尚，蘭茞蓀蕙之芳眾人之所好，海畔亦有逐臭之夫」在段落中的作用。',
+        options: [
+          '總領全段（點明中心句）；指出人人各有不同喜好且皆反映個人性情，自然引出下文陶淵明、周敦頤及孔子的具體事例。',
+          '承上啟下；總結第一段對「深情」的定義，並過渡到第三段對男女愛情的深入探討。',
+          '對比論證；批評世人只愛追求奇特怪異的嗜好，反襯出古代聖賢雅癖的難能可貴。',
+          '借景抒情；透過描寫香草與大海的景色，營造出清雅脫俗的散文意境。'
+        ],
+        answer: 0,
+        explanation: '第二段首句指出每個人都有自己獨特的好尚，點明「嗜好是人個性的象徵」這一核心觀點，起到「總領全段」的作用，從而順理成章地帶出下文三位古人各有雅癖的例證。故選項 A 正確。'
+      },
+      {
+        id: 10,
+        category: '寫作手法',
+        paraRef: '第 4 段',
+        question: '作者在第四段論述「癖好是精神寄託」時，同時舉出歐陽修和白居易的例子。這兩個事例在論證角度上有何不同？並舉兩者有何效果？',
+        options: [
+          '歐陽修代表「青年時期的壯志」，白居易代表「晚年時期的悔悟」；兩者形成時間上的鮮明對比。',
+          '歐陽修側重在「政治被貶的逆境」中排解苦悶，白居易側重在「日常寂寞的時光」中獲得精神享受；兩者從「大逆境」與「日常寂寞」互為補充，使論據更全面充實。',
+          '歐陽修代表「物質收藏的快樂」，白居易代表「朋友聚會的熱鬧」；兩者說明獨樂樂不如眾樂樂。',
+          '歐陽修是反面例子，說明嗜酒會誤事；白居易是正面例子，說明吟詩才能真正修身養性。'
+        ],
+        answer: 1,
+        explanation: '歐陽修因黨爭被貶滁州，展現癖好在人生重大挫折（逆境）中的療癒作用；白居易《山中獨吟》則展現癖好如何把日常生活中寂寞的辰光轉化為享受。兩者從不同層面互為補充，使論證更周密有力。故選項 B 正確。'
+      },
+      {
+        id: 11,
+        category: '寫作手法',
+        paraRef: '第 5 段',
+        question: '第五段引述《幽夢影》：「花不可以無蝶，山不可以無泉，石不可以無苔，水不可以無藻，喬木不可以無藤蘿，人不可以無癖。」這段文字主要運用了哪兩種修辭手法？',
+        options: [
+          '誇張、反問',
+          '排比、類比（比喻）',
+          '借代、對偶',
+          '擬人、雙關'
+        ],
+        answer: 1,
+        explanation: '連用六個「……不可以無……」結構相似的句子，構成「排比」，增強語勢；同時以自然界中花與蝶、山與泉等相互點綴生輝的關係，類比「人」與「癖」的關係，運用了「類比（比喻）」手法。故選項 B 正確。'
+      },
+      {
+        id: 12,
+        category: '寫作手法',
+        paraRef: '第 3 段',
+        question: '試分析文章第三段第一句「戀物是癖，深情愛人也是癖」在全文結構上的作用。',
+        options: [
+          '開門見山；首次提出全文的中心論點，統領整篇文章的論述方向。',
+          '總結全文；歸納前兩段的所有事例，為文章劃上圓滿的句號。',
+          '承上啟下（過渡）；「戀物是癖」承接上文愛菊、愛蓮等對事物的喜愛，「深情愛人也是癖」則開啟下文對愛情與友誼的論述。',
+          '前後呼應；與第六段結尾的「你若盛開，蝴蝶自來」形成首尾呼應的結構。'
+        ],
+        answer: 2,
+        explanation: '第二段寫陶淵明愛菊、周敦頤愛蓮、孔子好學（屬於對事物與學問的喜愛），第三段則轉寫愛情與友情。「戀物是癖，深情愛人也是癖」一句緊密連接前後兩段內容，起到了「承上啟下」的過渡作用。故選項 C 正確。'
+      },
+      {
+        id: 13,
+        category: '寫作手法',
+        paraRef: '全文綜合',
+        question: '本文大量引用古典詩文與名言（如張岱、周敦頤、歐陽修、柳永、白居易、張潮等）。這種寫作手法對文章整體風格有甚麼影響？',
+        options: [
+          '使文章顯得艱深晦澀，刻意賣弄學問，拉遠了作者與現代讀者之間的距離。',
+          '營造出濃厚的書卷氣息與古典文化韻味，使說理散文顯得典雅含蓄、富有文采，與「雅趣」主題高度契合。',
+          '令文章結構變得鬆散凌亂，缺乏作者個人的獨特見解與真情實感。',
+          '使文章具有新聞報道般的客觀嚴謹風格，完全排除主觀情感的流露。'
+        ],
+        answer: 1,
+        explanation: '作者在論述「雅癖」時旁徵博引歷代文人名言與詩詞，不僅增強了論據的權威性，更賦予文章濃厚的書卷氣與典雅韻味，使形式與內容（「雅趣」）相得益彰。故選項 B 正確。'
+      },
+      {
+        id: 14,
+        category: '寫作手法',
+        paraRef: '第 6 段',
+        question: '觀察文章最後一段（第六段）的寫法，作者如何總結全文並昇華主題？',
+        options: [
+          '透過列舉更多現代科學家的研究數據，客觀證明培養興趣有助於延長壽命。',
+          '批判現代人只顧工作、不懂享受生活的陋習，呼籲大家辭去工作專心培養嗜好。',
+          '結合現代「吸引力法則」鼓勵讀者自我提升，最後把「嗜好」比作人生「知己」，首尾呼應「深情」與「知音」主題，勉勵讀者培養雅趣使人生無憾。',
+          '以歐陽修晚年的遺憾作結，提醒讀者即使有再多癖好也無法真正克服人生的苦難。'
+        ],
+        answer: 2,
+        explanation: '第六段先引入現代的「吸引力法則」（「你若盛開，蝴蝶自來」），將培養雅趣昇華為豐富生命內涵的積極生活態度；結尾將「嗜好」比作「知己」，呼應首段「深情」與第三段「知音」，使全文結構圓融且立意深遠。故選項 C 正確。'
+      },
+      {
+        id: 15,
+        category: '語言賞析',
+        paraRef: '第 1、4、5 段',
+        question: '下列各組對文中加點字詞的解釋，哪一項完全正確？\n① 愛一物而不能「自已」（第1段）\n② 「恍若」與神遇（第4段）\n③ 缺乏這些綴合，便單調「索然」（第5段）',
+        options: [
+          '① 自己；② 突然；③ 尋找的樣子',
+          '① 控制自己／停止；② 彷彿／好像；③ 枯燥無味／毫無生趣',
+          '① 已經；② 清楚明白；③ 繩索纏繞',
+          '① 自信；② 精神恍惚；③ 孤單寂寞'
+        ],
+        answer: 1,
+        explanation: '①「不能自已」的「已」是停止、控制的意思；②「恍若」意為彷彿、好像；③「索然」形容枯燥無味、缺乏生趣。故選項 B 完全正確。'
+      },
+      {
+        id: 16,
+        category: '語言賞析',
+        paraRef: '第 4 段',
+        question: '第四段中寫道：「『癖』的確是以順處逆的治療良方，從而使生活過得更坦蕩灑脫。」試賞析這句話中「治療良方」一詞的表達效果。',
+        options: [
+          '運用誇張手法，說明只要擁有嗜好就能治癒身體上的所有疾病。',
+          '運用借代手法，以古代草藥代指文人雅士在山林間的隱居生活。',
+          '運用暗喻（比喻）手法，將「癖好」比作治病的良藥，生動形象地突顯癖好能排解壓力、撫平逆境帶來的心靈創傷。',
+          '運用擬人手法，賦予「癖好」醫生的形象，表現它能主動為人診斷心理問題。'
+        ],
+        answer: 2,
+        explanation: '這句話運用了「暗喻」（以「是」連接本體「癖」與喻體「治療良方」），將人生遭遇的逆境痛苦比作疾病，把癖好比作治癒心靈的良藥，生動精準地突出了嗜好對人的精神療癒功能。故選項 C 正確。'
+      },
+      {
+        id: 17,
+        category: '語言賞析',
+        paraRef: '第 6 段',
+        question: '第六段結尾說：「嗜好也像自己的知己，世上能得一知己，人生可以不恨矣。」作者把「嗜好」比作「知己」，有甚麼深層含義？',
+        options: [
+          '說明真正的知己非常難找，因此人應該放棄結交現實中的朋友，只與嗜好為伴。',
+          '說明嗜好源自人最真實的性情，能在孤獨或逆境時長久陪伴並慰藉心靈，擁有高雅的精神寄託便能自得其樂、人生無憾。',
+          '說明培養嗜好需要花費大量金錢與時間，就像維持一段友誼一樣需要付出代價。',
+          '說明只有擁有與自己完全相同嗜好的人，才有資格成為自己一生的伴侶。'
+        ],
+        answer: 1,
+        explanation: '「知己」是最了解自己、心靈相通並長久陪伴的人。作者把嗜好比作知己，點明嗜好契合個人真實性情，在人生孤寂或失意時默默給予精神慰藉，寄寓了「只要擁有高雅的精神寄託，即便獨處也能自得其樂、人生無憾」的哲理。故選項 B 正確。'
+      },
+      {
+        id: 18,
+        category: '思辨延伸',
+        paraRef: '第 2、6 段',
+        question: '作者在第二段提到「蘭茞蓀蕙之芳眾人之所好，海畔亦有逐臭之夫」，又在第六段呼籲大家「多多培養雅趣」。結合本文觀點，下列哪一項對「癖好是否有高雅與低俗之分」的分析最合理？',
+        options: [
+          '沒有分別；只要是全情投入、積久成癮的嗜好，無論賭博或閱讀都同樣值得提倡。',
+          '有分別；閱讀、賞花、吟詩等「雅趣」能陶冶性情、充實精神世界，而低俗不良的嗜好則會消耗意志、損害身心，故應有意識地培養雅趣。',
+          '有分別；只有古代文人喜愛的琴棋書畫才算高雅，現代人的運動或音樂嗜好都屬於低俗。',
+          '沒有分別；「海畔逐臭」說明每個人的審美標準完全相同，無需刻意區分高下。'
+        ],
+        answer: 1,
+        explanation: '文中「蘭茞蓀蕙之芳」與「逐臭之夫」正反映世人喜好有雅俗之別，而作者在文末特別強調「多多培養雅趣」。健康的雅癖能提升修養、滋養心靈，不良嗜好則損人害己，因此我們應選擇高雅有益的嗜好。故選項 B 最合理。'
+      },
+      {
+        id: 19,
+        category: '思辨延伸',
+        paraRef: '第 4、5 段',
+        question: '現代中學生學業繁重，若有同學認為「培養癖好純粹是浪費溫習時間」，下列哪一項最能運用本文的論點來有效勸說他？',
+        options: [
+          '告訴他考試成績並不重要，只要有個人嗜好就能在社會上取得成功。',
+          '指出培養嗜好可以幫他逃避繁重的功課壓力，從此不用再為考試煩惱。',
+          '指出癖好是減輕壓力的「治療良方」，能調節身心以應對學習壓力；同時雅趣能豐富生活情趣並結識志同道合的知音，使校園生活更充實。',
+          '提醒他如果沒有任何癖好，老師和同學都會認為他是個沒有感情的人而不願與他交往。'
+        ],
+        answer: 2,
+        explanation: '結合本文第四、五、六段論點：癖好能減輕精神壓力（以順處逆的治療良方），幫助學生在繁重課業中調節心態；同時能避免生活只有功課的單調乏味，並結交志同道合的朋友（知音），對學習與成長皆有裨益。故選項 C 最具說服力。'
+      },
+      {
+        id: 20,
+        category: '思辨延伸',
+        paraRef: '全文思辨',
+        question: '本文主張「人不可以無癖」，但俗語又說「玩物喪志」（過分沉迷所好而喪失進取心）。這兩種說法是否矛盾？下列分析哪一項最為精當？',
+        options: [
+          '完全矛盾；「人不可以無癖」鼓勵人們無節制地沉迷享樂，與儒家積極進取的精神背道而馳。',
+          '並不矛盾；關鍵在於嗜好的「性質」與投入的「分寸」——本文提倡的「雅癖」能提升修養與精神境界（玩物養志），而「玩物喪志」則指沉迷低級享樂而荒廢人生責任。',
+          '完全矛盾；因為古代文人如歐陽修、白居易正是因為沉迷詩酒才導致仕途失意、被貶官職。',
+          '並不矛盾；因為兩者都是用來批評那些對任何事物都缺乏熱情、生活單調無趣的人。'
+        ],
+        answer: 1,
+        explanation: '「人不可以無癖」所提倡的是源自深情、能陶冶性情與支撐心靈的「雅癖」（如孔子好學忘食、歐陽修寄情山水），屬於「玩物養志」；而「玩物喪志」則是無節制地沉溺於低俗趣味或物質享樂，荒廢正業與責任。兩者只要把握好嗜好的性質與分寸便並行不悖。故選項 B 最為精當。'
+      }
+    ];
+
+    // ==========================================
+    // 狀態管理
+    // ==========================================
+    let state = {
+      mode: 'practice', // 'practice' (即時練習) | 'exam' (模擬測驗)
+      userAnswers: {}, // { questionId: optionIndex }
+      submitted: false, // 模擬測驗是否已交卷
+      currentFilter: 'all', // 'all' | '基礎理解' | '寫作手法' | '語言賞析' | '思辨延伸' | 'wrong_only'
+      articleVisible: true,
+      fontSize: 'base'
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // ==========================================
+    // 初始化與渲染函數
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavGrid();
+      renderQuestions();
+      updateProgressUI();
+    });
+
+    // 切換學習模式
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+
+      const doSwitch = () => {
+        state.mode = newMode;
+        state.userAnswers = {};
+        state.submitted = false;
+        state.currentFilter = 'all';
+
+        // 更新按鈕外觀
+        const btnPractice = document.getElementById('btn-mode-practice');
+        const btnExam = document.getElementById('btn-mode-exam');
+        const bannerDesc = document.getElementById('mode-description');
+
+        if (newMode === 'practice') {
+          btnPractice.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-paper-50 text-jade-800 shadow-sm';
+          btnExam.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-paper-200 hover:text-white';
+          bannerDesc.innerHTML = '<strong>即時練習模式：</strong>點擊選項後立即顯示正誤及詳細解析，適合一邊閱讀原文一邊自主學習。';
+        } else {
+          btnExam.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-paper-50 text-jade-800 shadow-sm';
+          btnPractice.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-paper-200 hover:text-white';
+          bannerDesc.innerHTML = '<strong>模擬測驗模式：</strong>模擬正式考試，作答時不會立即顯示答案，完成全部20題後統一交卷計分。';
+        }
+
+        document.getElementById('result-panel').classList.add('hidden');
+        updateCategoryFilterButtons();
+        renderNavGrid();
+        renderQuestions();
+        updateProgressUI();
+        showToast(newMode === 'practice' ? '已切換至「即時練習模式」' : '已切換至「模擬測驗模式」');
+      };
+
+      if (Object.keys(state.userAnswers).length > 0) {
+        openConfirmModal(
+          '切換學習模式',
+          '切換模式將會清空目前的作答紀錄，確定要切換嗎？',
+          doSwitch
+        );
+      } else {
+        doSwitch();
+      }
+    }
+
+    // 展開/收合原文側邊欄
+    function toggleArticlePanel() {
+      state.articleVisible = !state.articleVisible;
+      const articleCol = document.getElementById('article-column');
+      const quizCol = document.getElementById('quiz-column');
+      const toggleText = document.getElementById('toggle-article-text');
+
+      if (state.articleVisible) {
+        articleCol.classList.remove('hidden');
+        quizCol.classList.remove('lg:col-span-12');
+        quizCol.classList.add('lg:col-span-7');
+        toggleText.textContent = '收合文章';
+      } else {
+        articleCol.classList.add('hidden');
+        quizCol.classList.remove('lg:col-span-7');
+        quizCol.classList.add('lg:col-span-12');
+        toggleText.textContent = '展開文章';
+      }
+    }
+
+    // 調整原文閱讀字體大小
+    function setFontSize(size) {
+      state.fontSize = size;
+      const content = document.getElementById('article-content');
+      content.classList.remove('text-sm', 'leading-7', 'text-base', 'leading-8', 'text-lg', 'leading-9');
+
+      ['sm', 'base', 'lg'].forEach(s => {
+        const btn = document.getElementById(`font-${s}`);
+        if (s === size) {
+          btn.className = 'px-2 py-1 text-xs rounded-lg bg-jade-700 text-white font-medium transition';
+        } else {
+          btn.className = 'px-2 py-1 text-xs rounded-lg text-stone-600 hover:bg-paper-200 transition';
+        }
+      });
+
+      if (size === 'sm') content.classList.add('text-sm', 'leading-7');
+      if (size === 'base') content.classList.add('text-base', 'leading-8');
+      if (size === 'lg') content.classList.add('text-lg', 'leading-9');
+    }
+
+    // 篩選題目分類
+    function filterCategory(cat) {
+      state.currentFilter = cat;
+      updateCategoryFilterButtons();
+      renderQuestions();
+    }
+
+    function updateCategoryFilterButtons() {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === state.currentFilter) {
+          btn.className = 'cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-jade-700 text-white shadow-sm transition';
+        } else {
+          btn.className = 'cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-paper-200 text-ink-800 hover:bg-paper-300 transition';
+        }
+      });
+    }
+
+    // 渲染題號快速導航網格
+    function renderNavGrid() {
+      const grid = document.getElementById('question-nav-grid');
+      grid.innerHTML = '';
+
+      QUIZ_DATA.forEach(q => {
+        const userAns = state.userAnswers[q.id];
+        const isAnswered = userAns !== undefined;
+        const showResult = (state.mode === 'practice' && isAnswered) || (state.mode === 'exam' && state.submitted);
+
+        let btnStyle = 'bg-paper-200 text-ink-800 border-paper-300 hover:bg-paper-300';
+        if (showResult) {
+          if (isAnswered && userAns === q.answer) {
+            btnStyle = 'bg-jade-600 text-white border-jade-700';
+          } else if (isAnswered && userAns !== q.answer) {
+            btnStyle = 'bg-red-600 text-white border-red-700';
+          } else {
+            btnStyle = 'bg-amber-500 text-white border-amber-600'; // 交卷時未作答
+          }
+        } else if (isAnswered) {
+          btnStyle = 'bg-jade-600 text-white border-jade-700';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        btn.className = `h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${btnStyle}`;
+        btn.title = `跳至第 ${q.id} 題 (${q.category})`;
+        btn.onclick = () => scrollToQuestion(q.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    // 渲染所有篩選後的題目卡片
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      const filtered = QUIZ_DATA.filter(q => {
+        if (state.currentFilter === 'all') return true;
+        if (state.currentFilter === 'wrong_only') {
+          const ans = state.userAnswers[q.id];
+          return ans === undefined || ans !== q.answer;
+        }
+        return q.category === state.currentFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-paper-50 rounded-2xl p-8 text-center border border-paper-300 text-stone-600">
+            <p class="font-serif text-lg font-bold text-jade-800 mb-1">太棒了！此篩選條件下沒有錯題</p>
+            <p class="text-sm mb-4">你已經掌握了這部分的閱讀理解內容。</p>
+            <button onclick="filterCategory('all')" class="px-4 py-2 rounded-xl bg-jade-700 text-white text-sm font-medium">顯示全部題目</button>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const userAns = state.userAnswers[q.id];
+        const isAnswered = userAns !== undefined;
+        const showFeedback = (state.mode === 'practice' && isAnswered) || (state.mode === 'exam' && state.submitted);
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        // 標籤顏色映射
+        const badgeColors = {
+          '基礎理解': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          '寫作手法': 'bg-amber-100 text-amber-800 border-amber-200',
+          '語言賞析': 'bg-sky-100 text-sky-800 border-sky-200',
+          '思辨延伸': 'bg-purple-100 text-purple-800 border-purple-200'
+        };
+
+        const card = document.createElement('article');
+        card.id = `question-card-${q.id}`;
+        card.className = `bg-paper-50 rounded-2xl shadow-sm border transition-all p-5 sm:p-6 ${
+          showFeedback
+            ? (isCorrect ? 'border-jade-600/60' : 'border-red-400')
+            : 'border-paper-300'
+        }`;
+
+        // 構建選項 HTML
+        const optionsHtml = q.options.map((optText, idx) => {
+          let optClass = 'bg-white border-paper-300 text-ink-800 hover:border-jade-600 hover:bg-paper-100';
+          let badgeClass = 'bg-paper-200 text-ink-800';
+          let statusIcon = '';
+
+          if (showFeedback) {
+            if (idx === q.answer) {
+              optClass = 'bg-emerald-50 border-emerald-600 text-emerald-950 font-medium ring-1 ring-emerald-600';
+              badgeClass = 'bg-emerald-600 text-white';
+              statusIcon = `<span class="ml-auto text-emerald-700 font-bold text-xs shrink-0 flex items-center gap-1">✓ 正確答案</span>`;
+            } else if (idx === userAns && userAns !== q.answer) {
+              optClass = 'bg-red-50 border-red-500 text-red-950 ring-1 ring-red-500';
+              badgeClass = 'bg-red-600 text-white';
+              statusIcon = `<span class="ml-auto text-red-700 font-bold text-xs shrink-0 flex items-center gap-1">✗ 你的選擇</span>`;
+            } else {
+              optClass = 'bg-paper-100/60 border-paper-200 text-stone-500 opacity-75';
+            }
+          } else if (userAns === idx) {
+            optClass = 'bg-jade-100 border-jade-700 text-jade-900 font-medium ring-1 ring-jade-700';
+            badgeClass = 'bg-jade-700 text-white';
+          }
+
+          const disabledAttr = (state.mode === 'exam' && state.submitted) ? 'disabled' : '';
+
+          return `
+            <button type="button" ${disabledAttr} onclick="selectOption(${q.id}, ${idx})"
+              class="option-card w-full text-left p-3.5 rounded-xl border flex items-start gap-3 ${optClass}">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClass}">
+                ${LETTERS[idx]}
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed flex-1">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        // 構建詳解區塊 HTML
+        let explanationHtml = '';
+        if (showFeedback) {
+          const statusBanner = isCorrect
+            ? `<div class="flex items-center gap-2 text-emerald-800 font-bold text-sm mb-1.5">
+                 <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">✓</span>
+                 <span>回答正確！</span>
+               </div>`
+            : `<div class="flex items-center gap-2 text-red-800 font-bold text-sm mb-1.5">
+                 <span class="w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-xs">✗</span>
+                 <span>${isAnswered ? `回答錯誤（你的選擇：${LETTERS[userAns]}，正確答案：${LETTERS[q.answer]}）` : `未作答（正確答案：${LETTERS[q.answer]}）`}</span>
+               </div>`;
+
+          explanationHtml = `
+            <div class="mt-4 p-4 rounded-xl bg-paper-100 border border-paper-300 animate-fade-in">
+              ${statusBanner}
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                <strong class="text-jade-800">【題目解析】</strong>${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-jade-800 text-paper-50 font-bold text-xs">第 ${q.id} 題</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeColors[q.category]}">${q.category}</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-paper-200/70 px-2.5 py-1 rounded-lg">參考段落：${q.paraRef}</span>
+          </div>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-relaxed mb-4 whitespace-pre-line">${q.question}</h3>
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // 選擇某題的選項
+    function selectOption(questionId, optionIndex) {
+      if (state.mode === 'exam' && state.submitted) return;
+
+      state.userAnswers[questionId] = optionIndex;
+      renderNavGrid();
+      renderQuestions();
+      updateProgressUI();
+
+      // 若在即時練習模式且已全部作答，溫馨提示可查看成績報告
+      if (state.mode === 'practice' && Object.keys(state.userAnswers).length === QUIZ_DATA.length) {
+        showToast('你已完成全部 20 題！可點擊下方「查看成績報告」檢視能力分析。');
+      }
+    }
+
+    // 更新進度條與計數器
+    function updateProgressUI() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const total = QUIZ_DATA.length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = answeredCount;
+      document.getElementById('bottom-answered-count').textContent = answeredCount;
+
+      const remaining = total - answeredCount;
+      const hintEl = document.getElementById('unanswered-hint');
+      hintEl.textContent = remaining > 0 ? `（尚餘 ${remaining} 題未作答）` : '（已全部作答完畢！）';
+    }
+
+    // 滾動至指定題目
+    function scrollToQuestion(qId) {
+      // 如果目前篩選器不包含該題，先切換回全部題目
+      const targetQ = QUIZ_DATA.find(item => item.id === qId);
+      if (state.currentFilter !== 'all' && targetQ.category !== state.currentFilter) {
+        state.currentFilter = 'all';
+        updateCategoryFilterButtons();
+        renderQuestions();
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(`question-card-${qId}`);
+        if (el) {
+          const yOffset = -90;
+          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 50);
+    }
+
+    // 提交試卷並生成成績分析
+    function submitQuiz() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const remaining = QUIZ_DATA.length - answeredCount;
+
+      const finalizeSubmit = () => {
+        state.submitted = true;
+        renderNavGrid();
+        renderQuestions();
+        generateResultReport();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      if (remaining > 0) {
+        openConfirmModal(
+          '尚有未作答題目',
+          `你還有 ${remaining} 道題目尚未作答，確定現在要提前交卷並查看成績報告嗎？`,
+          finalizeSubmit
+        );
+      } else {
+        finalizeSubmit();
+      }
+    }
+
+    // 生成四大能力範疇統計與總成績報告
+    function generateResultReport() {
+      let totalCorrect = 0;
+      const catStats = {
+        '基礎理解': { correct: 0, total: 0 },
+        '寫作手法': { correct: 0, total: 0 },
+        '語言賞析': { correct: 0, total: 0 },
+        '思辨延伸': { correct: 0, total: 0 }
+      };
+
+      QUIZ_DATA.forEach(q => {
+        catStats[q.category].total++;
+        if (state.userAnswers[q.id] === q.answer) {
+          totalCorrect++;
+          catStats[q.category].correct++;
+        }
+      });
+
+      const wrongCount = QUIZ_DATA.length - totalCorrect;
+      document.getElementById('score-correct').textContent = totalCorrect;
+      document.getElementById('wrong-count-label').textContent = wrongCount;
+
+      // 評定等級與評語
+      let grade = '';
+      let comment = '';
+      if (totalCorrect >= 18) {
+        grade = '甲等（優異）';
+        comment = '表現極為出色！你不僅能精準掌握《人不可以無癖》的文意細節與古典引用，更能深入賞析散文的結構章法與哲理內涵，具備深厚的閱讀素養。';
+      } else if (totalCorrect >= 14) {
+        grade = '乙等（良好）';
+        comment = '表現良好！你已掌握文章的核心論點與大部分寫作手法，建議重點檢視答錯的題目，特別留意「語言賞析」與「思辨延伸」的細節推敲。';
+      } else if (totalCorrect >= 10) {
+        grade = '丙等（達標）';
+        comment = '已達到基本理解水平，但在段落結構分析或文言詞句理解上仍有進步空間。建議展開左側原文，對照錯題解析重新細讀相關段落。';
+      } else {
+        grade = '丁等（需加強）';
+        comment = '建議先切換至「即時練習模式」，一邊展開左側《人不可以無癖》原文逐段細讀，一邊逐題作答並細閱解析，鞏固基礎理解能力！';
+      }
+
+      document.getElementById('score-grade').textContent = grade;
+      document.getElementById('score-comment').innerHTML = `<strong>教師評語：</strong>${comment}`;
+
+      // 渲染四大能力範疇進度條
+      const statsContainer = document.getElementById('category-stats');
+      statsContainer.innerHTML = Object.entries(catStats).map(([catName, data]) => {
+        const pct = Math.round((data.correct / data.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-600' : (pct >= 50 ? 'bg-ochre-600' : 'bg-red-500');
+        return `
+          <div class="bg-white p-3.5 rounded-xl border border-paper-300">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-ink-800">${catName}</span>
+              <span class="text-jade-800">${data.correct} / ${data.total} 題 (${pct}%)</span>
+            </div>
+            <div class="w-full bg-paper-200 rounded-full h-2 overflow-hidden">
+              <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 若全對則隱藏重做錯題按鈕
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const reviewBtn = document.getElementById('btn-review-wrong');
+      if (wrongCount === 0) {
+        retryBtn.classList.add('hidden');
+        reviewBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        reviewBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('result-panel').classList.remove('hidden');
+    }
+
+    // 一鍵重做錯題
+    function retryWrongQuestions() {
+      const wrongIds = QUIZ_DATA.filter(q => state.userAnswers[q.id] !== q.answer).map(q => q.id);
+      if (wrongIds.length === 0) return;
+
+      wrongIds.forEach(id => {
+        delete state.userAnswers[id];
+      });
+
+      state.submitted = false;
+      state.currentFilter = 'wrong_only';
+      document.getElementById('result-panel').classList.add('hidden');
+      updateCategoryFilterButtons();
+      renderNavGrid();
+      renderQuestions();
+      updateProgressUI();
+      showToast(`已篩選出 ${wrongIds.length} 道錯題，請重新作答！`);
+    }
+
+    // 查看第一道錯題
+    function scrollToFirstWrong() {
+      const firstWrong = QUIZ_DATA.find(q => state.userAnswers[q.id] !== q.answer);
+      if (firstWrong) {
+        scrollToQuestion(firstWrong.id);
+      }
+    }
+
+    // 重置全部測驗
+    function resetAllQuiz() {
+      openConfirmModal(
+        '重置作答紀錄',
+        '確定要清除所有已作答的選項與成績紀錄，重新開始嗎？',
+        () => {
+          state.userAnswers = {};
+          state.submitted = false;
+          state.currentFilter = 'all';
+          document.getElementById('result-panel').classList.add('hidden');
+          updateCategoryFilterButtons();
+          renderNavGrid();
+          renderQuestions();
+          updateProgressUI();
+          showToast('已重置全部作答紀錄');
+        }
+      );
+    }
+
+    // ==========================================
+    // 自訂通知與確認框工具函數
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') {
+        confirmCallback();
+      }
+      closeConfirmModal();
+    });
+  </script>
+
+</body></html>
