@@ -1,0 +1,1637 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《彩虹》小學四年級互動閱讀與詞語練習</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC (繁體中文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- 引入 Canvas Confetti 慶祝彩帶效果 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" crossorigin="anonymous"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        skyLight: '#F0F9FF',
+                        rainbowRed: '#FF595E',
+                        rainbowOrange: '#FF924C',
+                        rainbowYellow: '#FFCA3A',
+                        rainbowGreen: '#8AC926',
+                        rainbowBlue: '#1982C4',
+                        rainbowPurple: '#6A4C93',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+        .rainbow-border {
+            background: linear-gradient(90deg, #FF595E, #FF924C, #FFCA3A, #8AC926, #1982C4, #6A4C93);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        /* 自訂捲軸樣式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-right-8{right:-2rem}.-top-8{top:-2rem}.bottom-6{bottom:1.5rem}.right-6{right:1.5rem}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-3{margin-top:0.75rem}.mb-4{margin-bottom:1rem}.mt-4{margin-top:1rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-24{--tw-translate-y:6rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-1\.5{gap:0.375rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-purple-100{--tw-border-opacity:1;border-color:rgb(243 232 255 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-50{--tw-gradient-from:#faf5ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 245 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-teal-500{--tw-gradient-to:rgb(20 184 166 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #14b8a6 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-100{--tw-gradient-to:#dbeafe var(--tw-gradient-to-position)}.to-fuchsia-100{--tw-gradient-to:#fae8ff var(--tw-gradient-to-position)}.to-green-100{--tw-gradient-to:#dcfce7 var(--tw-gradient-to-position)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.px-12{padding-left:3rem;padding-right:3rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.indent-8{text-indent:2rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-9xl{font-size:8rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-green-900{--tw-text-opacity:1;color:rgb(20 83 45 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-sky-300{-webkit-text-decoration-color:#7dd3fc;text-decoration-color:#7dd3fc}.decoration-2{text-decoration-thickness:2px}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-10{opacity:0.1}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-sky-300:hover{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-600:hover{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-sky-700:hover{--tw-gradient-to:#0369a1 var(--tw-gradient-to-position)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:flex-none{flex:none}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:p-8{padding:2rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:block{display:block}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}}</style></head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- 頂部彩虹裝飾條 -->
+    <div class="h-2.5 w-full rainbow-border sticky top-0 z-50 shadow-sm"></div>
+
+    <!-- 頁首標題區 -->
+    <header class="max-w-5xl mx-auto px-4 pt-6 pb-4">
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-lg border-2 border-sky-100 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="text-5xl animate-float select-none">🌈</div>
+                <div>
+                    <div class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-1">
+                        小學四年級・中國語文互動練習
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-wide">
+                        《彩虹》閱讀理解與詞語運用
+                    </h1>
+                </div>
+            </div>
+
+            <!-- 進度與控制按鈕 -->
+            <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                <div class="bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl flex items-center gap-2">
+                    <span class="text-sm font-bold text-amber-800">作答進度：</span>
+                    <span id="progress-text" class="text-lg font-black text-amber-600">0 / 20</span>
+                </div>
+                <button id="toggle-passage-btn" onclick="togglePassage()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-2xl shadow-md transition flex items-center gap-2 text-sm sm:text-base cursor-pointer">
+                    <span id="passage-btn-icon">📖</span>
+                    <span id="passage-btn-text">隱藏短文</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 提示訊息框 (取代 alert) -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border-2 border-amber-400">
+            <span class="text-2xl">💡</span>
+            <p id="toast-text" class="font-bold text-sm sm:text-base"></p>
+        </div>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="max-w-5xl mx-auto px-4 space-y-8">
+
+        <!-- 成績結算卡片 (預設隱藏，提交後顯示在最上方) -->
+        <section id="result-section" class="hidden transform transition-all duration-500">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300 relative overflow-hidden">
+                <!-- 背景裝飾 -->
+                <div class="absolute -right-8 -top-8 text-9xl opacity-10 select-none pointer-events-none">🏆</div>
+                
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="inline-block bg-amber-100 text-amber-800 font-bold px-4 py-1 rounded-full text-sm mb-3">
+                        ✨ 練習成績單 ✨
+                    </span>
+                    <div id="rank-badge" class="text-6xl sm:text-7xl my-2 animate-bounce">🌈</div>
+                    <h2 id="rank-title" class="text-2xl sm:text-4xl font-black text-indigo-700 mb-2">
+                        彩虹科學小博士
+                    </h2>
+                    <p id="rank-comment" class="text-slate-600 text-base sm:text-lg font-medium mb-6">
+                        太厲害了！你完全掌握了彩虹形成的奧秘和詞語用法！
+                    </p>
+
+                    <!-- 分數統計格 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gradient-to-br from-indigo-50 to-blue-100 p-4 rounded-2xl border border-blue-200">
+                            <div class="text-sm font-bold text-blue-700 mb-1">總分 (滿分100)</div>
+                            <div class="text-4xl font-black text-blue-900"><span id="total-score">0</span> <span class="text-base font-bold">分</span></div>
+                        </div>
+                        <div class="bg-gradient-to-br from-emerald-50 to-green-100 p-4 rounded-2xl border border-green-200">
+                            <div class="text-sm font-bold text-green-700 mb-1">第一部分：閱讀理解</div>
+                            <div class="text-3xl font-black text-green-900"><span id="reading-score">0</span> <span class="text-base font-bold">/ 50 分</span></div>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-fuchsia-100 p-4 rounded-2xl border border-purple-200">
+                            <div class="text-sm font-bold text-purple-700 mb-1">第二部分：詞語填充</div>
+                            <div class="text-3xl font-black text-purple-900"><span id="vocab-score">0</span> <span class="text-base font-bold">/ 50 分</span></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="resetQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white font-black px-8 py-3.5 rounded-2xl shadow-lg transition transform hover:scale-105 flex items-center gap-2 cursor-pointer">
+                            <span>🔄</span>
+                            <span>重新挑戰一次</span>
+                        </button>
+                        <button onclick="scrollToQuestions()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-2xl transition flex items-center gap-2 cursor-pointer">
+                            <span>🔍</span>
+                            <span>查看題目詳細解析</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 閱讀短文卡片 -->
+        <section id="passage-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-sky-200 transition-all duration-300">
+            <div class="flex items-center justify-between border-b-2 border-sky-100 pb-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="bg-sky-500 text-white w-9 h-9 rounded-xl flex items-center justify-center font-bold text-lg shadow-sm">文</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800">閱讀篇章：《彩虹》</h2>
+                </div>
+                <span class="text-xs sm:text-sm text-slate-500 font-medium bg-slate-100 px-3 py-1 rounded-full">
+                    提示：可隨時點擊右上角隱藏短文挑戰記憶力！
+                </span>
+            </div>
+
+            <article class="space-y-4 text-base sm:text-lg leading-relaxed text-slate-700 font-normal tracking-wide">
+                <p class="indent-8">
+                    夏天的午後，下了一場大雨。雨過天晴後，天空中常常會出現一條<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">絢麗</span>的七彩弧線，紅、橙、黃、綠、藍、靛、紫，就像一座美麗的彩虹橋架在半空中。小朋友，你有沒有想過，這麼神奇的彩虹到底是怎麼形成的呢？
+                </p>
+                <p class="indent-8">
+                    其實，彩虹是大自然利用陽光和雨滴玩的一個「魔術」。要製造出一道彩虹，必須<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">具備</span>兩個重要的祕密武器：陽光和小水滴。雖然我們平時看到的陽光好像是白色的，但科學家告訴我們，白色的陽光是由紅、橙、黃、綠、藍、靛、紫這七種顏色<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">混合</span>而成的。
+                </p>
+                <p class="indent-8">
+                    當雨過天晴時，空氣中還<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">飄浮</span>着許多微小的水滴。這時候，如果太陽從背後<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">照耀</span>過來，陽光就會射進這些小水滴裏。當陽光穿過水滴時，會發生兩個<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">奇妙</span>的變化：首先是<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">折射</span>，也就是光線的方向改變了；接着是反射，光線在水滴內部彈了出來。
+                </p>
+                <p class="indent-8">
+                    最神奇的是，這七種顏色的光線「脾氣」各不相同。當它們穿過水滴時，彎曲的程度不一樣，紅色光彎得最少，紫色光彎得最多。就這樣，原本混在一起的七色光被<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">分散</span>開來，<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">整齊</span>地排列在天空中，形成了一座弧形的彩色橋樑——這就是彩虹的真面目。
+                </p>
+                <p class="indent-8">
+                    我們如果想在晴天親眼看看彩虹，不用等下雨。只要背對着太陽，用噴水壺往空中噴水，讓陽光透過水霧，你就能在水霧中看到一小道屬於自己的彩虹呢！
+                </p>
+                <p class="indent-8">
+                    大自然的科學原理是不是非常奇妙呢？只要我們多動腦筋<span class="font-bold text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-4">觀察</span>，生活處處都是好玩的科學。
+                </p>
+            </article>
+        </section>
+
+        <!-- 分頁切換導航 (方便學生專注於某一部分，亦可同時顯示) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white/80 p-3 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex gap-2 w-full sm:w-auto">
+                <button onclick="filterSection('all')" id="tab-all" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-bold text-sm bg-sky-600 text-white shadow transition cursor-pointer">
+                    全部題目 (20題)
+                </button>
+                <button onclick="filterSection('reading')" id="tab-reading" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    一、閱讀理解 (10題)
+                </button>
+                <button onclick="filterSection('vocab')" id="tab-vocab" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    二、詞語填充 (10題)
+                </button>
+            </div>
+            <div class="text-xs text-slate-500 font-medium hidden md:block">
+                每題 5 分，共 100 分
+            </div>
+        </div>
+
+        <!-- 第一部分：閱讀理解選擇題 -->
+        <section id="reading-section" class="space-y-5">
+            <div class="flex items-center gap-3 px-2">
+                <div class="bg-emerald-500 text-white font-black px-4 py-1.5 rounded-2xl text-base sm:text-lg shadow-sm">
+                    第一部分：閱讀理解選擇題
+                </div>
+                <span class="text-slate-600 font-bold text-sm">（共10題，每題5分）</span>
+            </div>
+
+            <div id="reading-questions-container" class="space-y-5"><div id="card-r1" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            1. 根據文章第一段，彩虹通常在甚麼時候出現？
+                        </h3>
+                        <span id="status-r1" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r1-0" onclick="selectOption('r1', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 冬天刮大風的時候</span>
+                            <span id="icon-r1-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r1-1" onclick="selectOption('r1', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 夏天午後雨過天晴後</span>
+                            <span id="icon-r1-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r1-2" onclick="selectOption('r1', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 晚上月亮出來之後</span>
+                            <span id="icon-r1-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r1-3" onclick="selectOption('r1', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 清晨剛下起毛毛雨時</span>
+                            <span id="icon-r1-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r1" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章第一段第一、二句提到：「夏天的午後，下了一場大雨。雨過天晴後，天空中常常會出現一條絢麗的七彩弧線」。</p>
+                    </div>
+                </div><div id="card-r2" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            2. 製造出一道彩虹，必須具備哪兩個重要的「祕密武器」？
+                        </h3>
+                        <span id="status-r2" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r2-0" onclick="selectOption('r2', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 烏雲和閃電</span>
+                            <span id="icon-r2-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r2-1" onclick="selectOption('r2', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 陽光和微風</span>
+                            <span id="icon-r2-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r2-2" onclick="selectOption('r2', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 陽光和小水滴</span>
+                            <span id="icon-r2-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r2-3" onclick="selectOption('r2', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 噴水壺和鏡子</span>
+                            <span id="icon-r2-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r2" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章第二段明確指出：「要製造出一道彩虹，必須具備兩個重要的祕密武器：陽光和小水滴。」</p>
+                    </div>
+                </div><div id="card-r3" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            3. 我們平時看到的白色陽光，其實是由甚麼組成的？
+                        </h3>
+                        <span id="status-r3" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r3-0" onclick="selectOption('r3', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 紅、黃、藍三種顏色混合而成</span>
+                            <span id="icon-r3-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r3-1" onclick="selectOption('r3', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 紅、橙、黃、綠、藍、靛、紫七種顏色混合而成</span>
+                            <span id="icon-r3-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r3-2" onclick="selectOption('r3', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 透明無色的光線組成的</span>
+                            <span id="icon-r3-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r3-3" onclick="selectOption('r3', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 只有紅色和紫色兩種光線組成的</span>
+                            <span id="icon-r3-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r3" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章第二段提到：「白色的陽光是由紅、橙、黃、綠、藍、靛、紫這七種顏色混合而成的。」</p>
+                    </div>
+                </div><div id="card-r4" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            4. 當陽光穿過空氣中的小水滴時，會先後發生哪兩個奇妙的變化？
+                        </h3>
+                        <span id="status-r4" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r4-0" onclick="selectOption('r4', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 先反射，再折射</span>
+                            <span id="icon-r4-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r4-1" onclick="selectOption('r4', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 先分散，再混合</span>
+                            <span id="icon-r4-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r4-2" onclick="selectOption('r4', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 先折射，再反射</span>
+                            <span id="icon-r4-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r4-3" onclick="selectOption('r4', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 先吸收，再發光</span>
+                            <span id="icon-r4-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r4" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章第三段說明：「首先是折射，也就是光線的方向改變了；接着是反射，光線在水滴內部彈了出來。」</p>
+                    </div>
+                </div><div id="card-r5" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            5. 文章中說七種顏色的光線「脾氣」各不相同，這句話是甚麼意思？
+                        </h3>
+                        <span id="status-r5" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r5-0" onclick="selectOption('r5', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 它們有時會生氣，有時會開心</span>
+                            <span id="icon-r5-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r5-1" onclick="selectOption('r5', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 它們在天空出現的時間不同</span>
+                            <span id="icon-r5-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r5-2" onclick="selectOption('r5', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 它們穿過水滴時，彎曲的程度不一樣</span>
+                            <span id="icon-r5-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r5-3" onclick="selectOption('r5', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 它們的溫度高低不一樣</span>
+                            <span id="icon-r5-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r5" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>第四段緊接着解釋「脾氣」各不相同的原因：「當它們穿過水滴時，彎曲的程度不一樣，紅色光彎得最少，紫色光彎得最多。」</p>
+                    </div>
+                </div><div id="card-r6" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            6. 七色光線穿過水滴時，哪種顏色的光線彎曲得最多？哪種彎曲得最少？
+                        </h3>
+                        <span id="status-r6" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r6-0" onclick="selectOption('r6', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 紅色光彎得最多，紫色光彎得最少</span>
+                            <span id="icon-r6-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r6-1" onclick="selectOption('r6', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 紫色光彎得最多，紅色光彎得最少</span>
+                            <span id="icon-r6-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r6-2" onclick="selectOption('r6', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 黃色光彎得最多，藍色光彎得最少</span>
+                            <span id="icon-r6-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r6-3" onclick="selectOption('r6', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 綠色光彎得最多，橙色光彎得最少</span>
+                            <span id="icon-r6-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r6" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章第四段清楚寫道：「紅色光彎得最少，紫色光彎得最多。」</p>
+                    </div>
+                </div><div id="card-r7" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            7. 如果我們想在晴天用噴水壺自己製造彩虹，應該怎樣站立？
+                        </h3>
+                        <span id="status-r7" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r7-0" onclick="selectOption('r7', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 面對着太陽站立</span>
+                            <span id="icon-r7-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r7-1" onclick="selectOption('r7', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 側面對着太陽站立</span>
+                            <span id="icon-r7-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r7-2" onclick="selectOption('r7', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 背對着太陽站立</span>
+                            <span id="icon-r7-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r7-3" onclick="selectOption('r7', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 躲在陰涼的樹蔭下</span>
+                            <span id="icon-r7-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r7" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章第五段提到：「只要背對着太陽，用噴水壺往空中噴水，讓陽光透過水霧，你就能在水霧中看到一小道屬於自己的彩虹呢！」</p>
+                    </div>
+                </div><div id="card-r8" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            8. 「就像一座美麗的彩虹橋架在半空中。」這句運用了哪種修辭手法？
+                        </h3>
+                        <span id="status-r8" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r8-0" onclick="selectOption('r8', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 擬人</span>
+                            <span id="icon-r8-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r8-1" onclick="selectOption('r8', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 比喻（明喻）</span>
+                            <span id="icon-r8-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r8-2" onclick="selectOption('r8', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 排比</span>
+                            <span id="icon-r8-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r8-3" onclick="selectOption('r8', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 反問</span>
+                            <span id="icon-r8-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r8" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>句子用「就像」把「七彩弧線（彩虹）」比作「彩虹橋」，屬於明喻（比喻）手法。</p>
+                    </div>
+                </div><div id="card-r9" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            9. 文章把陽光和雨滴形成彩虹比作「玩的一個『魔術』」，這樣寫有甚麼好處？
+                        </h3>
+                        <span id="status-r9" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r9-0" onclick="selectOption('r9', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 說明彩虹是魔術師變出來的假象</span>
+                            <span id="icon-r9-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r9-1" onclick="selectOption('r9', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 使文章更生動有趣，吸引小讀者的閱讀興趣</span>
+                            <span id="icon-r9-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r9-2" onclick="selectOption('r9', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 證明大自然只有魔術沒有科學</span>
+                            <span id="icon-r9-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r9-3" onclick="selectOption('r9', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 告訴大家彩虹很快就會消失不見</span>
+                            <span id="icon-r9-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r9" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>運用生動形象的比喻，能把抽象的科學原理變得淺白有趣，引發小朋友的好奇心。</p>
+                    </div>
+                </div><div id="card-r10" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            10. 作者寫這篇文章的主要目的是甚麼？
+                        </h3>
+                        <span id="status-r10" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-r10-0" onclick="selectOption('r10', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 教導大家如何購買好用的噴水壺</span>
+                            <span id="icon-r10-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r10-1" onclick="selectOption('r10', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 介紹彩虹形成的科學原理，並鼓勵大家多觀察生活</span>
+                            <span id="icon-r10-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r10-2" onclick="selectOption('r10', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 描寫夏天午後下大雨的可怕情景</span>
+                            <span id="icon-r10-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-r10-3" onclick="selectOption('r10', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 比較七種顏色之中哪一種最漂亮</span>
+                            <span id="icon-r10-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-r10" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>文章不僅解釋了彩虹形成的科學知識，更在最後一段點明主旨：「只要我們多動腦筋觀察，生活處處都是好玩的科學。」</p>
+                    </div>
+                </div></div>
+        </section>
+
+        <!-- 第二部分：詞語填充選擇題 -->
+        <section id="vocab-section" class="space-y-5 pt-4">
+            <div class="flex items-center gap-3 px-2">
+                <div class="bg-purple-600 text-white font-black px-4 py-1.5 rounded-2xl text-base sm:text-lg shadow-sm">
+                    第二部分：詞語填充選擇題
+                </div>
+                <span class="text-slate-600 font-bold text-sm">（共10題，每題5分）</span>
+            </div>
+
+            <div id="vocab-questions-container" class="space-y-5"><div id="card-v1" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            1. 維多利亞港兩岸的夜景十分（　　），五光十色的霓虹燈令人目不暇給。
+                        </h3>
+                        <span id="status-v1" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v1-0" onclick="selectOption('v1', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 整齊</span>
+                            <span id="icon-v1-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v1-1" onclick="selectOption('v1', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 絢麗</span>
+                            <span id="icon-v1-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v1-2" onclick="selectOption('v1', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 飄浮</span>
+                            <span id="icon-v1-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v1-3" onclick="selectOption('v1', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 混合</span>
+                            <span id="icon-v1-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v1" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「絢麗」形容色彩華麗、燦爛奪目，最適合用來形容五光十色的夜景。</p>
+                    </div>
+                </div><div id="card-v2" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            2. 要成為一名優秀的消防員，必須（　　）強健的體魄和冷靜的頭腦。
+                        </h3>
+                        <span id="status-v2" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v2-0" onclick="selectOption('v2', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 折射</span>
+                            <span id="icon-v2-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v2-1" onclick="selectOption('v2', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 分散</span>
+                            <span id="icon-v2-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v2-2" onclick="selectOption('v2', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 具備</span>
+                            <span id="icon-v2-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v2-3" onclick="selectOption('v2', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 照耀</span>
+                            <span id="icon-v2-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v2" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「具備」的意思是具有、齊備（某種條件或能力）。</p>
+                    </div>
+                </div><div id="card-v3" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            3. 美術課上，老師教我們把藍色和黃色的顏料（　　）在一起，調出漂亮的綠色。
+                        </h3>
+                        <span id="status-v3" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v3-0" onclick="selectOption('v3', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 混合</span>
+                            <span id="icon-v3-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v3-1" onclick="selectOption('v3', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 觀察</span>
+                            <span id="icon-v3-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v3-2" onclick="selectOption('v3', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 飄浮</span>
+                            <span id="icon-v3-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v3-3" onclick="selectOption('v3', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 整齊</span>
+                            <span id="icon-v3-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v3" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「混合」指把不同的物質摻雜在一起，符合調配顏料的語境。</p>
+                    </div>
+                </div><div id="card-v4" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            4. 蔚藍的天空中（　　）着幾朵白雲，看起來就像軟綿綿的棉花糖。
+                        </h3>
+                        <span id="status-v4" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v4-0" onclick="selectOption('v4', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 照耀</span>
+                            <span id="icon-v4-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v4-1" onclick="selectOption('v4', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 具備</span>
+                            <span id="icon-v4-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v4-2" onclick="selectOption('v4', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 飄浮</span>
+                            <span id="icon-v4-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v4-3" onclick="selectOption('v4', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 折射</span>
+                            <span id="icon-v4-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v4" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「飄浮」指物體在空氣或液體中輕輕浮動，適合用來形容天上的白雲。</p>
+                    </div>
+                </div><div id="card-v5" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            5. 清晨，溫暖的陽光（　　）着大地，公園裏的花草樹木都顯得生機勃勃。
+                        </h3>
+                        <span id="status-v5" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v5-0" onclick="selectOption('v5', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 分散</span>
+                            <span id="icon-v5-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v5-1" onclick="selectOption('v5', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 照耀</span>
+                            <span id="icon-v5-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v5-2" onclick="selectOption('v5', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 混合</span>
+                            <span id="icon-v5-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v5-3" onclick="selectOption('v5', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 觀察</span>
+                            <span id="icon-v5-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v5" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「照耀」指強烈的光線照射，常與陽光、星光搭配。</p>
+                    </div>
+                </div><div id="card-v6" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            6. 魔術師的手指輕輕一揮，鴿子就從帽子裏飛了出來，真是太（　　）了！
+                        </h3>
+                        <span id="status-v6" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v6-0" onclick="selectOption('v6', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 整齊</span>
+                            <span id="icon-v6-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v6-1" onclick="selectOption('v6', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 奇妙</span>
+                            <span id="icon-v6-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v6-2" onclick="selectOption('v6', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 飄浮</span>
+                            <span id="icon-v6-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v6-3" onclick="selectOption('v6', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 具備</span>
+                            <span id="icon-v6-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v6" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「奇妙」意思是稀奇巧妙、美妙得令人驚奇，符合觀看魔術的感受。</p>
+                    </div>
+                </div><div id="card-v7" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            7. 把一根筷子斜放進裝滿水的透明杯子裏，筷子看起來好像折斷了，這是光的（　　）現象。
+                        </h3>
+                        <span id="status-v7" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v7-0" onclick="selectOption('v7', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 折射</span>
+                            <span id="icon-v7-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v7-1" onclick="selectOption('v7', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 混合</span>
+                            <span id="icon-v7-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v7-2" onclick="selectOption('v7', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 照耀</span>
+                            <span id="icon-v7-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v7-3" onclick="selectOption('v7', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 整齊</span>
+                            <span id="icon-v7-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v7" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「折射」是指光線從一種介質進入另一種介質時，傳播方向發生改變的物理現象。</p>
+                    </div>
+                </div><div id="card-v8" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            8. 下課鐘聲一響，原本聚在操場中央的同學們便（　　）到不同的角落玩遊戲。
+                        </h3>
+                        <span id="status-v8" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v8-0" onclick="selectOption('v8', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 具備</span>
+                            <span id="icon-v8-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v8-1" onclick="selectOption('v8', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 絢麗</span>
+                            <span id="icon-v8-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v8-2" onclick="selectOption('v8', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 分散</span>
+                            <span id="icon-v8-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v8-3" onclick="selectOption('v8', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 奇妙</span>
+                            <span id="icon-v8-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v8" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「分散」與「集中」相對，意思是散開、不再聚在一起。</p>
+                    </div>
+                </div><div id="card-v9" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            9. 圖書館的書架上，一本本圖書按照編號（　　）地排列着，方便讀者借閱。
+                        </h3>
+                        <span id="status-v9" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v9-0" onclick="selectOption('v9', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 整齊</span>
+                            <span id="icon-v9-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v9-1" onclick="selectOption('v9', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 飄浮</span>
+                            <span id="icon-v9-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v9-2" onclick="selectOption('v9', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 絢麗</span>
+                            <span id="icon-v9-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v9-3" onclick="selectOption('v9', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 折射</span>
+                            <span id="icon-v9-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v9" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「整齊」形容有秩序、有條理、不凌亂，適合用來形容書架上的圖書。</p>
+                    </div>
+                </div><div id="card-v10" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-purple-100 transition-all duration-300">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            10. 科學家經過長時間的細心（　　）和研究，終於發現了這種昆蟲的生活習性。
+                        </h3>
+                        <span id="status-v10" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-800">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        
+                        <button type="button" id="btn-v10-0" onclick="selectOption('v10', 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>A. 照耀</span>
+                            <span id="icon-v10-0" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v10-1" onclick="selectOption('v10', 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>B. 觀察</span>
+                            <span id="icon-v10-1" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v10-2" onclick="selectOption('v10', 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>C. 分散</span>
+                            <span id="icon-v10-2" class="text-xl hidden"></span>
+                        </button>
+                    
+                        <button type="button" id="btn-v10-3" onclick="selectOption('v10', 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer">
+                            <span>D. 混合</span>
+                            <span id="icon-v10-3" class="text-xl hidden"></span>
+                        </button>
+                    
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-v10" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>「觀察」指仔細察看事物或現象，是科學研究的重要步驟。</p>
+                    </div>
+                </div></div>
+        </section>
+
+        <!-- 底部提交按鈕區 -->
+        <div id="submit-area" class="pt-6 pb-8 text-center">
+            <button id="submit-btn" onclick="submitQuiz()" class="bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-600 hover:from-emerald-600 hover:to-sky-700 text-white text-xl font-black px-12 py-4 rounded-3xl shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-3">
+                <span>✅</span>
+                <span>完成作答，立即批改！</span>
+            </button>
+            <p class="text-slate-500 text-sm mt-3 font-medium">
+                請檢查是否已完成全部 20 道題目再按提交喔！
+            </p>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center text-slate-500 text-xs sm:text-sm py-6 border-t border-slate-200/60 max-w-5xl mx-auto px-4">
+        <p>🌈 小學四年級中國語文互動學習平台・《彩虹》閱讀與詞語專項練習</p>
+    </footer>
+
+    <script>
+        // ================= 題庫資料 =================
+        // 第一部分：閱讀理解選擇題 (10題)
+        const readingQuestions = [
+            {
+                id: 'r1',
+                question: '1. 根據文章第一段，彩虹通常在甚麼時候出現？',
+                options: [
+                    'A. 冬天刮大風的時候',
+                    'B. 夏天午後雨過天晴後',
+                    'C. 晚上月亮出來之後',
+                    'D. 清晨剛下起毛毛雨時'
+                ],
+                answer: 1, // B
+                explanation: '文章第一段第一、二句提到：「夏天的午後，下了一場大雨。雨過天晴後，天空中常常會出現一條絢麗的七彩弧線」。'
+            },
+            {
+                id: 'r2',
+                question: '2. 製造出一道彩虹，必須具備哪兩個重要的「祕密武器」？',
+                options: [
+                    'A. 烏雲和閃電',
+                    'B. 陽光和微風',
+                    'C. 陽光和小水滴',
+                    'D. 噴水壺和鏡子'
+                ],
+                answer: 2, // C
+                explanation: '文章第二段明確指出：「要製造出一道彩虹，必須具備兩個重要的祕密武器：陽光和小水滴。」'
+            },
+            {
+                id: 'r3',
+                question: '3. 我們平時看到的白色陽光，其實是由甚麼組成的？',
+                options: [
+                    'A. 紅、黃、藍三種顏色混合而成',
+                    'B. 紅、橙、黃、綠、藍、靛、紫七種顏色混合而成',
+                    'C. 透明無色的光線組成的',
+                    'D. 只有紅色和紫色兩種光線組成的'
+                ],
+                answer: 1, // B
+                explanation: '文章第二段提到：「白色的陽光是由紅、橙、黃、綠、藍、靛、紫這七種顏色混合而成的。」'
+            },
+            {
+                id: 'r4',
+                question: '4. 當陽光穿過空氣中的小水滴時，會先後發生哪兩個奇妙的變化？',
+                options: [
+                    'A. 先反射，再折射',
+                    'B. 先分散，再混合',
+                    'C. 先折射，再反射',
+                    'D. 先吸收，再發光'
+                ],
+                answer: 2, // C
+                explanation: '文章第三段說明：「首先是折射，也就是光線的方向改變了；接着是反射，光線在水滴內部彈了出來。」'
+            },
+            {
+                id: 'r5',
+                question: '5. 文章中說七種顏色的光線「脾氣」各不相同，這句話是甚麼意思？',
+                options: [
+                    'A. 它們有時會生氣，有時會開心',
+                    'B. 它們在天空出現的時間不同',
+                    'C. 它們穿過水滴時，彎曲的程度不一樣',
+                    'D. 它們的溫度高低不一樣'
+                ],
+                answer: 2, // C
+                explanation: '第四段緊接着解釋「脾氣」各不相同的原因：「當它們穿過水滴時，彎曲的程度不一樣，紅色光彎得最少，紫色光彎得最多。」'
+            },
+            {
+                id: 'r6',
+                question: '6. 七色光線穿過水滴時，哪種顏色的光線彎曲得最多？哪種彎曲得最少？',
+                options: [
+                    'A. 紅色光彎得最多，紫色光彎得最少',
+                    'B. 紫色光彎得最多，紅色光彎得最少',
+                    'C. 黃色光彎得最多，藍色光彎得最少',
+                    'D. 綠色光彎得最多，橙色光彎得最少'
+                ],
+                answer: 1, // B
+                explanation: '文章第四段清楚寫道：「紅色光彎得最少，紫色光彎得最多。」'
+            },
+            {
+                id: 'r7',
+                question: '7. 如果我們想在晴天用噴水壺自己製造彩虹，應該怎樣站立？',
+                options: [
+                    'A. 面對着太陽站立',
+                    'B. 側面對着太陽站立',
+                    'C. 背對着太陽站立',
+                    'D. 躲在陰涼的樹蔭下'
+                ],
+                answer: 2, // C
+                explanation: '文章第五段提到：「只要背對着太陽，用噴水壺往空中噴水，讓陽光透過水霧，你就能在水霧中看到一小道屬於自己的彩虹呢！」'
+            },
+            {
+                id: 'r8',
+                question: '8. 「就像一座美麗的彩虹橋架在半空中。」這句運用了哪種修辭手法？',
+                options: [
+                    'A. 擬人',
+                    'B. 比喻（明喻）',
+                    'C. 排比',
+                    'D. 反問'
+                ],
+                answer: 1, // B
+                explanation: '句子用「就像」把「七彩弧線（彩虹）」比作「彩虹橋」，屬於明喻（比喻）手法。'
+            },
+            {
+                id: 'r9',
+                question: '9. 文章把陽光和雨滴形成彩虹比作「玩的一個『魔術』」，這樣寫有甚麼好處？',
+                options: [
+                    'A. 說明彩虹是魔術師變出來的假象',
+                    'B. 使文章更生動有趣，吸引小讀者的閱讀興趣',
+                    'C. 證明大自然只有魔術沒有科學',
+                    'D. 告訴大家彩虹很快就會消失不見'
+                ],
+                answer: 1, // B
+                explanation: '運用生動形象的比喻，能把抽象的科學原理變得淺白有趣，引發小朋友的好奇心。'
+            },
+            {
+                id: 'r10',
+                question: '10. 作者寫這篇文章的主要目的是甚麼？',
+                options: [
+                    'A. 教導大家如何購買好用的噴水壺',
+                    'B. 介紹彩虹形成的科學原理，並鼓勵大家多觀察生活',
+                    'C. 描寫夏天午後下大雨的可怕情景',
+                    'D. 比較七種顏色之中哪一種最漂亮'
+                ],
+                answer: 1, // B
+                explanation: '文章不僅解釋了彩虹形成的科學知識，更在最後一段點明主旨：「只要我們多動腦筋觀察，生活處處都是好玩的科學。」'
+            }
+        ];
+
+        // 第二部分：詞語填充選擇題 (10題)
+        const vocabQuestions = [
+            {
+                id: 'v1',
+                question: '1. 維多利亞港兩岸的夜景十分（　　），五光十色的霓虹燈令人目不暇給。',
+                options: [
+                    'A. 整齊',
+                    'B. 絢麗',
+                    'C. 飄浮',
+                    'D. 混合'
+                ],
+                answer: 1, // B
+                explanation: '「絢麗」形容色彩華麗、燦爛奪目，最適合用來形容五光十色的夜景。'
+            },
+            {
+                id: 'v2',
+                question: '2. 要成為一名優秀的消防員，必須（　　）強健的體魄和冷靜的頭腦。',
+                options: [
+                    'A. 折射',
+                    'B. 分散',
+                    'C. 具備',
+                    'D. 照耀'
+                ],
+                answer: 2, // C
+                explanation: '「具備」的意思是具有、齊備（某種條件或能力）。'
+            },
+            {
+                id: 'v3',
+                question: '3. 美術課上，老師教我們把藍色和黃色的顏料（　　）在一起，調出漂亮的綠色。',
+                options: [
+                    'A. 混合',
+                    'B. 觀察',
+                    'C. 飄浮',
+                    'D. 整齊'
+                ],
+                answer: 0, // A
+                explanation: '「混合」指把不同的物質摻雜在一起，符合調配顏料的語境。'
+            },
+            {
+                id: 'v4',
+                question: '4. 蔚藍的天空中（　　）着幾朵白雲，看起來就像軟綿綿的棉花糖。',
+                options: [
+                    'A. 照耀',
+                    'B. 具備',
+                    'C. 飄浮',
+                    'D. 折射'
+                ],
+                answer: 2, // C
+                explanation: '「飄浮」指物體在空氣或液體中輕輕浮動，適合用來形容天上的白雲。'
+            },
+            {
+                id: 'v5',
+                question: '5. 清晨，溫暖的陽光（　　）着大地，公園裏的花草樹木都顯得生機勃勃。',
+                options: [
+                    'A. 分散',
+                    'B. 照耀',
+                    'C. 混合',
+                    'D. 觀察'
+                ],
+                answer: 1, // B
+                explanation: '「照耀」指強烈的光線照射，常與陽光、星光搭配。'
+            },
+            {
+                id: 'v6',
+                question: '6. 魔術師的手指輕輕一揮，鴿子就從帽子裏飛了出來，真是太（　　）了！',
+                options: [
+                    'A. 整齊',
+                    'B. 奇妙',
+                    'C. 飄浮',
+                    'D. 具備'
+                ],
+                answer: 1, // B
+                explanation: '「奇妙」意思是稀奇巧妙、美妙得令人驚奇，符合觀看魔術的感受。'
+            },
+            {
+                id: 'v7',
+                question: '7. 把一根筷子斜放進裝滿水的透明杯子裏，筷子看起來好像折斷了，這是光的（　　）現象。',
+                options: [
+                    'A. 折射',
+                    'B. 混合',
+                    'C. 照耀',
+                    'D. 整齊'
+                ],
+                answer: 0, // A
+                explanation: '「折射」是指光線從一種介質進入另一種介質時，傳播方向發生改變的物理現象。'
+            },
+            {
+                id: 'v8',
+                question: '8. 下課鐘聲一響，原本聚在操場中央的同學們便（　　）到不同的角落玩遊戲。',
+                options: [
+                    'A. 具備',
+                    'B. 絢麗',
+                    'C. 分散',
+                    'D. 奇妙'
+                ],
+                answer: 2, // C
+                explanation: '「分散」與「集中」相對，意思是散開、不再聚在一起。'
+            },
+            {
+                id: 'v9',
+                question: '9. 圖書館的書架上，一本本圖書按照編號（　　）地排列着，方便讀者借閱。',
+                options: [
+                    'A. 整齊',
+                    'B. 飄浮',
+                    'C. 絢麗',
+                    'D. 折射'
+                ],
+                answer: 0, // A
+                explanation: '「整齊」形容有秩序、有條理、不凌亂，適合用來形容書架上的圖書。'
+            },
+            {
+                id: 'v10',
+                question: '10. 科學家經過長時間的細心（　　）和研究，終於發現了這種昆蟲的生活習性。',
+                options: [
+                    'A. 照耀',
+                    'B. 觀察',
+                    'C. 分散',
+                    'D. 混合'
+                ],
+                answer: 1, // B
+                explanation: '「觀察」指仔細察看事物或現象，是科學研究的重要步驟。'
+            }
+        ];
+
+        // ================= 狀態管理 =================
+        let userAnswers = {}; // 儲存格式: { 'r1': 1, 'v2': 0, ... }
+        let isSubmitted = false;
+        let isPassageVisible = true;
+
+        // ================= 初始化渲染 =================
+        function initQuiz() {
+            renderQuestionList(readingQuestions, 'reading-questions-container', 'emerald');
+            renderQuestionList(vocabQuestions, 'vocab-questions-container', 'purple');
+            updateProgress();
+        }
+
+        function renderQuestionList(questions, containerId, themeColor) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            const ringColor = themeColor === 'emerald' ? 'border-emerald-100' : 'border-purple-100';
+            const badgeBg = themeColor === 'emerald' ? 'bg-emerald-100 text-emerald-800' : 'bg-purple-100 text-purple-800';
+
+            questions.forEach((q) => {
+                const card = document.createElement('div');
+                card.id = `card-${q.id}`;
+                card.className = `bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 ${ringColor} transition-all duration-300`;
+
+                let optionsHtml = '';
+                q.options.forEach((opt, idx) => {
+                    optionsHtml += `
+                        <button 
+                            type="button"
+                            id="btn-${q.id}-${idx}"
+                            onclick="selectOption('${q.id}', ${idx})"
+                            class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer"
+                        >
+                            <span>${opt}</span>
+                            <span id="icon-${q.id}-${idx}" class="text-xl hidden"></span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            ${q.question}
+                        </h3>
+                        <span id="status-${q.id}" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full ${badgeBg}">
+                            未作答
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${optionsHtml}
+                    </div>
+                    <!-- 解析區塊 (批改後顯示) -->
+                    <div id="exp-${q.id}" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-700 text-sm sm:text-base">
+                        <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                            <span>💡</span>
+                            <span>題目解析：</span>
+                        </div>
+                        <p>${q.explanation}</p>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // ================= 互動邏輯 =================
+        function selectOption(questionId, optionIndex) {
+            if (isSubmitted) return; // 提交後鎖定不可更改
+
+            userAnswers[questionId] = optionIndex;
+
+            // 更新該題所有選項按鈕的視覺狀態
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`btn-${questionId}-${i}`);
+                if (i === optionIndex) {
+                    btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-sky-500 bg-sky-100/90 font-bold text-sky-900 text-base sm:text-lg flex items-center justify-between gap-3 shadow-sm cursor-pointer';
+                } else {
+                    btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 font-medium text-slate-700 text-base sm:text-lg flex items-center justify-between gap-3 cursor-pointer';
+                }
+            }
+
+            // 更新題目右上角標籤
+            const statusBadge = document.getElementById(`status-${questionId}`);
+            statusBadge.textContent = '已作答';
+            statusBadge.className = 'shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-700';
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('progress-text').textContent = `${answeredCount} / 20`;
+        }
+
+        // 切換短文顯示/隱藏
+        function togglePassage() {
+            const passageCard = document.getElementById('passage-card');
+            const btnText = document.getElementById('passage-btn-text');
+            const btnIcon = document.getElementById('passage-btn-icon');
+
+            isPassageVisible = !isPassageVisible;
+            if (isPassageVisible) {
+                passageCard.classList.remove('hidden');
+                btnText.textContent = '隱藏短文';
+                btnIcon.textContent = '📖';
+            } else {
+                passageCard.classList.add('hidden');
+                btnText.textContent = '閱讀短文';
+                btnIcon.textContent = '🙈';
+            }
+        }
+
+        // 篩選顯示區塊
+        function filterSection(type) {
+            const readingSec = document.getElementById('reading-section');
+            const vocabSec = document.getElementById('vocab-section');
+            const tabAll = document.getElementById('tab-all');
+            const tabReading = document.getElementById('tab-reading');
+            const tabVocab = document.getElementById('tab-vocab');
+
+            const activeClass = 'flex-1 sm:flex-none px-4 py-2 rounded-xl font-bold text-sm bg-sky-600 text-white shadow transition cursor-pointer';
+            const inactiveClass = 'flex-1 sm:flex-none px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer';
+
+            tabAll.className = inactiveClass;
+            tabReading.className = inactiveClass;
+            tabVocab.className = inactiveClass;
+
+            if (type === 'all') {
+                readingSec.classList.remove('hidden');
+                vocabSec.classList.remove('hidden');
+                tabAll.className = activeClass;
+            } else if (type === 'reading') {
+                readingSec.classList.remove('hidden');
+                vocabSec.classList.add('hidden');
+                tabReading.className = activeClass;
+            } else if (type === 'vocab') {
+                readingSec.classList.add('hidden');
+                vocabSec.classList.remove('hidden');
+                tabVocab.className = activeClass;
+            }
+        }
+
+        // 顯示自訂 Toast 提示框 (不使用 alert)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // ================= 批改與評分系統 =================
+        function submitQuiz() {
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < 20) {
+                const remaining = 20 - answeredCount;
+                showToast(`你還有 ${remaining} 道題目未完成喔！請完成所有題目再提交。`);
+                
+                // 自動捲動到第一題未作答的題目
+                const allQuestions = [...readingQuestions, ...vocabQuestions];
+                const firstUnanswered = allQuestions.find(q => userAnswers[q.id] === undefined);
+                if (firstUnanswered) {
+                    // 確保全部區塊可見
+                    filterSection('all');
+                    const el = document.getElementById(`card-${firstUnanswered.id}`);
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.classList.add('ring-4', 'ring-amber-400');
+                    setTimeout(() => el.classList.remove('ring-4', 'ring-amber-400'), 2000);
+                }
+                return;
+            }
+
+            isSubmitted = true;
+            filterSection('all'); // 展開所有題目以便查看解析
+
+            let readingScore = 0;
+            let vocabScore = 0;
+
+            // 批改第一部分
+            readingQuestions.forEach(q => {
+                const isCorrect = gradeSingleQuestion(q);
+                if (isCorrect) readingScore += 5;
+            });
+
+            // 批改第二部分
+            vocabQuestions.forEach(q => {
+                const isCorrect = gradeSingleQuestion(q);
+                if (isCorrect) vocabScore += 5;
+            });
+
+            const totalScore = readingScore + vocabScore;
+
+            // 更新成績單數據
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('reading-score').textContent = readingScore;
+            document.getElementById('vocab-score').textContent = vocabScore;
+
+            // 判定稱號與評語
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (totalScore >= 90) {
+                rankBadge.textContent = '🌈';
+                rankTitle.textContent = '彩虹科學小博士';
+                rankTitle.className = 'text-2xl sm:text-4xl font-black text-indigo-700 mb-2';
+                rankComment.textContent = '太令人驚歎了！你對《彩虹》的科學原理和詞語運用瞭如指掌，是名副其實的「彩虹科學小博士」！';
+                triggerConfetti();
+            } else if (totalScore >= 75) {
+                rankBadge.textContent = '☀️';
+                rankTitle.textContent = '七彩探索小達人';
+                rankTitle.className = 'text-2xl sm:text-4xl font-black text-amber-600 mb-2';
+                rankComment.textContent = '表現非常出色！你已經掌握了絕大部分的知識，再細心看看解析，很快就能成為小博士囉！';
+                triggerConfetti();
+            } else if (totalScore >= 60) {
+                rankBadge.textContent = '💧';
+                rankTitle.textContent = '陽光水滴觀察員';
+                rankTitle.className = 'text-2xl sm:text-4xl font-black text-sky-600 mb-2';
+                rankComment.textContent = '做得不錯，順利達標！建議你重溫一下短文和題目解析，把答錯的地方弄明白，下次一定會更進步！';
+            } else {
+                rankBadge.textContent = '🌱';
+                rankTitle.textContent = '科學萌芽小新手';
+                rankTitle.className = 'text-2xl sm:text-4xl font-black text-emerald-600 mb-2';
+                rankComment.textContent = '別灰心，學習就像雨過天晴一樣需要過程！多讀幾遍《彩虹》短文，看看解析再重新挑戰一次吧！';
+            }
+
+            // 顯示成績單並隱藏提交按鈕
+            const resultSection = document.getElementById('result-section');
+            resultSection.classList.remove('hidden');
+            document.getElementById('submit-area').classList.add('hidden');
+
+            // 平滑捲動到頂部查看成績單
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function gradeSingleQuestion(q) {
+            const userChoice = userAnswers[q.id];
+            const isCorrect = userChoice === q.answer;
+            const card = document.getElementById(`card-${q.id}`);
+            const statusBadge = document.getElementById(`status-${q.id}`);
+            const expBox = document.getElementById(`exp-${q.id}`);
+
+            // 顯示解析
+            expBox.classList.remove('hidden');
+
+            // 標記卡片邊框與狀態徽章
+            if (isCorrect) {
+                card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-400 transition-all duration-300';
+                statusBadge.textContent = '✔️ 答對 (+5分)';
+                statusBadge.className = 'shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+            } else {
+                card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-rose-400 transition-all duration-300';
+                statusBadge.textContent = '❌ 答錯 (0分)';
+                statusBadge.className = 'shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+            }
+
+            // 鎖定按鈕並標示正確與錯誤選項
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`btn-${q.id}-${i}`);
+                const icon = document.getElementById(`icon-${q.id}-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-sky-50', 'hover:border-sky-300');
+
+                if (i === q.answer) {
+                    // 正確答案永遠標綠
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-bold text-emerald-900 text-base sm:text-lg flex items-center justify-between gap-3';
+                    icon.textContent = '✅';
+                    icon.classList.remove('hidden');
+                } else if (i === userChoice && !isCorrect) {
+                    // 學生選錯的選項標紅
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500 bg-rose-100 font-bold text-rose-900 text-base sm:text-lg flex items-center justify-between gap-3';
+                    icon.textContent = '❌';
+                    icon.classList.remove('hidden');
+                } else {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/40 font-normal text-slate-400 text-base sm:text-lg flex items-center justify-between gap-3';
+                }
+            }
+
+            return isCorrect;
+        }
+
+        // 慶祝彩帶動畫
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FF595E', '#FF924C', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93']
+                });
+            }
+        }
+
+        function scrollToQuestions() {
+            document.getElementById('reading-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 重置測驗
+        function resetQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('submit-area').classList.remove('hidden');
+            
+            // 確保短文恢復顯示
+            if (!isPassageVisible) {
+                togglePassage();
+            }
+
+            filterSection('all');
+            initQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('已重置所有題目，加油再挑戰一次吧！');
+        }
+
+        // 頁面載入後啟動
+        window.onload = function() {
+            initQuiz();
+        };
+    </script>
+
+</body></html>
