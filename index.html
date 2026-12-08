@@ -65,8 +65,48 @@
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
   <!-- 頂部導覽列 -->
-  <header class="bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+  <header class="bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300 sm:sticky sm:top-0 z-30">
+    <!-- 家長聯絡資訊列 -->
+    <div class="bg-parchment-200/80 border-b border-parchment-300/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-chestnut-800">
+        <span class="hidden md:inline-flex items-center gap-1.5 font-medium text-chestnut-600">
+          <svg class="w-3.5 h-3.5 text-pear-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+          課後查詢及聯絡我們
+        </span>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 w-full md:w-auto justify-center sm:justify-end">
+          <a href="tel:+85298436368" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-parchment-50/90 hover:bg-parchment-50 border border-parchment-300 text-chestnut-900 font-medium transition-colors" title="致電 9843 6368">
+            <svg class="w-3.5 h-3.5 text-chestnut-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>電話：9843 6368</span>
+          </a>
+          <a href="https://wa.me/85298436368" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-pear-100/90 hover:bg-pear-200 border border-pear-200 text-pear-700 font-medium transition-colors" title="WhatsApp 聯絡 9843 6368">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-.984-.328-1.688-.641-2.953-1.281-4.875-4.266-5.016-4.469-.141-.203-1.203-1.594-1.203-3.047 0-1.453.766-2.172 1.031-2.469.266-.297.594-.375.781-.375.203 0 .391 0 .563.016.188 0 .422-.063.656.516.25.609.844 2.078.922 2.234.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.188-.313.406-.453.547-.141.156-.297.313-.125.609.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z" />
+            </svg>
+            <span>WhatsApp：9843 6368</span>
+          </a>
+          <a href="https://www.instagram.com/pearcherfun/?hl=en" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-parchment-50/90 hover:bg-parchment-50 border border-parchment-300 text-chestnut-900 font-medium transition-colors" title="瀏覽 Instagram @pearcherfun">
+            <svg class="w-3.5 h-3.5 text-chestnut-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>IG：pearcherfun</span>
+          </a>
+          <a href="mailto:pearcherfun@gmail.com" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-parchment-50/90 hover:bg-parchment-50 border border-parchment-300 text-chestnut-900 font-medium transition-colors" title="電郵聯絡 pearcherfun@gmail.com">
+            <svg class="w-3.5 h-3.5 text-chestnut-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Email：pearcherfun@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-4">
       <a href="#" id="brand-home" class="flex items-center gap-3 group">
         <div class="w-11 h-11 rounded-xl overflow-hidden border border-parchment-300 bg-[#F7EED7] shrink-0">
           <img
@@ -144,10 +184,13 @@
         <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-chestnut-900 text-parchment-50 border border-chestnut-900">
           全部練習 (25)
         </button>
-        <button data-filter="junior-pri" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
-          小一至小四 (9)
+        <button data-filter="p1p2" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
+          小一至小二 (4)
         </button>
-        <button data-filter="p6" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
+        <button data-filter="p3p4" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
+          小三至小四 (5)
+        </button>
+        <button data-filter="p5p6" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
           小五至小六 (9)
         </button>
         <button data-filter="secondary" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
@@ -160,9 +203,9 @@
       </p>
     </section>
 
-    <!-- 遊戲卡片網格 -->
-    <section id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    </section>
+    <!-- 遊戲分級專區網格 -->
+    <div id="games-container" class="space-y-9">
+    </div>
 
     <!-- 無搜尋結果提示 -->
     <div id="empty-state" class="hidden text-center py-14 bg-parchment-50 rounded-2xl border border-dashed border-parchment-300">
@@ -176,9 +219,9 @@
 
   <!-- 頁尾 -->
   <footer class="border-t border-parchment-300 bg-parchment-200/50 py-5 text-xs sm:text-sm text-chestnut-600">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <span>鴨梨砥礪學堂 PearCherFun · 收錄 25 個中文互動學習練習</span>
-      <span>支援站內即時切換作答或於新分頁全螢幕檢視</span>
+      <span>電話 / WhatsApp：9843 6368 · IG：<a href="https://www.instagram.com/pearcherfun/?hl=en" target="_blank" rel="noopener" class="underline hover:text-chestnut-900">pearcherfun</a> · Email：<a href="mailto:pearcherfun@gmail.com" class="underline hover:text-chestnut-900">pearcherfun@gmail.com</a></span>
     </div>
   </footer>
 
@@ -214,19 +257,50 @@
 
   <script>
     const GROUP_STYLES = {
-      'junior-pri': {
-        stripe: 'bg-[#A8B75D]',
+      'p1p2': {
+        stripe: 'bg-[#B3C16E]',
+        dot: 'bg-[#A8B75D]',
         badge: 'bg-pear-100 text-pear-700 border-pear-200'
       },
-      'p6': {
-        stripe: 'bg-[#8D9D47]',
+      'p3p4': {
+        stripe: 'bg-[#94A54D]',
+        dot: 'bg-[#869742]',
+        badge: 'bg-[#EDF1DE] text-pear-700 border-[#D5DFB2]'
+      },
+      'p5p6': {
+        stripe: 'bg-[#B08D57]',
+        dot: 'bg-[#9F7C47]',
         badge: 'bg-parchment-200 text-chestnut-800 border-parchment-300'
       },
       'secondary': {
         stripe: 'bg-[#8E6A48]',
+        dot: 'bg-[#7A5839]',
         badge: 'bg-[#EFE6D4] text-chestnut-900 border-[#DFCFAF]'
       }
     };
+
+    const GRADE_SECTIONS = [
+      {
+        key: 'p1p2',
+        title: '小一至小二',
+        subtitle: '識字配詞、重組句子與初小閱讀起步'
+      },
+      {
+        key: 'p3p4',
+        title: '小三至小四',
+        subtitle: '記敍說明文閱讀理解、說明方法與詞語運用'
+      },
+      {
+        key: 'p5p6',
+        title: '小五至小六',
+        subtitle: '段落大意、修辭辨析、議論文與長句重組'
+      },
+      {
+        key: 'secondary',
+        title: '中一至中三',
+        subtitle: '抒情與名家散文賞析、高階修辭及文言經典特訓'
+      }
+    ];
 
     const GAMES = [
       {
@@ -235,7 +309,7 @@
         title: '單字配詞大挑戰｜小學一年級識字樂園',
         shortTitle: '單字配詞大挑戰（小一）',
         grade: '小一 (P1)',
-        group: 'junior-pri',
+        group: 'p1p2',
         category: '識字與配詞',
         info: '共 20 題 · 滿分 100 分 · 造句小幫手',
         description: '專為小一同學設計的看字配詞遊戲，設大字卡、即時對錯與造句例句，輕鬆累積詞彙量。',
@@ -247,7 +321,7 @@
         title: '《冬日魔法鍋》互動閱讀理解學習網',
         shortTitle: '冬日魔法鍋',
         grade: '小二・小三',
-        group: 'junior-pri',
+        group: 'p1p2',
         category: '現代散文賞析',
         info: '共 20 題 · 即時練習 / 模擬測驗雙模式',
         description: '配合溫馨冬日故事，設字體大小調校、即時回饋與測驗評分功能，適合初小同學培養閱讀理解能力。',
@@ -259,7 +333,7 @@
         title: '《小刺蝟的紅色毛線帽》限時閱讀理解訓練',
         shortTitle: '小刺蝟的紅色毛線帽',
         grade: '小二 (P2)',
-        group: 'junior-pri',
+        group: 'p1p2',
         category: '童話故事閱讀',
         info: '共 10 題 · 10 分鐘限時 · 滿分 100 分',
         description: '以溫暖童話故事培養小二閱讀理解能力，設 10 分鐘限時作答、特大字體切換及溫馨提示。',
@@ -271,7 +345,7 @@
         title: '重組句子大挑戰｜小二・小三語文闖關',
         shortTitle: '重組句子大挑戰（小二・小三）',
         grade: '小二・小三',
-        group: 'junior-pri',
+        group: 'p1p2',
         category: '重組句子闖關',
         info: '共 20 題 · 每題 6～8 詞卡 · 提示一詞',
         description: '適合初小同學動動腦筋排句子，設「提示一詞」、即時分數回饋與錯題複習。',
@@ -283,7 +357,7 @@
         title: '《社區裡的「百寶箱」爺爺》',
         shortTitle: '社區裡的「百寶箱」爺爺',
         grade: '小四 (P4)',
-        group: 'junior-pri',
+        group: 'p3p4',
         category: '限時閱讀理解',
         info: '限時訓練 · 原文定位提示與詳解',
         description: '以社區人物描寫為主題的小四中文閱讀理解訓練，提供限時作答與逐題原文定位解析。',
@@ -295,7 +369,7 @@
         title: '《紙張的發明與珍惜資源》互動閱讀理解測驗',
         shortTitle: '紙張的發明與珍惜資源',
         grade: '小三・小四',
-        group: 'junior-pri',
+        group: 'p3p4',
         category: '說明文閱讀理解',
         info: '共 10 題 · 原文收合對照 · 即時得分',
         description: '介紹造紙術演變與節約用紙的重要，設原文對照及即時回饋，適合小三、小四同學練習。',
@@ -307,7 +381,7 @@
         title: '《彩虹》閱讀理解與詞語運用',
         shortTitle: '彩虹閱讀理解與詞語運用',
         grade: '小四 (P4)',
-        group: 'junior-pri',
+        group: 'p3p4',
         category: '閱讀與詞語運用',
         info: '共 20 題 · 滿分 100 分 · 隱藏短文挑戰',
         description: '結合科普說明文《彩虹》，分閱讀理解及詞語填充兩部分（各 10 題），設隱藏短文記憶挑戰與詳細解析。',
@@ -319,7 +393,7 @@
         title: '《為什麼天空是藍色的？》互動閱讀與說明方法練習',
         shortTitle: '為什麼天空是藍色的？',
         grade: '小四 (P4)',
-        group: 'junior-pri',
+        group: 'p3p4',
         category: '科普閱讀與說明方法',
         info: '共 15 題 · 滿分 100 分 · 閱讀與說明方法',
         description: '以科普短文探究藍天與夕陽奧秘，包含 10 題閱讀理解及 5 題說明方法分析，設逐題詳解。',
@@ -331,7 +405,7 @@
         title: '《雨傘下的溫度》限時閱讀理解訓練',
         shortTitle: '雨傘下的溫度',
         grade: '小四 (P4)',
-        group: 'junior-pri',
+        group: 'p3p4',
         category: '限時閱讀理解',
         info: '共 10 題 · 10 分鐘限時 · 記敘文約 720 字',
         description: '以校園雨天借傘故事為題的小四記敘文限時特訓，設 10 分鐘倒數計時及字體大小調校。',
@@ -343,7 +417,7 @@
         title: '理解段落大意闖關賽',
         shortTitle: '理解段落大意闖關賽',
         grade: '小六 (P6)',
-        group: 'p6',
+        group: 'p5p6',
         category: '閱讀策略專項',
         info: '互動問答闖關 · 能力統計分析',
         description: '專為小學六年級設計的段落大意提煉訓練，透過闖關題型掌握歸納中心句與段意技巧。',
@@ -355,7 +429,7 @@
         title: '小六敍事修辭技巧辨析互動練習',
         shortTitle: '小六敍事修辭辨析',
         grade: '小六 (P6)',
-        group: 'p6',
+        group: 'p5p6',
         category: '修辭技巧辨析',
         info: '共 20 題 · 錯題重溫本',
         description: '貼近校園與生活情境，系統辨析敍事文章常見修辭手法，內置錯題回顧與講解。',
@@ -367,7 +441,7 @@
         title: '小六借代與借喻辨識練習',
         shortTitle: '借代與借喻辨識練習',
         grade: '小六 (P6)',
-        group: 'p6',
+        group: 'p5p6',
         category: '修辭技巧辨析',
         info: '共 10 題 · 提示及逐題解析',
         description: '針對容易混淆的「借代」與「借喻」設計，透過加「像」字測試法及逐題詳解鞏固概念。',
@@ -379,7 +453,7 @@
         title: '《老街角的修錶匠》',
         shortTitle: '老街角的修錶匠',
         grade: '小六 (P6)',
-        group: 'p6',
+        group: 'p5p6',
         category: '10 分鐘限時訓練',
         info: '10 分鐘限時 · 考點標籤詳解',
         description: '小六記敍描寫閱讀理解限時特訓，訓練在時間壓力下準確把握人物細節與文章主旨。',
@@ -391,7 +465,7 @@
         title: '《莫讓「快節奏」偷走思考的深度》',
         shortTitle: '莫讓「快節奏」偷走思考的深度',
         grade: '小六 (P6)',
-        group: 'p6',
+        group: 'p5p6',
         category: '議論文限時訓練',
         info: '10 分鐘限時 · 議論文結構與論證',
         description: '針對小六議論文閱讀理解設計的限時特訓，訓練辨析論點、論據及論證方法。',
@@ -403,7 +477,7 @@
         title: '《先求量，再求質》——陶藝課實驗',
         shortTitle: '先求量，再求質',
         grade: '小六 (P6)',
-        group: 'p6',
+        group: 'p5p6',
         category: '閱讀理解訓練',
         info: '共 10 題 · 滿分 100 分 · 閱讀輔助工具',
         description: '以陶藝課實驗故事為題的小六閱讀理解練習，設學生姓名欄、字體大小調校及計時作答功能。',
@@ -415,7 +489,7 @@
         title: '《紙張的演變與資源永續》互動閱讀理解測驗',
         shortTitle: '紙張的演變與資源永續',
         grade: '小五・小六',
-        group: 'p6',
+        group: 'p5p6',
         category: '高階閱讀理解',
         info: '共 10 題 · 古今對比與環保思辨',
         description: '透過古今造紙演變與環保資源思辨，訓練小五及小六同學的文章對照、推論與分析能力。',
@@ -427,7 +501,7 @@
         title: '重組句子大挑戰（基礎篇）｜小五・小六',
         shortTitle: '重組句子大挑戰（基礎篇）',
         grade: '小五・小六',
-        group: 'p6',
+        group: 'p5p6',
         category: '重組句子闖關',
         info: '共 20 題 · 每題 5～8 詞卡 · 滿分 100 分',
         description: '依序點擊詞語與標點卡重組通順句子，設提示、即時語法解析及錯題回顧。',
@@ -439,7 +513,7 @@
         title: '重組句子大挑戰（進階長句篇）｜小五・小六',
         shortTitle: '重組句子大挑戰（進階長句篇）',
         grade: '小五・小六',
-        group: 'p6',
+        group: 'p5p6',
         category: '重組句子闖關',
         info: '共 20 題 · 每題 10～14 詞卡 · 提示一詞',
         description: '高階複句長句特訓版，每題 10 詞以上挑戰，設提示一詞、連擊紀錄及錯題對照表。',
@@ -534,7 +608,7 @@
     let activeFilter = 'all';
     let searchQuery = '';
 
-    const gridEl = document.getElementById('games-grid');
+    const gamesContainerEl = document.getElementById('games-container');
     const emptyEl = document.getElementById('empty-state');
     const countEl = document.getElementById('result-count');
     const searchInput = document.getElementById('search-input');
@@ -555,6 +629,67 @@
       playerSwitcherEl.appendChild(opt);
     });
 
+    function createGameCard(game) {
+      const style = GROUP_STYLES[game.group] || GROUP_STYLES['secondary'];
+      const numLabel = String(game.order).padStart(2, '0');
+      const card = document.createElement('article');
+      card.className = 'card-surface rounded-2xl border overflow-hidden flex flex-col';
+      card.innerHTML = `
+        <div class="h-1.5 ${style.stripe}"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${style.badge}">
+                ${game.grade}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-parchment-100 text-chestnut-600 border border-parchment-300">
+                ${game.category}
+              </span>
+            </div>
+            <span class="font-serif text-xs font-semibold text-chestnut-500 tracking-wider tabular-nums">${numLabel}</span>
+          </div>
+
+          <h3 class="font-serif font-bold text-lg text-chestnut-900 leading-snug mb-2">
+            ${game.title}
+          </h3>
+
+          <p class="text-xs font-medium text-pear-600 mb-2.5">
+            ${game.info}
+          </p>
+
+          <p class="text-sm text-chestnut-600 leading-relaxed flex-1 mb-5">
+            ${game.description}
+          </p>
+
+          <div class="flex items-center gap-2.5 pt-3.5 border-t border-parchment-200">
+            <button
+              type="button"
+              data-play="${game.id}"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-chestnut-900 hover:bg-chestnut-800 text-parchment-50 text-sm font-medium transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              開始練習
+            </button>
+            <a
+              href="${game.file}"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-chestnut-900 border border-parchment-300 text-sm font-medium transition-colors whitespace-nowrap"
+              title="在新分頁打開完整練習"
+            >
+              新分頁
+              <svg class="w-3.5 h-3.5 text-chestnut-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M19 14v5H5V5h5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
     function renderGames() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = GAMES.filter(g => {
@@ -568,7 +703,7 @@
       });
 
       countEl.textContent = `顯示 ${filtered.length} / ${GAMES.length} 個練習`;
-      gridEl.innerHTML = '';
+      gamesContainerEl.innerHTML = '';
 
       if (filtered.length === 0) {
         emptyEl.classList.remove('hidden');
@@ -576,65 +711,30 @@
       }
       emptyEl.classList.add('hidden');
 
-      filtered.forEach(game => {
-        const style = GROUP_STYLES[game.group] || GROUP_STYLES['secondary'];
-        const numLabel = String(game.order).padStart(2, '0');
-        const card = document.createElement('article');
-        card.className = 'card-surface rounded-2xl border overflow-hidden flex flex-col';
-        card.innerHTML = `
-          <div class="h-1.5 ${style.stripe}"></div>
-          <div class="p-5 sm:p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-3.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${style.badge}">
-                  ${game.grade}
-                </span>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-parchment-100 text-chestnut-600 border border-parchment-300">
-                  ${game.category}
-                </span>
-              </div>
-              <span class="font-serif text-xs font-semibold text-chestnut-500 tracking-wider tabular-nums">${numLabel}</span>
+      GRADE_SECTIONS.forEach(sec => {
+        if (activeFilter !== 'all' && activeFilter !== sec.key) return;
+        const secGames = filtered.filter(g => g.group === sec.key);
+        if (secGames.length === 0) return;
+
+        const style = GROUP_STYLES[sec.key] || GROUP_STYLES['secondary'];
+        const sectionEl = document.createElement('section');
+        sectionEl.id = `section-${sec.key}`;
+        sectionEl.innerHTML = `
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-parchment-300">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full ${style.dot} shrink-0"></span>
+              <h2 class="font-serif font-bold text-xl text-chestnut-900">${sec.title}</h2>
+              <span class="text-xs sm:text-sm text-chestnut-600">${sec.subtitle}</span>
             </div>
-
-            <h2 class="font-serif font-bold text-lg text-chestnut-900 leading-snug mb-2">
-              ${game.title}
-            </h2>
-
-            <p class="text-xs font-medium text-pear-600 mb-2.5">
-              ${game.info}
-            </p>
-
-            <p class="text-sm text-chestnut-600 leading-relaxed flex-1 mb-5">
-              ${game.description}
-            </p>
-
-            <div class="flex items-center gap-2.5 pt-3.5 border-t border-parchment-200">
-              <button
-                type="button"
-                data-play="${game.id}"
-                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-chestnut-900 hover:bg-chestnut-800 text-parchment-50 text-sm font-medium transition-colors cursor-pointer"
-              >
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-                開始練習
-              </button>
-              <a
-                href="${game.file}"
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-chestnut-900 border border-parchment-300 text-sm font-medium transition-colors whitespace-nowrap"
-                title="在新分頁打開完整練習"
-              >
-                新分頁
-                <svg class="w-3.5 h-3.5 text-chestnut-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M19 14v5H5V5h5" />
-                </svg>
-              </a>
-            </div>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border ${style.badge}">
+              ${secGames.length} 個練習
+            </span>
           </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         `;
-        gridEl.appendChild(card);
+        const grid = sectionEl.querySelector('.grid');
+        secGames.forEach(game => grid.appendChild(createGameCard(game)));
+        gamesContainerEl.appendChild(sectionEl);
       });
     }
 
@@ -662,7 +762,7 @@
       }
     }
 
-    gridEl.addEventListener('click', e => {
+    gamesContainerEl.addEventListener('click', e => {
       const btn = e.target.closest('[data-play]');
       if (btn) {
         openPlayer(btn.getAttribute('data-play'));
