@@ -1,0 +1,1043 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>單字配詞大挑戰 - 小學一年級語文樂園</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與童趣遊戲動畫樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FEF08A 0%, #FED7AA 45%, #BAE6FD 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 單字選項大卡片立體感 */
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #CBD5E1;
+        }
+        .option-card:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #94A3B8;
+        }
+        .option-card:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #94A3B8;
+        }
+
+        /* 選中答對狀態 */
+        .option-correct {
+            background-color: #10B981 !important;
+            border-color: #059669 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #047857 !important;
+            transform: scale(1.04);
+        }
+
+        /* 選中答錯狀態 */
+        .option-wrong {
+            background-color: #F43F5E !important;
+            border-color: #E11D48 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #BE123C !important;
+        }
+
+        /* 空格呼吸閃爍動畫 */
+        @keyframes pulseSlot {
+            0%, 100% { border-color: #F59E0B; background-color: #FFFBEB; }
+            50% { border-color: #3B82F6; background-color: #EFF6FF; }
+        }
+        .slot-active {
+            animation: pulseSlot 2s infinite ease-in-out;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* 漂浮徽章動畫 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.max-h-80{max-height:20rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-xl{border-top-right-radius:0.75rem;border-bottom-right-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-700{--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-800{--tw-bg-opacity:1;background-color:rgb(7 89 133 / var(--tw-bg-opacity, 1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.bg-sky-950\/80{background-color:rgb(8 47 73 / 0.8)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 249 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-orange-600{--tw-gradient-to:rgb(234 88 12 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #ea580c var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-50\/70{--tw-gradient-to:rgb(255 251 235 / 0.7) var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-orange-500\/30{--tw-shadow-color:rgb(249 115 22 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-950:hover{--tw-bg-opacity:1;background-color:rgb(8 47 73 / var(--tw-bg-opacity, 1))}.hover\:from-amber-600:hover{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-orange-600:hover{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-300 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-12 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-sky-100 text-sky-900 px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-4 border border-sky-200">
+                <span>🐣 小學一年級識字樂園</span>
+                <span>•</span>
+                <span>共 20 題大挑戰</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-4 animate-float">🐰🔤</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                單字配詞<span class="text-amber-500">大挑戰</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
+                歡迎一年級的小朋友！請幫題目中的單字找到好朋友，組成一個正確的詞語吧！答對一題得 <span class="font-black text-amber-600">5 分</span>，滿分 <span class="font-black text-amber-600">100 分</span>，完成後就能獲得閃亮稱號喔！
+            </p>
+
+            <!-- 遊戲特色卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl mb-8 text-left">
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="text-2xl mb-1">👆</div>
+                    <h3 class="font-bold text-amber-900 mb-1">點一點填單字</h3>
+                    <p class="text-xs sm:text-sm text-amber-800">看著大字卡，從下方 4 個單字裡選出正確的字填進空格！</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200">
+                    <div class="text-2xl mb-1">✨</div>
+                    <h3 class="font-bold text-emerald-900 mb-1">立刻看對錯與例句</h3>
+                    <p class="text-xs sm:text-sm text-emerald-800">一點下去馬上知道得分和答案，還能學會用新詞語造句！</p>
+                </div>
+                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="text-2xl mb-1">🏆</div>
+                    <h3 class="font-bold text-sky-900 mb-1">領取專屬大稱號</h3>
+                    <p class="text-xs sm:text-sm text-sky-800">闖完 20 關就能拿到榮譽獎章，還能複習不熟的詞語。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-xl rounded-2xl shadow-lg shadow-orange-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2">
+                <span>🚀 開始玩遊戲（20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-sky-900 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-amber-400 text-sky-950 font-black px-3.5 py-1 rounded-xl text-sm sm:text-base">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-tag" class="bg-sky-800 text-sky-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-sky-700">
+                        自然與天氣
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-sky-950/80 px-3.5 py-1.5 rounded-xl border border-sky-700">
+                        <span class="text-amber-400 text-base sm:text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-sky-200 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-lg sm:text-xl text-amber-400">0</span>
+                        <span class="text-xs text-sky-300">分</span>
+                    </div>
+
+                    <!-- 音效開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換音效" class="p-2 bg-sky-800 hover:bg-sky-700 rounded-xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 via-amber-400 to-orange-500 h-3 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 題目圖示與提示按鈕 -->
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm sm:text-base font-bold text-slate-600">
+                        👇 請選出正確的單字，配成一個好詞語：
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-3.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm rounded-xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1">
+                        <span>💡 小提示</span>
+                    </button>
+                </div>
+
+                <!-- 提示內容框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl text-sm sm:text-base text-amber-950 flex items-center gap-2.5">
+                    <span class="text-xl">🔍</span>
+                    <div>
+                        <span class="font-black">小提示：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 題目展示大卡片 (兩字配詞槽) -->
+                <div id="word-display-box" class="bg-gradient-to-b from-sky-50 to-amber-50/70 border-2 border-sky-200 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center shadow-inner">
+                    <div id="question-emoji" class="text-5xl sm:text-6xl mb-4 animate-float">☀️</div>
+                    
+                    <!-- 配詞大字方塊 -->
+                    <div id="tile-container" class="flex items-center justify-center gap-3 sm:gap-5">
+                        <!-- 動態生成兩個大字方塊：已知單字 + 空格（或空格 + 已知單字） -->
+                    </div>
+                </div>
+
+                <!-- 四個單字選項區 -->
+                <div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-3 text-center">
+                        點擊下面其中一個單字卡片（選好後立刻知道答案喔！）
+                    </div>
+                    <div id="options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <!-- 動態生成 4 個大單字按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 即時回饋與例句卡片 (點選後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-2xl p-5 border-2 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-lg sm:text-xl">答對了！真聰明！</h3>
+                                <p id="feedback-points" class="text-xs sm:text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 bg-sky-900 hover:bg-sky-950 text-white font-black rounded-xl shadow transition cursor-pointer flex items-center justify-center gap-2 text-base">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確完整詞語與造句示範 -->
+                    <div class="bg-white/85 p-4 rounded-xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg">正確詞語</span>
+                            <span id="correct-word-display" class="text-xl sm:text-2xl font-black text-slate-800 tracking-widest">太陽</span>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-amber-700">📖 造句小幫手：</span>
+                            <span id="example-sentence-display">早上，太陽公公從東方升起來了。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-amber-100 text-amber-900 font-bold px-4 py-1 rounded-full text-sm mb-3 border border-amber-300">
+                🎊 20 道配詞題全部完成！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-float">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">獲得榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-sky-600 mb-3">
+                超級識字小天王
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太棒了！一年級的生字和配詞你全都學會了，真是超級小天才！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">總得分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對題數</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-orange-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-orange-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊 -->
+            <div id="wrong-answers-section" class="w-full max-w-xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>📝 再認識一次這些詞語</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-bold text-base">🌟 滿分 100 分！20 個詞語全部答對，你是最棒的一年級識字小明星！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-lg rounded-2xl shadow-lg shadow-orange-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再玩一次（重新出題）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學一年級繁體中文「單字配詞」題庫 (共 20 題)
+         * 每題包含：
+         * - category: 生活主題分類
+         * - emoji: 輔助理解的可愛圖示
+         * - prefix: 空格前面的字 (若為 "" 則空格在第一個字)
+         * - suffix: 空格後面的字 (若為 "" 則空格在第二個字)
+         * - answer: 正確填入的單字
+         * - options: 4 個單字選項（包含 1 個正確答案與 3 個形近/音近/同類干擾字）
+         * - hint: 適合一年級孩子的簡單語義提示
+         * - sentence: 完整詞語的例句示範
+         */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                category: "自然與天氣",
+                emoji: "☀️",
+                prefix: "太",
+                suffix: "",
+                answer: "陽",
+                options: ["陽", "月", "星", "雲"],
+                hint: "白天掛在天上，照得大地暖洋洋、亮晶晶的。",
+                sentence: "早上，太陽公公從東方升起來了。"
+            },
+            {
+                id: 2,
+                category: "學校生活",
+                emoji: "🏫",
+                prefix: "",
+                suffix: "校",
+                answer: "學",
+                options: ["學", "字", "書", "畫"],
+                hint: "小朋友每天背著書包去上課的地方。",
+                sentence: "我每天開開心心地走進學校上課。"
+            },
+            {
+                id: 3,
+                category: "親愛家人",
+                emoji: "👩",
+                prefix: "媽",
+                suffix: "",
+                answer: "媽",
+                options: ["媽", "爸", "姐", "妹"],
+                hint: "生下我們、每天細心照顧我們的女長輩。",
+                sentence: "媽媽每天都會幫我準備美味的早餐。"
+            },
+            {
+                id: 4,
+                category: "水果與食物",
+                emoji: "🍎",
+                prefix: "蘋",
+                suffix: "",
+                answer: "果",
+                options: ["果", "花", "草", "樹"],
+                hint: "紅通通、圓滾滾，咬一口又甜又脆的水果。",
+                sentence: "籃子裡裝著幾個又大又紅的蘋果。"
+            },
+            {
+                id: 5,
+                category: "快樂友誼",
+                emoji: "👫",
+                prefix: "朋",
+                suffix: "",
+                answer: "友",
+                options: ["友", "有", "右", "又"],
+                hint: "在學校裡一起玩遊戲、互相幫忙的好夥伴。",
+                sentence: "下課時，我和好朋友一起在操場上玩耍。"
+            },
+            {
+                id: 6,
+                category: "生活物品",
+                emoji: "🎒",
+                prefix: "書",
+                suffix: "",
+                answer: "包",
+                options: ["包", "本", "桌", "筆"],
+                hint: "上學時背在肩膀上，用來裝課本和文具的袋子。",
+                sentence: "睡覺前，我會自己把課本放進書包裡。"
+            },
+            {
+                id: 7,
+                category: "自然與天氣",
+                emoji: "🌧️",
+                prefix: "下",
+                suffix: "",
+                answer: "雨",
+                options: ["雨", "水", "雪", "風"],
+                hint: "天空烏雲密布，一滴滴水珠從天上落下來。",
+                sentence: "外面正在下雨，出門記得要帶雨傘。"
+            },
+            {
+                id: 8,
+                category: "可愛動物",
+                emoji: "🐦",
+                prefix: "小",
+                suffix: "",
+                answer: "鳥",
+                options: ["鳥", "魚", "馬", "牛"],
+                hint: "長著一對翅膀，會在天上飛、在樹上唱歌的小動物。",
+                sentence: "樹枝上有幾隻小鳥正在快樂地唱歌。"
+            },
+            {
+                id: 9,
+                category: "時間與問候",
+                emoji: "🌅",
+                prefix: "早",
+                suffix: "",
+                answer: "上",
+                options: ["上", "下", "中", "午"],
+                hint: "天剛亮、太陽剛出來的時候，要跟大家說「早安」。",
+                sentence: "每天早上起床後，我都會自己刷牙洗臉。"
+            },
+            {
+                id: 10,
+                category: "健康身體",
+                emoji: "👀",
+                prefix: "眼",
+                suffix: "",
+                answer: "睛",
+                options: ["睛", "晴", "清", "請"],
+                hint: "長在臉上，讓我們可以看到五彩繽紛世界的器官。",
+                sentence: "看書時要保持距離，好好保護我們的眼睛。"
+            },
+            {
+                id: 11,
+                category: "學習文具",
+                emoji: "✏️",
+                prefix: "",
+                suffix: "筆",
+                answer: "鉛",
+                options: ["鉛", "紙", "刀", "尺"],
+                hint: "一年級小朋友寫字畫畫最常用，寫錯可以用橡皮擦擦掉。",
+                sentence: "我用新買的鉛筆在作業本上工整地寫字。"
+            },
+            {
+                id: 12,
+                category: "禮貌用語",
+                emoji: "🙏",
+                prefix: "謝",
+                suffix: "",
+                answer: "謝",
+                options: ["謝", "對", "請", "好"],
+                hint: "別人幫助我們或送禮物給我們時，要說的禮貌話。",
+                sentence: "同學借我橡皮擦，我立刻對他說一聲謝謝。"
+            },
+            {
+                id: 13,
+                category: "美麗植物",
+                emoji: "🌸",
+                prefix: "花",
+                suffix: "",
+                answer: "朵",
+                options: ["朵", "葉", "枝", "根"],
+                hint: "春天到了，公園裡開得五顏六色、香噴噴的。",
+                sentence: "花園裡的花朵在春風中輕輕地點頭。"
+            },
+            {
+                id: 14,
+                category: "自然與天氣",
+                emoji: "🌙",
+                prefix: "月",
+                suffix: "",
+                answer: "亮",
+                options: ["亮", "光", "明", "日"],
+                hint: "夜晚高高掛在天空中，有時像圓盤，有時像彎彎的小船。",
+                sentence: "夜晚，彎彎的月亮掛在深藍色的天空中。"
+            },
+            {
+                id: 15,
+                category: "美味食物",
+                emoji: "🥛",
+                prefix: "牛",
+                suffix: "",
+                answer: "奶",
+                options: ["奶", "肉", "油", "水"],
+                hint: "白白的飲料，營養很豐富，喝了能讓身體長高高。",
+                sentence: "早餐喝一杯溫熱的牛奶，營養又健康。"
+            },
+            {
+                id: 16,
+                category: "學校生活",
+                emoji: "👩‍🏫",
+                prefix: "老",
+                suffix: "",
+                answer: "師",
+                options: ["師", "人", "公", "虎"],
+                hint: "在學校裡教我們讀書、寫字和做道理的人。",
+                sentence: "上課時，我們要專心聽老師講解課文。"
+            },
+            {
+                id: 17,
+                category: "快樂運動",
+                emoji: "⚽",
+                prefix: "足",
+                suffix: "",
+                answer: "球",
+                options: ["球", "手", "鞋", "步"],
+                hint: "圓圓的，在草地上用腳踢來踢去的運動器材。",
+                sentence: "哥哥最喜歡在週末和同學一起踢足球。"
+            },
+            {
+                id: 18,
+                category: "時間與節日",
+                emoji: "🎂",
+                prefix: "生",
+                suffix: "",
+                answer: "日",
+                options: ["日", "月", "年", "天"],
+                hint: "每年這一天，大家會點蠟燭、唱快樂歌慶祝你又長大一歲。",
+                sentence: "今天是弟弟的生日，全家人一起吃大蛋糕。"
+            },
+            {
+                id: 19,
+                category: "自然與天氣",
+                emoji: "🌈",
+                prefix: "彩",
+                suffix: "",
+                answer: "虹",
+                options: ["虹", "紅", "雲", "霞"],
+                hint: "下過雨太陽出來後，天空中出現像七彩小橋的美麗景象。",
+                sentence: "雨過天晴後，天邊出現了一道美麗的彩虹。"
+            },
+            {
+                id: 20,
+                category: "心情與表情",
+                emoji: "😄",
+                prefix: "開",
+                suffix: "",
+                answer: "心",
+                options: ["心", "門", "水", "花"],
+                hint: "遇到好玩的事或受到稱讚時，臉上笑嘻嘻的好心情。",
+                sentence: "拿到滿分獎狀時，我感到非常開心。"
+            }
+        ];
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的 20 道題目
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效開關
+        let audioCtx = null;         // Web Audio API 音效上下文
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 播放合成音效（純程式合成，免外部檔案）
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(560, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 道題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            const q = gameQuestions[currentIndex];
+
+            // 更新主題標籤、大圖示與小提示
+            document.getElementById('question-tag').textContent = q.category;
+            document.getElementById('question-emoji').textContent = q.emoji;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 渲染大字配詞方塊（支持空格在前或空格在後）
+            renderWordTiles(q, null);
+
+            // 隨機打亂 4 個選項並渲染大按鈕
+            const shuffledOptions = shuffleArray(q.options);
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            shuffledOptions.forEach(char => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = char;
+                btn.dataset.char = char;
+                btn.className = "option-card py-5 sm:py-6 bg-white hover:bg-amber-50 text-slate-800 border-3 border-slate-200 font-black text-3xl sm:text-4xl rounded-2xl cursor-pointer flex items-center justify-center";
+                btn.onclick = () => selectOption(char, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        // 渲染上方兩個大字方塊
+        function renderWordTiles(q, filledChar, isCorrect = null) {
+            const container = document.getElementById('tile-container');
+            container.innerHTML = '';
+
+            // 判斷空格在左邊還是右邊
+            const isBlankFirst = q.prefix === "";
+            const firstText = isBlankFirst ? (filledChar || "？") : q.prefix;
+            const secondText = isBlankFirst ? q.suffix : (filledChar || "？");
+
+            const tilesData = [
+                { text: firstText, isBlank: isBlankFirst },
+                { text: secondText, isBlank: !isBlankFirst }
+            ];
+
+            tilesData.forEach(tile => {
+                const box = document.createElement('div');
+                box.textContent = tile.text;
+
+                if (!tile.isBlank) {
+                    // 題目原本給的單字卡
+                    box.className = "w-24 h-24 sm:w-28 sm:h-28 bg-white border-4 border-sky-400 rounded-3xl shadow-md flex items-center justify-center text-5xl sm:text-6xl font-black text-slate-800";
+                } else {
+                    // 填充空格方塊
+                    if (filledChar === null) {
+                        box.className = "slot-active w-24 h-24 sm:w-28 sm:h-28 border-4 border-dashed border-amber-400 rounded-3xl flex items-center justify-center text-4xl sm:text-5xl font-black text-amber-400";
+                    } else if (isCorrect) {
+                        box.className = "w-24 h-24 sm:w-28 sm:h-28 bg-emerald-500 border-4 border-emerald-600 rounded-3xl shadow-lg flex items-center justify-center text-5xl sm:text-6xl font-black text-white transform scale-105 transition-all";
+                    } else {
+                        box.className = "w-24 h-24 sm:w-28 sm:h-28 bg-rose-500 border-4 border-rose-600 rounded-3xl shadow-lg flex items-center justify-center text-5xl sm:text-6xl font-black text-white animate-shake";
+                    }
+                }
+                container.appendChild(box);
+            });
+        }
+
+        // 顯示語義小提示
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 學生點擊其中一個單字選項（即時判定分數與答案）
+        function selectOption(chosenChar, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = gameQuestions[currentIndex];
+            const isCorrect = chosenChar === q.answer;
+            const fullCorrectWord = q.prefix + q.answer + q.suffix;
+            const userFullWord = q.prefix + chosenChar + q.suffix;
+
+            // 更新上方空格顯示結果
+            renderWordTiles(q, chosenChar, isCorrect);
+
+            // 鎖定所有選項按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#options-grid button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-amber-50');
+                if (btn.dataset.char === q.answer) {
+                    btn.classList.add('option-correct');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('option-wrong');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // 關閉小提示按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctWordDisplay = document.getElementById('correct-word-display');
+            const exampleSentenceDisplay = document.getElementById('example-sentence-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-2xl p-5 border-2 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "答對了！配詞完全正確！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-xs sm:text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    emoji: q.emoji,
+                    userWord: userFullWord,
+                    correctWord: fullCorrectWord,
+                    sentence: q.sentence
+                });
+
+                feedbackPanel.className = "rounded-2xl p-5 border-2 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `差一點點！正確的字是「${q.answer}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-xs sm:text-sm font-black text-rose-600";
+            }
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示完整詞語與造句
+            correctWordDisplay.textContent = fullCorrectWord;
+            exampleSentenceDisplay.textContent = q.sentence;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 查看榮譽稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學一年級的可愛榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "超級識字小天王";
+                rankComment.textContent = "太棒了！一年級的生字和配詞你幾乎全都答對了，你是班上的認字大明星！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🌟";
+                rankTitle.textContent = "聰明配詞小博士";
+                rankComment.textContent = "表現一級棒！你認識好多詞語喔，再多練習幾次就能拿到 100 分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "🎈";
+                rankTitle.textContent = "快樂識字小達人";
+                rankComment.textContent = "順利過關！你已經學會不少常用詞語了，看看下面的例句複習一下會更厲害！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "努力學習小新星";
+                rankComment.textContent = "加油加油！一年級正在認識好多新字，多讀幾遍下面的詞語和例句，下次一定會進步！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-sm sm:text-base";
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-sky-800 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">第 ${item.questionNum} 題 ${item.emoji}</span>
+                            <span class="text-rose-500 line-through text-sm">你選了：${item.userWord}</span>
+                        </div>
+                        <div class="text-emerald-700 font-black text-lg mb-1.5">✅ 正確詞語：${item.correctWord}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
+                            📖 <span class="font-bold">造句：</span>${item.sentence}
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#EF4444'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(30, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
