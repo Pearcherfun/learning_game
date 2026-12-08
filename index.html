@@ -111,7 +111,7 @@
     <section class="mb-8 rounded-2xl bg-parchment-200/75 border border-parchment-300 p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex-1 text-center sm:text-left">
         <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-pear-100 text-pear-700 border border-pear-200 mb-3">
-          互動學習專區 · 共 15 個練習
+          互動學習專區 · 共 16 個練習
         </span>
         <h1 class="font-serif font-bold text-[21px] sm:text-3xl text-chestnut-900 tracking-tight mb-2.5">
           循序漸進，培養閱讀與語文素養
@@ -142,13 +142,13 @@
     <section class="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div id="filter-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="年級篩選">
         <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-chestnut-900 text-parchment-50 border border-chestnut-900">
-          全部練習 (15)
+          全部練習 (16)
         </button>
         <button data-filter="junior-pri" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
           小二至小四 (3)
         </button>
         <button data-filter="p6" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
-          小五至小六 (6)
+          小五至小六 (7)
         </button>
         <button data-filter="secondary" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
           中一至中三 (6)
@@ -156,7 +156,7 @@
       </div>
 
       <p id="result-count" class="text-sm text-chestnut-600 font-medium">
-        顯示 15 / 15 個練習
+        顯示 16 / 16 個練習
       </p>
     </section>
 
@@ -177,7 +177,7 @@
   <!-- 頁尾 -->
   <footer class="border-t border-parchment-300 bg-parchment-200/50 py-5 text-xs sm:text-sm text-chestnut-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>鴨梨砥礪學堂 PearCherFun · 收錄 15 個中文互動學習練習</span>
+      <span>鴨梨砥礪學堂 PearCherFun · 收錄 16 個中文互動學習練習</span>
       <span>支援站內即時切換作答或於新分頁全螢幕檢視</span>
     </div>
   </footer>
@@ -290,8 +290,20 @@
         file: 'games/03-p6-narrative-rhetoric.html'
       },
       {
-        id: 'p6-watchmaker',
+        id: 'p6-metonymy-metaphor',
         order: 6,
+        title: '小六借代與借喻辨識練習',
+        shortTitle: '借代與借喻辨識練習',
+        grade: '小六 (P6)',
+        group: 'p6',
+        category: '修辭技巧辨析',
+        info: '共 10 題 · 提示及逐題解析',
+        description: '針對容易混淆的「借代」與「借喻」設計，透過加「像」字測試法及逐題詳解鞏固概念。',
+        file: 'games/17-p6-metonymy-metaphor.html'
+      },
+      {
+        id: 'p6-watchmaker',
+        order: 7,
         title: '《老街角的修錶匠》',
         shortTitle: '老街角的修錶匠',
         grade: '小六 (P6)',
@@ -303,7 +315,7 @@
       },
       {
         id: 'p6-fast-pace',
-        order: 7,
+        order: 8,
         title: '《莫讓「快節奏」偷走思考的深度》',
         shortTitle: '莫讓「快節奏」偷走思考的深度',
         grade: '小六 (P6)',
@@ -315,7 +327,7 @@
       },
       {
         id: 'p6-quantity-quality',
-        order: 8,
+        order: 9,
         title: '《先求量，再求質》——陶藝課實驗',
         shortTitle: '先求量，再求質',
         grade: '小六 (P6)',
@@ -327,7 +339,7 @@
       },
       {
         id: 'p5p6-paper-evolution',
-        order: 9,
+        order: 10,
         title: '《紙張的演變與資源永續》互動閱讀理解測驗',
         shortTitle: '紙張的演變與資源永續',
         grade: '小五・小六',
@@ -339,7 +351,7 @@
       },
       {
         id: 'victoria-harbour',
-        order: 10,
+        order: 11,
         title: '《維港光影接力》閱讀理解互動學習網',
         shortTitle: '維港光影接力',
         grade: '小六至中一',
@@ -351,7 +363,7 @@
       },
       {
         id: 's1-scenery-rhetoric',
-        order: 11,
+        order: 12,
         title: '中一風景描寫修辭技巧辨析互動練習',
         shortTitle: '中一風景描寫修辭辨析',
         grade: '中一 (S1)',
@@ -363,7 +375,7 @@
       },
       {
         id: 's1-yue-fei',
-        order: 12,
+        order: 13,
         title: '《岳飛之少年時代》閱讀理解特訓',
         shortTitle: '岳飛之少年時代',
         grade: '中一 (S1)',
@@ -375,7 +387,7 @@
       },
       {
         id: 's1-mulan-news',
-        order: 13,
+        order: 14,
         title: '《木蘭從軍》晚間新聞特別報道｜互動測驗',
         shortTitle: '木蘭從軍晚間新聞測驗',
         grade: '中一 (S1)',
@@ -387,7 +399,7 @@
       },
       {
         id: 's1-yanzi',
-        order: 14,
+        order: 15,
         title: '《晏子使楚》閱讀理解特訓',
         shortTitle: '晏子使楚',
         grade: '中一 / 中三',
@@ -399,7 +411,7 @@
       },
       {
         id: 's3-wu-pi',
-        order: 15,
+        order: 16,
         title: '《人不可以無癖》閱讀理解特訓',
         shortTitle: '人不可以無癖',
         grade: '中三 (S3)',
