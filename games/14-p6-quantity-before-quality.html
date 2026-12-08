@@ -1,0 +1,1371 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小六中文網上閱讀理解：《先求量，再求質》</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文書卷字體 (Noto Serif TC & Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6F0',        // 溫潤米白書卷底色
+            paperDark: '#F2EAE0',    // 次要卡片底色
+            terracotta: {
+              50: '#FDF6F3',
+              100: '#FAEAE3',
+              200: '#F4D1C2',
+              300: '#E8B098',
+              500: '#C86D51',        // 陶土橙棕主色
+              600: '#B0573C',        // 深陶土互動色
+              700: '#8F422B',
+              800: '#6E3220',
+            },
+            celadon: {
+              50: '#F2F8F5',
+              100: '#E0EFE8',
+              200: '#BFE0D1',
+              500: '#4A8B71',        // 青瓷綠點綴色
+              600: '#39705A',
+              700: '#2A5443',
+            },
+            ink: '#2D2622',          // 溫潤墨黑色
+            inkLight: '#5C5049',     // 次要文字色
+            jade: '#3B7A57',         // 答對青玉色
+            crimson: '#B83A3A',      // 答錯硃砂色
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 自訂捲軸與微動畫，增強閱讀質感 */
+    body {
+      background-color: #FAF6F0;
+      color: #2D2622;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    .article-font {
+      font-family: 'Noto Serif TC', serif;
+      line-height: 2;
+      letter-spacing: 0.03em;
+    }
+
+    /* 詞語錦囊高亮樣式 */
+    .vocab-word {
+      border-bottom: 2px dashed #C86D51;
+      background-color: rgba(200, 109, 81, 0.13);
+      color: #8F422B;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .vocab-word:hover {
+      background-color: #C86D51;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .vocab-hidden .vocab-word {
+      border-bottom: none;
+      background-color: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+      cursor: text;
+    }
+
+    .vocab-hidden .vocab-word:hover {
+      background-color: transparent;
+      color: inherit;
+      transform: none;
+    }
+
+    /* 段落對應高亮動畫 */
+    .para-highlight {
+      background-color: #E0EFE8;
+      border-left: 4px solid #4A8B71;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: all 0.4s ease;
+    }
+
+    /* 美化桌面版雙欄獨立捲軸 */
+    @media (min-width: 1024px) {
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #F2EAE0;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #D6C5B5;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #C86D51;
+      }
+    }
+
+    /* 彈窗淡入動畫 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mr-1{margin-right:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-celadon-200{--tw-border-opacity:1;border-color:rgb(191 224 209 / var(--tw-border-opacity, 1))}.border-celadon-500{--tw-border-opacity:1;border-color:rgb(74 139 113 / var(--tw-border-opacity, 1))}.border-terracotta-100{--tw-border-opacity:1;border-color:rgb(250 234 227 / var(--tw-border-opacity, 1))}.border-terracotta-200{--tw-border-opacity:1;border-color:rgb(244 209 194 / var(--tw-border-opacity, 1))}.border-terracotta-200\/70{border-color:rgb(244 209 194 / 0.7)}.border-terracotta-300{--tw-border-opacity:1;border-color:rgb(232 176 152 / var(--tw-border-opacity, 1))}.border-terracotta-200\/80{border-color:rgb(244 209 194 / 0.8)}.bg-celadon-100{--tw-bg-opacity:1;background-color:rgb(224 239 232 / var(--tw-bg-opacity, 1))}.bg-celadon-50\/90{background-color:rgb(242 248 245 / 0.9)}.bg-celadon-500{--tw-bg-opacity:1;background-color:rgb(74 139 113 / var(--tw-bg-opacity, 1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(45 38 34 / var(--tw-bg-opacity, 1))}.bg-ink\/40{background-color:rgb(45 38 34 / 0.4)}.bg-paper{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.bg-paper\/95{background-color:rgb(250 246 240 / 0.95)}.bg-paperDark{--tw-bg-opacity:1;background-color:rgb(242 234 224 / var(--tw-bg-opacity, 1))}.bg-paperDark\/80{background-color:rgb(242 234 224 / 0.8)}.bg-terracotta-100{--tw-bg-opacity:1;background-color:rgb(250 234 227 / var(--tw-bg-opacity, 1))}.bg-terracotta-50{--tw-bg-opacity:1;background-color:rgb(253 246 243 / var(--tw-bg-opacity, 1))}.bg-terracotta-500{--tw-bg-opacity:1;background-color:rgb(200 109 81 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-celadon-50{--tw-bg-opacity:1;background-color:rgb(242 248 245 / var(--tw-bg-opacity, 1))}.bg-paper\/40{background-color:rgb(250 246 240 / 0.4)}.bg-paper\/50{background-color:rgb(250 246 240 / 0.5)}.bg-paper\/60{background-color:rgb(250 246 240 / 0.6)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-terracotta-50{--tw-gradient-from:#FDF6F3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(253 246 243 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-terracotta-500{--tw-gradient-from:#C86D51 var(--tw-gradient-from-position);--tw-gradient-to:rgb(200 109 81 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-celadon-50{--tw-gradient-to:#F2F8F5 var(--tw-gradient-to-position)}.to-celadon-500{--tw-gradient-to:#4A8B71 var(--tw-gradient-to-position)}.to-terracotta-600{--tw-gradient-to:#B0573C var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.pb-10{padding-bottom:2.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.text-right{text-align:right}.indent-8{text-indent:2rem}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.text-celadon-700{--tw-text-opacity:1;color:rgb(42 84 67 / var(--tw-text-opacity, 1))}.text-ink{--tw-text-opacity:1;color:rgb(45 38 34 / var(--tw-text-opacity, 1))}.text-inkLight{--tw-text-opacity:1;color:rgb(92 80 73 / var(--tw-text-opacity, 1))}.text-terracotta-600{--tw-text-opacity:1;color:rgb(176 87 60 / var(--tw-text-opacity, 1))}.text-terracotta-700{--tw-text-opacity:1;color:rgb(143 66 43 / var(--tw-text-opacity, 1))}.text-terracotta-800{--tw-text-opacity:1;color:rgb(110 50 32 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dashed{-webkit-text-decoration-style:dashed;text-decoration-style:dashed}.accent-terracotta-600{accent-color:#B0573C}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-terracotta-200 *::selection{--tw-bg-opacity:1;background-color:rgb(244 209 194 / var(--tw-bg-opacity, 1))}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(45 38 34 / var(--tw-text-opacity, 1))}.selection\:bg-terracotta-200::selection{--tw-bg-opacity:1;background-color:rgb(244 209 194 / var(--tw-bg-opacity, 1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(45 38 34 / var(--tw-text-opacity, 1))}.placeholder\:text-inkLight\/50::placeholder{color:rgb(92 80 73 / 0.5)}.hover\:bg-paperDark:hover{--tw-bg-opacity:1;background-color:rgb(242 234 224 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-100:hover{--tw-bg-opacity:1;background-color:rgb(250 234 227 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-200:hover{--tw-bg-opacity:1;background-color:rgb(244 209 194 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-600:hover{--tw-bg-opacity:1;background-color:rgb(176 87 60 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-50:hover{--tw-bg-opacity:1;background-color:rgb(253 246 243 / var(--tw-bg-opacity, 1))}.hover\:bg-terracotta-50\/50:hover{background-color:rgb(253 246 243 / 0.5)}.hover\:from-terracotta-600:hover{--tw-gradient-from:#B0573C var(--tw-gradient-from-position);--tw-gradient-to:rgb(176 87 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-terracotta-700:hover{--tw-gradient-to:#8F422B var(--tw-gradient-to-position)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(45 38 34 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-terracotta-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(200 109 81 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-28{width:7rem}.sm\:flex-none{flex:none}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:0.625rem}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[17px\]{font-size:17px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-28{top:7rem}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:max-h-\[calc\(100vh-8\.5rem\)\]{max-height:calc(100vh - 8.5rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta-200 selection:text-ink">
+
+  <!-- ==================== 頂部導覽與控制列 ==================== -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b border-terracotta-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 標題與徽章區 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-terracotta-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- 陶碗 SVG 圖示 -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16M5 10c0 5 3.134 8 7 8s7-3 7-8M8 20h8M12 18v2"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-celadon-100 text-celadon-700 border border-celadon-200">香港小六中文科</span>
+              <span class="text-xs text-inkLight hidden sm:inline">網上互動閱讀理解（滿分 100 分）</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-serif font-bold text-ink tracking-wide">《先求量，再求質》——陶藝課實驗</h1>
+          </div>
+        </div>
+
+        <!-- 學生姓名輸入 + 閱讀輔助工具 -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- 學生姓名輸入欄（選填） -->
+          <div class="flex items-center bg-white border border-terracotta-200 rounded-xl px-2.5 py-1 shadow-2xs">
+            <span class="text-xs text-inkLight mr-1.5 select-none">👤 姓名：</span>
+            <input type="text" id="student-name-input" maxlength="15" placeholder="選填（如：陳小明）" class="w-24 sm:w-28 text-xs sm:text-sm text-ink bg-transparent focus:outline-none placeholder:text-inkLight/50">
+          </div>
+
+          <!-- 字體大小切換 -->
+          <div class="inline-flex rounded-xl bg-paperDark p-1 border border-terracotta-200" role="group" aria-label="字體大小切換">
+            <button type="button" id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-white text-terracotta-700 shadow-sm transition">
+              標準字
+            </button>
+            <button type="button" id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg text-inkLight hover:text-ink transition">
+              放大字
+            </button>
+          </div>
+
+          <!-- 詞語錦囊開關 -->
+          <button type="button" id="btn-toggle-vocab" onclick="toggleVocabHighlight()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-terracotta-100 text-terracotta-800 border border-terracotta-300 hover:bg-terracotta-200 transition shadow-sm">
+            <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span id="vocab-toggle-text">隱藏詞語提示</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 即時作答進度條 -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 bg-paperDark rounded-full h-2.5 overflow-hidden border border-terracotta-200/70">
+          <div id="progress-bar" class="bg-gradient-to-r from-terracotta-500 to-celadon-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-terracotta-700 whitespace-nowrap">已完成 0 / 10 題</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主體雙欄內容區 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左側欄：閱讀文章區 (桌面版固定高度獨立捲動，手機版自然展開) -->
+      <section aria-label="閱讀文章" class="lg:col-span-6 bg-white/95 rounded-2xl border border-terracotta-200 shadow-sm lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] flex flex-col overflow-hidden">
+        <!-- 文章頂部提示欄 -->
+        <div class="px-5 py-3.5 bg-paperDark/80 border-b border-terracotta-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-celadon-500"></span>
+            <h2 class="font-bold text-ink text-sm sm:text-base">閱讀篇章（共 7 段）</h2>
+          </div>
+          <p id="vocab-hint-banner" class="text-xs text-terracotta-700 bg-terracotta-50 px-2.5 py-1 rounded-lg border border-terracotta-200">
+            💡 點擊文中<span class="underline decoration-dashed font-bold mx-0.5">虛線詞語</span>可查看解釋氣泡
+          </p>
+        </div>
+
+        <!-- 文章內文可捲動區 -->
+        <div id="article-container" class="p-5 sm:p-7 overflow-y-auto custom-scrollbar article-font text-base sm:text-[17px] text-ink space-y-5">
+          <div class="p-3.5 rounded-xl bg-celadon-50/90 border border-celadon-200 text-sm font-sans text-inkLight leading-relaxed">
+            <strong class="text-celadon-700">【小六閱讀小貼士】</strong> 細心閱讀以下故事，留意「品質組」和「數量組」同學的做法與結果有什麼分別，再完成右邊的 10 道練習題！
+          </div>
+
+          <p id="para-1" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第1段</span>在學習與成長的路上，我們常常會聽見這樣的心聲：「等我準備好了再開始吧。」無論是學一門新樂器、寫一篇作文，還是嘗試一項陌生的運動，許多人都習慣在腦海裡反覆推演，渴望一開始就能做到十全十美。然而，美國佛羅里達大學曾進行過一個極具啟發性的「陶藝課實驗」，這個實驗的結果，徹底打破了人們對「完美主義」的迷思。
+          </p>
+
+          <p id="para-2" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第2段</span>那位陶藝課教授在開學第一天，把班上的學生平均分成了兩組，並為他們訂立了截然不同的評分標準。第一組被稱為「品質組」，他們整個學期不需要做很多作品，只需要專心致志地打磨出「一個最完美的碗」，只要這件作品<span class="vocab-word" data-vocab="無懈可擊" onclick="openVocabModal('無懈可擊')">無懈可擊</span>，就能拿到滿分。第二組則被稱為「數量組」，教授完全不看他們作品的美醜與精細度，只看期末時所有作品加起來的「總重量」——只要做出來的陶碗夠重，達到指定的斤兩，同樣可以獲得滿分。
+          </p>
+
+          <p id="para-3" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第3段</span>規則宣布後，兩組學生隨即展開了截然不同的學習模式。「品質組」的學生為了追求極致的完美，花費了大量時間翻閱藝術圖鑑、構思造型、研究陶土的成分，甚至在動手前反覆草擬設計圖。他們每一次拉坯都小心翼翼，生怕出了一點差錯，稍有不滿意便停下來苦思冥想，整個學期下來，實際動手捏陶的次數<span class="vocab-word" data-vocab="屈指可數" onclick="openVocabModal('屈指可數')">屈指可數</span>。反觀「數量組」的學生，他們沒有任何心理包袱，一進教室便挽起袖子，抓起陶土就往轉盤上放。一個碗做歪了，立刻推倒重來；厚度沒捏均勻，下一個就調整力道；燒製時裂開了，便記下火候的教訓。他們在一次又一次的失敗中迅速總結經驗，雙手幾乎沒有停歇過。
+          </p>
+
+          <p id="para-4" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第4段</span>到了學期結束、驗收成果的那一天，一件出人意料的事情發生了：全班公認造型最優美、工藝最精湛、最接近「完美」的作品，竟然全部出自「數量組」，而「品質組」交出來的作品，大多顯得生硬、平庸，甚至帶著幾分拙劣。
+          </p>
+
+          <p id="para-5" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第5段</span>這個結果看似矛盾，背後卻藏著一個樸素而深刻的道理：真正的技藝與能力，從來不是靠空想得來的，而是在一次次親身實踐中磨練出來的。當「品質組」還在<span class="vocab-word" data-vocab="紙上談兵" onclick="openVocabModal('紙上談兵')">紙上談兵</span>、等待所謂的「最佳時機」時，「數量組」早已透過無數次的動手、做壞與修正，將泥土的濕度、轉盤的節奏與雙手的力道，化成了身體的本能。他們在實戰中累積的不僅是作品的重量，更是對這門手藝的掌控感。
+          </p>
+
+          <p id="para-6" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第6段</span>其實，我們在日常生活中又何嘗不是如此？很多同學在面對困難的數學題、陌生的英語演講，或是全新的課外活動時，總害怕自己做不好、怕出醜，於是一再拖延，把精力全耗在猶豫與擔憂之中。殊不知，光靠空想永遠無法跨越眼前的障礙，唯有真正邁出第一步，在嘗試中發現不足，在錯誤裡尋找改進的方法，才能讓自己真正強大起來。
+          </p>
+
+          <p id="para-7" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-terracotta-100 text-terracotta-700 mr-1.5 select-none">第7段</span>成長最快的方式，往往不是萬事俱備後的從容登場，而是還沒完全準備好時的勇敢出手。不會，就邊做邊學；做錯了，就馬上調整。真正拉開人與人之間差距的，往往不是誰更有天賦，而是誰更願意放下對完美的執著，腳踏實地去行動。畢竟，再宏偉的藍圖，若不付諸實踐，終究只是<span class="vocab-word" data-vocab="空中樓閣" onclick="openVocabModal('空中樓閣')">空中樓閣</span>；唯有雙手沾滿泥土的人，才能捏出最動人的作品。
+          </p>
+
+          <!-- 文末詞語錦囊總覽卡 -->
+          <div id="vocab-summary-box" class="mt-6 p-4 rounded-xl bg-paperDark border border-terracotta-200 font-sans text-sm">
+            <h3 class="font-bold text-terracotta-800 mb-2.5 flex items-center gap-1.5">
+              <span>📖 重點詞語小錦囊</span>
+            </h3>
+            <ul class="space-y-2 text-inkLight text-xs sm:text-sm">
+              <li><strong class="text-ink">1. 無懈可擊（第 2 段）：</strong>沒有任何缺點或漏洞，十分完美。</li>
+              <li><strong class="text-ink">2. 屈指可數（第 3 段）：</strong>扳著手指就可以數清楚，形容數量極少。</li>
+              <li><strong class="text-ink">3. 紙上談兵（第 5 段）：</strong>比喻只會空談理論，不能解決實際問題。</li>
+              <li><strong class="text-ink">4. 空中樓閣（第 7 段）：</strong>比喻脫離實際、無法實現的空想。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側欄：10 道互動答題區 -->
+      <section aria-label="互動測驗題目" class="lg:col-span-6 space-y-5">
+
+        <!-- 成績結算橫幅 (提交後立即顯示) -->
+        <div id="result-banner" class="hidden bg-white rounded-2xl border-2 border-celadon-500 p-5 sm:p-6 shadow-md animate-pop-in">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-terracotta-100 pb-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-celadon-100 text-celadon-700">即時自動批改成績單</span>
+                <span id="result-student-name" class="text-xs font-bold text-terracotta-700"></span>
+              </div>
+              <h2 id="grade-title" class="text-2xl font-serif font-bold text-ink">🏆 陶藝大師級！</h2>
+              <p id="grade-comment" class="text-sm text-inkLight mt-1">理解透徹，繼續保持！</p>
+            </div>
+            <div class="bg-gradient-to-br from-terracotta-50 to-celadon-50 border border-terracotta-200 rounded-2xl px-5 py-3 text-center shrink-0 self-stretch sm:self-auto flex flex-col justify-center">
+              <span class="text-xs text-inkLight font-bold">測驗總得分</span>
+              <div class="text-3xl sm:text-4xl font-black text-terracotta-600 my-0.5">
+                <span id="total-score-display">0</span><span class="text-base font-bold text-inkLight"> / 100 分</span>
+              </div>
+              <span id="correct-count-display" class="text-xs font-bold text-celadon-700">全對題數：0 / 10 題</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-inkLight">👇 向下查看每題解析，或點擊題解中的<strong class="text-celadon-700">「定位原文段落」</strong>按鈕重溫重點！</p>
+            <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-ink text-white text-xs sm:text-sm font-bold hover:bg-terracotta-600 transition shadow-sm">
+              ↻ 重新作答
+            </button>
+          </div>
+        </div>
+
+        <!-- 測驗說明卡片 -->
+        <div class="bg-white rounded-2xl border border-terracotta-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">閱讀理解練習（共 10 題）</h2>
+            <p class="text-xs text-inkLight mt-0.5">每題 10 分，滿分 100 分。完成後按底部「提交試卷」即時查看分數與解析。</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-terracotta-50 text-terracotta-700 border border-terracotta-200">
+            小六評估重點
+          </span>
+        </div>
+
+        <!-- 10 道題目動態渲染容器 -->
+        <div id="quiz-questions-container" class="space-y-5"><div id="q-card-1" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                詞語理解 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">1. 第 2 段中「只要這件作品無懈可擊，就能拿到滿分」的「無懈可擊」是什麼意思？</h3>
+            </div>
+            <span id="q-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-1-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(1, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>沒有任何缺點或漏洞，十分完美
+              </span>
+            </label>
+          
+            <label id="q-1-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(1, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>陶碗質地非常堅硬，不會輕易摔破
+              </span>
+            </label>
+          
+            <label id="q-1-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(1, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>設計圖畫得十分細緻，讓人讚歎
+              </span>
+            </label>
+          
+            <label id="q-1-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(1, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>製作速度極快，沒有人能比得上
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-1" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-2" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                詞語運用 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">2. 第 3 段提到「品質組」實際動手捏陶的次數「屈指可數」。下列哪個句子最適合使用「屈指可數」？</h3>
+            </div>
+            <span id="q-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-2-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(2, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>圖書館裡的藏書成千上萬，真是屈指可數。
+              </span>
+            </label>
+          
+            <label id="q-2-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(2, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>這個偏遠小島的居民只有十多人，真是屈指可數。
+              </span>
+            </label>
+          
+            <label id="q-2-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(2, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>運動會當天操場上人山人海，觀眾屈指可數。
+              </span>
+            </label>
+          
+            <label id="q-2-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(2, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>哥哥每天練習鋼琴三小時，練習次數屈指可數。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-2" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-3" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                擷取資訊 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">3. 根據第 2 段，教授為「品質組」和「數量組」訂立了什麼不同的評分標準？</h3>
+            </div>
+            <span id="q-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-3-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(3, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>「品質組」按作品的創意評分；「數量組」按完成速度評分。
+              </span>
+            </label>
+          
+            <label id="q-3-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(3, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>「品質組」只看單一件作品是否完美；「數量組」只看所有作品的總重量。
+              </span>
+            </label>
+          
+            <label id="q-3-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(3, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>「品質組」需要製作最多數量的碗；「數量組」需要製作體積最大的碗。
+              </span>
+            </label>
+          
+            <label id="q-3-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(3, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>「品質組」由全班同學投票評分；「數量組」由教授親自量度高度評分。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-3" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-4" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                寫作手法 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">4. 第 3 段描寫「品質組」與「數量組」截然不同的上課表現時，主要運用了哪種寫作手法？</h3>
+            </div>
+            <span id="q-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-4-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(4, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>誇張手法，突出「數量組」同學體力驚人。
+              </span>
+            </label>
+          
+            <label id="q-4-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(4, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>擬人手法，賦予陶土和轉盤人類的情感。
+              </span>
+            </label>
+          
+            <label id="q-4-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(4, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>對比手法，鮮明突出兩組同學「空想猶豫」與「積極實踐」的態度差異。
+              </span>
+            </label>
+          
+            <label id="q-4-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(4, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>設問手法，引導讀者思考哪一組的學習方法較好。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-4" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-5" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                細節與因果 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">5. 為什麼學期結束時，全班公認最接近「完美」的作品全部出自「數量組」？</h3>
+            </div>
+            <span id="q-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-5-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(5, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>因為「數量組」的同學本來就比較有藝術天賦。
+              </span>
+            </label>
+          
+            <label id="q-5-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(5, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>因為「品質組」的同學在期末前放棄了製作陶碗。
+              </span>
+            </label>
+          
+            <label id="q-5-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(5, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>因為「數量組」獲得了教授額外的個別指導。
+              </span>
+            </label>
+          
+            <label id="q-5-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(5, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>因為「數量組」在不斷動手與修正中，把製陶技巧化成了身體的本能。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-5" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-6" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                內容比較 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">6. 根據第 2 至 4 段，請為「品質組」和「數量組」選出正確的表現配對（每項 5 分，合共 10 分）：</h3>
+            </div>
+            <span id="q-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3.5 mt-3.5 bg-paper/60 p-4 rounded-xl border border-terracotta-200/80">
+              <div>
+                <label for="q-6-quality" class="block text-xs sm:text-sm font-bold text-ink mb-1.5">
+                  （1）「品質組」的學習過程與結果：
+                </label>
+                <select id="q-6-quality" onchange="handleMatchChange(6, 'quality', this.value)" class="w-full p-2.5 rounded-xl border border-terracotta-300 bg-white text-ink text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                  <option value="">-- 請選擇正確的表現配對 --</option>
+                  <option value="opt1">花大量時間構思卻極少動手，作品顯得生硬平庸</option><option value="opt2">不斷嘗試並從失敗中總結經驗，作品造型最優美精湛</option><option value="opt3">每天請教教授修改設計圖，最終獲得全班最高分</option>
+                </select>
+                <div id="q-6-quality-fb" class="hidden mt-1.5 text-xs font-bold"></div>
+              </div>
+            
+              <div>
+                <label for="q-6-quantity" class="block text-xs sm:text-sm font-bold text-ink mb-1.5">
+                  （2）「數量組」的學習過程與結果：
+                </label>
+                <select id="q-6-quantity" onchange="handleMatchChange(6, 'quantity', this.value)" class="w-full p-2.5 rounded-xl border border-terracotta-300 bg-white text-ink text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                  <option value="">-- 請選擇正確的表現配對 --</option>
+                  <option value="opt1">花大量時間構思卻極少動手，作品顯得生硬平庸</option><option value="opt2">不斷嘗試並從失敗中總結經驗，作品造型最優美精湛</option><option value="opt3">只顧追求重量而隨便捏造，作品全部粗糙不堪</option>
+                </select>
+                <div id="q-6-quantity-fb" class="hidden mt-1.5 text-xs font-bold"></div>
+              </div>
+            </div>
+          <div id="q-exp-6" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-7" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                是非判斷 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">7. 根據第 5 至 6 段的內容，判斷下列說法是否正確（每小題 5 分，合共 10 分）：</h3>
+            </div>
+            <span id="q-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5">
+              <div id="q-7-tf1-box" class="p-3.5 rounded-xl border border-terracotta-200 bg-paper/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(1) 「數量組」在實戰中累積的只有作品的重量，並沒有學會如何掌控泥土與轉盤。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-7-tf1-T" onclick="handleTfSelect(7, 'tf1', 'T')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-terracotta-300 bg-white text-xs sm:text-sm font-bold text-ink hover:bg-terracotta-50 transition">
+                    ⭕ 正確（是）
+                  </button>
+                  <button type="button" id="btn-7-tf1-F" onclick="handleTfSelect(7, 'tf1', 'F')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-terracotta-300 bg-white text-xs sm:text-sm font-bold text-ink hover:bg-terracotta-50 transition">
+                    ❌ 錯誤（非）
+                  </button>
+                </div>
+                <div id="q-7-tf1-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            
+              <div id="q-7-tf2-box" class="p-3.5 rounded-xl border border-terracotta-200 bg-paper/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(2) 很多同學在面對困難的數學題或英語演講時一再拖延，往往是因為害怕做不好或怕出醜。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-7-tf2-T" onclick="handleTfSelect(7, 'tf2', 'T')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-terracotta-300 bg-white text-xs sm:text-sm font-bold text-ink hover:bg-terracotta-50 transition">
+                    ⭕ 正確（是）
+                  </button>
+                  <button type="button" id="btn-7-tf2-F" onclick="handleTfSelect(7, 'tf2', 'F')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-terracotta-300 bg-white text-xs sm:text-sm font-bold text-ink hover:bg-terracotta-50 transition">
+                    ❌ 錯誤（非）
+                  </button>
+                </div>
+                <div id="q-7-tf2-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            </div>
+          <div id="q-exp-7" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-8" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                成語理解 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">8. 第 7 段說「再宏偉的藍圖，若不付諸實踐，終究只是空中樓閣」。句中「空中樓閣」比喻什麼？</h3>
+            </div>
+            <span id="q-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-8-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(8, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>建在半山腰上的美麗涼亭
+              </span>
+            </label>
+          
+            <label id="q-8-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(8, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>脫離實際、無法實現的空想
+              </span>
+            </label>
+          
+            <label id="q-8-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(8, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>結構非常穩固的高樓大廈
+              </span>
+            </label>
+          
+            <label id="q-8-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(8, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>充滿創意和想像力的建築設計
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-8" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-9" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                句子深層含義 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">9. 作者在文章結尾寫道：「唯有雙手沾滿泥土的人，才能捏出最動人的作品。」這句話的深層含義是什麼？</h3>
+            </div>
+            <span id="q-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-9-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(9, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>只有專心從事陶藝工作的人，才能創作出偉大的藝術品。
+              </span>
+            </label>
+          
+            <label id="q-9-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(9, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>製作陶碗時必須使用大量泥土，才能確保作品不會裂開。
+              </span>
+            </label>
+          
+            <label id="q-9-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(9, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>只有不怕失敗、親身投入實踐的人，才能取得真正的成長與成功。
+              </span>
+            </label>
+          
+            <label id="q-9-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(9, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>在開始學習任何新事物之前，必須先做好環境清潔的準備。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-9" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-10" class="bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                主旨探究 · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">10. 這篇文章主要想告訴我們什麼道理？</h3>
+            </div>
+            <span id="q-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-10-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="A" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(10, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">A.</strong>學習新事物前必須先徹底準備好，才能一舉成功。
+              </span>
+            </label>
+          
+            <label id="q-10-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="B" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(10, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">B.</strong>天賦決定了一個人的成就，後天努力並不能改變結果。
+              </span>
+            </label>
+          
+            <label id="q-10-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="C" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(10, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">C.</strong>做事只求速度快和數量多，不需要理會作品的品質。
+              </span>
+            </label>
+          
+            <label id="q-10-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="D" class="mt-1 w-4 h-4 accent-terracotta-600" onchange="handleMcqChange(10, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">D.</strong>與其追求完美而猶豫不前，不如放下執著、勇敢行動並在實踐中改進。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-10" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div></div>
+
+        <!-- ==================== 底部操作按鈕區 ==================== -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-10">
+          <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-xl border border-terracotta-300 bg-white text-inkLight hover:text-ink hover:bg-paperDark text-sm font-bold transition">
+            清空重做
+          </button>
+
+          <button type="button" id="btn-submit-quiz" onclick="submitQuiz()" class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <span>提交試卷並查看分數</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 詞語錦囊彈出視窗 (Modal) ==================== -->
+  <div id="vocab-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeVocabModal()">
+    <div class="bg-white rounded-2xl border-2 border-terracotta-300 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-terracotta-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-celadon-100 text-celadon-700 text-xs font-bold" id="modal-vocab-para">第 2 段</span>
+          <h3 id="modal-vocab-title" class="text-xl font-serif font-bold text-ink">無懈可擊</h3>
+        </div>
+        <button type="button" onclick="closeVocabModal()" class="w-8 h-8 rounded-full bg-paperDark hover:bg-terracotta-100 text-inkLight flex items-center justify-center transition" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <span class="text-xs font-bold text-terracotta-600 block mb-0.5">【詞語解釋】</span>
+          <p id="modal-vocab-meaning" class="text-ink leading-relaxed text-base"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-paper border border-terracotta-200/70">
+          <span class="text-xs font-bold text-inkLight block mb-0.5">【造句示範】</span>
+          <p id="modal-vocab-example" class="text-inkLight italic"></p>
+        </div>
+      </div>
+      <div class="mt-5 text-right">
+        <button type="button" onclick="closeVocabModal()" class="px-5 py-2 rounded-xl bg-terracotta-500 text-white text-sm font-bold hover:bg-terracotta-600 transition">
+          明白了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自訂提示訊息框 (取代 alert) ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-pop-in">
+    <span id="toast-icon">⚠️</span>
+    <span id="toast-message">請先完成所有題目！</span>
+  </div>
+
+  <!-- ==================== 互動邏輯與 10 題自動批改腳本 ==================== -->
+  <script>
+    // 1. 詞語錦囊資料庫
+    const VOCAB_DICT = {
+      '無懈可擊': {
+        para: '第 2 段',
+        meaning: '沒有任何缺點或漏洞，十分完美。',
+        example: '這份專題研習報告資料詳盡、結構清晰，簡直無懈可擊。'
+      },
+      '屈指可數': {
+        para: '第 3 段',
+        meaning: '扳著手指就可以數清楚，形容數量極少。',
+        example: '這個偏遠小島的居民只有十多人，真是屈指可數。'
+      },
+      '紙上談兵': {
+        para: '第 5 段',
+        meaning: '比喻只會空談理論，不能解決實際問題。',
+        example: '學習游泳必須親自下水練習，若只在岸上研究姿勢，便成了紙上談兵。'
+      },
+      '空中樓閣': {
+        para: '第 7 段',
+        meaning: '比喻脫離實際、無法實現的空想。',
+        example: '如果沒有腳踏實地的努力，再遠大的理想也只會變成空中樓閣。'
+      }
+    };
+
+    // 2. 小六程度 10 道互動練習題庫（每題 10 分，合共 100 分）
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        type: 'mcq',
+        category: '詞語理解',
+        paraRef: 2,
+        question: '1. 第 2 段中「只要這件作品無懈可擊，就能拿到滿分」的「無懈可擊」是什麼意思？',
+        options: [
+          { key: 'A', text: '沒有任何缺點或漏洞，十分完美' },
+          { key: 'B', text: '陶碗質地非常堅硬，不會輕易摔破' },
+          { key: 'C', text: '設計圖畫得十分細緻，讓人讚歎' },
+          { key: 'D', text: '製作速度極快，沒有人能比得上' }
+        ],
+        answer: 'A',
+        explanation: '「無懈可擊」指沒有一點弱點或破綻可以讓人攻擊，在文中形容「品質組」一心想打磨出「最完美」的陶碗。'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        category: '詞語運用',
+        paraRef: 3,
+        question: '2. 第 3 段提到「品質組」實際動手捏陶的次數「屈指可數」。下列哪個句子最適合使用「屈指可數」？',
+        options: [
+          { key: 'A', text: '圖書館裡的藏書成千上萬，真是屈指可數。' },
+          { key: 'B', text: '這個偏遠小島的居民只有十多人，真是屈指可數。' },
+          { key: 'C', text: '運動會當天操場上人山人海，觀眾屈指可數。' },
+          { key: 'D', text: '哥哥每天練習鋼琴三小時，練習次數屈指可數。' }
+        ],
+        answer: 'B',
+        explanation: '「屈指可數」形容數量極少（扳著手指就能數完）。B 項小島居民「只有十多人」，數量很少，最配合詞義；其餘選項都是數量很多，屬於誤用。'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        category: '擷取資訊',
+        paraRef: 2,
+        question: '3. 根據第 2 段，教授為「品質組」和「數量組」訂立了什麼不同的評分標準？',
+        options: [
+          { key: 'A', text: '「品質組」按作品的創意評分；「數量組」按完成速度評分。' },
+          { key: 'B', text: '「品質組」只看單一件作品是否完美；「數量組」只看所有作品的總重量。' },
+          { key: 'C', text: '「品質組」需要製作最多數量的碗；「數量組」需要製作體積最大的碗。' },
+          { key: 'D', text: '「品質組」由全班同學投票評分；「數量組」由教授親自量度高度評分。' }
+        ],
+        answer: 'B',
+        explanation: '第 2 段清楚說明：「品質組」只需要打磨出「一個最完美的碗」，而「數量組」則只看期末時所有作品加起來的「總重量」。'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        category: '寫作手法',
+        paraRef: 3,
+        question: '4. 第 3 段描寫「品質組」與「數量組」截然不同的上課表現時，主要運用了哪種寫作手法？',
+        options: [
+          { key: 'A', text: '誇張手法，突出「數量組」同學體力驚人。' },
+          { key: 'B', text: '擬人手法，賦予陶土和轉盤人類的情感。' },
+          { key: 'C', text: '對比手法，鮮明突出兩組同學「空想猶豫」與「積極實踐」的態度差異。' },
+          { key: 'D', text: '設問手法，引導讀者思考哪一組的學習方法較好。' }
+        ],
+        answer: 'C',
+        explanation: '作者在第 3 段用「反觀」連接兩組學生的表現：一組小心翼翼、極少動手；另一組立刻動手、在失敗中學習，運用了鮮明的「對比手法」。'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        category: '細節與因果',
+        paraRef: 5,
+        question: '5. 為什麼學期結束時，全班公認最接近「完美」的作品全部出自「數量組」？',
+        options: [
+          { key: 'A', text: '因為「數量組」的同學本來就比較有藝術天賦。' },
+          { key: 'B', text: '因為「品質組」的同學在期末前放棄了製作陶碗。' },
+          { key: 'C', text: '因為「數量組」獲得了教授額外的個別指導。' },
+          { key: 'D', text: '因為「數量組」在不斷動手與修正中，把製陶技巧化成了身體的本能。' }
+        ],
+        answer: 'D',
+        explanation: '第 5 段指出，「數量組」透過無數次動手、做壞與修正，將泥土濕度、轉盤節奏與雙手力道「化成了身體的本能」，所以能做出最精湛的作品。'
+      },
+      {
+        id: 6,
+        type: 'match',
+        category: '內容比較',
+        paraRef: 3,
+        question: '6. 根據第 2 至 4 段，請為「品質組」和「數量組」選出正確的表現配對（每項 5 分，合共 10 分）：',
+        subItems: [
+          {
+            key: 'quality',
+            label: '「品質組」的學習過程與結果：',
+            options: [
+              { value: 'opt1', text: '花大量時間構思卻極少動手，作品顯得生硬平庸' },
+              { value: 'opt2', text: '不斷嘗試並從失敗中總結經驗，作品造型最優美精湛' },
+              { value: 'opt3', text: '每天請教教授修改設計圖，最終獲得全班最高分' }
+            ],
+            answer: 'opt1',
+            answerText: '花大量時間構思卻極少動手，作品顯得生硬平庸'
+          },
+          {
+            key: 'quantity',
+            label: '「數量組」的學習過程與結果：',
+            options: [
+              { value: 'opt1', text: '花大量時間構思卻極少動手，作品顯得生硬平庸' },
+              { value: 'opt2', text: '不斷嘗試並從失敗中總結經驗，作品造型最優美精湛' },
+              { value: 'opt3', text: '只顧追求重量而隨便捏造，作品全部粗糙不堪' }
+            ],
+            answer: 'opt2',
+            answerText: '不斷嘗試並從失敗中總結經驗，作品造型最優美精湛'
+          }
+        ],
+        explanation: '「品質組」花大量時間看圖鑑、畫設計圖卻極少動手，結果作品生硬平庸；「數量組」不斷動手、做壞重來並總結經驗，反而做出造型最優美的作品。'
+      },
+      {
+        id: 7,
+        type: 'tf',
+        category: '是非判斷',
+        paraRef: 5,
+        question: '7. 根據第 5 至 6 段的內容，判斷下列說法是否正確（每小題 5 分，合共 10 分）：',
+        subItems: [
+          {
+            key: 'tf1',
+            statement: '(1) 「數量組」在實戰中累積的只有作品的重量，並沒有學會如何掌控泥土與轉盤。',
+            answer: 'F',
+            reason: '第 5 段明確指出，他們累積的「不僅是作品的重量，更是對這門手藝的掌控感」，故說法錯誤。'
+          },
+          {
+            key: 'tf2',
+            statement: '(2) 很多同學在面對困難的數學題或英語演講時一再拖延，往往是因為害怕做不好或怕出醜。',
+            answer: 'T',
+            reason: '第 6 段提到同學面對困難數學題或陌生英語演講時，「總害怕自己做不好、怕出醜，於是一再拖延」，故說法正確。'
+          }
+        ],
+        explanation: '第 (1) 題為「錯誤（非）」，因為數量組同時累積了對製陶手藝的掌控感；第 (2) 題為「正確（是）」，符合第 6 段描述。'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        category: '成語理解',
+        paraRef: 7,
+        question: '8. 第 7 段說「再宏偉的藍圖，若不付諸實踐，終究只是空中樓閣」。句中「空中樓閣」比喻什麼？',
+        options: [
+          { key: 'A', text: '建在半山腰上的美麗涼亭' },
+          { key: 'B', text: '脫離實際、無法實現的空想' },
+          { key: 'C', text: '結構非常穩固的高樓大廈' },
+          { key: 'D', text: '充滿創意和想像力的建築設計' }
+        ],
+        answer: 'B',
+        explanation: '「空中樓閣」原指海市蜃樓般虛幻的樓台，在文中比喻沒有實際行動支撐、脫離現實而無法實現的空想。'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        category: '句子深層含義',
+        paraRef: 7,
+        question: '9. 作者在文章結尾寫道：「唯有雙手沾滿泥土的人，才能捏出最動人的作品。」這句話的深層含義是什麼？',
+        options: [
+          { key: 'A', text: '只有專心從事陶藝工作的人，才能創作出偉大的藝術品。' },
+          { key: 'B', text: '製作陶碗時必須使用大量泥土，才能確保作品不會裂開。' },
+          { key: 'C', text: '只有不怕失敗、親身投入實踐的人，才能取得真正的成長與成功。' },
+          { key: 'D', text: '在開始學習任何新事物之前，必須先做好環境清潔的準備。' }
+        ],
+        answer: 'C',
+        explanation: '這句運用了比喻修辭，「雙手沾滿泥土」象徵親身動手實踐、不怕弄髒或失敗的精神，「捏出最動人的作品」則比喻取得真正的進步與成就。'
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        category: '主旨探究',
+        paraRef: 7,
+        question: '10. 這篇文章主要想告訴我們什麼道理？',
+        options: [
+          { key: 'A', text: '學習新事物前必須先徹底準備好，才能一舉成功。' },
+          { key: 'B', text: '天賦決定了一個人的成就，後天努力並不能改變結果。' },
+          { key: 'C', text: '做事只求速度快和數量多，不需要理會作品的品質。' },
+          { key: 'D', text: '與其追求完美而猶豫不前，不如放下執著、勇敢行動並在實踐中改進。' }
+        ],
+        answer: 'D',
+        explanation: '全文透過「陶藝課實驗」及日常學習例子，勉勵我們放下對完美的執著，勇敢踏出第一步，邊做邊學、從錯誤中改進才能成長。'
+      }
+    ];
+
+    // 狀態變數
+    let userAnswers = {}; // 儲存各題作答內容
+    let isVocabVisible = true;
+    let isSubmitted = false;
+
+    // 初始化頁面
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllQuestions();
+      updateProgress();
+    });
+
+    // 渲染全部 10 道互動題目
+    function renderAllQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      QUESTIONS_DATA.forEach((q) => {
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl border border-terracotta-200 p-5 sm:p-6 shadow-sm transition';
+
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          // 四選一選擇題
+          bodyHtml = `<div class="space-y-2.5 mt-3.5">` + q.options.map(opt => `
+            <label id="q-${q.id}-opt-${opt.key}"
+              class="flex items-start gap-3 p-3 rounded-xl border border-terracotta-200 bg-paper/40 hover:border-terracotta-400 hover:bg-terracotta-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-${q.id}" value="${opt.key}" class="mt-1 w-4 h-4 accent-terracotta-600"
+                onchange="handleMcqChange(${q.id}, '${opt.key}')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-terracotta-700 mr-1">${opt.key}.</strong>${opt.text}
+              </span>
+            </label>
+          `).join('') + `</div>`;
+        } else if (q.type === 'match') {
+          // 第 6 題：互動下拉配對題
+          bodyHtml = `<div class="space-y-3.5 mt-3.5 bg-paper/60 p-4 rounded-xl border border-terracotta-200/80">` +
+            q.subItems.map((sub, idx) => `
+              <div>
+                <label for="q-${q.id}-${sub.key}" class="block text-xs sm:text-sm font-bold text-ink mb-1.5">
+                  （${idx + 1}）${sub.label}
+                </label>
+                <select id="q-${q.id}-${sub.key}" onchange="handleMatchChange(${q.id}, '${sub.key}', this.value)"
+                  class="w-full p-2.5 rounded-xl border border-terracotta-300 bg-white text-ink text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                  <option value="">-- 請選擇正確的表現配對 --</option>
+                  ${sub.options.map(o => `<option value="${o.value}">${o.text}</option>`).join('')}
+                </select>
+                <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1.5 text-xs font-bold"></div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'tf') {
+          // 第 7 題：是非判斷題
+          bodyHtml = `<div class="space-y-3 mt-3.5">` +
+            q.subItems.map((sub) => `
+              <div id="q-${q.id}-${sub.key}-box" class="p-3.5 rounded-xl border border-terracotta-200 bg-paper/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">${sub.statement}</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-${q.id}-${sub.key}-T" onclick="handleTfSelect(${q.id}, '${sub.key}', 'T')"
+                    class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-terracotta-300 bg-white text-xs sm:text-sm font-bold text-ink hover:bg-terracotta-50 transition">
+                    ⭕ 正確（是）
+                  </button>
+                  <button type="button" id="btn-${q.id}-${sub.key}-F" onclick="handleTfSelect(${q.id}, '${sub.key}', 'F')"
+                    class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-terracotta-300 bg-white text-xs sm:text-sm font-bold text-ink hover:bg-terracotta-50 transition">
+                    ❌ 錯誤（非）
+                  </button>
+                </div>
+                <div id="q-${q.id}-${sub.key}-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            `).join('') + `</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-celadon-50 text-celadon-700 border border-celadon-200 mb-1.5">
+                ${q.category} · 10 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">${q.question}</h3>
+            </div>
+            <span id="q-badge-${q.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          ${bodyHtml}
+          <div id="q-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // 處理四選一作答
+    function handleMcqChange(qId, optKey) {
+      if (isSubmitted) return;
+      userAnswers[qId] = optKey;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const label = document.getElementById(`q-${qId}-opt-${k}`);
+        if (k === optKey) {
+          label.classList.add('border-terracotta-500', 'bg-terracotta-50', 'ring-1', 'ring-terracotta-500');
+        } else {
+          label.classList.remove('border-terracotta-500', 'bg-terracotta-50', 'ring-1', 'ring-terracotta-500');
+        }
+      });
+
+      updateProgress();
+    }
+
+    // 處理第 6 題下拉配對作答
+    function handleMatchChange(qId, subKey, val) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = val;
+      updateProgress();
+    }
+
+    // 處理第 7 題是非判斷作答
+    function handleTfSelect(qId, subKey, choice) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = choice;
+
+      const btnT = document.getElementById(`btn-${qId}-${subKey}-T`);
+      const btnF = document.getElementById(`btn-${qId}-${subKey}-F`);
+
+      [btnT, btnF].forEach(b => {
+        b.classList.remove('bg-terracotta-500', 'text-white', 'border-terracotta-500');
+        b.classList.add('bg-white', 'text-ink', 'border-terracotta-300');
+      });
+
+      const activeBtn = choice === 'T' ? btnT : btnF;
+      activeBtn.classList.remove('bg-white', 'text-ink', 'border-terracotta-300');
+      activeBtn.classList.add('bg-terracotta-500', 'text-white', 'border-terracotta-500');
+
+      updateProgress();
+    }
+
+    // 檢查某題是否已完整作答
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'mcq') return Boolean(ans);
+      if (q.type === 'match') return Boolean(ans.quality && ans.quantity);
+      if (q.type === 'tf') return Boolean(ans.tf1 && ans.tf2);
+      return false;
+    }
+
+    // 更新頂部進度條
+    function updateProgress() {
+      let completed = 0;
+      QUESTIONS_DATA.forEach(q => {
+        if (isQuestionAnswered(q)) completed++;
+      });
+
+      const percentage = Math.round((completed / QUESTIONS_DATA.length) * 100);
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      document.getElementById('progress-text').textContent = `已完成 ${completed} / 10 題`;
+    }
+
+    // 字體大小切換
+    function setFontSize(size) {
+      const article = document.getElementById('article-container');
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnLarge = document.getElementById('btn-font-large');
+
+      if (size === 'large') {
+        article.classList.remove('text-base', 'sm:text-[17px]');
+        article.classList.add('text-lg', 'sm:text-[20px]');
+        btnLarge.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm');
+        btnLarge.classList.remove('text-inkLight');
+        btnNormal.classList.remove('bg-white', 'text-terracotta-700', 'shadow-sm');
+        btnNormal.classList.add('text-inkLight');
+      } else {
+        article.classList.remove('text-lg', 'sm:text-[20px]');
+        article.classList.add('text-base', 'sm:text-[17px]');
+        btnNormal.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm');
+        btnNormal.classList.remove('text-inkLight');
+        btnLarge.classList.remove('bg-white', 'text-terracotta-700', 'shadow-sm');
+        btnLarge.classList.add('text-inkLight');
+      }
+    }
+
+    // 顯示／隱藏詞語提示開關
+    function toggleVocabHighlight() {
+      isVocabVisible = !isVocabVisible;
+      const article = document.getElementById('article-container');
+      const toggleText = document.getElementById('vocab-toggle-text');
+      const hintBanner = document.getElementById('vocab-hint-banner');
+      const summaryBox = document.getElementById('vocab-summary-box');
+
+      if (isVocabVisible) {
+        article.classList.remove('vocab-hidden');
+        toggleText.textContent = '隱藏詞語提示';
+        hintBanner.classList.remove('hidden');
+        summaryBox.classList.remove('hidden');
+      } else {
+        article.classList.add('vocab-hidden');
+        toggleText.textContent = '顯示詞語提示';
+        hintBanner.classList.add('hidden');
+        summaryBox.classList.add('hidden');
+      }
+    }
+
+    // 打開詞語解釋氣泡視窗
+    function openVocabModal(word) {
+      if (!isVocabVisible) return;
+      const data = VOCAB_DICT[word];
+      if (!data) return;
+
+      document.getElementById('modal-vocab-para').textContent = data.para;
+      document.getElementById('modal-vocab-title').textContent = word;
+      document.getElementById('modal-vocab-meaning').textContent = data.meaning;
+      document.getElementById('modal-vocab-example').textContent = data.example;
+      document.getElementById('vocab-modal').classList.remove('hidden');
+    }
+
+    // 關閉詞語解釋視窗
+    function closeVocabModal() {
+      document.getElementById('vocab-modal').classList.add('hidden');
+    }
+
+    // 定位並高亮文章對應段落
+    function highlightParagraph(paraNum) {
+      // 清除舊高亮
+      for (let i = 1; i <= 7; i++) {
+        const p = document.getElementById(`para-${i}`);
+        if (p) p.classList.remove('para-highlight');
+      }
+
+      const targetPara = document.getElementById(`para-${paraNum}`);
+      if (targetPara) {
+        targetPara.classList.add('para-highlight');
+        targetPara.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已為你標示文章第 ${paraNum} 段！`, '📖');
+      }
+    }
+
+    // 顯示自訂訊息提示 (取代 alert)
+    function showToast(msg, icon = '⚠️') {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // 提交試卷並即時自動批改（滿分 100 分）
+    function submitQuiz() {
+      // 檢查是否有未完成題目
+      const firstUnanswered = QUESTIONS_DATA.find(q => !isQuestionAnswered(q));
+      if (firstUnanswered) {
+        showToast(`你還有第 ${firstUnanswered.id} 題未完成，請先作答再提交！`, '✍️');
+        document.getElementById(`q-card-${firstUnanswered.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      isSubmitted = true;
+      let totalScore = 0;
+      let fullCorrectCount = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        let qEarned = 0;
+
+        if (q.type === 'mcq') {
+          const userAns = userAnswers[q.id];
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) {
+            qEarned = 10;
+            fullCorrectCount++;
+          }
+
+          q.options.forEach(opt => {
+            const input = document.querySelector(`input[name="q-${q.id}"][value="${opt.key}"]`);
+            const label = document.getElementById(`q-${q.id}-opt-${opt.key}`);
+            input.disabled = true;
+            label.classList.remove('cursor-pointer', 'hover:border-terracotta-400', 'hover:bg-terracotta-50/50');
+
+            if (opt.key === q.answer) {
+              label.classList.add('border-jade', 'bg-emerald-50', 'ring-1', 'ring-jade');
+            } else if (opt.key === userAns && !isCorrect) {
+              label.classList.add('border-crimson', 'bg-red-50', 'ring-1', 'ring-crimson');
+            }
+          });
+        } else if (q.type === 'match') {
+          q.subItems.forEach(sub => {
+            const selectEl = document.getElementById(`q-${q.id}-${sub.key}`);
+            const fbEl = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            selectEl.disabled = true;
+            fbEl.classList.remove('hidden');
+
+            if (userAnswers[q.id][sub.key] === sub.answer) {
+              qEarned += 5;
+              selectEl.classList.add('border-jade', 'bg-emerald-50', 'text-jade', 'font-bold');
+              fbEl.innerHTML = `<span class="text-jade">✔ 配對正確（+5分）</span>`;
+            } else {
+              selectEl.classList.add('border-crimson', 'bg-red-50', 'text-crimson');
+              fbEl.innerHTML = `<span class="text-crimson">✘ 正確配對：${sub.answerText}</span>`;
+            }
+          });
+          if (qEarned === 10) fullCorrectCount++;
+        } else if (q.type === 'tf') {
+          q.subItems.forEach(sub => {
+            const userChoice = userAnswers[q.id][sub.key];
+            const isSubCorrect = userChoice === sub.answer;
+            const fbEl = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            const btnT = document.getElementById(`btn-${q.id}-${sub.key}-T`);
+            const btnF = document.getElementById(`btn-${q.id}-${sub.key}-F`);
+            btnT.disabled = true;
+            btnF.disabled = true;
+            fbEl.classList.remove('hidden');
+
+            if (isSubCorrect) {
+              qEarned += 5;
+              fbEl.innerHTML = `<span class="text-jade font-bold">✔ 判斷正確（+5分）</span> — ${sub.reason}`;
+            } else {
+              const correctLabel = sub.answer === 'T' ? '正確（是）' : '錯誤（非）';
+              fbEl.innerHTML = `<span class="text-crimson font-bold">✘ 判斷錯誤（0分），正確答案為「${correctLabel}」</span> — ${sub.reason}`;
+            }
+          });
+          if (qEarned === 10) fullCorrectCount++;
+        }
+
+        totalScore += qEarned;
+
+        // 更新每題右上角得分徽章
+        const badge = document.getElementById(`q-badge-${q.id}`);
+        badge.classList.remove('hidden');
+        if (qEarned === 10) {
+          badge.textContent = '✔ 答對 (+10分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-emerald-100 text-jade';
+        } else if (qEarned > 0) {
+          badge.textContent = `◐ 部分正確 (+${qEarned}分)`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-amber-100 text-amber-800';
+        } else {
+          badge.textContent = '✘ 答錯 (0分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-red-100 text-crimson';
+        }
+
+        // 顯示解析與「定位原文段落」按鈕
+        const expBox = document.getElementById(`q-exp-${q.id}`);
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+          qEarned === 10 ? 'bg-emerald-50/70 border-emerald-200 text-ink' : 'bg-red-50/70 border-red-200 text-ink'
+        }`;
+        expBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <strong class="${qEarned === 10 ? 'text-jade' : 'text-crimson'}">【題解說明】</strong>
+            <button type="button" onclick="highlightParagraph(${q.paraRef})"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-celadon-100 hover:bg-celadon-200 text-celadon-700 text-xs font-bold transition">
+              📍 定位原文第 ${q.paraRef} 段
+            </button>
+          </div>
+          <p>${q.explanation}</p>
+        `;
+      });
+
+      // 更新成績單卡片內容
+      const studentName = document.getElementById('student-name-input').value.trim();
+      const nameBadge = document.getElementById('result-student-name');
+      nameBadge.textContent = studentName ? `同學：${studentName}` : '';
+
+      document.getElementById('total-score-display').textContent = totalScore;
+      document.getElementById('correct-count-display').textContent = `全對題數：${fullCorrectCount} / 10 題`;
+
+      const titleEl = document.getElementById('grade-title');
+      const commentEl = document.getElementById('grade-comment');
+
+      if (totalScore >= 90) {
+        titleEl.textContent = '🏆 陶藝大師級！';
+        commentEl.textContent = '理解透徹，繼續保持！你完全掌握了文章的字詞運用與核心道理！';
+      } else if (totalScore >= 70) {
+        titleEl.textContent = '🌟 巧手小匠人！';
+        commentEl.textContent = '表現不錯，再細閱解析會更進步！就像「數量組」一樣，從修正中不斷成長！';
+      } else if (totalScore >= 50) {
+        titleEl.textContent = '🏺 潛力陶藝學徒！';
+        commentEl.textContent = '基礎不錯！點擊下方「定位原文段落」重溫細節，再挑戰一次一定能拿高分！';
+      } else {
+        titleEl.textContent = '🌱 勇敢實踐新手！';
+        commentEl.textContent = '別灰心！文章告訴我們「不會就邊做邊學」，看看每題解析再重新作答吧！';
+      }
+
+      document.getElementById('btn-submit-quiz').classList.add('hidden');
+      document.getElementById('result-banner').classList.remove('hidden');
+      document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`批改完成！你的得分是 ${totalScore} / 100 分！`, '🎉');
+    }
+
+    // 重置測驗
+    function resetQuiz() {
+      isSubmitted = false;
+      userAnswers = {};
+
+      // 清除段落高亮
+      for (let i = 1; i <= 7; i++) {
+        const p = document.getElementById(`para-${i}`);
+        if (p) p.classList.remove('para-highlight');
+      }
+
+      renderAllQuestions();
+      updateProgress();
+
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('btn-submit-quiz').classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已清空作答紀錄，可以重新開始練習！', '🔄');
+    }
+  </script>
+
+</body></html>
