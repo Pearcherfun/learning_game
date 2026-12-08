@@ -1,0 +1,2329 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中三級中文閱讀理解練習：《半張紙巾》｜綠鴨梨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang HK"', '"Microsoft JhengHei"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"PMingLiU"', 'serif'],
+          },
+          colors: {
+            paper: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#EFE8D8',
+              300: '#E2D6BE',
+            },
+            ink: {
+              800: '#262926',
+              900: '#181A18',
+            },
+            forest: {
+              50: '#F2F7F4',
+              100: '#E0ECE5',
+              600: '#2E6B52',
+              700: '#235340',
+              800: '#1B4031',
+              900: '#132E23',
+            },
+            amberwarm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂捲動條，保持書卷氣質感 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5CE;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9FB3A6;
+    }
+
+    /* 平滑捲動與字體渲染 */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 選項卡片微動畫 */
+    .option-btn {
+      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    .option-btn:not(:disabled):active {
+      transform: translateY(0);
+    }
+
+    /* 列印樣式優化 */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.ml-1{margin-left:0.25rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.w-6{width:1.5rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.divide-stone-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(231 229 228 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-forest-600\/30{border-color:rgb(46 107 82 / 0.3)}.border-paper-200{--tw-border-opacity:1;border-color:rgb(239 232 216 / var(--tw-border-opacity, 1))}.border-paper-300{--tw-border-opacity:1;border-color:rgb(226 214 190 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-200\/80{border-color:rgb(231 229 228 / 0.8)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.bg-\[\#F3F1EC\]{--tw-bg-opacity:1;background-color:rgb(243 241 236 / var(--tw-bg-opacity, 1))}.bg-amberwarm-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-forest-50{--tw-bg-opacity:1;background-color:rgb(242 247 244 / var(--tw-bg-opacity, 1))}.bg-forest-600{--tw-bg-opacity:1;background-color:rgb(46 107 82 / var(--tw-bg-opacity, 1))}.bg-forest-700{--tw-bg-opacity:1;background-color:rgb(35 83 64 / var(--tw-bg-opacity, 1))}.bg-paper-100{--tw-bg-opacity:1;background-color:rgb(248 244 236 / var(--tw-bg-opacity, 1))}.bg-paper-50{--tw-bg-opacity:1;background-color:rgb(253 251 247 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/60{background-color:rgb(255 255 255 / 0.6)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-ink-800{--tw-bg-opacity:1;background-color:rgb(38 41 38 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-forest-600{--tw-gradient-from:#2E6B52 var(--tw-gradient-from-position);--tw-gradient-to:rgb(46 107 82 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-forest-800{--tw-gradient-from:#1B4031 var(--tw-gradient-from-position);--tw-gradient-to:rgb(27 64 49 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-forest-700{--tw-gradient-to:#235340 var(--tw-gradient-to-position)}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-2\.5{padding-bottom:0.625rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif}.font-serif{font-family:"Noto Serif TC", "PMingLiU", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.95\]{line-height:1.95}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amberwarm-600{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amberwarm-600\/80{color:rgb(180 83 9 / 0.8)}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-100\/90{color:rgb(209 250 229 / 0.9)}.text-forest-600{--tw-text-opacity:1;color:rgb(46 107 82 / var(--tw-text-opacity, 1))}.text-forest-700{--tw-text-opacity:1;color:rgb(35 83 64 / var(--tw-text-opacity, 1))}.text-forest-800{--tw-text-opacity:1;color:rgb(27 64 49 / var(--tw-text-opacity, 1))}.text-ink-800{--tw-text-opacity:1;color:rgb(38 41 38 / var(--tw-text-opacity, 1))}.text-ink-900{--tw-text-opacity:1;color:rgb(24 26 24 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-forest-700\/20{--tw-shadow-color:rgb(35 83 64 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-forest-100 *::selection{--tw-bg-opacity:1;background-color:rgb(224 236 229 / var(--tw-bg-opacity, 1))}.selection\:text-forest-900 *::selection{--tw-text-opacity:1;color:rgb(19 46 35 / var(--tw-text-opacity, 1))}.selection\:bg-forest-100::selection{--tw-bg-opacity:1;background-color:rgb(224 236 229 / var(--tw-bg-opacity, 1))}.selection\:text-forest-900::selection{--tw-text-opacity:1;color:rgb(19 46 35 / var(--tw-text-opacity, 1))}.hover\:border-forest-600:hover{--tw-border-opacity:1;border-color:rgb(46 107 82 / var(--tw-border-opacity, 1))}.hover\:border-stone-400:hover{--tw-border-opacity:1;border-color:rgb(168 162 158 / var(--tw-border-opacity, 1))}.hover\:border-stone-300:hover{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.hover\:bg-forest-100:hover{--tw-bg-opacity:1;background-color:rgb(224 236 229 / var(--tw-bg-opacity, 1))}.hover\:bg-forest-800:hover{--tw-bg-opacity:1;background-color:rgb(27 64 49 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-100:hover{--tw-bg-opacity:1;background-color:rgb(248 244 236 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.hover\:bg-paper-50:hover{--tw-bg-opacity:1;background-color:rgb(253 251 247 / var(--tw-bg-opacity, 1))}.hover\:text-forest-700:hover{--tw-text-opacity:1;color:rgb(35 83 64 / var(--tw-text-opacity, 1))}.hover\:text-ink-900:hover{--tw-text-opacity:1;color:rgb(24 26 24 / var(--tw-text-opacity, 1))}.active\:bg-forest-900:active{--tw-bg-opacity:1;background-color:rgb(19 46 35 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-2{gap:0.5rem}.sm\:gap-3{gap:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-4{padding:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[17px\]{font-size:17px}.sm\:text-\[26px\]{font-size:26px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-\[15px\]{font-size:15px}}@media (min-width: 768px){.md\:flex{display:flex}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-\[92px\]{top:92px}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:hidden{display:none}.lg\:max-h-\[calc\(100vh-112px\)\]{max-height:calc(100vh - 112px)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style></head>
+<body class="bg-[#F3F1EC] text-ink-800 font-sans min-h-screen flex flex-col selection:bg-forest-100 selection:text-forest-900">
+
+  <!-- ==================== 頂部固定導航與進度列 ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- 左側標題與學級標籤 -->
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wider bg-forest-700 text-white shadow-xs">
+            中三級・中文閱讀理解
+          </span>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-bold text-ink-900 truncate">
+              《半張紙巾》<span class="font-normal text-stone-500 text-sm sm:text-base">｜作者：綠鴨梨</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- 右側資訊與功能控制 -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <!-- 總分提示 -->
+          <div class="hidden md:flex items-center gap-1.5 text-xs font-medium text-stone-600 bg-stone-100 px-3 py-1.5 rounded-lg border border-stone-200/80">
+            <span>共 20 題</span>
+            <span class="text-stone-300">|</span>
+            <span>滿分 100 分</span>
+          </div>
+
+          <!-- 計時器 -->
+          <div class="flex items-center gap-1.5 bg-paper-100 border border-paper-300 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-ink-800">
+            <svg class="w-4 h-4 text-amberwarm-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="timer-display" class="font-mono tabular-nums font-semibold">00:03</span>
+            <button id="timer-toggle-btn" type="button" onclick="toggleTimer()" title="暫停／繼續計時" class="ml-1 px-1.5 py-0.5 text-xs rounded bg-white border border-stone-300 text-stone-600 hover:text-forest-700 hover:border-forest-600 transition cursor-pointer">
+              暫停
+            </button>
+          </div>
+
+          <!-- 手機／平板端文章收合切換按鈕 -->
+          <button id="toggle-article-btn" type="button" onclick="toggleArticlePanel()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-forest-50 text-forest-800 border border-forest-600/30 hover:bg-forest-100 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span id="toggle-article-text">收起篇章</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 即時作答進度條 -->
+      <div class="pb-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-forest-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="shrink-0 text-xs font-semibold text-stone-600 tabular-nums">
+          已答 <span id="answered-count" class="text-forest-700 font-bold">0</span> / 20 題
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容雙欄區 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左側／上方：閱讀文章區 -->
+      <aside id="article-panel" class="lg:col-span-5 lg:sticky lg:top-[92px] bg-paper-50 border border-paper-300 rounded-2xl shadow-sm overflow-hidden flex flex-col lg:max-h-[calc(100vh-112px)]">
+        <!-- 文章工具列 -->
+        <div class="px-5 py-3 bg-paper-100 border-b border-paper-200 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-forest-600"></span>
+            <span class="text-xs font-bold tracking-wider text-stone-600">閱讀篇章</span>
+          </div>
+          <!-- 字體大小切換 -->
+          <div class="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-paper-300" role="group" aria-label="字體大小切換">
+            <span class="text-[11px] text-stone-400 px-1.5">字級</span>
+            <button type="button" onclick="setFontSize('sm')" id="font-btn-sm" class="font-size-btn px-2 py-0.5 text-xs rounded-md font-medium text-stone-600 hover:bg-paper-100 transition cursor-pointer">
+              小
+            </button>
+            <button type="button" onclick="setFontSize('md')" id="font-btn-md" class="font-size-btn px-2 py-0.5 text-xs rounded-md font-bold bg-forest-700 text-white transition cursor-pointer">
+              中
+            </button>
+            <button type="button" onclick="setFontSize('lg')" id="font-btn-lg" class="font-size-btn px-2 py-0.5 text-xs rounded-md font-medium text-stone-600 hover:bg-paper-100 transition cursor-pointer">
+              大
+            </button>
+          </div>
+        </div>
+
+        <!-- 文章內文（獨立捲動區） -->
+        <div id="article-scroll-container" class="p-5 sm:p-7 overflow-y-auto space-y-5 leading-loose text-ink-900">
+          <div class="border-b border-paper-200 pb-4 text-center">
+            <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-ink-900 tracking-wide">半張紙巾</h2>
+            <p class="mt-1.5 text-sm font-medium text-stone-500">綠鴨梨</p>
+          </div>
+
+          <div id="article-body" class="space-y-4 text-base sm:text-[17px] leading-[1.95] text-stone-800">
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[1]</span>
+              <span>「媽，有紙巾嗎？」</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[2]</span>
+              <span>她從口袋裡摸出一包，抽出一張，食指與拇指輕輕拈住紙巾的中線，「嘶」的一聲，紙巾沿著纖維的紋理均勻分開，撕成兩片輕薄而齊整的長方形，彷彿這張方方正正的紙巾，生來就該是這樣的兩半。</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[3]</span>
+              <span>一半遞給我，另一半留著。</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[4]</span>
+              <span>小時候的我常抱怨：「媽，一整張可以嗎？半張不夠用呢！」她總是淺淺一笑：「夠的。」</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[5]</span>
+              <span>後來我漸漸察覺，這不是節儉，是她與生俱來的習慣。在那個什麼都缺的時代裏，任何完整的美好都顯得珍稀，必須要懂得分享。於是，她習慣將一切完整的事物——一塊餅、一個包子、一張紙巾——先分出一半。而我總是後知後覺地發現，我得到的那一半，永遠是更好的一半：有更多提子乾的半塊餅，裹著咸蛋黃的半個包子，甚至是更柔軟潔淨的半張紙巾，她將生命中最好的一半，默默地留給了比自己更重要的人。</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[6]</span>
+              <span>給予，是她愛人的方式；而只給一半，是她讓這份愛得以延續的、樸素而深遠的智慧。她不是不願給予全部，而是用了一生的時間，練習如何把有限的「完整」，分拆成無數溫柔的「一半」，默默覆蓋我漫長歲月裡的每一次需要。</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[7]</span>
+              <span>原來這從來不只是節儉。</span>
+            </p>
+            <p class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-1 text-xs font-mono font-semibold text-amberwarm-600/80 select-none">[8]</span>
+              <span>我接過那半張帶著體溫的紙巾：夠的，媽。真的，夠了！</span>
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-paper-200 flex items-center justify-between text-xs text-stone-400">
+            <span>提示：段落編號 [1]–[8] 供對照題目使用</span>
+            <span>全文完</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右側／下方：作答與成績報告區 -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- 成績報告卡（提交後顯示） -->
+        <div id="result-dashboard" class="hidden bg-white border-2 border-forest-600/30 rounded-2xl shadow-md overflow-hidden">
+          <div class="bg-gradient-to-r from-forest-800 to-forest-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-medium text-emerald-100 mb-1.5">
+                批改完成・即時成績報告
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight" id="grade-title">表現優良！</h2>
+              <p class="text-sm text-emerald-100/90 mt-0.5" id="grade-comment">你對文章內容與深層情意有相當不錯的掌握。</p>
+            </div>
+
+            <div class="flex items-baseline gap-1 bg-white/10 backdrop-blur-xs px-5 py-3 rounded-xl border border-white/20">
+              <span id="final-score" class="text-4xl sm:text-5xl font-extrabold font-mono text-amber-300">0</span>
+              <span class="text-sm font-medium text-emerald-100">/ 100 分</span>
+            </div>
+          </div>
+
+          <!-- 數據摘要列 -->
+          <div class="grid grid-cols-3 divide-x divide-stone-200 bg-paper-50 border-b border-stone-200 text-center py-3.5">
+            <div>
+              <div class="text-xs text-stone-500">答對題數</div>
+              <div class="mt-0.5 text-base sm:text-lg font-bold text-forest-700"><span id="correct-count">0</span> / 20 題</div>
+            </div>
+            <div>
+              <div class="text-xs text-stone-500">作答用時</div>
+              <div class="mt-0.5 text-base sm:text-lg font-bold text-ink-800 font-mono" id="final-time">00:00</div>
+            </div>
+            <div>
+              <div class="text-xs text-stone-500">準確率</div>
+              <div class="mt-0.5 text-base sm:text-lg font-bold text-amberwarm-600" id="accuracy-rate">0%</div>
+            </div>
+          </div>
+
+          <!-- 四大考核範疇能力分析 -->
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-ink-900 flex items-center gap-2">
+                <svg class="w-4 h-4 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                四大閱讀能力範疇分析
+              </h3>
+              <span class="text-xs text-stone-400">每範疇 5 題（滿分 25 分）</span>
+            </div>
+
+            <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- 由 JS 動態生成四項進度條 -->
+            </div>
+
+            <!-- 檢視篩選與重新作答按鈕 -->
+            <div class="pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200">
+                <button type="button" id="filter-all-btn" onclick="filterQuestions('all')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-forest-800 shadow-xs transition cursor-pointer">
+                  全部題目 (20)
+                </button>
+                <button type="button" id="filter-wrong-btn" onclick="filterQuestions('wrong')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-ink-900 transition cursor-pointer">
+                  只看錯題 (<span id="wrong-count-badge">0</span>)
+                </button>
+              </div>
+
+              <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-stone-50 hover:border-stone-400 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                重新作答
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 作答說明與題號快速跳轉導航 -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-ink-900">題目快速導航</h2>
+              <p class="text-xs text-stone-500 mt-0.5">細閱左方文章後，選出每題最適合的答案（每題 5 分）。點擊題號可快速跳轉。</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-stone-500">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-stone-100 border border-stone-300"></span>未答</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-forest-700"></span>已答</span>
+            </div>
+          </div>
+          <div id="question-nav-grid" class="grid grid-cols-10 gap-1.5 sm:gap-2">
+          <button type="button" onclick="scrollToQuestion(1)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            1
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(2)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            2
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(3)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            3
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(4)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            4
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(5)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            5
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(6)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            6
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(7)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            7
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(8)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            8
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(9)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            9
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(10)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            10
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(11)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            11
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(12)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            12
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(13)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            13
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(14)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            14
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(15)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            15
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(16)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            16
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(17)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            17
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(18)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            18
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(19)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            19
+          </button>
+        
+          <button type="button" onclick="scrollToQuestion(20)" class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600">
+            20
+          </button>
+        </div>
+        </div>
+
+        <!-- 20 道選擇題列表容器 -->
+        <form id="quiz-form" onsubmit="event.preventDefault(); handleSubmitClick();" class="space-y-5">
+          <div id="questions-container" class="space-y-5">
+          <article id="question-card-1" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 1 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-sky-50 text-sky-700 border-sky-200">
+                  【內容理解】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              根據第 [2] 段的描述，母親撕紙巾時的動作有什麼特點？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(0, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">隨意扯開，紙邊參差不齊但速度極快</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(0, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">用指尖輕拈中線，順著纖維紋理均勻地撕成齊整兩半</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(0, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">先把紙巾對摺多次，再用指甲壓出摺痕後小心分開</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(0, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">雙手用力拉扯紙巾兩端，使其從正中央斷裂</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-2" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 2 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-sky-50 text-sky-700 border-sky-200">
+                  【內容理解】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              作者小時候面對母親每次只遞來半張紙巾時，有什麼反應？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(1, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">默默接受，並把用剩的紙巾摺好還給母親</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">感到十分羞愧，認為家庭環境過於貧困</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">經常抱怨半張不夠用，希望母親能給一整張</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(1, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">故意把半張紙巾弄破，以此抗議母親的吝嗇</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-3" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 3 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-sky-50 text-sky-700 border-sky-200">
+                  【內容理解】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              在第 [5] 段中，作者舉出哪些具體例子說明母親總是把「更好的一半」留給自己？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(2, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">較大塊的餅、熱騰騰的包子、全新未開封的紙巾</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">更多提子乾的半塊餅、裹著咸蛋黃的半個包子、更柔軟潔淨的半張紙巾</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">剛出爐的半個麵包、沒有破損的半張手帕、較甜的半個水果</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(2, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">沾滿芝麻的半塊餅、餡料最多的半個餃子、帶有香氣的半張紙巾</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-4" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 4 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-sky-50 text-sky-700 border-sky-200">
+                  【內容理解】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              根據文章內容，母親「先分出一半」的習慣最初源於什麼時代背景？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(3, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">戰亂頻仍、人人自危的動盪年代</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">提倡環保減廢、節約用紙的現代社會</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">物質匱乏、任何完整美好都顯得珍稀而必須懂得分享的時代</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(3, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">講究禮儀規矩、長幼有序的傳統大家庭環境</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-5" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 5 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-sky-50 text-sky-700 border-sky-200">
+                  【內容理解】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              比較文章開頭（第 [1]、[4] 段）與結尾（第 [8] 段），作者對「半張紙巾」的態度產生了什麼轉變？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(4, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">從嫌棄半張不夠用，轉變為體會母愛後的由衷滿足與感恩</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">從好奇母親的撕紙技巧，轉變為對母親節儉性格的無奈妥協</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">從感激母親的照顧，轉變為希望自己能獨立不再依賴母親</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(4, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">從不解母親的吝嗇，轉變為決定日後也要對他人一毛不拔</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-6" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 6 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                  【詞語運用】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [5] 段「這不是節儉，是她與生俱來的習慣」一句中，「與生俱來」在文中有什麼表達效果？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(5, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">強調母親天生患有強迫症，無法忍受完整的物品</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">說明分享與體貼已深深融入母親的天性與本能，自然而然，毫不刻意</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">指出母親從小在富裕家庭長大，天生懂得享受生活</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(5, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">批評母親固執己見，多年來從不肯改變舊習慣</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-7" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 7 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                  【詞語運用】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [5] 段「而我總是後知後覺地發現，我得到的那一半，永遠是更好的一半」中，「後知後覺」準確地寫出了作者怎樣的心理狀態？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(6, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">作者反應遲鈍，經常忘記母親曾經給過自己食物</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">作者在成長過程中，經歷時間沉澱後才逐步體會到母親當年無聲的偏愛與成全</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">作者故意裝作不知道母親的付出，以免自己感到內疚</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(6, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">作者在母親提醒之後，才勉強承認自己拿了較好的一份</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-8" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 8 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                  【詞語運用】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [2] 段運用擬聲詞「『嘶』的一聲」來描寫母親撕紙巾，這有什麼修辭及表達效果？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(7, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">渲染緊張壓抑的氣氛，暗示母子之間即將發生爭執</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">模擬紙張沿纖維撕開時細微清脆的聲響，使畫面富有聽覺質感與生活氣息</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">誇張地表現母親撕紙用力過猛，紙巾瞬間被扯碎</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(7, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">象徵歲月無情流逝，母親的青春如紙張般被撕裂</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-9" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 9 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                  【詞語運用】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [2] 段形容撕開後的紙巾「輕薄而齊整」。若將「齊整」改為「隨意」，對刻畫母親的形象會產生什麼影響？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(8, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">沒有分別，兩者都能表現母親動作的瀟灑自然</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">改為「隨意」會顯得母親敷衍草率，削弱了她對待生活與孩子的一絲不苟與溫柔細心</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">改為「隨意」更能突出母親在匱乏年代下的豪爽大方</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(8, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">「齊整」是語法錯誤，改為「隨意」才符合現代漢語規範</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-10" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 10 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-amber-50 text-amber-700 border-amber-200">
+                  【詞語運用】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [6] 段「她不是不願給予全部，而是用了一生的時間，練習如何把有限的『完整』，分拆成無數溫柔的『一半』」運用了「不是……而是……」句式，其作用是什麼？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(9, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">先否定世人對母親「小氣／不願全給」的誤解，再肯定並昇華她「細水長流去愛」的深遠智慧</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">指出母親在「給予全部」與「只給一半」之間猶豫不決、十分矛盾</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">強調母親因為能力有限，所以被迫選擇只給一半</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(9, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">並列兩種不同的育兒方式，讓讀者自行判斷哪一種較好</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-11" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 11 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-purple-50 text-purple-700 border-purple-200">
+                  【寫作手法賞析】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              全文圍繞日常生活中的「半張紙巾」展開敘事與抒情，最終揭示母親一生的處世與愛人之道。這主要運用了哪一種表現手法？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(10, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">借景抒情</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">以小見大</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">欲揚先抑</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(10, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">托物言志</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-12" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 12 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-purple-50 text-purple-700 border-purple-200">
+                  【寫作手法賞析】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              結尾第 [8] 段寫道：「我接過那半張帶著體溫的紙巾」，句中「帶著體溫」運用了什麼感官描寫？有什麼作用？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(11, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">視覺描寫；說明紙巾剛從陽光下曬乾，十分潔白</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">觸覺描寫；既寫出紙巾剛從母親口袋取出並親手撕開的真實溫度，更象徵母愛的溫暖傳遞到作者掌心與心坎</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">嗅覺描寫；暗示母親身上帶有淡淡的香水氣味</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(11, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">味覺描寫；表達作者對童年食物的深深懷念</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-13" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 13 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-purple-50 text-purple-700 border-purple-200">
+                  【寫作手法賞析】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [5] 段「一塊餅、一個包子、一張紙巾」以及「有更多提子乾的半塊餅，裹著咸蛋黃的半個包子，甚至是更柔軟潔淨的半張紙巾」，運用了排比鋪陳的寫法，在結構和內容上有什麼作用？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(12, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">說明母親飲食習慣單一，多年來只吃餅和包子</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">由食物延伸至日用品，以多個生活切片印證母親「總把更好的一半留給孩子」是一貫如此，增強說服力與感染力</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">製造緊迫急促的語氣，表現作者當時非常飢餓</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(12, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">運用誇張手法，虛構母親在飢荒年代的艱苦經歷</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-14" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 14 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-purple-50 text-purple-700 border-purple-200">
+                  【寫作手法賞析】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              本文採用第一人稱「我」的視角敘述，並以「我」的認知變化作為線索。這樣安排有什麼好處？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(13, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">便於全知全能地直接揭露母親內心所有的秘密與想法</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">使敘事更真實親切，讓讀者隨著「我」從童年抱怨到成年領悟的心理軌跡，自然地產生情感共鳴</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">能夠客觀冷靜地批判傳統家庭觀念的弊端</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(13, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">限制了故事的時間跨度，使情節集中在同一天內發生</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-15" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 15 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-purple-50 text-purple-700 border-purple-200">
+                  【寫作手法賞析】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              就整體語言風格而言，下列哪一項最能概括《半張紙巾》的特色？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(14, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">華麗藻飾，多用典故，氣勢磅礴</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">幽默詼諧，誇張諷刺，發人深省</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">樸實真摯，細膩含蓄，於平淡日常中蘊含深情</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(14, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">犀利冷峻，說理嚴密，充滿學術思辨色彩</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-16" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 16 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-forest-50 text-forest-700 border-forest-200">
+                  【文章深意】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              作者在第 [7] 段獨立成段寫道：「原來這從來不只是節儉。」結合全文，母親「撕半張紙巾」背後真正蘊含的是什麼？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(15, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">對物資浪費的強烈厭惡與嚴格的家規約束</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">懂得分享的處世修養、把最好留給至親的偏愛，以及讓關愛長久延續的人生智慧</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">希望藉此訓練孩子從小學會精打細算的理財觀念</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(15, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">因為年紀漸長而無法改變的固執生活慣性</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-17" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 17 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-forest-50 text-forest-700 border-forest-200">
+                  【文章深意】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [6] 段說：「只給一半，是她讓這份愛得以延續的、樸素而深遠的智慧。」這句話的深層含義是什麼？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(16, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">母親認為對孩子不能太好，只給一半才能讓孩子學會自立</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">因為資源與生命有限，母親懂得留有餘地、細水長流，好在漫長歲月裡一次又一次地陪伴並回應孩子的需要</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">母親把另一半存起來，打算留到自己年老時慢慢享用</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(16, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">只有讓孩子長期處於半飽或不足的狀態，孩子才會懂得感恩</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-18" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 18 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-forest-50 text-forest-700 border-forest-200">
+                  【文章深意】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              第 [6] 段中「有限的『完整』」與「無數溫柔的『一半』」這兩組詞語加上了引號，它們在文中的深層對比意味是什麼？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(17, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">「完整」指物質在數量上的原封不動（如一整張紙），是有限的；「一半」指經過母親愛心分拆後的關懷，卻能在歲月中化作無窮無盡的守護</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">「完整」代表母親年輕時的健康身體，「一半」代表母親年老後的衰弱體魄</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">「完整」代表作者對母親的要求，「一半」代表母親對作者的敷衍</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(17, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">兩者都只是強調數學上的比例分割，沒有特別的象徵意義</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-19" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 19 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-forest-50 text-forest-700 border-forest-200">
+                  【文章深意】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              文章結尾「夠的，媽。真的，夠了！」連用兩個「夠」字與感嘆號，蘊含了作者怎樣的複雜情感？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(18, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">語氣不耐煩，催促母親不要再囉嗦講道理</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">既回應了母親當年的那句「夠的」，也表達了對半張紙巾的知足，更蘊含對母親一生深情的充分領受、感激與內心富足</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">暗示作者已經長大賺錢，以後再也不需要母親的半張紙巾</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(18, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">表達作者對童年誤解母親的深切悔恨，痛哭流涕</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        
+          <article id="question-card-20" class=" rounded-2xl border p-5 sm:p-6 shadow-xs transition-all border-stone-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 20 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold bg-forest-50 text-forest-700 border-forest-200">
+                  【文章深意】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              結合全文主旨，這篇文章對當代青少年理解父母或長輩表達愛的方式有什麼啟示？
+            </h3>
+
+            <div class="space-y-2.5">
+              
+            <button type="button" onclick="selectOption(19, 0)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                A
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">只有物質條件極度匱乏的家庭，才能培養出深厚的親情</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 1)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                B
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">長輩的愛往往不善於用華麗言語表達，而是藏在看似平凡甚至「節儉」的日常習慣裡，需要我們細心體察與珍惜</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 2)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                C
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">年輕一代應該全盤照搬上一代節衣縮食的生活方式，拒絕現代消費</span>
+              
+            </button>
+          
+            <button type="button" onclick="selectOption(19, 3)" class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800 cursor-pointer">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition bg-stone-100 text-stone-600 border-stone-200">
+                D
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">父母與子女之間應該凡事平均分配，才能避免產生代溝與誤會</span>
+              
+            </button>
+          
+            </div>
+
+            
+          </article>
+        </div>
+
+          <!-- 底部提交按鈕區 -->
+          <div id="submit-area" class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+              <p class="text-sm font-bold text-ink-900">完成所有題目了嗎？</p>
+              <p class="text-xs text-stone-500 mt-0.5">提交後系統將即時評分，並顯示每題的正確答案與詳細解析。</p>
+            </div>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-base font-bold text-white bg-forest-700 hover:bg-forest-800 active:bg-forest-900 shadow-md shadow-forest-700/20 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              提交試卷並批改
+            </button>
+          </div>
+        </form>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 頁尾 ==================== -->
+  <footer class="mt-10 border-t border-stone-200 bg-white/60 py-5 text-center text-xs text-stone-400">
+    <p>中三級中文科互動閱讀理解練習・選文：《半張紙巾》（綠鴨梨）</p>
+  </footer>
+
+  <!-- ==================== 自訂確認彈窗（取代 alert / confirm） ==================== -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 transform transition-all">
+      <div class="flex items-start gap-3.5">
+        <div id="modal-icon-bg" class="shrink-0 w-10 h-10 rounded-full bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modal-title" class="text-base font-bold text-ink-900">尚有題目未作答</h3>
+          <p id="modal-message" class="mt-1.5 text-sm text-stone-600 leading-relaxed">你還有題目未完成，確定要現在交卷嗎？</p>
+        </div>
+      </div>
+
+      <div id="modal-actions" class="pt-2 flex flex-wrap justify-end gap-2.5">
+        <!-- 由 JS 動態填入按鈕 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 題庫數據與互動邏輯 ==================== -->
+  <script>
+    // 20 道精編中三級閱讀理解題目（四大範疇各 5 題，每題 5 分，滿分 100 分）
+    const QUESTIONS = [
+      // ================= 【內容理解】第 1–5 題 =================
+      {
+        id: 1,
+        category: '內容理解',
+        question: '根據第 [2] 段的描述，母親撕紙巾時的動作有什麼特點？',
+        options: [
+          'A. 隨意扯開，紙邊參差不齊但速度極快',
+          'B. 用指尖輕拈中線，順著纖維紋理均勻地撕成齊整兩半',
+          'C. 先把紙巾對摺多次，再用指甲壓出摺痕後小心分開',
+          'D. 雙手用力拉扯紙巾兩端，使其從正中央斷裂'
+        ],
+        answer: 1, // B
+        explanation: '第 [2] 段明確寫道母親「食指與拇指輕輕拈住紙巾的中線，『嘶』的一聲，紙巾沿著纖維的紋理均勻分開，撕成兩片輕薄而齊整的長方形」，可見她的動作輕巧熟練、順應紙質紋理且非常齊整，故 B 項正確。'
+      },
+      {
+        id: 2,
+        category: '內容理解',
+        question: '作者小時候面對母親每次只遞來半張紙巾時，有什麼反應？',
+        options: [
+          'A. 默默接受，並把用剩的紙巾摺好還給母親',
+          'B. 感到十分羞愧，認為家庭環境過於貧困',
+          'C. 經常抱怨半張不夠用，希望母親能給一整張',
+          'D. 故意把半張紙巾弄破，以此抗議母親的吝嗇'
+        ],
+        answer: 2, // C
+        explanation: '根據第 [4] 段：「小時候的我常抱怨：『媽，一整張可以嗎？半張不夠用呢！』」，可見年幼的作者並不理解母親的用意，常常抱怨半張不夠用並要求一整張，故 C 項正確。'
+      },
+      {
+        id: 3,
+        category: '內容理解',
+        question: '在第 [5] 段中，作者舉出哪些具體例子說明母親總是把「更好的一半」留給自己？',
+        options: [
+          'A. 較大塊的餅、熱騰騰的包子、全新未開封的紙巾',
+          'B. 更多提子乾的半塊餅、裹著咸蛋黃的半個包子、更柔軟潔淨的半張紙巾',
+          'C. 剛出爐的半個麵包、沒有破損的半張手帕、較甜的半個水果',
+          'D. 沾滿芝麻的半塊餅、餡料最多的半個餃子、帶有香氣的半張紙巾'
+        ],
+        answer: 1, // B
+        explanation: '第 [5] 段具體列舉了三項事物：「有更多提子乾的半塊餅，裹著咸蛋黃的半個包子，甚至是更柔軟潔淨的半張紙巾」，與 B 項完全吻合。'
+      },
+      {
+        id: 4,
+        category: '內容理解',
+        question: '根據文章內容，母親「先分出一半」的習慣最初源於什麼時代背景？',
+        options: [
+          'A. 戰亂頻仍、人人自危的動盪年代',
+          'B. 提倡環保減廢、節約用紙的現代社會',
+          'C. 物質匱乏、任何完整美好都顯得珍稀而必須懂得分享的時代',
+          'D. 講究禮儀規矩、長幼有序的傳統大家庭環境'
+        ],
+        answer: 2, // C
+        explanation: '第 [5] 段指出：「在那個什麼都缺的時代裏，任何完整的美好都顯得珍稀，必須要懂得分享。於是，她習慣將一切完整的事物……先分出一半。」這說明習慣源於物資匱乏年代下的分享意識，故 C 項正確。'
+      },
+      {
+        id: 5,
+        category: '內容理解',
+        question: '比較文章開頭（第 [1]、[4] 段）與結尾（第 [8] 段），作者對「半張紙巾」的態度產生了什麼轉變？',
+        options: [
+          'A. 從嫌棄半張不夠用，轉變為體會母愛後的由衷滿足與感恩',
+          'B. 從好奇母親的撕紙技巧，轉變為對母親節儉性格的無奈妥協',
+          'C. 從感激母親的照顧，轉變為希望自己能獨立不再依賴母親',
+          'D. 從不解母親的吝嗇，轉變為決定日後也要對他人一毛不拔'
+        ],
+        answer: 0, // A
+        explanation: '開頭第 [4] 段作者抱怨「半張不夠用呢」，而結尾第 [8] 段在領悟母親一生的成全與關愛後，接過帶著體溫的半張紙巾說：「夠的，媽。真的，夠了！」展現了從不解嫌少到懂得滿足與感恩的心靈成長，故 A 項正確。'
+      },
+
+      // ================= 【詞語運用】第 6–10 題 =================
+      {
+        id: 6,
+        category: '詞語運用',
+        question: '第 [5] 段「這不是節儉，是她與生俱來的習慣」一句中，「與生俱來」在文中有什麼表達效果？',
+        options: [
+          'A. 強調母親天生患有強迫症，無法忍受完整的物品',
+          'B. 說明分享與體貼已深深融入母親的天性與本能，自然而然，毫不刻意',
+          'C. 指出母親從小在富裕家庭長大，天生懂得享受生活',
+          'D. 批評母親固執己見，多年來從不肯改變舊習慣'
+        ],
+        answer: 1, // B
+        explanation: '「與生俱來」本指人一生下來就具備的特質。作者用此詞形容母親分半的習慣，意在強調這種懂得分享、處處為人著想的善良已內化為她的生命本能，自然流露而非刻意為之，故 B 項正確。'
+      },
+      {
+        id: 7,
+        category: '詞語運用',
+        question: '第 [5] 段「而我總是後知後覺地發現，我得到的那一半，永遠是更好的一半」中，「後知後覺」準確地寫出了作者怎樣的心理狀態？',
+        options: [
+          'A. 作者反應遲鈍，經常忘記母親曾經給過自己食物',
+          'B. 作者在成長過程中，經歷時間沉澱後才逐步體會到母親當年無聲的偏愛與成全',
+          'C. 作者故意裝作不知道母親的付出，以免自己感到內疚',
+          'D. 作者在母親提醒之後，才勉強承認自己拿了較好的一份'
+        ],
+        answer: 1, // B
+        explanation: '「後知後覺」指對事物的認識與領悟比別人慢，或事後才醒悟。在文中貼切地刻畫了孩子在童年時只顧索取、習以為常，直到長大回望才恍然大悟母親一直把最好的留給自己，流露出淡淡的愧疚與感動，故 B 項正確。'
+      },
+      {
+        id: 8,
+        category: '詞語運用',
+        question: '第 [2] 段運用擬聲詞「『嘶』的一聲」來描寫母親撕紙巾，這有什麼修辭及表達效果？',
+        options: [
+          'A. 渲染緊張壓抑的氣氛，暗示母子之間即將發生爭執',
+          'B. 模擬紙張沿纖維撕開時細微清脆的聲響，使畫面富有聽覺質感與生活氣息',
+          'C. 誇張地表現母親撕紙用力過猛，紙巾瞬間被扯碎',
+          'D. 象徵歲月無情流逝，母親的青春如紙張般被撕裂'
+        ],
+        answer: 1, // B
+        explanation: '「嘶」是單音節擬聲詞，精準還原紙巾順著纖維紋理被輕巧分開時的細微聲響。以聲襯靜，既突顯母親動作的熟練從容，也讓讀者如聞其聲、如見其人，充滿真實親切的生活畫面感，故 B 項正確。'
+      },
+      {
+        id: 9,
+        category: '詞語運用',
+        question: '第 [2] 段形容撕開後的紙巾「輕薄而齊整」。若將「齊整」改為「隨意」，對刻畫母親的形象會產生什麼影響？',
+        options: [
+          'A. 沒有分別，兩者都能表現母親動作的瀟灑自然',
+          'B. 改為「隨意」會顯得母親敷衍草率，削弱了她對待生活與孩子的一絲不苟與溫柔細心',
+          'C. 改為「隨意」更能突出母親在匱乏年代下的豪爽大方',
+          'D. 「齊整」是語法錯誤，改為「隨意」才符合現代漢語規範'
+        ],
+        answer: 1, // B
+        explanation: '「齊整」指整齊、勻稱。正因為母親對孩子充滿愛意，即使只是撕半張紙巾也毫不馬虎，力求均勻整齊；若改為「隨意」，便會失去這份鄭重與細膩，無法展現母親溫柔周到的形象，故 B 項正確。'
+      },
+      {
+        id: 10,
+        category: '詞語運用',
+        question: '第 [6] 段「她不是不願給予全部，而是用了一生的時間，練習如何把有限的『完整』，分拆成無數溫柔的『一半』」運用了「不是……而是……」句式，其作用是什麼？',
+        options: [
+          'A. 先否定世人對母親「小氣／不願全給」的誤解，再肯定並昇華她「細水長流去愛」的深遠智慧',
+          'B. 指出母親在「給予全部」與「只給一半」之間猶豫不決、十分矛盾',
+          'C. 強調母親因為能力有限，所以被迫選擇只給一半',
+          'D. 並列兩種不同的育兒方式，讓讀者自行判斷哪一種較好'
+        ],
+        answer: 0, // A
+        explanation: '「不是……而是……」屬於並列關係中的先否定後肯定句式。前句澄清誤解（「不是不願給予全部」），後句點出本質（「用一生的時間……覆蓋每一次需要」），一抑一揚之間把母愛的深沉智慧推向高潮，故 A 項正確。'
+      },
+
+      // ================= 【寫作手法賞析】第 11–15 題 =================
+      {
+        id: 11,
+        category: '寫作手法賞析',
+        question: '全文圍繞日常生活中的「半張紙巾」展開敘事與抒情，最終揭示母親一生的處世與愛人之道。這主要運用了哪一種表現手法？',
+        options: [
+          'A. 借景抒情',
+          'B. 以小見大',
+          'C. 欲揚先抑',
+          'D. 托物言志'
+        ],
+        answer: 1, // B
+        explanation: '「以小見大」是指通過平凡細微的生活事物或片段，反映深刻的主題與情感。作者選取「半張紙巾」這件微不足道的日常小物，層層挖掘出母親在匱乏歲月養成的分享美德與綿長無私的母愛，正是典型的「以小見大」，故 B 項正確。'
+      },
+      {
+        id: 12,
+        category: '寫作手法賞析',
+        question: '結尾第 [8] 段寫道：「我接過那半張帶著體溫的紙巾」，句中「帶著體溫」運用了什麼感官描寫？有什麼作用？',
+        options: [
+          'A. 視覺描寫；說明紙巾剛從陽光下曬乾，十分潔白',
+          'B. 觸覺描寫；既寫出紙巾剛從母親口袋取出並親手撕開的真實溫度，更象徵母愛的溫暖傳遞到作者掌心與心坎',
+          'C. 嗅覺描寫；暗示母親身上帶有淡淡的香水氣味',
+          'D. 味覺描寫；表達作者對童年食物的深深懷念'
+        ],
+        answer: 1, // B
+        explanation: '「帶著體溫」屬於觸覺描寫。紙巾剛從母親貼身的口袋摸出，又經母親指尖撕開遞過來，因此殘留著母親掌心的溫度；這份物理溫度同時雙關母親無聲的關愛，使情感具象可感，故 B 項正確。'
+      },
+      {
+        id: 13,
+        category: '寫作手法賞析',
+        question: '第 [5] 段「一塊餅、一個包子、一張紙巾」以及「有更多提子乾的半塊餅，裹著咸蛋黃的半個包子，甚至是更柔軟潔淨的半張紙巾」，運用了排比鋪陳的寫法，在結構和內容上有什麼作用？',
+        options: [
+          'A. 說明母親飲食習慣單一，多年來只吃餅和包子',
+          'B. 由食物延伸至日用品，以多個生活切片印證母親「總把更好的一半留給孩子」是一貫如此，增強說服力與感染力',
+          'C. 製造緊迫急促的語氣，表現作者當時非常飢餓',
+          'D. 運用誇張手法，虛構母親在飢荒年代的艱苦經歷'
+        ],
+        answer: 1, // B
+        explanation: '作者由「餅」「包子」等食物排比推進到「紙巾」等日用品，並逐一具象化「更好的一半」的細節（提子乾、咸蛋黃、柔軟潔淨），證明母親的偏愛與成全並非偶然一兩次，而是貫穿整個成長歲月的日常，使情感厚實飽滿，故 B 項正確。'
+      },
+      {
+        id: 14,
+        category: '寫作手法賞析',
+        question: '本文採用第一人稱「我」的視角敘述，並以「我」的認知變化作為線索。這樣安排有什麼好處？',
+        options: [
+          'A. 便於全知全能地直接揭露母親內心所有的秘密與想法',
+          'B. 使敘事更真實親切，讓讀者隨著「我」從童年抱怨到成年領悟的心理軌跡，自然地產生情感共鳴',
+          'C. 能夠客觀冷靜地批判傳統家庭觀念的弊端',
+          'D. 限制了故事的時間跨度，使情節集中在同一天內發生'
+        ],
+        answer: 1, // B
+        explanation: '第一人稱有限視角（限制視角）讓文章充滿真情實感。讀者跟隨「我」童年時的困惑抱怨、成長中的後知後覺，直到最後的豁然開朗，層層剝繭地發現母愛真相，代入感與感染力極強，故 B 項正確。'
+      },
+      {
+        id: 15,
+        category: '寫作手法賞析',
+        question: '就整體語言風格而言，下列哪一項最能概括《半張紙巾》的特色？',
+        options: [
+          'A. 華麗藻飾，多用典故，氣勢磅礴',
+          'B. 幽默詼諧，誇張諷刺，發人深省',
+          'C. 樸實真摯，細膩含蓄，於平淡日常中蘊含深情',
+          'D. 犀利冷峻，說理嚴密，充滿學術思辨色彩'
+        ],
+        answer: 2, // C
+        explanation: '全文沒有華麗辭藻或直白的抒情口號，而是用平易近人的家常對話與細膩準確的細節描寫（如拈住中線、提子乾、帶著體溫等）娓娓道來，文字克制卻餘韻悠長，體現「樸實真摯、細膩含蓄」的散文風格，故 C 項正確。'
+      },
+
+      // ================= 【文章深意】第 16–20 題 =================
+      {
+        id: 16,
+        category: '文章深意',
+        question: '作者在第 [7] 段獨立成段寫道：「原來這從來不只是節儉。」結合全文，母親「撕半張紙巾」背後真正蘊含的是什麼？',
+        options: [
+          'A. 對物資浪費的強烈厭惡與嚴格的家規約束',
+          'B. 懂得分享的處世修養、把最好留給至親的偏愛，以及讓關愛長久延續的人生智慧',
+          'C. 希望藉此訓練孩子從小學會精打細算的理財觀念',
+          'D. 因為年紀漸長而無法改變的固執生活慣性'
+        ],
+        answer: 1, // B
+        explanation: '表面上看，紙巾撕一半似乎只是「節儉」，但作者透過深入觀察，發現其中包含三層深意：一是匱乏年代養成的「分享」美德；二是永遠把更柔軟潔淨的一半留給孩子的「偏愛與成全」；三是拆解有限資源以「延續關愛」的智慧，故 B 項正確。'
+      },
+      {
+        id: 17,
+        category: '文章深意',
+        question: '第 [6] 段說：「只給一半，是她讓這份愛得以延續的、樸素而深遠的智慧。」這句話的深層含義是什麼？',
+        options: [
+          'A. 母親認為對孩子不能太好，只給一半才能讓孩子學會自立',
+          'B. 因為資源與生命有限，母親懂得留有餘地、細水長流，好在漫長歲月裡一次又一次地陪伴並回應孩子的需要',
+          'C. 母親把另一半存起來，打算留到自己年老時慢慢享用',
+          'D. 只有讓孩子長期處於半飽或不足的狀態，孩子才會懂得感恩'
+        ],
+        answer: 1, // B
+        explanation: '緊接的下文已作出精闢闡釋：「她不是不願給予全部，而是用了一生的時間，練習如何把有限的『完整』，分拆成無數溫柔的『一半』，默默覆蓋我漫長歲月裡的每一次需要。」這說明母親以節制與留白，換取愛在時間維度上的長久延續，故 B 項正確。'
+      },
+      {
+        id: 18,
+        category: '文章深意',
+        question: '第 [6] 段中「有限的『完整』」與「無數溫柔的『一半』」這兩組詞語加上了引號，它們在文中的深層對比意味是什麼？',
+        options: [
+          'A. 「完整」指物質在數量上的原封不動（如一整張紙），是有限的；「一半」指經過母親愛心分拆後的關懷，卻能在歲月中化作無窮無盡的守護',
+          'B. 「完整」代表母親年輕時的健康身體，「一半」代表母親年老後的衰弱體魄',
+          'C. 「完整」代表作者對母親的要求，「一半」代表母親對作者的敷衍',
+          'D. 兩者都只是強調數學上的比例分割，沒有特別的象徵意義'
+        ],
+        answer: 0, // A
+        explanation: '引號在此標示特殊含義。「有限的『完整』」指現實生活中總有盡頭的物質資源（一張紙、一塊餅）；而經過母親溫柔分拆的「一半」，卻突破了物質的侷限，成為貫穿孩子一生的「無數」次及時關懷，形成「有限」與「無數」的動人辯證，故 A 項正確。'
+      },
+      {
+        id: 19,
+        category: '文章深意',
+        question: '文章結尾「夠的，媽。真的，夠了！」連用兩個「夠」字與感嘆號，蘊含了作者怎樣的複雜情感？',
+        options: [
+          'A. 語氣不耐煩，催促母親不要再囉嗦講道理',
+          'B. 既回應了母親當年的那句「夠的」，也表達了對半張紙巾的知足，更蘊含對母親一生深情的充分領受、感激與內心富足',
+          'C. 暗示作者已經長大賺錢，以後再也不需要母親的半張紙巾',
+          'D. 表達作者對童年誤解母親的深切悔恨，痛哭流涕'
+        ],
+        answer: 1, // B
+        explanation: '這句話既呼應第 [4] 段母親淺淺一笑說的「夠的」，又以重複的「夠」字與感嘆號加強語氣：表面上是說半張紙巾擦拭已足夠，深層則是說「媽媽給我的愛已經多得滿溢，我完全感受到了」，飽含理解、知足與深沉的感恩，故 B 項正確。'
+      },
+      {
+        id: 20,
+        category: '文章深意',
+        question: '結合全文主旨，這篇文章對當代青少年理解父母或長輩表達愛的方式有什麼啟示？',
+        options: [
+          'A. 只有物質條件極度匱乏的家庭，才能培養出深厚的親情',
+          'B. 長輩的愛往往不善於用華麗言語表達，而是藏在看似平凡甚至「節儉」的日常習慣裡，需要我們細心體察與珍惜',
+          'C. 年輕一代應該全盤照搬上一代節衣縮食的生活方式，拒絕現代消費',
+          'D. 父母與子女之間應該凡事平均分配，才能避免產生代溝與誤會'
+        ],
+        answer: 1, // B
+        explanation: '文章透過作者「後知後覺」的經歷告訴我們：上一輩人的愛常常是內斂、樸素且行動化的，甚至可能被年輕人誤會為「節儉」或「小氣」。唯有放慢腳步、用心觀察生活細節，才能讀懂那份默默把最好留給我們的深情，故 B 項正確。'
+      }
+    ];
+
+    // 四大考核範疇設定
+    const CATEGORIES = [
+      { name: '內容理解', color: 'bg-sky-600', badgeBg: 'bg-sky-50 text-sky-700 border-sky-200' },
+      { name: '詞語運用', color: 'bg-amber-600', badgeBg: 'bg-amber-50 text-amber-700 border-amber-200' },
+      { name: '寫作手法賞析', color: 'bg-purple-600', badgeBg: 'bg-purple-50 text-purple-700 border-purple-200' },
+      { name: '文章深意', color: 'bg-forest-600', badgeBg: 'bg-forest-50 text-forest-700 border-forest-200' }
+    ];
+
+    // 狀態管理
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let isSubmitted = false;
+    let currentFilter = 'all'; // 'all' | 'wrong'
+    let secondsElapsed = 0;
+    let timerInterval = null;
+    let isTimerPaused = false;
+    let isArticleExpanded = true;
+
+    // 初始化頁面
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuestionNav();
+      renderQuestions();
+      startTimer();
+    });
+
+    // ==================== 計時器邏輯 ====================
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isTimerPaused && !isSubmitted) {
+          secondsElapsed++;
+          document.getElementById('timer-display').textContent = formatTime(secondsElapsed);
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      if (isSubmitted) return;
+      isTimerPaused = !isTimerPaused;
+      const btn = document.getElementById('timer-toggle-btn');
+      btn.textContent = isTimerPaused ? '繼續' : '暫停';
+      btn.classList.toggle('bg-amberwarm-100', isTimerPaused);
+      btn.classList.toggle('text-amberwarm-600', isTimerPaused);
+      btn.classList.toggle('border-amberwarm-500', isTimerPaused);
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // ==================== 文章面板字體與收合控制 ====================
+    function setFontSize(size) {
+      const articleBody = document.getElementById('article-body');
+      const btns = document.querySelectorAll('.font-size-btn');
+
+      btns.forEach(btn => {
+        btn.classList.remove('bg-forest-700', 'text-white', 'font-bold');
+        btn.classList.add('text-stone-600', 'font-medium');
+      });
+
+      const activeBtn = document.getElementById(`font-btn-${size}`);
+      activeBtn.classList.remove('text-stone-600', 'font-medium');
+      activeBtn.classList.add('bg-forest-700', 'text-white', 'font-bold');
+
+      articleBody.classList.remove('text-sm', 'sm:text-[15px]', 'text-base', 'sm:text-[17px]', 'text-lg', 'sm:text-[19px]');
+      if (size === 'sm') {
+        articleBody.classList.add('text-sm', 'sm:text-[15px]');
+      } else if (size === 'md') {
+        articleBody.classList.add('text-base', 'sm:text-[17px]');
+      } else if (size === 'lg') {
+        articleBody.classList.add('text-lg', 'sm:text-[19px]');
+      }
+    }
+
+    function toggleArticlePanel() {
+      const scrollContainer = document.getElementById('article-scroll-container');
+      const toggleText = document.getElementById('toggle-article-text');
+      isArticleExpanded = !isArticleExpanded;
+
+      if (isArticleExpanded) {
+        scrollContainer.classList.remove('hidden');
+        toggleText.textContent = '收起篇章';
+      } else {
+        scrollContainer.classList.add('hidden');
+        toggleText.textContent = '展開篇章';
+      }
+    }
+
+    // ==================== 題號導航網格 ====================
+    function renderQuestionNav() {
+      const navGrid = document.getElementById('question-nav-grid');
+      navGrid.innerHTML = QUESTIONS.map((q, idx) => {
+        const isAnswered = userAnswers[idx] !== null;
+        let btnClass = 'bg-stone-50 text-stone-600 border-stone-300 hover:border-forest-600';
+
+        if (isSubmitted) {
+          const isCorrect = userAnswers[idx] === q.answer;
+          btnClass = isCorrect
+            ? 'bg-emerald-600 text-white border-emerald-600'
+            : 'bg-rose-600 text-white border-rose-600';
+        } else if (isAnswered) {
+          btnClass = 'bg-forest-700 text-white border-forest-700';
+        }
+
+        return `
+          <button type="button" onclick="scrollToQuestion(${q.id})"
+            class="h-8 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center cursor-pointer ${btnClass}">
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function scrollToQuestion(id) {
+      // 如果在錯題篩選模式下點擊了答對的題號，自動切回全部題目
+      if (isSubmitted && currentFilter === 'wrong') {
+        const q = QUESTIONS.find(item => item.id === id);
+        if (q && userAnswers[id - 1] === q.answer) {
+          filterQuestions('all');
+        }
+      }
+      const el = document.getElementById(`question-card-${id}`);
+      if (el) {
+        const headerOffset = 108;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      }
+    }
+
+    // ==================== 渲染 20 道題目 ====================
+    function getCategoryBadgeClass(catName) {
+      const found = CATEGORIES.find(c => c.name === catName);
+      return found ? found.badgeBg : 'bg-stone-100 text-stone-700 border-stone-200';
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const optionLetters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = QUESTIONS.map((q, qIdx) => {
+        const userChoice = userAnswers[qIdx];
+        const isCorrect = isSubmitted && userChoice === q.answer;
+        const isWrong = isSubmitted && userChoice !== q.answer;
+
+        // 篩選模式控制
+        const shouldHide = isSubmitted && currentFilter === 'wrong' && isCorrect;
+
+        // 卡片外框狀態樣式
+        let cardBorderClass = 'border-stone-200 bg-white';
+        if (isSubmitted) {
+          cardBorderClass = isCorrect
+            ? 'border-emerald-300 bg-emerald-50/20'
+            : 'border-rose-300 bg-rose-50/20';
+        }
+
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const isSelected = userChoice === optIdx;
+          const isRightAnswer = q.answer === optIdx;
+          // 去掉開頭的 "A. " 以便獨立美化選項字母圓章
+          const cleanText = optText.replace(/^[A-D]\.\s*/, '');
+
+          let btnStyle = 'border-stone-200 bg-white hover:bg-paper-50 hover:border-stone-300 text-ink-800';
+          let badgeStyle = 'bg-stone-100 text-stone-600 border-stone-200';
+          let statusIcon = '';
+
+          if (!isSubmitted) {
+            if (isSelected) {
+              btnStyle = 'border-forest-600 bg-forest-50/80 text-forest-900 ring-1 ring-forest-600/30';
+              badgeStyle = 'bg-forest-700 text-white border-forest-700';
+            }
+          } else {
+            if (isRightAnswer) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+              badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = `
+                <span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  正確答案
+                </span>`;
+            } else if (isSelected && !isRightAnswer) {
+              btnStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+              badgeStyle = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = `
+                <span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                  你的選擇
+                </span>`;
+            } else {
+              btnStyle = 'border-stone-200/80 bg-stone-50/50 text-stone-400';
+              badgeStyle = 'bg-stone-100 text-stone-400 border-stone-200';
+            }
+          }
+
+          return `
+            <button type="button" ${isSubmitted ? 'disabled' : ''} onclick="selectOption(${qIdx}, ${optIdx})"
+              class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+              <span class="shrink-0 w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 transition ${badgeStyle}">
+                ${optionLetters[optIdx]}
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">${cleanText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        // 提交後的批改解析區塊
+        const explanationHtml = isSubmitted ? `
+          <div class="mt-4 pt-4 border-t ${isCorrect ? 'border-emerald-200/80' : 'border-rose-200/80'}">
+            <div class="rounded-xl p-4 ${isCorrect ? 'bg-emerald-50/70 border border-emerald-200' : 'bg-amberwarm-50/80 border border-amberwarm-200'} space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <span class="${isCorrect ? 'text-emerald-800' : 'text-rose-700'} flex items-center gap-1.5">
+                  ${isCorrect
+                    ? '✓ 回答正確（+5 分）'
+                    : `✗ 回答錯誤（你的選擇：${userChoice !== null ? optionLetters[userChoice] : '未作答'} ｜ 正確答案：${optionLetters[q.answer]}）`
+                  }
+                </span>
+                <span class="text-stone-500">考核範疇：【${q.category}】</span>
+              </div>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                <span class="font-bold text-ink-900">【題目解析】</span>${q.explanation}
+              </p>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article id="question-card-${q.id}" class="${shouldHide ? 'hidden' : ''} rounded-2xl border p-5 sm:p-6 shadow-xs transition-all ${cardBorderClass}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-ink-800 text-white text-xs font-bold font-mono">
+                  第 ${q.id} 題
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold ${getCategoryBadgeClass(q.category)}">
+                  【${q.category}】
+                </span>
+              </div>
+              <span class="text-xs font-medium text-stone-400">5 分</span>
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-ink-900 leading-relaxed mb-4">
+              ${q.question}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explanationHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== 選擇答案與進度更新 ====================
+    function selectOption(qIdx, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = optIdx;
+      updateProgress();
+      renderQuestionNav();
+      renderQuestions();
+    }
+
+    function updateProgress() {
+      const answered = userAnswers.filter(ans => ans !== null).length;
+      const pct = Math.round((answered / QUESTIONS.length) * 100);
+      document.getElementById('answered-count').textContent = answered;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // ==================== 提交檢查與批改邏輯 ====================
+    function handleSubmitClick() {
+      if (isSubmitted) return;
+
+      const unansweredIndices = userAnswers
+        .map((ans, idx) => (ans === null ? idx + 1 : null))
+        .filter(num => num !== null);
+
+      if (unansweredIndices.length > 0) {
+        const previewList = unansweredIndices.slice(0, 8).join('、') + (unansweredIndices.length > 8 ? ' 等' : '');
+        showModal({
+          title: `尚有 ${unansweredIndices.length} 題未作答`,
+          message: `第 ${previewList} 題尚未選擇答案。未作答的題目將以 0 分計算，確定要現在提交試卷嗎？`,
+          type: 'warning',
+          buttons: [
+            {
+              label: `跳至第 ${unansweredIndices[0]} 題`,
+              className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-forest-50 text-forest-800 border border-forest-600/30 hover:bg-forest-100 transition cursor-pointer',
+              onClick: () => {
+                closeModal();
+                scrollToQuestion(unansweredIndices[0]);
+              }
+            },
+            {
+              label: '仍要提交批改',
+              className: 'px-4 py-2 rounded-xl text-sm font-bold bg-forest-700 text-white hover:bg-forest-800 transition cursor-pointer',
+              onClick: () => {
+                closeModal();
+                gradeQuiz();
+              }
+            }
+          ]
+        });
+      } else {
+        gradeQuiz();
+      }
+    }
+
+    function gradeQuiz() {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById('timer-toggle-btn').classList.add('hidden');
+
+      // 計算總分與各範疇得分
+      let correctTotal = 0;
+      const categoryStats = {};
+      CATEGORIES.forEach(cat => {
+        categoryStats[cat.name] = { correct: 0, total: 0, color: cat.color };
+      });
+
+      QUESTIONS.forEach((q, idx) => {
+        categoryStats[q.category].total++;
+        if (userAnswers[idx] === q.answer) {
+          correctTotal++;
+          categoryStats[q.category].correct++;
+        }
+      });
+
+      const finalScore = correctTotal * 5;
+      const wrongTotal = QUESTIONS.length - correctTotal;
+      const accuracy = Math.round((correctTotal / QUESTIONS.length) * 100);
+
+      // 評語分級
+      let gradeTitle = '';
+      let gradeComment = '';
+      if (finalScore >= 90) {
+        gradeTitle = '出類拔萃・理解通透！';
+        gradeComment = '你對《半張紙巾》的細節、寫作手法與母愛深意均有極高敏銳度，表現非常出色！';
+      } else if (finalScore >= 75) {
+        gradeTitle = '表現優良・根基穩固！';
+        gradeComment = '你已掌握文章核心情感與大部分修辭技巧，建議細閱錯題解析以臻完美。';
+      } else if (finalScore >= 60) {
+        gradeTitle = '尚算穩妥・繼續努力！';
+        gradeComment = '你對文章大意有一定認識，但在詞語細味或深層主旨推敲上仍有進步空間。';
+      } else {
+        gradeTitle = '仍需努力・細讀文本！';
+        gradeComment = '建議重新細讀左方篇章的段落細節，並對照下方每題解析理清文章脈絡。';
+      }
+
+      // 更新成績報告卡數據
+      document.getElementById('final-score').textContent = finalScore;
+      document.getElementById('grade-title').textContent = gradeTitle;
+      document.getElementById('grade-comment').textContent = gradeComment;
+      document.getElementById('correct-count').textContent = correctTotal;
+      document.getElementById('final-time').textContent = formatTime(secondsElapsed);
+      document.getElementById('accuracy-rate').textContent = `${accuracy}%`;
+      document.getElementById('wrong-count-badge').textContent = wrongTotal;
+
+      // 渲染四大範疇分析進度條
+      const breakdownEl = document.getElementById('category-breakdown');
+      breakdownEl.innerHTML = CATEGORIES.map(cat => {
+        const stat = categoryStats[cat.name];
+        const catScore = stat.correct * 5;
+        const catMax = stat.total * 5;
+        const catPct = Math.round((stat.correct / stat.total) * 100);
+        return `
+          <div class="bg-paper-50 border border-paper-200 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-ink-800">【${cat.name}】</span>
+              <span class="font-mono font-semibold text-stone-600">${stat.correct}/${stat.total} 題 (${catScore}/${catMax}分)</span>
+            </div>
+            <div class="h-2 bg-stone-200 rounded-full overflow-hidden">
+              <div class="h-full ${cat.color} rounded-full transition-all duration-500" style="width: ${catPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 顯示報告卡，隱藏底部提交區，重繪題目與導航
+      const dashboard = document.getElementById('result-dashboard');
+      dashboard.classList.remove('hidden');
+      document.getElementById('submit-area').classList.add('hidden');
+
+      renderQuestionNav();
+      renderQuestions();
+
+      // 平滑捲動至成績報告卡
+      const headerOffset = 104;
+      const elementPosition = dashboard.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    }
+
+    // ==================== 篩選全部／只看錯題 ====================
+    function filterQuestions(mode) {
+      currentFilter = mode;
+      const allBtn = document.getElementById('filter-all-btn');
+      const wrongBtn = document.getElementById('filter-wrong-btn');
+
+      if (mode === 'all') {
+        allBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-forest-800 shadow-xs transition cursor-pointer';
+        wrongBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-ink-900 transition cursor-pointer';
+      } else {
+        wrongBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-rose-700 shadow-xs transition cursor-pointer';
+        allBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-ink-900 transition cursor-pointer';
+      }
+
+      renderQuestions();
+    }
+
+    // ==================== 重新作答 ====================
+    function openResetModal() {
+      showModal({
+        title: '確定要重新作答嗎？',
+        message: '這將會清除你目前的作答紀錄與成績，並重新開始計時。',
+        type: 'warning',
+        buttons: [
+          {
+            label: '取消',
+            className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition cursor-pointer',
+            onClick: closeModal
+          },
+          {
+            label: '確認重新開始',
+            className: 'px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer',
+            onClick: () => {
+              closeModal();
+              resetQuiz();
+            }
+          }
+        ]
+      });
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      isSubmitted = false;
+      currentFilter = 'all';
+      secondsElapsed = 0;
+      isTimerPaused = false;
+
+      document.getElementById('timer-display').textContent = '00:00';
+      const timerBtn = document.getElementById('timer-toggle-btn');
+      timerBtn.textContent = '暫停';
+      timerBtn.classList.remove('hidden', 'bg-amberwarm-100', 'text-amberwarm-600', 'border-amberwarm-500');
+
+      document.getElementById('result-dashboard').classList.add('hidden');
+      document.getElementById('submit-area').classList.remove('hidden');
+
+      // 重設篩選按鈕樣式
+      document.getElementById('filter-all-btn').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-forest-800 shadow-xs transition cursor-pointer';
+      document.getElementById('filter-wrong-btn').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-ink-900 transition cursor-pointer';
+
+      updateProgress();
+      renderQuestionNav();
+      renderQuestions();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 自訂彈窗工具函數 ====================
+    function showModal({ title, message, buttons }) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(btnInfo => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = btnInfo.label;
+        btn.className = btnInfo.className;
+        btn.addEventListener('click', btnInfo.onClick);
+        actionsEl.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+
+</body></html>
