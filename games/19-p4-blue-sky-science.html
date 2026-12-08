@@ -1,0 +1,1771 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>為什麼天空是藍色的？—— 小四互動閱讀與說明方法練習</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文與圓潤友善字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+
+  <script>
+    // 自訂 Tailwind 色彩與字體設定，營造明亮活潑的藍天陽光科普風格
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skydeep: '#0284c7',
+            skymid: '#0ea5e9',
+            skylight: '#e0f2fe',
+            sunbeam: '#f59e0b',
+            sunlight: '#fef3c7',
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(2, 132, 199, 0.12), 0 4px 10px -3px rgba(2, 132, 199, 0.06)',
+            floating: '0 16px 32px -8px rgba(14, 165, 233, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 平滑捲動與基本背景設定 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 38%, #f8fafc 75%, #fffbeb 100%);
+      min-height: 100vh;
+      color: #0f172a;
+    }
+    /* 裝飾性雲朵動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .cloud-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    /* 選項卡片選取與批改過渡 */
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-right-6{right:-1.5rem}.-top-6{top:-1.5rem}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.right-8{right:2rem}.top-0{top:0px}.top-6{top:1.5rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.-ml-4{margin-left:-1rem}.-mt-3{margin-top:-0.75rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-36{height:9rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.h-7{height:1.75rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-36{width:9rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.w-7{width:1.75rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-3\.5{gap:0.875rem}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-r-full{border-top-right-radius:9999px;border-bottom-right-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-8{border-left-width:8px}.border-t{border-top-width:1px}.border-l-4{border-left-width:4px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-sky-900\/40{background-color:rgb(12 74 110 / 0.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-sky-50\/90{background-color:rgb(240 249 255 / 0.9)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 249 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-600{--tw-gradient-from:#0284c7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-cyan-400{--tw-gradient-to:rgb(34 211 238 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #22d3ee var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-500{--tw-gradient-to:rgb(14 165 233 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0ea5e9 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-amber-50\/60{--tw-gradient-to:rgb(255 251 235 / 0.6) var(--tw-gradient-to-position)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-sky-500{--tw-gradient-to:#0ea5e9 var(--tw-gradient-to-position)}.to-sky-700{--tw-gradient-to:#0369a1 var(--tw-gradient-to-position)}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-28{padding-bottom:7rem}.pt-1{padding-top:0.25rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-0\.5{padding-top:0.125rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.indent-8{text-indent:2rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-8{line-height:2rem}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-50{--tw-text-opacity:1;color:rgb(240 249 255 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-90{opacity:0.9}.shadow-card{--tw-shadow:0 10px 25px -5px rgba(2, 132, 199, 0.12), 0 4px 10px -3px rgba(2, 132, 199, 0.06);--tw-shadow-colored:0 10px 25px -5px var(--tw-shadow-color), 0 4px 10px -3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-floating{--tw-shadow:0 16px 32px -8px rgba(14, 165, 233, 0.28);--tw-shadow-colored:0 16px 32px -8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-xl{--tw-blur:blur(24px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-sky-200 *::selection{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.selection\:text-sky-950 *::selection{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.selection\:bg-sky-200::selection{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.selection\:text-sky-950::selection{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.hover\:border-sky-200:hover{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.hover\:border-sky-300:hover{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50\/70:hover{background-color:rgb(240 249 255 / 0.7)}.hover\:from-sky-700:hover{--tw-gradient-from:#0369a1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(3 105 161 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-sky-600:hover{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}.sm\:px-9{padding-left:2.25rem;padding-right:2.25rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:leading-9{line-height:2.25rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}}</style></head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- 頂部導覽與快速置頂短文按鈕 -->
+  <header id="top-header" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- 太陽與藍天 SVG 圖示 -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
+            <path stroke-linecap="round" d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="text-xs font-bold tracking-wider uppercase text-sky-600 block">小學四年級 · 科普閱讀與說明方法</span>
+          <h1 class="text-base sm:text-lg font-black text-slate-800 truncate">為什麼天空是藍色的？</h1>
+        </div>
+      </div>
+
+      <!-- 置頂／跳轉到閱讀短文按鈕 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="jumpToPassage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span>閱讀短文</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 作答進度條 -->
+    <div class="w-full bg-sky-100 h-2.5">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400 transition-all duration-300 rounded-r-full" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-28 space-y-8">
+
+    <!-- 英雄橫幅卡片 -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-400 text-white p-6 sm:p-8 shadow-floating">
+      <!-- 裝飾雲朵 -->
+      <div class="hidden sm:block absolute -right-6 -top-6 w-36 h-36 rounded-full bg-white/15 blur-xl"></div>
+      <div class="cloud-float hidden md:flex items-center gap-1 absolute right-8 top-6 opacity-90">
+        <span class="w-10 h-10 rounded-full bg-white/80"></span>
+        <span class="w-14 h-14 rounded-full bg-white/90 -ml-4 -mt-3"></span>
+        <span class="w-10 h-10 rounded-full bg-white/80 -ml-4"></span>
+      </div>
+
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-bold mb-3">
+          <span>🌈</span>
+          <span>互動網上練習 · 共 15 題 · 滿分 100 分</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black leading-tight mb-2">
+          抬頭看一看！藍天與夕陽藏著什麼科學秘密？
+        </h2>
+        <p class="text-sky-50 text-sm sm:text-base leading-relaxed">
+          先仔細閱讀短文《為什麼天空是藍色的？》，再完成<strong>10 道閱讀理解題（每題 6 分，共 60 分）</strong>與<strong>5 道說明方法分析題（每題 8 分，共 40 分）</strong>。提交後即可查看成績、逐題解析與專屬「科學小達人」稱號！
+        </p>
+
+        <!-- 配分與作答狀態摘要 -->
+        <div class="mt-5 flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold">
+          <span class="px-3.5 py-1.5 rounded-2xl bg-white text-sky-800 shadow-sm">
+            📖 閱讀理解：10 題 × 6 分 = 60 分
+          </span>
+          <span class="px-3.5 py-1.5 rounded-2xl bg-amber-300 text-amber-950 shadow-sm">
+            🔍 說明方法：5 題 × 8 分 = 40 分
+          </span>
+          <span id="progress-text" class="px-3.5 py-1.5 rounded-2xl bg-sky-900/40 text-white border border-white/25">已作答：0 / 15 題</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 閱讀短文區（附可收合／置頂閱讀按鈕） -->
+    <section id="passage-section" class="rounded-3xl bg-white border-2 border-sky-200 shadow-card overflow-hidden">
+      <div class="bg-gradient-to-r from-sky-50 to-amber-50/60 px-5 sm:px-7 py-4 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-black text-lg">文</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">《為什麼天空是藍色的？》</h3>
+            <p class="text-xs text-slate-500 font-medium">建議先完整讀一遍，作答時可隨時點擊「閱讀短文」回來對照</p>
+          </div>
+        </div>
+
+        <!-- 收合／展開短文按鈕 -->
+        <button type="button" id="toggle-passage-btn" onclick="togglePassage()" aria-expanded="true" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-300 text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+          <span id="toggle-passage-icon">▲</span>
+          <span id="toggle-passage-label">收合短文</span>
+        </button>
+      </div>
+
+      <!-- 短文內容容器 -->
+      <div id="passage-content" class="px-6 sm:px-9 py-6 sm:py-7 text-slate-700 text-base sm:text-lg leading-8 sm:leading-9 tracking-wide space-y-4">
+        <p class="indent-8">
+          晴朗的白天，我們抬頭望向天空，總會看到一片遼闊無邊的湛藍，彷彿一塊巨大的藍寶石蓋在地球上方。小朋友，你有沒有想過，天空明明沒有塗上藍色顏料，為什麼看起來總是藍色的呢？其實，這也是大自然利用陽光和空氣玩的一個有趣把戲！就像彩虹的故事一樣，看似白色的陽光，其實是由紅、橙、黃、綠、藍、靛、紫七種顏色的光線混合而成的。當陽光穿過厚厚的大氣層時，光線並不是一路直衝到底，而是會和空氣中無數微小的氣體分子與塵埃相遇。最奇妙的是，不同顏色的光線「本領」不一樣。紅光、橙光和黃光比較「沉穩」，很容易穿過空氣分子繼續往前跑；可是藍光和紫光比較「活潑」，撞到空氣中的微小分子時，最容易向四面八方彈開，這種現象叫做散射。那為什麼天空看起來是藍色，而不是紫色呢？這是因為陽光裏的藍光比紫光多，而且我們眼睛對藍光的敏感度也比紫光高。當藍光在天空中被散射得滿滿的，傳進我們的眼睛時，整片天空就染成了迷人的藍色！到了傍晚，太陽快下山時，陽光要穿過更厚的空氣層，藍光在半路被散射得差不多了，紅光和橙光才容易傳到我們眼前，所以夕陽常常是紅通通的呢。大自然真是處處充滿驚喜！只要我們保持好奇心，多抬頭看看、多動腦筋想一想，就能在日常風景裏發現許多有趣的科學秘密。
+        </p>
+      </div>
+    </section>
+
+    <!-- 成績與「科學小達人」級別稱號結果卡（提交後顯示） -->
+    <section id="result-banner" class="hidden rounded-3xl bg-white border-2 border-amber-300 shadow-floating p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <div id="badge-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-black"></div>
+          <h3 id="result-title" class="text-2xl sm:text-3xl font-black text-slate-900"></h3>
+          <p id="result-comment" class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl"></p>
+          <div id="result-breakdown" class="pt-1 flex flex-wrap justify-center md:justify-start gap-2 text-xs sm:text-sm font-bold text-slate-700"></div>
+        </div>
+
+        <div class="shrink-0 flex flex-col items-center justify-center w-36 h-36 rounded-3xl bg-gradient-to-br from-sky-500 to-sky-700 text-white shadow-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-100">本次得分</span>
+          <div class="flex items-baseline gap-0.5 mt-0.5">
+            <span id="final-score" class="text-4xl sm:text-5xl font-black">0</span>
+            <span class="text-sm font-bold text-sky-200">/ 100</span>
+          </div>
+          <span id="correct-count-label" class="text-xs font-bold mt-1 px-2.5 py-0.5 rounded-full bg-white/20">答對 0 / 15 題</span>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs sm:text-sm text-slate-500 font-medium">
+          💡 向下捲動可逐題查看對錯、正確答案與詳細解析。
+        </span>
+        <button type="button" onclick="resetQuiz()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-black text-sm shadow-sm transition cursor-pointer">
+          <span>🔄 重新作答</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 未作答提醒訊息框（不使用 alert()） -->
+    <div id="warning-box" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 px-5 py-4 text-amber-950 shadow-sm flex items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3">
+        <span class="text-2xl shrink-0">⚠️</span>
+        <div>
+          <p class="font-black text-sm sm:text-base">還有題目未作答喔！</p>
+          <p id="warning-detail" class="text-xs sm:text-sm text-amber-800 mt-0.5"></p>
+        </div>
+      </div>
+      <button type="button" onclick="scrollToFirstUnanswered()" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+        前往未答題目
+      </button>
+    </div>
+
+    <!-- 題目表單區 -->
+    <form id="quiz-form" onsubmit="handleSubmit(event)" class="space-y-10">
+
+      <!-- 第一部分：閱讀理解選擇題（共 10 題，每題 6 分，共 60 分） -->
+      <section aria-labelledby="part1-heading" class="space-y-5">
+        <div class="rounded-2xl bg-white border-l-8 border-sky-500 px-5 sm:px-6 py-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black tracking-wider text-sky-600 uppercase">第一部分</span>
+            <h3 id="part1-heading" class="text-xl sm:text-2xl font-black text-slate-800">閱讀理解選擇題</h3>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+            共 10 題 · 每題 6 分 · 合共 60 分
+          </span>
+        </div>
+
+        <div id="part1-questions" class="space-y-5"><article id="question-card-1" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 1 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                細節理解
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            看似白色的陽光，其實是由哪幾種顏色的光線混合而成的？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q1_opt0" id="opt-label-1-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q1_opt0" name="question_1" value="0" onchange="handleSelectOption(1, 0)" class="sr-only">
+              <span id="opt-badge-1-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">紅、橙、黃、綠、藍、靛、紫七種顏色的光線</span>
+            </label>
+          
+            <label for="q1_opt1" id="opt-label-1-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q1_opt1" name="question_1" value="1" onchange="handleSelectOption(1, 1)" class="sr-only">
+              <span id="opt-badge-1-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">紅、黃、藍三種顏色的光線</span>
+            </label>
+          
+            <label for="q1_opt2" id="opt-label-1-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q1_opt2" name="question_1" value="2" onchange="handleSelectOption(1, 2)" class="sr-only">
+              <span id="opt-badge-1-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">藍光和紫光兩種顏色的光線</span>
+            </label>
+          
+            <label for="q1_opt3" id="opt-label-1-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q1_opt3" name="question_1" value="3" onchange="handleSelectOption(1, 3)" class="sr-only">
+              <span id="opt-badge-1-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">紅光和橙光兩種顏色的光線</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-1" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-2" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 2 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                細節理解
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            當陽光穿過厚厚的大氣層時，光線會和空氣中的什麼相遇？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q2_opt0" id="opt-label-2-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q2_opt0" name="question_2" value="0" onchange="handleSelectOption(2, 0)" class="sr-only">
+              <span id="opt-badge-2-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">大海裏的水滴與浪花</span>
+            </label>
+          
+            <label for="q2_opt1" id="opt-label-2-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q2_opt1" name="question_2" value="1" onchange="handleSelectOption(2, 1)" class="sr-only">
+              <span id="opt-badge-2-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">空氣中無數微小的氣體分子與塵埃</span>
+            </label>
+          
+            <label for="q2_opt2" id="opt-label-2-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q2_opt2" name="question_2" value="2" onchange="handleSelectOption(2, 2)" class="sr-only">
+              <span id="opt-badge-2-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">月球表面的岩石與沙土</span>
+            </label>
+          
+            <label for="q2_opt3" id="opt-label-2-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q2_opt3" name="question_2" value="3" onchange="handleSelectOption(2, 3)" class="sr-only">
+              <span id="opt-badge-2-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">雲層裏的所有冰晶</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-2" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-3" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 3 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                詞義理解
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            短文中的「散射」是指什麼現象？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q3_opt0" id="opt-label-3-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q3_opt0" name="question_3" value="0" onchange="handleSelectOption(3, 0)" class="sr-only">
+              <span id="opt-badge-3-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">陽光被雲朵完全擋住，變成黑夜的現象</span>
+            </label>
+          
+            <label for="q3_opt1" id="opt-label-3-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q3_opt1" name="question_3" value="1" onchange="handleSelectOption(3, 1)" class="sr-only">
+              <span id="opt-badge-3-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">光線撞到空氣中的微小分子時，向四面八方彈開的現象</span>
+            </label>
+          
+            <label for="q3_opt2" id="opt-label-3-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q3_opt2" name="question_3" value="2" onchange="handleSelectOption(3, 2)" class="sr-only">
+              <span id="opt-badge-3-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">光線穿過玻璃後，排列成彩虹的現象</span>
+            </label>
+          
+            <label for="q3_opt3" id="opt-label-3-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q3_opt3" name="question_3" value="3" onchange="handleSelectOption(3, 3)" class="sr-only">
+              <span id="opt-badge-3-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">太陽下山時，光線慢慢變暗的現象</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-3" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-4" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 4 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                因果推論
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            紅光、橙光和黃光在穿過空氣分子時，表現和藍光、紫光有什麼不同？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q4_opt0" id="opt-label-4-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q4_opt0" name="question_4" value="0" onchange="handleSelectOption(4, 0)" class="sr-only">
+              <span id="opt-badge-4-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">紅、橙、黃光最容易向四面八方彈開</span>
+            </label>
+          
+            <label for="q4_opt1" id="opt-label-4-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q4_opt1" name="question_4" value="1" onchange="handleSelectOption(4, 1)" class="sr-only">
+              <span id="opt-badge-4-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">紅、橙、黃光比較「沉穩」，容易穿過空氣分子往前跑；藍、紫光比較「活潑」，容易彈開</span>
+            </label>
+          
+            <label for="q4_opt2" id="opt-label-4-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q4_opt2" name="question_4" value="2" onchange="handleSelectOption(4, 2)" class="sr-only">
+              <span id="opt-badge-4-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">藍光和紫光比較「沉穩」，最容易直衝到底</span>
+            </label>
+          
+            <label for="q4_opt3" id="opt-label-4-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q4_opt3" name="question_4" value="3" onchange="handleSelectOption(4, 3)" class="sr-only">
+              <span id="opt-badge-4-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">所有顏色的光線穿過空氣的速度和方式都完全一樣</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-4" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-5" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 5 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                因果推論
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            藍光和紫光都容易發生散射，為什麼我們看到的天空是「藍色」而不是「紫色」？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q5_opt0" id="opt-label-5-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q5_opt0" name="question_5" value="0" onchange="handleSelectOption(5, 0)" class="sr-only">
+              <span id="opt-badge-5-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為陽光裏根本沒有紫光</span>
+            </label>
+          
+            <label for="q5_opt1" id="opt-label-5-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q5_opt1" name="question_5" value="1" onchange="handleSelectOption(5, 1)" class="sr-only">
+              <span id="opt-badge-5-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為紫光碰到空氣分子就會消失不見</span>
+            </label>
+          
+            <label for="q5_opt2" id="opt-label-5-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q5_opt2" name="question_5" value="2" onchange="handleSelectOption(5, 2)" class="sr-only">
+              <span id="opt-badge-5-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為陽光裏的藍光比紫光多，而且人眼對藍光的敏感度也比紫光高</span>
+            </label>
+          
+            <label for="q5_opt3" id="opt-label-5-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q5_opt3" name="question_5" value="3" onchange="handleSelectOption(5, 3)" class="sr-only">
+              <span id="opt-badge-5-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為人眼只能看見藍色，看不見紫色</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-5" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-6" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 6 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                因果推論
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            到了傍晚，太陽快下山時，為什麼夕陽常常是紅通通的？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q6_opt0" id="opt-label-6-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q6_opt0" name="question_6" value="0" onchange="handleSelectOption(6, 0)" class="sr-only">
+              <span id="opt-badge-6-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為傍晚時天空塗上了紅色的顏料</span>
+            </label>
+          
+            <label for="q6_opt1" id="opt-label-6-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q6_opt1" name="question_6" value="1" onchange="handleSelectOption(6, 1)" class="sr-only">
+              <span id="opt-badge-6-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為陽光要穿過更厚的空氣層，藍光在半路被散射得差不多了，紅光和橙光才容易傳到眼前</span>
+            </label>
+          
+            <label for="q6_opt2" id="opt-label-6-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q6_opt2" name="question_6" value="2" onchange="handleSelectOption(6, 2)" class="sr-only">
+              <span id="opt-badge-6-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為傍晚時紅光和橙光會變得特別活潑，到處亂跑</span>
+            </label>
+          
+            <label for="q6_opt3" id="opt-label-6-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q6_opt3" name="question_6" value="3" onchange="handleSelectOption(6, 3)" class="sr-only">
+              <span id="opt-badge-6-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">因為傍晚的空氣分子全部不見了</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-6" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-7" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 7 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                細節理解
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            根據短文內容，下列哪一項說法是正確的？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q7_opt0" id="opt-label-7-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q7_opt0" name="question_7" value="0" onchange="handleSelectOption(7, 0)" class="sr-only">
+              <span id="opt-badge-7-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">天空之所以是藍色的，是因為有人塗上了藍色顏料</span>
+            </label>
+          
+            <label for="q7_opt1" id="opt-label-7-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q7_opt1" name="question_7" value="1" onchange="handleSelectOption(7, 1)" class="sr-only">
+              <span id="opt-badge-7-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">白天天空的湛藍，是因為被散射得滿滿的藍光傳進了我們的眼睛</span>
+            </label>
+          
+            <label for="q7_opt2" id="opt-label-7-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q7_opt2" name="question_7" value="2" onchange="handleSelectOption(7, 2)" class="sr-only">
+              <span id="opt-badge-7-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">紅光和黃光在白天最容易向四面八方彈開</span>
+            </label>
+          
+            <label for="q7_opt3" id="opt-label-7-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q7_opt3" name="question_7" value="3" onchange="handleSelectOption(7, 3)" class="sr-only">
+              <span id="opt-badge-7-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">傍晚時，藍光比紅光更容易穿過厚厚的空氣層傳到我們眼前</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-7" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-8" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 8 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                詞義理解
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            短文第一句寫到「一片遼闊無邊的湛藍」，「遼闊無邊」的意思最接近下面哪一個詞語？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q8_opt0" id="opt-label-8-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q8_opt0" name="question_8" value="0" onchange="handleSelectOption(8, 0)" class="sr-only">
+              <span id="opt-badge-8-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">狹小擁擠</span>
+            </label>
+          
+            <label for="q8_opt1" id="opt-label-8-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q8_opt1" name="question_8" value="1" onchange="handleSelectOption(8, 1)" class="sr-only">
+              <span id="opt-badge-8-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">廣大無際</span>
+            </label>
+          
+            <label for="q8_opt2" id="opt-label-8-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q8_opt2" name="question_8" value="2" onchange="handleSelectOption(8, 2)" class="sr-only">
+              <span id="opt-badge-8-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">昏暗模糊</span>
+            </label>
+          
+            <label for="q8_opt3" id="opt-label-8-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q8_opt3" name="question_8" value="3" onchange="handleSelectOption(8, 3)" class="sr-only">
+              <span id="opt-badge-8-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">高低不平</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-8" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-9" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 9 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                主旨概括
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            短文最後一段想鼓勵我們養成什麼好習慣去發現科學秘密？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q9_opt0" id="opt-label-9-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q9_opt0" name="question_9" value="0" onchange="handleSelectOption(9, 0)" class="sr-only">
+              <span id="opt-badge-9-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">只看書本，不需要抬頭看天空</span>
+            </label>
+          
+            <label for="q9_opt1" id="opt-label-9-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q9_opt1" name="question_9" value="1" onchange="handleSelectOption(9, 1)" class="sr-only">
+              <span id="opt-badge-9-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">遇到不懂的問題就立刻放棄</span>
+            </label>
+          
+            <label for="q9_opt2" id="opt-label-9-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q9_opt2" name="question_9" value="2" onchange="handleSelectOption(9, 2)" class="sr-only">
+              <span id="opt-badge-9-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">保持好奇心，多抬頭看看、多動腦筋想一想</span>
+            </label>
+          
+            <label for="q9_opt3" id="opt-label-9-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q9_opt3" name="question_9" value="3" onchange="handleSelectOption(9, 3)" class="sr-only">
+              <span id="opt-badge-9-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">每天都要畫出彩虹的樣子</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-9" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-10" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                第 10 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                主旨概括
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              6 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            這篇短文主要是在說明什麼內容？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q10_opt0" id="opt-label-10-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q10_opt0" name="question_10" value="0" onchange="handleSelectOption(10, 0)" class="sr-only">
+              <span id="opt-badge-10-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">彩虹是怎樣在雨後形成的</span>
+            </label>
+          
+            <label for="q10_opt1" id="opt-label-10-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q10_opt1" name="question_10" value="1" onchange="handleSelectOption(10, 1)" class="sr-only">
+              <span id="opt-badge-10-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">大氣層裏有多少種氣體分子與塵埃</span>
+            </label>
+          
+            <label for="q10_opt2" id="opt-label-10-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q10_opt2" name="question_10" value="2" onchange="handleSelectOption(10, 2)" class="sr-only">
+              <span id="opt-badge-10-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">陽光穿過空氣時因散射而形成藍天與紅通通夕陽的原理，以及保持好奇心的重要性</span>
+            </label>
+          
+            <label for="q10_opt3" id="opt-label-10-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q10_opt3" name="question_10" value="3" onchange="handleSelectOption(10, 3)" class="sr-only">
+              <span id="opt-badge-10-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">人類如何用顏料把天空染成藍色</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-10" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article></div>
+      </section>
+
+      <!-- 第二部分：說明方法分析選擇題（共 5 題，每題 8 分，共 40 分） -->
+      <section aria-labelledby="part2-heading" class="space-y-5">
+        <div class="rounded-2xl bg-white border-l-8 border-amber-400 px-5 sm:px-6 py-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-black tracking-wider text-amber-600 uppercase">第二部分</span>
+            <h3 id="part2-heading" class="text-xl sm:text-2xl font-black text-slate-800">說明方法分析選擇題</h3>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-black">
+            共 5 題 · 每題 8 分 · 合共 40 分
+          </span>
+        </div>
+
+        <div id="part2-questions" class="space-y-5"><article id="question-card-11" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-black">
+                第 11 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                打比方
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              8 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            下面句子運用了哪一種說明方法？
+          </h4>
+
+          <blockquote class="my-3 px-4 py-3 rounded-2xl bg-sky-50/90 border-l-4 border-sky-400 text-slate-700 text-sm sm:text-base leading-relaxed font-medium">「晴朗的白天，我們抬頭望向天空，總會看到一片遼闊無邊的湛藍，彷彿一塊巨大的藍寶石蓋在地球上方。」</blockquote>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q11_opt0" id="opt-label-11-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q11_opt0" name="question_11" value="0" onchange="handleSelectOption(11, 0)" class="sr-only">
+              <span id="opt-badge-11-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">打比方</span>
+            </label>
+          
+            <label for="q11_opt1" id="opt-label-11-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q11_opt1" name="question_11" value="1" onchange="handleSelectOption(11, 1)" class="sr-only">
+              <span id="opt-badge-11-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">作比較</span>
+            </label>
+          
+            <label for="q11_opt2" id="opt-label-11-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q11_opt2" name="question_11" value="2" onchange="handleSelectOption(11, 2)" class="sr-only">
+              <span id="opt-badge-11-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">舉例子</span>
+            </label>
+          
+            <label for="q11_opt3" id="opt-label-11-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q11_opt3" name="question_11" value="3" onchange="handleSelectOption(11, 3)" class="sr-only">
+              <span id="opt-badge-11-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">列數字</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-11" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-12" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-black">
+                第 12 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                作比較
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              8 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            下面句子把不同顏色的光線放在一起對照，運用了什麼說明方法，主要作用是什麼？
+          </h4>
+
+          <blockquote class="my-3 px-4 py-3 rounded-2xl bg-sky-50/90 border-l-4 border-sky-400 text-slate-700 text-sm sm:text-base leading-relaxed font-medium">「紅光、橙光和黃光比較『沉穩』，很容易穿過空氣分子繼續往前跑；可是藍光和紫光比較『活潑』，撞到空氣中的微小分子時，最容易向四面八方彈開。」</blockquote>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q12_opt0" id="opt-label-12-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q12_opt0" name="question_12" value="0" onchange="handleSelectOption(12, 0)" class="sr-only">
+              <span id="opt-badge-12-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">舉例子；說明空氣中有很多塵埃</span>
+            </label>
+          
+            <label for="q12_opt1" id="opt-label-12-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q12_opt1" name="question_12" value="1" onchange="handleSelectOption(12, 1)" class="sr-only">
+              <span id="opt-badge-12-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">作比較；清楚突顯不同色光穿過空氣分子時的表現差異</span>
+            </label>
+          
+            <label for="q12_opt2" id="opt-label-12-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q12_opt2" name="question_12" value="2" onchange="handleSelectOption(12, 2)" class="sr-only">
+              <span id="opt-badge-12-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">打比方；說明太陽下山的時間</span>
+            </label>
+          
+            <label for="q12_opt3" id="opt-label-12-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q12_opt3" name="question_12" value="3" onchange="handleSelectOption(12, 3)" class="sr-only">
+              <span id="opt-badge-12-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">作比較；說明彩虹有七種顏色</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-12" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-13" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-black">
+                第 13 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                舉例子／列舉
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              8 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            下面句子為了說明白色的陽光其實包含多種色光，採用了什麼做法？
+          </h4>
+
+          <blockquote class="my-3 px-4 py-3 rounded-2xl bg-sky-50/90 border-l-4 border-sky-400 text-slate-700 text-sm sm:text-base leading-relaxed font-medium">「就像彩虹的故事一樣，看似白色的陽光，其實是由紅、橙、黃、綠、藍、靛、紫七種顏色的光線混合而成的。」</blockquote>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q13_opt0" id="opt-label-13-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q13_opt0" name="question_13" value="0" onchange="handleSelectOption(13, 0)" class="sr-only">
+              <span id="opt-badge-13-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">先聯想熟悉的「彩虹」作比喻，再逐一列舉七種色光，讓讀者更容易明白陽光組成</span>
+            </label>
+          
+            <label for="q13_opt1" id="opt-label-13-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q13_opt1" name="question_13" value="1" onchange="handleSelectOption(13, 1)" class="sr-only">
+              <span id="opt-badge-13-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">用數字測量出陽光的溫度</span>
+            </label>
+          
+            <label for="q13_opt2" id="opt-label-13-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q13_opt2" name="question_13" value="2" onchange="handleSelectOption(13, 2)" class="sr-only">
+              <span id="opt-badge-13-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">把地球和太陽作比較，說明距離很遠</span>
+            </label>
+          
+            <label for="q13_opt3" id="opt-label-13-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q13_opt3" name="question_13" value="3" onchange="handleSelectOption(13, 3)" class="sr-only">
+              <span id="opt-badge-13-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">只寫出其中一種光線，省略其他顏色</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-13" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-14" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-black">
+                第 14 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                作比較
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              8 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            下面句子把「藍光」與「紫光」放在一起對比，目的是什麼？
+          </h4>
+
+          <blockquote class="my-3 px-4 py-3 rounded-2xl bg-sky-50/90 border-l-4 border-sky-400 text-slate-700 text-sm sm:text-base leading-relaxed font-medium">「這是因為陽光裏的藍光比紫光多，而且我們眼睛對藍光的敏感度也比紫光高。」</blockquote>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q14_opt0" id="opt-label-14-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q14_opt0" name="question_14" value="0" onchange="handleSelectOption(14, 0)" class="sr-only">
+              <span id="opt-badge-14-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">證明紫光比藍光更適合用來畫畫</span>
+            </label>
+          
+            <label for="q14_opt1" id="opt-label-14-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q14_opt1" name="question_14" value="1" onchange="handleSelectOption(14, 1)" class="sr-only">
+              <span id="opt-badge-14-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">說明為什麼天空看起來是藍色而不是紫色</span>
+            </label>
+          
+            <label for="q14_opt2" id="opt-label-14-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q14_opt2" name="question_14" value="2" onchange="handleSelectOption(14, 2)" class="sr-only">
+              <span id="opt-badge-14-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">說明傍晚的夕陽為什麼是紅通通的</span>
+            </label>
+          
+            <label for="q14_opt3" id="opt-label-14-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q14_opt3" name="question_14" value="3" onchange="handleSelectOption(14, 3)" class="sr-only">
+              <span id="opt-badge-14-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">說明氣體分子比塵埃更大</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-14" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article><article id="question-card-15" class="rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs sm:text-sm font-black">
+                第 15 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                打比方與作比較綜合
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              8 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            短文把紅、橙、黃光說成比較「沉穩」，把藍、紫光說成比較「活潑」。這樣寫有什麼好處？
+          </h4>
+
+          
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            
+            <label for="q15_opt0" id="opt-label-15-0" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q15_opt0" name="question_15" value="0" onchange="handleSelectOption(15, 0)" class="sr-only">
+              <span id="opt-badge-15-0" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                A
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">把看不見的光線特性擬人化、形象化，幫助四年級同學輕鬆理解科學原理</span>
+            </label>
+          
+            <label for="q15_opt1" id="opt-label-15-1" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q15_opt1" name="question_15" value="1" onchange="handleSelectOption(15, 1)" class="sr-only">
+              <span id="opt-badge-15-1" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                B
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">代表光線真的會生氣和吵架</span>
+            </label>
+          
+            <label for="q15_opt2" id="opt-label-15-2" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q15_opt2" name="question_15" value="2" onchange="handleSelectOption(15, 2)" class="sr-only">
+              <span id="opt-badge-15-2" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                C
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">表示紅光和黃光在任何時候都不會散射</span>
+            </label>
+          
+            <label for="q15_opt3" id="opt-label-15-3" class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none">
+              <input type="radio" id="q15_opt3" name="question_15" value="3" onchange="handleSelectOption(15, 3)" class="sr-only">
+              <span id="opt-badge-15-3" class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition">
+                D
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">只是為了湊字數，沒有特別意思</span>
+            </label>
+          
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-15" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        </article></div>
+      </section>
+
+      <!-- 提交練習按鈕區 -->
+      <div class="rounded-3xl bg-white border border-sky-200 p-6 sm:p-7 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <p class="font-black text-slate-800 text-base sm:text-lg">準備好檢查答案了嗎？</p>
+          <p id="bottom-status" class="text-xs sm:text-sm text-slate-500 mt-0.5">已完成 0 / 15 題（0%）· 滿分 100 分</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+          <button type="button" onclick="jumpToPassage()" class="px-4 py-3 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-sm border border-sky-200 transition cursor-pointer">
+            📖 對照短文
+          </button>
+          <button type="submit" id="submit-btn" class="flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-sky-500 hover:from-sky-700 hover:to-sky-600 active:scale-95 text-white font-black text-base shadow-md transition cursor-pointer">
+            ✅ 提交練習
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- 底部懸浮快速對照短文小按鈕（方便作答時隨時一鍵跳轉） -->
+  <button type="button" onclick="jumpToPassage()" title="回到閱讀短文" class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-black text-xs sm:text-sm shadow-floating border-2 border-white transition cursor-pointer">
+    <span>📖</span>
+    <span>看短文</span>
+  </button>
+
+  <script>
+    /**
+     * 題庫資料結構：
+     * - part: 1 為閱讀理解（每題 6 分，共 10 題 = 60 分）；2 為說明方法分析（每題 8 分，共 5 題 = 40 分）
+     * - points: 該題配分
+     * - skill: 考察面向標籤（如：細節理解、因果推論、詞義理解、主旨概括、打比方、作比較、列舉／舉例子）
+     * - question: 題目文字
+     * - quote: 可選的句子引述，方便學生聚焦分析
+     * - options: 4 個選項陣列
+     * - answer: 正確選項索引（0 ~ 3）
+     * - explanation: 清晰易懂的解析
+     */
+    const QUESTIONS = [
+      // ==================== 第一部分：閱讀理解選擇題（10題 × 6分 = 60分） ====================
+      {
+        id: 1,
+        part: 1,
+        points: 6,
+        skill: '細節理解',
+        question: '看似白色的陽光，其實是由哪幾種顏色的光線混合而成的？',
+        options: [
+          '紅、橙、黃、綠、藍、靛、紫七種顏色的光線',
+          '紅、黃、藍三種顏色的光線',
+          '藍光和紫光兩種顏色的光線',
+          '紅光和橙光兩種顏色的光線'
+        ],
+        answer: 0,
+        explanation: '短文提到：「看似白色的陽光，其實是由紅、橙、黃、綠、藍、靛、紫七種顏色的光線混合而成的。」所以正確答案是 A。'
+      },
+      {
+        id: 2,
+        part: 1,
+        points: 6,
+        skill: '細節理解',
+        question: '當陽光穿過厚厚的大氣層時，光線會和空氣中的什麼相遇？',
+        options: [
+          '大海裏的水滴與浪花',
+          '空氣中無數微小的氣體分子與塵埃',
+          '月球表面的岩石與沙土',
+          '雲層裏的所有冰晶'
+        ],
+        answer: 1,
+        explanation: '短文寫道：「當陽光穿過厚厚的大氣層時，光線並不是一路直衝到底，而是會和空氣中無數微小的氣體分子與塵埃相遇。」因此選 B。'
+      },
+      {
+        id: 3,
+        part: 1,
+        points: 6,
+        skill: '詞義理解',
+        question: '短文中的「散射」是指什麼現象？',
+        options: [
+          '陽光被雲朵完全擋住，變成黑夜的現象',
+          '光線撞到空氣中的微小分子時，向四面八方彈開的現象',
+          '光線穿過玻璃後，排列成彩虹的現象',
+          '太陽下山時，光線慢慢變暗的現象'
+        ],
+        answer: 1,
+        explanation: '短文解釋：「撞到空氣中的微小分子時，最容易向四面八方彈開，這種現象叫做散射。」所以 B 最準確。'
+      },
+      {
+        id: 4,
+        part: 1,
+        points: 6,
+        skill: '因果推論',
+        question: '紅光、橙光和黃光在穿過空氣分子時，表現和藍光、紫光有什麼不同？',
+        options: [
+          '紅、橙、黃光最容易向四面八方彈開',
+          '紅、橙、黃光比較「沉穩」，容易穿過空氣分子往前跑；藍、紫光比較「活潑」，容易彈開',
+          '藍光和紫光比較「沉穩」，最容易直衝到底',
+          '所有顏色的光線穿過空氣的速度和方式都完全一樣'
+        ],
+        answer: 1,
+        explanation: '短文指出紅、橙、黃光比較「沉穩」，容易穿過空氣分子繼續往前跑；藍、紫光比較「活潑」，撞到微小分子時最容易向四面八方彈開。故選 B。'
+      },
+      {
+        id: 5,
+        part: 1,
+        points: 6,
+        skill: '因果推論',
+        question: '藍光和紫光都容易發生散射，為什麼我們看到的天空是「藍色」而不是「紫色」？',
+        options: [
+          '因為陽光裏根本沒有紫光',
+          '因為紫光碰到空氣分子就會消失不見',
+          '因為陽光裏的藍光比紫光多，而且人眼對藍光的敏感度也比紫光高',
+          '因為人眼只能看見藍色，看不見紫色'
+        ],
+        answer: 2,
+        explanation: '短文明確說明兩個原因：一是陽光裏的藍光比紫光多，二是我們眼睛對藍光的敏感度也比紫光高。所以選 C。'
+      },
+      {
+        id: 6,
+        part: 1,
+        points: 6,
+        skill: '因果推論',
+        question: '到了傍晚，太陽快下山時，為什麼夕陽常常是紅通通的？',
+        options: [
+          '因為傍晚時天空塗上了紅色的顏料',
+          '因為陽光要穿過更厚的空氣層，藍光在半路被散射得差不多了，紅光和橙光才容易傳到眼前',
+          '因為傍晚時紅光和橙光會變得特別活潑，到處亂跑',
+          '因為傍晚的空氣分子全部不見了'
+        ],
+        answer: 1,
+        explanation: '傍晚太陽斜射，陽光要穿過更厚的空氣層，藍光大多在半路被散射掉了，紅光和橙光則較容易傳到我們眼前，因此夕陽常呈現紅通通的。選 B。'
+      },
+      {
+        id: 7,
+        part: 1,
+        points: 6,
+        skill: '細節理解',
+        question: '根據短文內容，下列哪一項說法是正確的？',
+        options: [
+          '天空之所以是藍色的，是因為有人塗上了藍色顏料',
+          '白天天空的湛藍，是因為被散射得滿滿的藍光傳進了我們的眼睛',
+          '紅光和黃光在白天最容易向四面八方彈開',
+          '傍晚時，藍光比紅光更容易穿過厚厚的空氣層傳到我們眼前'
+        ],
+        answer: 1,
+        explanation: 'A 錯（天空沒有塗藍色顏料）；C 錯（容易彈開的是藍光和紫光）；D 錯（傍晚藍光在半路被散射得差不多了，紅光和橙光才容易傳到眼前）。只有 B 正確。'
+      },
+      {
+        id: 8,
+        part: 1,
+        points: 6,
+        skill: '詞義理解',
+        question: '短文第一句寫到「一片遼闊無邊的湛藍」，「遼闊無邊」的意思最接近下面哪一個詞語？',
+        options: [
+          '狹小擁擠',
+          '廣大無際',
+          '昏暗模糊',
+          '高低不平'
+        ],
+        answer: 1,
+        explanation: '「遼闊無邊」形容地方非常廣大，一眼望不到邊際，與「廣大無際」意思最相近。選 B。'
+      },
+      {
+        id: 9,
+        part: 1,
+        points: 6,
+        skill: '主旨概括',
+        question: '短文最後一段想鼓勵我們養成什麼好習慣去發現科學秘密？',
+        options: [
+          '只看書本，不需要抬頭看天空',
+          '遇到不懂的問題就立刻放棄',
+          '保持好奇心，多抬頭看看、多動腦筋想一想',
+          '每天都要畫出彩虹的樣子'
+        ],
+        answer: 2,
+        explanation: '短文結尾說：「只要我們保持好奇心，多抬頭看看、多動腦筋想一想，就能在日常風景裏發現許多有趣的科學秘密。」故選 C。'
+      },
+      {
+        id: 10,
+        part: 1,
+        points: 6,
+        skill: '主旨概括',
+        question: '這篇短文主要是在說明什麼內容？',
+        options: [
+          '彩虹是怎樣在雨後形成的',
+          '大氣層裏有多少種氣體分子與塵埃',
+          '陽光穿過空氣時因散射而形成藍天與紅通通夕陽的原理，以及保持好奇心的重要性',
+          '人類如何用顏料把天空染成藍色'
+        ],
+        answer: 2,
+        explanation: '全文圍繞陽光與空氣分子的作用（散射）解釋為什麼白天天空是藍色、傍晚夕陽是紅色的，最後勉勵大家保持好奇心探索科學。選 C。'
+      },
+
+      // ==================== 第二部分：說明方法分析選擇題（5題 × 8分 = 40分） ====================
+      {
+        id: 11,
+        part: 2,
+        points: 8,
+        skill: '打比方',
+        question: '下面句子運用了哪一種說明方法？',
+        quote: '「晴朗的白天，我們抬頭望向天空，總會看到一片遼闊無邊的湛藍，彷彿一塊巨大的藍寶石蓋在地球上方。」',
+        options: [
+          '打比方',
+          '作比較',
+          '舉例子',
+          '列數字'
+        ],
+        answer: 0,
+        explanation: '這句話用「彷彿一塊巨大的藍寶石」來比喻晴朗白天湛藍的天空，運用了「打比方」的說明方法，能把抽象的顏色與遼闊感寫得生動形象。選 A。'
+      },
+      {
+        id: 12,
+        part: 2,
+        points: 8,
+        skill: '作比較',
+        question: '下面句子把不同顏色的光線放在一起對照，運用了什麼說明方法，主要作用是什麼？',
+        quote: '「紅光、橙光和黃光比較『沉穩』，很容易穿過空氣分子繼續往前跑；可是藍光和紫光比較『活潑』，撞到空氣中的微小分子時，最容易向四面八方彈開。」',
+        options: [
+          '舉例子；說明空氣中有很多塵埃',
+          '作比較；清楚突顯不同色光穿過空氣分子時的表現差異',
+          '打比方；說明太陽下山的時間',
+          '作比較；說明彩虹有七種顏色'
+        ],
+        answer: 1,
+        explanation: '這句話把「紅、橙、黃光」與「藍、紫光」進行對照（作比較），清楚呈現兩者在空氣中「穿過」與「彈開」的不同特性。選 B。'
+      },
+      {
+        id: 13,
+        part: 2,
+        points: 8,
+        skill: '舉例子／列舉',
+        question: '下面句子為了說明白色的陽光其實包含多種色光，採用了什麼做法？',
+        quote: '「就像彩虹的故事一樣，看似白色的陽光，其實是由紅、橙、黃、綠、藍、靛、紫七種顏色的光線混合而成的。」',
+        options: [
+          '先聯想熟悉的「彩虹」作比喻，再逐一列舉七種色光，讓讀者更容易明白陽光組成',
+          '用數字測量出陽光的溫度',
+          '把地球和太陽作比較，說明距離很遠',
+          '只寫出其中一種光線，省略其他顏色'
+        ],
+        answer: 0,
+        explanation: '作者先用學生熟悉的「彩虹」作類比，接著列舉「紅、橙、黃、綠、藍、靛、紫」七種顏色，清楚說明看似白色的陽光其實是由多種色光混合而成的。選 A。'
+      },
+      {
+        id: 14,
+        part: 2,
+        points: 8,
+        skill: '作比較',
+        question: '下面句子把「藍光」與「紫光」放在一起對比，目的是什麼？',
+        quote: '「這是因為陽光裏的藍光比紫光多，而且我們眼睛對藍光的敏感度也比紫光高。」',
+        options: [
+          '證明紫光比藍光更適合用來畫畫',
+          '說明為什麼天空看起來是藍色而不是紫色',
+          '說明傍晚的夕陽為什麼是紅通通的',
+          '說明氣體分子比塵埃更大'
+        ],
+        answer: 1,
+        explanation: '這句話透過藍光與紫光的「數量」及「人眼敏感度」作比較，直接回答前文「為什麼天空看起來是藍色，而不是紫色」的疑問。選 B。'
+      },
+      {
+        id: 15,
+        part: 2,
+        points: 8,
+        skill: '打比方與作比較綜合',
+        question: '短文把紅、橙、黃光說成比較「沉穩」，把藍、紫光說成比較「活潑」。這樣寫有什麼好處？',
+        options: [
+          '把看不見的光線特性擬人化、形象化，幫助四年級同學輕鬆理解科學原理',
+          '代表光線真的會生氣和吵架',
+          '表示紅光和黃光在任何時候都不會散射',
+          '只是為了湊字數，沒有特別意思'
+        ],
+        answer: 0,
+        explanation: '用「沉穩」與「活潑」形容不同色光，既帶點擬人／比喻的趣味，又能把光線散射程度的差異寫得淺顯易懂，非常適合小四閱讀。選 A。'
+      }
+    ];
+
+    // 追蹤作答狀態與是否已提交
+    const userAnswers = {};
+    let isSubmitted = false;
+
+    /**
+     * 初始化渲染所有題目到對應區塊
+     */
+    function renderQuestions() {
+      const part1Container = document.getElementById('part1-questions');
+      const part2Container = document.getElementById('part2-questions');
+      part1Container.innerHTML = '';
+      part2Container.innerHTML = '';
+
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      QUESTIONS.forEach((q) => {
+        const card = document.createElement('article');
+        card.id = `question-card-${q.id}`;
+        card.className = 'rounded-3xl bg-white border-2 border-sky-100 hover:border-sky-200 p-5 sm:p-6 shadow-card transition';
+
+        const badgeColor = q.part === 1
+          ? 'bg-sky-100 text-sky-800'
+          : 'bg-amber-100 text-amber-900';
+
+        const quoteHtml = q.quote
+          ? `<blockquote class="my-3 px-4 py-3 rounded-2xl bg-sky-50/90 border-l-4 border-sky-400 text-slate-700 text-sm sm:text-base leading-relaxed font-medium">${q.quote}</blockquote>`
+          : '';
+
+        const optionsHtml = q.options.map((optText, idx) => {
+          const inputId = `q${q.id}_opt${idx}`;
+          return `
+            <label
+              for="${inputId}"
+              id="opt-label-${q.id}-${idx}"
+              class="option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none"
+            >
+              <input
+                type="radio"
+                id="${inputId}"
+                name="question_${q.id}"
+                value="${idx}"
+                onchange="handleSelectOption(${q.id}, ${idx})"
+                class="sr-only"
+              />
+              <span
+                id="opt-badge-${q.id}-${idx}"
+                class="w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition"
+              >
+                ${optionLabels[idx]}
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5">${optText}</span>
+            </label>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl ${badgeColor} text-xs sm:text-sm font-black">
+                第 ${q.id} 題
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                ${q.skill}
+              </span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-200">
+              ${q.points} 分
+            </span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            ${q.question}
+          </h4>
+
+          ${quoteHtml}
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          <!-- 批改結果與解析區（提交後顯示） -->
+          <div id="feedback-${q.id}" class="hidden mt-4 pt-4 border-t border-slate-100 rounded-2xl p-4 text-sm leading-relaxed"></div>
+        `;
+
+        if (q.part === 1) {
+          part1Container.appendChild(card);
+        } else {
+          part2Container.appendChild(card);
+        }
+      });
+    }
+
+    /**
+     * 處理學生選擇選項事件
+     */
+    function handleSelectOption(questionId, optionIndex) {
+      if (isSubmitted) return; // 提交後鎖定作答，需按「重新作答」方可修改
+
+      userAnswers[questionId] = optionIndex;
+
+      // 更新該題選項視覺樣式
+      const q = QUESTIONS.find((item) => item.id === questionId);
+      q.options.forEach((_, idx) => {
+        const labelEl = document.getElementById(`opt-label-${questionId}-${idx}`);
+        const badgeEl = document.getElementById(`opt-badge-${questionId}-${idx}`);
+        if (idx === optionIndex) {
+          labelEl.className = 'option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-sky-500 bg-sky-50 shadow-sm cursor-pointer select-none';
+          badgeEl.className = 'w-7 h-7 rounded-xl bg-sky-600 border border-sky-600 text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition';
+        } else {
+          labelEl.className = 'option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:bg-sky-50/70 hover:border-sky-300 cursor-pointer select-none';
+          badgeEl.className = 'w-7 h-7 rounded-xl bg-white border border-slate-300 text-slate-700 font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 transition';
+        }
+      });
+
+      // 隱藏未作答警告（若之前有顯示）
+      document.getElementById('warning-box').classList.add('hidden');
+      updateProgress();
+    }
+
+    /**
+     * 更新作答進度條與文字
+     */
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const totalCount = QUESTIONS.length;
+      const percentage = Math.round((answeredCount / totalCount) * 100);
+
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      document.getElementById('progress-text').textContent = `已作答：${answeredCount} / ${totalCount} 題`;
+      document.getElementById('bottom-status').textContent =
+        isSubmitted
+          ? `已完成批改 · 共 ${totalCount} 題 · 滿分 100 分`
+          : `已完成 ${answeredCount} / ${totalCount} 題（${percentage}%）· 滿分 100 分`;
+    }
+
+    /**
+     * 展開短文並平滑捲動至閱讀短文區（方便隨時對照）
+     */
+    function jumpToPassage() {
+      const contentEl = document.getElementById('passage-content');
+      if (contentEl.classList.contains('hidden')) {
+        togglePassage(true);
+      }
+      const sectionEl = document.getElementById('passage-section');
+      const headerOffset = 80;
+      const elementPosition = sectionEl.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, elementPosition - headerOffset),
+        behavior: 'smooth'
+      });
+    }
+
+    /**
+     * 收合或展開閱讀短文區
+     */
+    function togglePassage(forceExpand = false) {
+      const contentEl = document.getElementById('passage-content');
+      const btnEl = document.getElementById('toggle-passage-btn');
+      const iconEl = document.getElementById('toggle-passage-icon');
+      const labelEl = document.getElementById('toggle-passage-label');
+
+      const shouldExpand = forceExpand ? true : contentEl.classList.contains('hidden');
+
+      if (shouldExpand) {
+        contentEl.classList.remove('hidden');
+        btnEl.setAttribute('aria-expanded', 'true');
+        iconEl.textContent = '▲';
+        labelEl.textContent = '收合短文';
+      } else {
+        contentEl.classList.add('hidden');
+        btnEl.setAttribute('aria-expanded', 'false');
+        iconEl.textContent = '▼';
+        labelEl.textContent = '展開短文';
+      }
+    }
+
+    /**
+     * 找出第一題尚未作答的題目並捲動過去
+     */
+    function scrollToFirstUnanswered() {
+      const firstUnanswered = QUESTIONS.find((q) => userAnswers[q.id] === undefined);
+      if (!firstUnanswered) return;
+
+      const cardEl = document.getElementById(`question-card-${firstUnanswered.id}`);
+      const headerOffset = 88;
+      const pos = cardEl.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, pos - headerOffset),
+        behavior: 'smooth'
+      });
+    }
+
+    /**
+     * 根據得分回傳「科學小達人」級別稱號與鼓勵評語
+     */
+    function getScientistTitle(score) {
+      if (score >= 90) {
+        return {
+          title: '榮譽科學小達人',
+          badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300',
+          emoji: '🏆',
+          comment: '太厲害了！你不僅把藍天、夕陽與光線散射的原理掌握得清清楚楚，連說明方法也分析得非常精準，真是名副其實的「榮譽科學小達人」！'
+        };
+      }
+      if (score >= 75) {
+        return {
+          title: '進階科學小達人',
+          badgeClass: 'bg-sky-100 text-sky-900 border border-sky-300',
+          emoji: '🌟',
+          comment: '表現非常優秀！你對短文細節和科學原理都有很好的理解，再細心留意一下題目中的關鍵詞，就能向「榮譽科學小達人」邁進啦！'
+        };
+      }
+      if (score >= 60) {
+        return {
+          title: '探索科學小達人',
+          badgeClass: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
+          emoji: '🔭',
+          comment: '順利通過挑戰！你已經踏出了探索科學的第一步，建議對照下方的解析再讀一遍短文，加深對光線散射與說明方法的印象。'
+        };
+      }
+      return {
+        title: '好奇小觀察家',
+        badgeClass: 'bg-purple-100 text-purple-900 border border-purple-300',
+        emoji: '🔍',
+        comment: '保持好奇心就是最棒的開始！別氣餒，先看一看每題的解析和短文內容，再按「重新作答」挑戰一次，相信你一定會進步很多！'
+      };
+    }
+
+    /**
+     * 處理提交練習與即時批改
+     */
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      // 檢查是否有未作答題目
+      const unansweredIds = QUESTIONS
+        .filter((q) => userAnswers[q.id] === undefined)
+        .map((q) => q.id);
+
+      const warningBox = document.getElementById('warning-box');
+      if (unansweredIds.length > 0) {
+        warningBox.classList.remove('hidden');
+        document.getElementById('warning-detail').textContent =
+          `你還有 ${unansweredIds.length} 題未作答（題號：第 ${unansweredIds.join('、')} 題）。請完成所有題目後再提交！`;
+
+        warningBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      warningBox.classList.add('hidden');
+      isSubmitted = true;
+
+      let totalScore = 0;
+      let part1Score = 0;
+      let part2Score = 0;
+      let correctCount = 0;
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      // 逐題批改並顯示解析
+      QUESTIONS.forEach((q) => {
+        const chosen = userAnswers[q.id];
+        const isCorrect = chosen === q.answer;
+        const cardEl = document.getElementById(`question-card-${q.id}`);
+        const feedbackEl = document.getElementById(`feedback-${q.id}`);
+
+        // 鎖定 radio 選項
+        q.options.forEach((_, idx) => {
+          const radioEl = document.getElementById(`q${q.id}_opt${idx}`);
+          const labelEl = document.getElementById(`opt-label-${q.id}-${idx}`);
+          const badgeEl = document.getElementById(`opt-badge-${q.id}-${idx}`);
+          radioEl.disabled = true;
+          labelEl.classList.remove('cursor-pointer', 'hover:bg-sky-50/70', 'hover:border-sky-300');
+          labelEl.classList.add('cursor-default');
+
+          // 標示正確答案與學生錯誤選擇
+          if (idx === q.answer) {
+            labelEl.className = 'option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/90 cursor-default';
+            badgeEl.className = 'w-7 h-7 rounded-xl bg-emerald-600 border border-emerald-600 text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5';
+          } else if (idx === chosen && !isCorrect) {
+            labelEl.className = 'option-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 border-rose-400 bg-rose-50/90 cursor-default';
+            badgeEl.className = 'w-7 h-7 rounded-xl bg-rose-500 border border-rose-500 text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5';
+          }
+        });
+
+        if (isCorrect) {
+          totalScore += q.points;
+          if (q.part === 1) part1Score += q.points;
+          else part2Score += q.points;
+          correctCount += 1;
+
+          cardEl.className = 'rounded-3xl bg-white border-2 border-emerald-300 p-5 sm:p-6 shadow-card transition';
+          feedbackEl.className = 'mt-4 pt-4 border-t border-emerald-200 bg-emerald-50/60 rounded-2xl p-4 text-sm leading-relaxed';
+          feedbackEl.innerHTML = `
+            <div class="flex items-center gap-2 font-black text-emerald-800 mb-1">
+              <span>✅ 答對了！獲得 ${q.points} 分</span>
+            </div>
+            <p class="text-slate-700"><strong class="text-slate-900">解析：</strong>${q.explanation}</p>
+          `;
+        } else {
+          cardEl.className = 'rounded-3xl bg-white border-2 border-rose-300 p-5 sm:p-6 shadow-card transition';
+          feedbackEl.className = 'mt-4 pt-4 border-t border-rose-200 bg-rose-50/60 rounded-2xl p-4 text-sm leading-relaxed';
+          feedbackEl.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2 font-black text-rose-800 mb-1">
+              <span>❌ 再接再厲（0 分）</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs">
+                正確答案：${optionLabels[q.answer]}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 text-xs">
+                你的選擇：${optionLabels[chosen]}
+              </span>
+            </div>
+            <p class="text-slate-700 mt-1.5"><strong class="text-slate-900">解析：</strong>${q.explanation}</p>
+          `;
+        }
+
+        feedbackEl.classList.remove('hidden');
+      });
+
+      // 顯示總分與「科學小達人」稱號橫幅
+      const rankInfo = getScientistTitle(totalScore);
+      const resultBanner = document.getElementById('result-banner');
+      const badgePill = document.getElementById('badge-pill');
+
+      badgePill.className = `inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-black ${rankInfo.badgeClass}`;
+      badgePill.innerHTML = `<span>${rankInfo.emoji}</span><span>獲得稱號：${rankInfo.title}</span>`;
+
+      document.getElementById('result-title').textContent = `恭喜你完成練習！你是「${rankInfo.title}」`;
+      document.getElementById('result-comment').textContent = rankInfo.comment;
+      document.getElementById('result-breakdown').innerHTML = `
+        <span class="px-3 py-1 rounded-xl bg-sky-50 border border-sky-200">第一部分 閱讀理解：${part1Score} / 60 分</span>
+        <span class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200">第二部分 說明方法：${part2Score} / 40 分</span>
+      `;
+      document.getElementById('final-score').textContent = totalScore;
+      document.getElementById('correct-count-label').textContent = `答對 ${correctCount} / ${QUESTIONS.length} 題`;
+
+      resultBanner.classList.remove('hidden');
+      updateProgress();
+
+      // 捲動至成績橫幅
+      const headerOffset = 84;
+      const pos = resultBanner.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, pos - headerOffset),
+        behavior: 'smooth'
+      });
+    }
+
+    /**
+     * 重新作答，清除所有作答與批改狀態
+     */
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach((key) => delete userAnswers[key]);
+      isSubmitted = false;
+
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('warning-box').classList.add('hidden');
+      document.getElementById('quiz-form').reset();
+
+      renderQuestions();
+      updateProgress();
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // 頁面載入完成後初始化題目與進度
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuestions();
+      updateProgress();
+    });
+  </script>
+
+</body></html>
