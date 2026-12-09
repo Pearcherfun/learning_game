@@ -1,0 +1,2479 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中三（S3）文言文閱讀理解訓練：劉基《賣柑者言》</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文宋體與黑體字型，營造古典書卷氛圍 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xuanPaper: '#F9F6EE',
+            cardWhite: '#FFFFFF',
+            inkGreen: '#1E463A',
+            inkGreenDark: '#132F26',
+            inkGreenSoft: '#E6EFEA',
+            ochre: '#9A4E28',
+            ochreDark: '#7C3D1D',
+            ochreSoft: '#F6EAE3',
+            goldMuted: '#B47B2B',
+            goldSoft: '#FBF3E1',
+            charcoal: '#242927'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Noto Sans TC"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F9F6EE;
+      color: #242927;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-classical {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+    }
+
+    /* 桌面版左右雙欄獨立捲動 */
+    @media (min-width: 1024px) {
+      .reading-pane {
+        height: calc(100vh - 122px);
+        overflow-y: auto;
+      }
+      .quiz-pane {
+        height: calc(100vh - 122px);
+        overflow-y: auto;
+      }
+    }
+
+    /* 宣紙書卷風自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFECE3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5BEB0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9B9282;
+    }
+
+    .option-card {
+      transition: all 0.16s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.992);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-5{right:1.25rem}.top-0{top:0px}.top-20{top:5rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.ml-0\.5{margin-left:0.125rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.mb-4{margin-bottom:1rem}.mt-4{margin-top:1rem}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-full{height:100%}.h-4{height:1rem}.h-7{height:1.75rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-\[94\%\]{width:94%}.w-full{width:100%}.w-px{width:1px}.w-4{width:1rem}.w-7{width:1.75rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-4{column-gap:1rem}.gap-y-1\.5{row-gap:0.375rem}.gap-y-2\.5{row-gap:0.625rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-200\/30{border-color:rgb(167 243 208 / 0.3)}.border-emerald-900\/15{border-color:rgb(6 78 59 / 0.15)}.border-emerald-900\/20{border-color:rgb(6 78 59 / 0.2)}.border-inkGreen{--tw-border-opacity:1;border-color:rgb(30 70 58 / var(--tw-border-opacity, 1))}.border-inkGreen\/35{border-color:rgb(30 70 58 / 0.35)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-200\/80{border-color:rgb(231 229 228 / 0.8)}.border-stone-200\/90{border-color:rgb(231 229 228 / 0.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-stone-300\/80{border-color:rgb(214 211 209 / 0.8)}.bg-cardWhite{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-goldMuted{--tw-bg-opacity:1;background-color:rgb(180 123 43 / var(--tw-bg-opacity, 1))}.bg-inkGreen{--tw-bg-opacity:1;background-color:rgb(30 70 58 / var(--tw-bg-opacity, 1))}.bg-inkGreen\/95{background-color:rgb(30 70 58 / 0.95)}.bg-inkGreenSoft{--tw-bg-opacity:1;background-color:rgb(230 239 234 / var(--tw-bg-opacity, 1))}.bg-inkGreenSoft\/85{background-color:rgb(230 239 234 / 0.85)}.bg-ochre{--tw-bg-opacity:1;background-color:rgb(154 78 40 / var(--tw-bg-opacity, 1))}.bg-ochreSoft{--tw-bg-opacity:1;background-color:rgb(246 234 227 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.bg-stone-300{--tw-bg-opacity:1;background-color:rgb(214 211 209 / var(--tw-bg-opacity, 1))}.bg-teal-700{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-xuanPaper{--tw-bg-opacity:1;background-color:rgb(249 246 238 / var(--tw-bg-opacity, 1))}.bg-xuanPaper\/70{background-color:rgb(249 246 238 / 0.7)}.bg-xuanPaper\/80{background-color:rgb(249 246 238 / 0.8)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-goldSoft{--tw-bg-opacity:1;background-color:rgb(251 243 225 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-12{padding-bottom:3rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:"Noto Sans TC", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-\[17px\]{font-size:17px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[2\.05\]{line-height:2.05}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-goldMuted{--tw-text-opacity:1;color:rgb(180 123 43 / var(--tw-text-opacity, 1))}.text-inkGreen{--tw-text-opacity:1;color:rgb(30 70 58 / var(--tw-text-opacity, 1))}.text-inkGreenDark{--tw-text-opacity:1;color:rgb(19 47 38 / var(--tw-text-opacity, 1))}.text-ochre{--tw-text-opacity:1;color:rgb(154 78 40 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-emerald-100 *::selection{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-950 *::selection{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-100::selection{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.selection\:text-emerald-950::selection{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.hover\:border-inkGreen\/60:hover{border-color:rgb(30 70 58 / 0.6)}.hover\:bg-emerald-100\/70:hover{background-color:rgb(209 250 229 / 0.7)}.hover\:bg-inkGreenDark:hover{--tw-bg-opacity:1;background-color:rgb(19 47 38 / var(--tw-bg-opacity, 1))}.hover\:bg-inkGreenSoft\/40:hover{background-color:rgb(230 239 234 / 0.4)}.hover\:bg-ochreDark:hover{--tw-bg-opacity:1;background-color:rgb(124 61 29 / var(--tw-bg-opacity, 1))}.hover\:bg-ochreSoft\/50:hover{background-color:rgb(246 234 227 / 0.5)}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-inkGreenSoft\/35:hover{background-color:rgb(230 239 234 / 0.35)}.hover\:text-stone-700:hover{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.hover\:text-stone-900:hover{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:ring-inkGreen:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 70 58 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-11{height:2.75rem}.sm\:w-11{width:2.75rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:gap-3{gap:0.75rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[18\.5px\]{font-size:18.5px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-\[17px\]{font-size:17px}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- 頂部固定（Sticky）狀態列：標題、15分鐘倒數計時器與作答進度 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200/90 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- 左側標題與文言專項徽章 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-inkGreenSoft text-inkGreen flex items-center justify-center shrink-0 border border-emerald-900/15">
+          <!-- 古典書卷與印章意象 SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-inkGreen text-white tracking-wide">中三 S3 · 文言文精讀</span>
+            <h1 class="text-sm sm:text-lg font-bold text-stone-800 tracking-tight font-classical">劉基《賣柑者言》閱讀理解訓練</h1>
+          </div>
+          <p class="text-xs text-stone-500 mt-0.5 hidden sm:block">
+            建議時間分配：疏通文意與註釋 <strong class="text-inkGreen">5 分鐘</strong> ＋ 完成 20 道選擇題 <strong class="text-ochre">10 分鐘</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側計時器與作答進度顯示 -->
+      <div class="flex items-center gap-2 sm:gap-3 bg-xuanPaper px-3 py-1.5 rounded-2xl border border-stone-200">
+        <!-- 桌面版作答進度 -->
+        <div class="hidden md:flex flex-col pr-3 border-r border-stone-300/80">
+          <div class="flex items-center justify-between text-xs text-stone-600 mb-1 gap-3">
+            <span>作答進度</span>
+            <span>已答 <strong id="header-answered" class="text-inkGreen font-bold">0</strong> / 20 題</span>
+          </div>
+          <div class="w-24 bg-stone-200 h-1.5 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="bg-inkGreen h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 15 分鐘倒數計時數字 -->
+        <div class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-ochre" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timer-display" class="font-mono text-xl sm:text-2xl font-bold text-inkGreenDark tracking-wider select-none">15:00</span>
+        </div>
+
+        <div class="h-5 w-px bg-stone-300 mx-0.5"></div>
+
+        <!-- 開始計時 / 暫停 按鈕 -->
+        <button id="btn-toggle-timer" type="button" onclick="toggleTimer()" class="px-3 py-1.5 rounded-xl bg-inkGreen hover:bg-inkGreenDark text-white text-xs sm:text-sm font-semibold transition shadow-xs flex items-center gap-1 cursor-pointer">
+          <span id="timer-btn-icon">▶</span>
+          <span id="timer-btn-text">開始計時</span>
+        </button>
+
+        <!-- 重設 按鈕 -->
+        <button id="btn-reset-timer" type="button" onclick="resetTimer()" title="重設計時器" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100 text-xs sm:text-sm font-medium transition cursor-pointer">
+          重設
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版進度條與建議時間列 -->
+    <div class="md:hidden bg-inkGreenSoft/85 px-4 py-1.5 border-t border-stone-200/80">
+      <div class="flex items-center justify-between text-xs text-inkGreenDark mb-1">
+        <span>疏通文意 <strong>5 分鐘</strong> ＋ 作答 <strong>10 分鐘</strong></span>
+        <span>已答 <strong id="mobile-answered">0</strong> / 20 題</span>
+      </div>
+      <div class="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+        <div id="mobile-progress-bar" class="bg-inkGreen h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 溫和視覺提示橫幅（替代 alert，支援跳轉未答題目與強制交卷確認） -->
+  <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl rounded-2xl shadow-xl border px-4 py-3.5 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span id="toast-icon" class="text-xl leading-none mt-0.5">⏰</span>
+        <div>
+          <h3 id="toast-title" class="font-bold text-sm">提示</h3>
+          <p id="toast-message" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
+          <!-- 未作答題目操作按鈕 -->
+          <div id="toast-actions" class="hidden mt-2.5 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="jumpToFirstUnanswered()" class="px-3 py-1 rounded-xl bg-inkGreen hover:bg-inkGreenDark text-white text-xs font-bold shadow-xs cursor-pointer">
+              跳轉至未答題目
+            </button>
+            <button type="button" onclick="forceSubmitQuiz()" class="px-3 py-1 rounded-xl bg-ochre hover:bg-ochreDark text-white text-xs font-bold shadow-xs cursor-pointer">
+              確認強制交卷
+            </button>
+            <button type="button" onclick="hideToast()" class="px-3 py-1 rounded-xl bg-white border border-stone-300 text-slate-700 hover:bg-stone-100 text-xs font-medium cursor-pointer">
+              關閉提示
+            </button>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-stone-400 hover:text-stone-700 p-1 rounded-lg cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 主內容區：桌面版左文右題獨立捲動，手機/平板上下排列 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- 左側欄位：古典文言原文、難詞註釋與寫作背景 -->
+    <section id="article-section" aria-label="文言文原文與註釋" class="lg:col-span-6 reading-pane bg-cardWhite rounded-3xl shadow-xs border border-stone-200/90 p-5 sm:p-7">
+      <!-- 標題與閱讀輔助工具列 -->
+      <div class="border-b border-stone-100 pb-4 mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <span class="inline-block text-xs font-bold text-inkGreen bg-inkGreenSoft px-3 py-1 rounded-full">明 · 劉基《誠意伯文集》</span>
+            <span class="inline-block text-xs font-semibold text-ochre bg-ochreSoft px-2.5 py-1 rounded-full">寓言雜文 · 託物諷諭</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold font-classical text-stone-900 tracking-wide">《賣柑者言》</h2>
+        </div>
+
+        <!-- 段落編號開關 + 標準字體 / 大字體切換 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleParaNumbers()" id="btn-para-toggle" class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-emerald-900/20 bg-inkGreenSoft text-inkGreen hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-1.5" title="顯示或隱藏段落編號 ①-④">
+            <span id="para-toggle-dot" class="w-2 h-2 rounded-full bg-inkGreen"></span>
+            <span>段落編號</span>
+          </button>
+
+          <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl" title="切換原文與註釋字體大小">
+            <button type="button" onclick="setFontSize('normal')" id="font-normal" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-inkGreen shadow-xs cursor-pointer">標準字體</button>
+            <button type="button" onclick="setFontSize('large')" id="font-large" class="px-2.5 py-1 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 cursor-pointer">大字體</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 段完整文言原文（預設顯示 ① 至 ④ 段落編號） -->
+      <article id="article-content" class="space-y-5 font-classical text-[17px] sm:text-[18.5px] leading-[2.05] text-stone-800 tracking-wider bg-xuanPaper/70 p-5 sm:p-6 rounded-2xl border border-stone-200/80">
+        <p class="leading-[2.05]">
+          <span class="para-badge inline-flex items-center justify-center mr-1.5 w-6 h-6 text-xs font-sans font-bold rounded-full bg-inkGreenSoft text-inkGreen border border-emerald-900/20 select-none align-middle">①</span>
+          杭有賣果者，善藏柑，涉寒暑不潰，出之燁然，玉質而金色。置於市，賈十倍，人爭鬻之。予貿得其一，剖之，如有煙撲口鼻，視其中，則乾若敗絮。
+        </p>
+
+        <p class="leading-[2.05]">
+          <span class="para-badge inline-flex items-center justify-center mr-1.5 w-6 h-6 text-xs font-sans font-bold rounded-full bg-inkGreenSoft text-inkGreen border border-emerald-900/20 select-none align-middle">②</span>
+          予怪而問之曰：「若所市於人者，將以實籩豆、奉祭祀、供賓客乎？將衒外以惑愚瞽也？甚矣哉，為欺也！」
+        </p>
+
+        <p class="leading-[2.05]">
+          <span class="para-badge inline-flex items-center justify-center mr-1.5 w-6 h-6 text-xs font-sans font-bold rounded-full bg-inkGreenSoft text-inkGreen border border-emerald-900/20 select-none align-middle">③</span>
+          賣者笑曰：「吾業是有年矣，吾賴是以食吾軀。吾售之，人取之，未嘗有言，而獨不足子所乎？世之為欺者不寡矣，而獨我也乎？吾子未之思也！今夫佩虎符、坐皋比者，洸洸乎干城之具也，果能授孫、吳之略耶？峨大冠、拖長紳者，昂昂乎廟堂之器也，果能建伊、皋之業耶？盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理，坐糜廩粟而不知恥。觀其坐高堂，騎大馬，醉醇醴而飫肥鮮者，孰不巍巍乎可畏，赫赫乎可象也！又何往而不金玉其外、敗絮其中也哉！今子是之不察，而以察吾柑！」
+        </p>
+
+        <p class="leading-[2.05]">
+          <span class="para-badge inline-flex items-center justify-center mr-1.5 w-6 h-6 text-xs font-sans font-bold rounded-full bg-inkGreenSoft text-inkGreen border border-emerald-900/20 select-none align-middle">④</span>
+          予默默無以應。退而思其言，類東方生滑稽之流。豈其憤世嫉邪者耶？而託於柑以諷耶？
+        </p>
+      </article>
+
+      <!-- 可展開/收合輔助面板區：重點難詞註釋 + 寫作背景小錦囊 -->
+      <div class="mt-5 space-y-3">
+        <!-- 面板一：重點難詞註釋 -->
+        <div class="rounded-2xl border border-stone-200 bg-white overflow-hidden">
+          <button type="button" onclick="toggleAccordion('glossary-body', 'glossary-chevron')" class="w-full px-4 py-3 flex items-center justify-between text-left text-xs sm:text-sm font-bold text-inkGreen hover:bg-inkGreenSoft/40 transition cursor-pointer">
+            <span class="flex items-center gap-2">
+              <span>📜</span>
+              <span>重點難詞註釋（點擊展開／收合 19 條文言字詞詳解）</span>
+            </span>
+            <span id="glossary-chevron" class="text-stone-500 transition-transform duration-200">▼</span>
+          </button>
+          <div id="glossary-body" class="hidden px-4 pb-4 pt-2 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【涉寒暑】</dt><dd class="inline">經歷冬天和夏天，指經過一整年。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【燁然】</dt><dd class="inline">光彩鮮明、耀眼的樣子。燁（yè）。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【敗絮】</dt><dd class="inline">破爛的棉絮。絮（xù）。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【若】</dt><dd class="inline">第二人稱代詞，你。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【市】</dt><dd class="inline">動詞，賣、出售（「若所市於人者」）。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【實籩豆】</dt><dd class="inline">裝滿祭器。籩（biān）、豆，古代祭祀與宴會用的禮器。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【衒外以惑愚瞽】</dt><dd class="inline">炫耀外表來迷惑愚蠢和瞎眼的人。衒（xuàn），同「炫」；瞽（gǔ），盲人。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【食吾軀】</dt><dd class="inline">養活我自己。食（sì），使動用法，使……吃，即「養活」。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【虎符】</dt><dd class="inline">古代調兵的憑證，銅製虎形，此處代指掌握兵權的武將。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【皋比】</dt><dd class="inline">虎皮，古代將帥坐的虎皮椅墊，代指武將。皋（gāo）比（pí）。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【洸洸乎】</dt><dd class="inline">威武雄壯的樣子。洸（guāng）。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【干城】</dt><dd class="inline">盾牌和城牆，比喻捍衛國家的將才。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【伊、皋】</dt><dd class="inline">伊尹和皋陶（yáo），商湯與舜帝時期的著名賢相。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【法斁】</dt><dd class="inline">法度敗壞。斁（dù），敗壞。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【坐糜廩粟】</dt><dd class="inline">白白浪費國家糧倉裡的米穀（俸祿）。糜（mí），浪費；廩（lǐn），糧倉。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【醇醴】</dt><dd class="inline">味厚的美酒。醴（lǐ），甜酒。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【飫肥鮮】</dt><dd class="inline">飽食肥美的魚肉。飫（yù），飽食。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80"><dt class="font-bold text-inkGreen inline">【金玉其外，敗絮其中】</dt><dd class="inline">外表像金玉般華美，裡面卻像破棉絮般腐敗。比喻虛有其表。</dd></div>
+              <div class="p-2 rounded-xl bg-xuanPaper/80 sm:col-span-2"><dt class="font-bold text-inkGreen inline">【東方生】</dt><dd class="inline">指漢武帝時著名文學家東方朔，他性格幽默詼諧，常借滑稽言辭勸諫君主、諷刺時弊。</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- 面板二：寫作背景小錦囊 -->
+        <div class="rounded-2xl border border-stone-200 bg-white overflow-hidden">
+          <button type="button" onclick="toggleAccordion('bg-body', 'bg-chevron')" class="w-full px-4 py-3 flex items-center justify-between text-left text-xs sm:text-sm font-bold text-ochre hover:bg-ochreSoft/50 transition cursor-pointer">
+            <span class="flex items-center gap-2">
+              <span>🏮</span>
+              <span>寫作背景小錦囊（點擊展開／收合時代背景與創作動機）</span>
+            </span>
+            <span id="bg-chevron" class="text-stone-500 transition-transform duration-200">▼</span>
+          </button>
+          <div id="bg-body" class="hidden px-4 pb-4 pt-2 border-t border-stone-100 text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed">
+            <p><strong>1. 時代背景：</strong>本文寫於<strong>元朝末年</strong>。當時元順帝荒淫無道，朝政極度腐敗，達官貴人貪贓枉法、欺壓百姓，對內無法平定民變、整頓吏治，對外喪失抵禦能力，整個統治階層早已「金玉其外，敗絮其中」。</p>
+            <p><strong>2. 作者經歷與動機：</strong>劉基（字伯溫）曾任元朝官吏，因剛直不阿、屢遭排擠而憤然辭官，隱居於浙江杭州。他目睹元末官場腐朽與百姓疾苦，滿腔憤懣卻不便直言批判朝廷，於是借杭州市井賣柑小販之口「託物諷諭」，以敗絮之柑辛辣諷刺虛有其表的文臣武將，也批評世人只重表面、不察本質的弊病。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側欄位：20 道中三文言選擇題與即時多維度診斷報告 -->
+    <section aria-label="文言文閱讀理解練習題" class="lg:col-span-6 quiz-pane space-y-5 pb-12">
+
+      <!-- 即時成績與四大知識範疇診斷報告卡片（交卷後顯示） -->
+      <div id="result-card" class="hidden bg-white rounded-3xl shadow-md border-2 border-inkGreen/35 p-6 transition-all">
+        <!-- 頂部總分與評語 -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-stone-100">
+          <div class="text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2 mb-1.5 flex-wrap">
+              <span class="px-3 py-0.5 rounded-full bg-inkGreenSoft text-inkGreen text-xs font-bold">文言文專項評估報告</span>
+              <span id="time-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-800" id="result-greeting">完成挑戰！</h2>
+            <p class="text-sm text-stone-600 mt-1 leading-relaxed" id="result-comment"></p>
+          </div>
+
+          <!-- 百分制總分徽章 -->
+          <div class="flex items-center shrink-0">
+            <div class="w-24 h-24 sm:w-26 sm:h-26 rounded-full bg-inkGreenSoft border-4 border-inkGreen flex flex-col items-center justify-center shadow-inner">
+              <span class="text-[11px] text-inkGreenDark font-bold">總得分</span>
+              <div class="flex items-baseline">
+                <span id="score-number" class="text-3xl font-extrabold text-inkGreen">0</span>
+                <span class="text-xs font-bold text-inkGreenDark ml-0.5">/100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四大知識範疇得分率進度條 -->
+        <div class="py-4 border-b border-stone-100">
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">📊 四大知識範疇得分率診斷</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 範疇一：文言知識 (7題) -->
+            <div class="p-3 rounded-2xl bg-xuanPaper border border-stone-200/80">
+              <div class="flex items-center justify-between text-xs font-bold text-stone-700 mb-1">
+                <span>一、文言知識（字詞與句式）</span>
+                <span id="dim-classical-text" class="text-inkGreen">0/7 題 (0%)</span>
+              </div>
+              <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden mb-1">
+                <div id="dim-classical-bar" class="bg-inkGreen h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="dim-classical-advice" class="text-[11px] text-stone-500">通假字、詞類活用、賓語前置</p>
+            </div>
+
+            <!-- 範疇二：內容深究 (5題) -->
+            <div class="p-3 rounded-2xl bg-xuanPaper border border-stone-200/80">
+              <div class="flex items-center justify-between text-xs font-bold text-stone-700 mb-1">
+                <span>二、內容深究（文意與人物）</span>
+                <span id="dim-content-text" class="text-ochre">0/5 題 (0%)</span>
+              </div>
+              <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden mb-1">
+                <div id="dim-content-bar" class="bg-ochre h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="dim-content-advice" class="text-[11px] text-stone-500">對話交鋒、朝政腐敗與作者態度</p>
+            </div>
+
+            <!-- 範疇三：寫作背景 (3題) -->
+            <div class="p-3 rounded-2xl bg-xuanPaper border border-stone-200/80">
+              <div class="flex items-center justify-between text-xs font-bold text-stone-700 mb-1">
+                <span>三、寫作背景（時代與動機）</span>
+                <span id="dim-background-text" class="text-goldMuted">0/3 題 (0%)</span>
+              </div>
+              <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden mb-1">
+                <div id="dim-background-bar" class="bg-goldMuted h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="dim-background-advice" class="text-[11px] text-stone-500">元末時弊、劉基遭際與東方朔典故</p>
+            </div>
+
+            <!-- 範疇四：寫作技巧 (5題) -->
+            <div class="p-3 rounded-2xl bg-xuanPaper border border-stone-200/80">
+              <div class="flex items-center justify-between text-xs font-bold text-stone-700 mb-1">
+                <span>四、寫作技巧（修辭與結構）</span>
+                <span id="dim-technique-text" class="text-teal-700">0/5 題 (0%)</span>
+              </div>
+              <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden mb-1">
+                <div id="dim-technique-bar" class="bg-teal-700 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="dim-technique-advice" class="text-[11px] text-stone-500">託物諷諭、對比、排比反問、先抑後揚</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部統計數據與「只看錯題」/「重新練習」操作列 -->
+        <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-stone-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span>答對：<strong id="correct-count" class="text-stone-900">0</strong> / 20 題</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>⏱️ 實際用時：<strong id="time-spent" class="text-stone-900">0 分 0 秒</strong></span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button type="button" id="btn-filter-wrong" onclick="toggleWrongFilter()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+              <span>🔍</span>
+              <span id="filter-wrong-text">只看錯題</span>
+            </button>
+
+            <button type="button" onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-inkGreen hover:bg-inkGreenDark text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5">
+              <span>🔄</span>
+              <span>重新練習</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 作答進度提示列 -->
+      <div class="bg-white rounded-2xl px-5 py-3.5 shadow-xs border border-stone-200/90 flex items-center justify-between gap-4">
+        <div class="text-sm font-medium text-stone-700 shrink-0">
+          作答進度：<span id="answered-count" class="font-bold text-inkGreen">0</span> / 20 題
+        </div>
+        <div class="flex-1 bg-stone-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-inkGreen h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span class="text-xs text-stone-500 hidden sm:inline shrink-0">每題 5 分 · 滿分 100 分</span>
+      </div>
+
+      <!-- 20 道選擇題列表容器 -->
+      <form id="quiz-form" class="space-y-4"><div id="question-card-1" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                1
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                通假字辨析
+              </span>
+            </div>
+            <span id="status-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第①段「置於市，賈十倍，人爭鬻之」中，「賈」字的正確讀音及通假意義是甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q1-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q1" value="A" onchange="handleOptionChange(1, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">讀作 jiǎ，通「假」，指虛假的柑子</span>
+            <span id="opt-icon-q1-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q1-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q1" value="B" onchange="handleOptionChange(1, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">讀作 jià，通「價」，指價錢、價格</span>
+            <span id="opt-icon-q1-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q1-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q1" value="C" onchange="handleOptionChange(1, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">讀作 gǔ，指做買賣的商人</span>
+            <span id="opt-icon-q1-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q1-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q1" value="D" onchange="handleOptionChange(1, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">讀作 jià，指嫁接果樹的方法</span>
+            <span id="opt-icon-q1-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-1" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第①段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【通假字考點】「置於市，賈十倍」意為「放在市場上出售，價錢高出十倍」。此處「賈」通「價」（jià），作名詞，指價格。另外，第②段「將衒外以惑愚瞽也」中的「衒」亦通「炫」。</p>
+          </div>
+        </div><div id="question-card-2" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                2
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                一詞多義（市／鬻／貿）
+              </span>
+            </div>
+            <span id="status-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            下列各句中，加引號字詞的解釋哪一項<strong>錯誤</strong>？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q2-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q2" value="A" onchange="handleOptionChange(2, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">置於「市」（集市、市場）</span>
+            <span id="opt-icon-q2-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q2-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q2" value="B" onchange="handleOptionChange(2, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">人爭「鬻」之（買）</span>
+            <span id="opt-icon-q2-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q2-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q2" value="C" onchange="handleOptionChange(2, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">予「貿」得其一（購買）</span>
+            <span id="opt-icon-q2-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q2-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q2" value="D" onchange="handleOptionChange(2, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">若所「市」於人者（市場）</span>
+            <span id="opt-icon-q2-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-2" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第①、②段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：D</span>
+            </div>
+            <p class="text-stone-700">【實詞與一詞多義】「市」在「置於市」中作名詞「市場」解；但在第②段「若所市於人者」（你賣給別人的東西）中作動詞「賣、出售」解，故 D 項解釋錯誤。「鬻」（yù）本義為賣，在「人爭鬻之」中作「買」解；「貿」為購買。</p>
+          </div>
+        </div><div id="question-card-3" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                3
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                詞類活用（使動／意動）
+              </span>
+            </div>
+            <span id="status-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            下列哪一句中加引號詞語的活用現象，與「吾賴是以『食』吾軀」中的「食」字用法相同（使動用法）？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q3-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q3" value="A" onchange="handleOptionChange(3, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">予「怪」而問之曰</span>
+            <span id="opt-icon-q3-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q3-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q3" value="B" onchange="handleOptionChange(3, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">又何往而不「金玉」其外</span>
+            <span id="opt-icon-q3-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q3-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q3" value="C" onchange="handleOptionChange(3, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">將以「實」籩豆</span>
+            <span id="opt-icon-q3-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q3-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q3" value="D" onchange="handleOptionChange(3, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">而「託」於柑以諷耶</span>
+            <span id="opt-icon-q3-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-3" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第②、③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【詞類活用分析】「食吾軀」中的「食」（sì）是使動用法，意為「使自己的身體有飯吃（養活自己）」。C 項「實籩豆」中的「實」也是使動用法，意為「使籩豆充實（裝滿祭器）」。A 項「怪」（覺得奇怪）與 B 項「金玉」（把……裝飾得像金玉一樣）均為意動用法。</p>
+          </div>
+        </div><div id="question-card-4" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                4
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                特殊句式（賓語前置）
+              </span>
+            </div>
+            <span id="status-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            文言文中，代詞作賓語在否定句中常前置，或用「之」字把賓語提前。下列哪一組句子全部屬於「賓語前置句」？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q4-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q4" value="A" onchange="handleOptionChange(4, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">① 吾子未之思也　② 今子是之不察</span>
+            <span id="opt-icon-q4-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q4-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q4" value="B" onchange="handleOptionChange(4, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">① 杭有賣果者　　② 予貿得其一</span>
+            <span id="opt-icon-q4-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q4-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q4" value="C" onchange="handleOptionChange(4, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">① 善藏柑，涉寒暑不潰　② 退而思其言</span>
+            <span id="opt-icon-q4-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q4-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q4" value="D" onchange="handleOptionChange(4, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">① 盗起而不知禦　② 民困而不知救</span>
+            <span id="opt-icon-q4-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-4" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：A</span>
+            </div>
+            <p class="text-stone-700">【文言特殊句式】①「吾子未之思也」即「吾子未思之也」，否定句中代詞賓語「之」前置於動詞「思」前；②「今子是之不察」即「今子不察是」，用結構助詞「之」將賓語「是」（這件事）提前。兩句皆為標準的賓語前置句。</p>
+          </div>
+        </div><div id="question-card-5" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                5
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                倒裝句式（主謂倒裝）
+              </span>
+            </div>
+            <span id="status-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第②段「甚矣哉，為欺也！」屬於哪一種文言特殊句式，表達了作者怎樣的語氣？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q5-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q5" value="A" onchange="handleOptionChange(5, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">被動句；表達作者無可奈何的哀歎語氣</span>
+            <span id="opt-icon-q5-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q5-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q5" value="B" onchange="handleOptionChange(5, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">判斷句；客觀冷靜地陳述賣柑者欺騙人的事實</span>
+            <span id="opt-icon-q5-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q5-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q5" value="C" onchange="handleOptionChange(5, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">主謂倒裝句；將謂語「甚矣哉」提前，強烈表達作者的憤慨與斥責</span>
+            <span id="opt-icon-q5-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q5-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q5" value="D" onchange="handleOptionChange(5, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">省略句；省略了賣柑者欺騙顧客的具體過程</span>
+            <span id="opt-icon-q5-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-5" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第②段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【主謂倒裝句】正常語序應為「為欺也，甚矣哉！」（欺騙人真是太過分了！）。作者把謂語「甚矣哉」置於主語「為欺也」之前，連用「矣」「哉」兩個語氣詞，強烈抒發被欺騙後的憤怒與斥責。</p>
+          </div>
+        </div><div id="question-card-6" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                6
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                虛詞用法辨析
+              </span>
+            </div>
+            <span id="status-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第④段「豈其憤世嫉邪者耶？而託於柑以諷耶？」中，「豈……耶？」所表達的語氣是甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q6-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q6" value="A" onchange="handleOptionChange(6, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">表示完全否定，認為賣柑者絕不是憤世嫉俗的人</span>
+            <span id="opt-icon-q6-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q6-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q6" value="B" onchange="handleOptionChange(6, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">表示委婉揣測與反問，意為「難道他是……的人嗎？」</span>
+            <span id="opt-icon-q6-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q6-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q6" value="C" onchange="handleOptionChange(6, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">表示命令與要求，催促賣柑者立即交代真實身份</span>
+            <span id="opt-icon-q6-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q6-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q6" value="D" onchange="handleOptionChange(6, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">表示假設條件，意為「如果他是一個憤世嫉俗的人」</span>
+            <span id="opt-icon-q6-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-6" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第④段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【虛詞辨析】「豈……耶？」是文言文常見的揣測兼反問固定句式。「豈」相當於「難道、莫非」，「耶」是疑問語氣詞。此句表現劉基在冷靜思考後，恍然揣測賣柑者莫非是位憤世嫉俗、借柑諷世的隱士。</p>
+          </div>
+        </div><div id="question-card-7" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                7
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-inkGreenSoft text-inkGreen text-xs font-bold">
+                文言知識
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                文言詞語與典故
+              </span>
+            </div>
+            <span id="status-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第③段中「佩虎符、坐皋比者」和「峨大冠、拖長紳者」分別指代哪兩類人？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q7-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q7" value="A" onchange="handleOptionChange(7, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">民間獵戶與富商巨賈</span>
+            <span id="opt-icon-q7-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q7-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q7" value="B" onchange="handleOptionChange(7, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">統兵的武將與朝廷的文官</span>
+            <span id="opt-icon-q7-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q7-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q7" value="C" onchange="handleOptionChange(7, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">隱居山林的道士與儒生</span>
+            <span id="opt-icon-q7-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q7-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q7" value="D" onchange="handleOptionChange(7, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">市場上的商販與地方差役</span>
+            <span id="opt-icon-q7-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-7" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【文化常識與借代】「虎符」（調兵憑證）與「皋比」（虎皮椅墊）皆為將帥軍旅之物，借代「武將」（下文「干城之具」「孫、吳之略」亦印證）；「峨大冠」（高帽子）與「拖長紳」（長腰帶）是文臣朝服，借代「文官」（下文「廟堂之器」「伊、皋之業」亦印證）。</p>
+          </div>
+        </div><div id="question-card-8" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                8
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-ochreSoft text-ochre text-xs font-bold">
+                內容深究
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                情節起因與矛盾
+              </span>
+            </div>
+            <span id="status-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            作者最初為甚麼會責問賣柑者，並指責他「為欺也」？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q8-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q8" value="A" onchange="handleOptionChange(8, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為賣柑者把柑子價格抬高十倍，卻拒絕賣給作者</span>
+            <span id="opt-icon-q8-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q8-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q8" value="B" onchange="handleOptionChange(8, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為柑子外表如玉質金色般光鮮，剖開後卻冒煙且乾癟如破棉絮</span>
+            <span id="opt-icon-q8-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q8-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q8" value="C" onchange="handleOptionChange(8, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為賣柑者在祭祀大典上公開售賣腐爛的水果</span>
+            <span id="opt-icon-q8-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q8-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q8" value="D" onchange="handleOptionChange(8, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為賣柑者對顧客態度傲慢，出言不遜</span>
+            <span id="opt-icon-q8-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-8" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第①、②段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【依據第①、②段】作者見柑子「出之燁然，玉質而金色」，便花十倍高價買了一個，不料「剖之，如有煙撲口鼻，視其中，則乾若敗絮」，名實嚴重不符，因此作者認為賣柑者以華美外表欺騙世人。</p>
+          </div>
+        </div><div id="question-card-9" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                9
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-ochreSoft text-ochre text-xs font-bold">
+                內容深究
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                人物論辯邏輯
+              </span>
+            </div>
+            <span id="status-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            面對作者的嚴厲指責，賣柑者是透過哪三個步驟進行反駁，令作者無言以對的？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q9-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q9" value="A" onchange="handleOptionChange(9, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先道歉認錯 → 再退還十倍購柑錢 → 最後訴說生活艱辛</span>
+            <span id="opt-icon-q9-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q9-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q9" value="B" onchange="handleOptionChange(9, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先言賴此謀生且眾人未怨 → 再舉文武百官欺世盜名為例 → 最後反詰作者捨本逐末</span>
+            <span id="opt-icon-q9-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q9-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q9" value="C" onchange="handleOptionChange(9, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先批評杭州市場物價過高 → 再讚美古代名將孫武與吳起 → 最後勸作者隱居</span>
+            <span id="opt-icon-q9-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q9-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q9" value="D" onchange="handleOptionChange(9, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先否認柑子內部乾癟 → 再指責作者不懂辨別好柑 → 最後憤然離去</span>
+            <span id="opt-icon-q9-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-9" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【依據第③段】賣柑者的反駁層次極為嚴密：第一步說明自己以此謀生、你情我願（「吾賴是以食吾軀……未嘗有言」）；第二步指出世上欺世者甚多，痛陳文臣武將欺君誤國；第三步反詰作者只察小柑而不察朝政大弊（「今子是之不察，而以察吾柑」）。</p>
+          </div>
+        </div><div id="question-card-10" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                10
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-ochreSoft text-ochre text-xs font-bold">
+                內容深究
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                文意細節理解
+              </span>
+            </div>
+            <span id="status-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            賣柑者在文中揭露了當時朝廷官僚哪些具體的腐敗與無能表現？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q10-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q10" value="A" onchange="handleOptionChange(10, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">盜起不知禦、民困不知救、吏奸不知禁、法斁不知理，只知貪圖享樂</span>
+            <span id="opt-icon-q10-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q10-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q10" value="B" onchange="handleOptionChange(10, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">只顧鑽研兵法與治國之道，卻忽略了自身衣著與儀表</span>
+            <span id="opt-icon-q10-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q10-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q10" value="C" onchange="handleOptionChange(10, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">經常微服私訪民間，與市井小販爭奪商業利益</span>
+            <span id="opt-icon-q10-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q10-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q10" value="D" onchange="handleOptionChange(10, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">雖然軍事與政績平平，但生活節儉清廉，不浪費國家一粒米</span>
+            <span id="opt-icon-q10-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-10" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：A</span>
+            </div>
+            <p class="text-stone-700">【依據第③段】文中用四個「不知」揭露官員失職：「盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理」，並斥責他們「坐糜廩粟而不知恥」，只顧「坐高堂，騎大馬，醉醇醴而飫肥鮮」。</p>
+          </div>
+        </div><div id="question-card-11" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                11
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-ochreSoft text-ochre text-xs font-bold">
+                內容深究
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                作者心理深究
+              </span>
+            </div>
+            <span id="status-badge-11" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第④段寫作者聽完賣柑者一番話後「予默默無以應」，作者當時「無以應」的深層原因是甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q11-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q11" value="A" onchange="handleOptionChange(11, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">作者害怕賣柑者人多勢眾，不敢在集市上與他爭吵</span>
+            <span id="opt-icon-q11-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q11-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q11" value="B" onchange="handleOptionChange(11, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">作者認為賣柑者滿口胡言，不屑與市井小民計較</span>
+            <span id="opt-icon-q11-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q11-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q11" value="C" onchange="handleOptionChange(11, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">賣柑者一針見血地道出朝政腐敗的社會現實，令作者深感震撼與共鳴</span>
+            <span id="opt-icon-q11-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q11-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q11" value="D" onchange="handleOptionChange(11, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">作者突然想起家中有急事需要處理，只好匆忙離開</span>
+            <span id="opt-icon-q11-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-11" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第④段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【依據第④段】劉基身為有識之士，深知賣柑者所揭露的官場腐敗全屬事實；自己責備小販賣敗柑，卻對當權者欺世誤國無能為力，賣柑者的話正擊中時代痛處，故作者無言以對，退而深思。</p>
+          </div>
+        </div><div id="question-card-12" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                12
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-ochreSoft text-ochre text-xs font-bold">
+                內容深究
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                主旨思想概括
+              </span>
+            </div>
+            <span id="status-badge-12" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            綜觀全文，作者借賣柑者之口批評「金玉其外，敗絮其中」的現象，最核心的諷刺對象是誰？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q12-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q12" value="A" onchange="handleOptionChange(12, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">杭州集市上所有哄抬物價的無良商販</span>
+            <span id="opt-icon-q12-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q12-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q12" value="B" onchange="handleOptionChange(12, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">只看重外表而盲目搶購高價商品的愚昧百姓</span>
+            <span id="opt-icon-q12-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q12-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q12" value="C" onchange="handleOptionChange(12, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">威儀赫赫卻德不配位、禍國殃民的朝廷文武官僚</span>
+            <span id="opt-icon-q12-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q12-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q12" value="D" onchange="handleOptionChange(12, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">古代只懂紙上談兵的軍事家孫武和吳起</span>
+            <span id="opt-icon-q12-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-12" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③、④段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【全篇主旨】賣柑者賣敗柑只是引子，文章真正矛頭直指「佩虎符、坐皋比」的武將與「峨大冠、拖長紳」的文官——他們表面威風凛凛，實則無德無能、貪腐誤國，才是最大的欺世者。</p>
+          </div>
+        </div><div id="question-card-13" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                13
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-goldSoft text-amber-900 text-xs font-bold">
+                寫作背景
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                時代背景與社會現實
+              </span>
+            </div>
+            <span id="status-badge-13" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            劉基創作《賣柑者言》的時代背景是甚麼？文中哪一句最能反映當時民不聊生、社會動盪的現實？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q13-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q13" value="A" onchange="handleOptionChange(13, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">唐代安史之亂時期；「置於市，賈十倍，人爭鬻之」</span>
+            <span id="opt-icon-q13-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q13-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q13" value="B" onchange="handleOptionChange(13, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">元末朝政腐敗時期；「盜起而不知禦，民困而不知救」</span>
+            <span id="opt-icon-q13-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q13-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q13" value="C" onchange="handleOptionChange(13, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">北宋積貧積弱時期；「善藏柑，涉寒暑不潰」</span>
+            <span id="opt-icon-q13-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q13-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q13" value="D" onchange="handleOptionChange(13, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">明末宦官專權時期；「將以實籩豆、奉祭祀、供賓客乎」</span>
+            <span id="opt-icon-q13-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-13" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③段及寫作背景）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【寫作背景考點】《賣柑者言》作於元末。當時政治黑暗、民變四起、官吏貪腐，文中所寫「盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理」正是元末社會危機的真實寫照。</p>
+          </div>
+        </div><div id="question-card-14" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                14
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-goldSoft text-amber-900 text-xs font-bold">
+                寫作背景
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                作者遭際與創作動機
+              </span>
+            </div>
+            <span id="status-badge-14" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            劉基當時辭官隱居杭州，為甚麼不直接寫奏章彈劾官員，而要虛構一位「賣柑者」來發言？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q14-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q14" value="A" onchange="handleOptionChange(14, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為劉基當時只是一介平民，從未在朝廷擔任過任何官職</span>
+            <span id="opt-icon-q14-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q14-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q14" value="B" onchange="handleOptionChange(14, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">元末言路堵塞、政治高壓，借市井小販之口「託物諷諭」既能避禍，又更具諷刺力量</span>
+            <span id="opt-icon-q14-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q14-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q14" value="C" onchange="handleOptionChange(14, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為劉基非常喜愛吃杭州的柑子，順便記錄一次購物經歷</span>
+            <span id="opt-icon-q14-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q14-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q14" value="D" onchange="handleOptionChange(14, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">因為當時朝廷規定文人只能撰寫民間故事，禁止議論政治</span>
+            <span id="opt-icon-q14-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-14" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第④段及寫作背景）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【創作動機分析】劉基在元朝任官時因剛直遭排擠而歸隱杭州。在言論受壓的黑暗年代，直接抨擊朝政易招殺身之禍，借「賣柑者」這一市井小人物之口揭露大官僚的虛偽，形成強烈反差，既安全又犀利。</p>
+          </div>
+        </div><div id="question-card-15" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                15
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-goldSoft text-amber-900 text-xs font-bold">
+                寫作背景
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                文化典故與人物評價
+              </span>
+            </div>
+            <span id="status-badge-15" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            文末作者將賣柑者比作「東方生滑稽之流」，作者提及漢代「東方生」（東方朔）的用意是甚麼？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q15-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q15" value="A" onchange="handleOptionChange(15, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">嘲笑賣柑者像小丑一樣只會講笑話逗人開心，毫無真才實學</span>
+            <span id="opt-icon-q15-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q15-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q15" value="B" onchange="handleOptionChange(15, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">暗示賣柑者其實是東方朔的後代子孫，祖傳種柑手藝</span>
+            <span id="opt-icon-q15-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q15-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q15" value="C" onchange="handleOptionChange(15, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">借東方朔善用詼諧言辭諷諫時政的形象，肯定賣柑者是位「憤世嫉邪、託物諷世」的智者</span>
+            <span id="opt-icon-q15-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q15-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q15" value="D" onchange="handleOptionChange(15, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">批評賣柑者說話油腔滑調，故意轉移話題逃避責任</span>
+            <span id="opt-icon-q15-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-15" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第④段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：C</span>
+            </div>
+            <p class="text-stone-700">【典故作用分析】漢武帝時的東方朔以滑稽多智著稱，常在看似玩笑的言辭中蘊含諷諫朝政的深意。作者說賣柑者「類東方生滑稽之流。豈其憤世嫉邪者耶？而託於柑以諷耶？」，正是對其深沉憂世情懷的高度肯定。</p>
+          </div>
+        </div><div id="question-card-16" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                16
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                寫作技巧
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                表現手法（借物喻人／託物諷諭）
+              </span>
+            </div>
+            <span id="status-badge-16" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            本文最核心的寫作手法是「借物喻人／託物諷諭」。文中的「柑」與現實中的哪一類人形成精準的對應關係？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q16-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q16" value="A" onchange="handleOptionChange(16, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">「玉質而金色」的外皮喻指官員顯赫的威儀與華麗的排場；「乾若敗絮」的內裡喻指官員腐敗無能的本質</span>
+            <span id="opt-icon-q16-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q16-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q16" value="B" onchange="handleOptionChange(16, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">「涉寒暑不潰」的柑喻指那些歷經磨難仍堅守節操的忠臣良將</span>
+            <span id="opt-icon-q16-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q16-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q16" value="C" onchange="handleOptionChange(16, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">「煙撲口鼻」的柑喻指杭州集市上空氣污染嚴重的環境問題</span>
+            <span id="opt-icon-q16-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q16-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q16" value="D" onchange="handleOptionChange(16, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">「賈十倍」的柑喻指國家徵收的賦稅過於沉重</span>
+            <span id="opt-icon-q16-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-16" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第①、③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：A</span>
+            </div>
+            <p class="text-stone-700">【託物諷諭分析】作者巧妙設喻：柑子「玉質而金色」對應官員「坐高堂，騎大馬……巍巍乎可畏，赫赫乎可象」的華美外表；柑子內裡「乾若敗絮」則對應官員「盗起不知禦、民困不知救」的腐朽本質，扣合極為緊密。</p>
+          </div>
+        </div><div id="question-card-17" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                17
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                寫作技巧
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                對比手法與表達效果
+              </span>
+            </div>
+            <span id="status-badge-17" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            文中多處運用鮮明的「對比手法」，下列哪一項對比<strong>並未</strong>在文中出現？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q17-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q17" value="A" onchange="handleOptionChange(17, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">柑子「玉質而金色」的華麗外表與「乾若敗絮」的腐敗內裡作對比</span>
+            <span id="opt-icon-q17-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q17-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q17" value="B" onchange="handleOptionChange(17, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">古代名將賢相（孫、吳、伊、皋）的豐功偉績與當朝官僚的無能失職作對比</span>
+            <span id="opt-icon-q17-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q17-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q17" value="C" onchange="handleOptionChange(17, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">百姓「民困」的悲慘處境與官員「醉醇醴而飫肥鮮」的奢靡生活作對比</span>
+            <span id="opt-icon-q17-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q17-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q17" value="D" onchange="handleOptionChange(17, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">杭州集市的繁華喧鬧與北方邊塞的荒涼蕭條作對比</span>
+            <span id="opt-icon-q17-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-17" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第①、③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：D</span>
+            </div>
+            <p class="text-stone-700">【對比手法辨析】A 項見第①段；B 項以孫武、吳起、伊尹、皋陶反襯當朝官員（第③段）；C 項以「民困」對比官員「醉醇醴而飫肥鮮」（第③段）。文中並未描寫「北方邊塞的荒涼蕭條」，故 D 項未出現。</p>
+          </div>
+        </div><div id="question-card-18" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                18
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                寫作技巧
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                排比與反問的氣勢
+              </span>
+            </div>
+            <span id="status-badge-18" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            第③段連用「盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理」四句排比，並多次使用反問句，這樣寫有甚麼藝術效果？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q18-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q18" value="A" onchange="handleOptionChange(18, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">使文章音節和諧舒緩，營造溫柔婉約的抒情氛圍</span>
+            <span id="opt-icon-q18-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q18-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q18" value="B" onchange="handleOptionChange(18, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">增強語言氣勢與說理力量，層層揭露官場腐敗，使批判如利刃般犀利痛快</span>
+            <span id="opt-icon-q18-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q18-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q18" value="C" onchange="handleOptionChange(18, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">顯示賣柑者學識淵博，喜歡賣弄四字詞語</span>
+            <span id="opt-icon-q18-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q18-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q18" value="D" onchange="handleOptionChange(18, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">刻意重複相似內容，以湊足文章字數</span>
+            <span id="opt-icon-q18-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-18" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第③段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【修辭表達效果】四句結構整齊的排比句，從軍事、民生、吏治、法度四個方面全面揭露官員的全面失職；配合接連的反問句（「果能授孫、吳之略耶？」「而獨我也乎？」），氣勢磅礴，發人深省。</p>
+          </div>
+        </div><div id="question-card-19" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                19
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                寫作技巧
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                行文結構（先抑後揚）
+              </span>
+            </div>
+            <span id="status-badge-19" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            作者在刻畫「賣柑者」這一人物形象時，運用了「先抑後揚」的筆法，具體體現在哪裡？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q19-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q19" value="A" onchange="handleOptionChange(19, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先寫賣柑者以十倍高價售賣敗柑、欺騙顧客（抑）；後寫他慷慨陳詞揭露時弊、實為憤世嫉邪的隱士（揚）</span>
+            <span id="opt-icon-q19-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q19-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q19" value="B" onchange="handleOptionChange(19, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先讚揚賣柑者善於保存柑子（揚）；後批評他不該在集市上與顧客爭吵（抑）</span>
+            <span id="opt-icon-q19-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q19-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q19" value="C" onchange="handleOptionChange(19, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先寫賣柑者外貌英俊瀟灑（揚）；後寫他其實是個目不識丁的騙子（抑）</span>
+            <span id="opt-icon-q19-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q19-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q19" value="D" onchange="handleOptionChange(19, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">先寫作者對賣柑者恭敬有加（揚）；後寫作者憤怒地把柑子扔在地上（抑）</span>
+            <span id="opt-icon-q19-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-19" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第①至④段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：A</span>
+            </div>
+            <p class="text-stone-700">【結構技巧分析】文章開篇寫賣柑者用腐敗之柑騙取十倍高價，令讀者與作者一樣對其產生反感（「抑」）；第③、④段他一番痛快淋漓的諷世言論，使其形象瞬間高大，成為借柑諷世的奇人（「揚」），形成極具戲劇性的波瀾。</p>
+          </div>
+        </div><div id="question-card-20" data-correct="false" class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                20
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                寫作技巧
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                首尾呼應與文章立意
+              </span>
+            </div>
+            <span id="status-badge-20" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            文章結尾以「豈其憤世嫉邪者耶？而託於柑以諷耶？」兩個反問句收束全文，而不直接給出肯定答案，這樣寫有甚麼妙處？
+          </h3>
+        <div class="space-y-2.5">
+          <label id="label-q20-A" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q20" value="A" onchange="handleOptionChange(20, 'A')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">A.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">說明作者直到最後也沒有聽懂賣柑者說話的真正意思</span>
+            <span id="opt-icon-q20-A" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q20-B" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q20" value="B" onchange="handleOptionChange(20, 'B')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">B.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">言有盡而意無窮，引發讀者掩卷深思社會上的「敗絮」現象，深化諷刺主題</span>
+            <span id="opt-icon-q20-B" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q20-C" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q20" value="C" onchange="handleOptionChange(20, 'C')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">C.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">表現作者性格優柔寡斷，對任何事情都不敢下判斷</span>
+            <span id="opt-icon-q20-C" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        
+          <label id="label-q20-D" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input type="radio" name="q20" value="D" onchange="handleOptionChange(20, 'D')" class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0">
+            <span class="font-bold text-inkGreen text-sm sm:text-base">D.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">為下文繼續描寫賣柑者的身世來歷埋下伏筆</span>
+            <span id="opt-icon-q20-D" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        </div>
+          <div id="explanation-20" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：第④段）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：B</span>
+            </div>
+            <p class="text-stone-700">【結尾藝術效果】以揣測性的反問作結，既含蓄地揭示了賣柑者的真實用心，又留給讀者廣闊的思考空間，令讀者反思身邊甚至朝廷中「金玉其外，敗絮其中」的現象，達到「言有盡而意無窮」的藝術境界。</p>
+          </div>
+        </div></form>
+
+      <!-- 全對時點擊「只看錯題」的提示卡 -->
+      <div id="no-wrong-msg" class="hidden bg-emerald-50 border border-emerald-200 rounded-3xl p-6 text-center text-emerald-800">
+        <p class="text-base font-bold">🎉 恭喜你！20 題全部答對，毫無錯漏！</p>
+        <p class="text-xs mt-1 text-emerald-700">你可以點擊「顯示全部題目」再次溫習每題的文言考點與白話解析。</p>
+      </div>
+
+      <!-- 底部交卷與重設操作列 -->
+      <div class="bg-white rounded-3xl p-5 shadow-xs border border-stone-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-stone-500 text-center sm:text-left">
+          完成全部 20 題後，可覆查文言字詞與句意，再點擊提交試卷。
+        </p>
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+          <button type="button" onclick="resetQuiz()" class="px-4 py-2.5 rounded-2xl border border-stone-300 text-stone-600 hover:bg-stone-100 font-medium text-sm transition cursor-pointer">
+            重置選項
+          </button>
+          <button id="btn-submit" type="button" onclick="submitQuiz()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-2xl bg-inkGreen hover:bg-inkGreenDark text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition cursor-pointer">
+            提交試卷並查看分數
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 手機與平板端浮動「返回原文」快捷按鈕 -->
+  <button type="button" onclick="scrollToArticle()" class="lg:hidden fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-inkGreen/95 text-white text-xs font-bold shadow-lg border border-emerald-200/30 flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+    <span>📜</span>
+    <span>返回原文</span>
+  </button>
+
+  <script>
+    // ==========================================
+    // 1. 中三（S3）《賣柑者言》20 道四選一選擇題題庫
+    // 四大範疇：
+    //   - classical (文言知識: Q1-Q7, 7題)
+    //   - content   (內容深究: Q8-Q12, 5題)
+    //   - background(寫作背景: Q13-Q15, 3題)
+    //   - technique (寫作技巧: Q16-Q20, 5題)
+    // ==========================================
+    const quizData = [
+      // --- 範疇一：文言文知識（7題） ---
+      {
+        id: 1,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "通假字辨析",
+        question: "第①段「置於市，賈十倍，人爭鬻之」中，「賈」字的正確讀音及通假意義是甚麼？",
+        options: [
+          { key: "A", text: "讀作 jiǎ，通「假」，指虛假的柑子" },
+          { key: "B", text: "讀作 jià，通「價」，指價錢、價格" },
+          { key: "C", text: "讀作 gǔ，指做買賣的商人" },
+          { key: "D", text: "讀作 jià，指嫁接果樹的方法" }
+        ],
+        answer: "B",
+        paraRef: "第①段",
+        explanation: "【通假字考點】「置於市，賈十倍」意為「放在市場上出售，價錢高出十倍」。此處「賈」通「價」（jià），作名詞，指價格。另外，第②段「將衒外以惑愚瞽也」中的「衒」亦通「炫」。"
+      },
+      {
+        id: 2,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "一詞多義（市／鬻／貿）",
+        question: "下列各句中，加引號字詞的解釋哪一項<strong>錯誤</strong>？",
+        options: [
+          { key: "A", text: "置於「市」（集市、市場）" },
+          { key: "B", text: "人爭「鬻」之（買）" },
+          { key: "C", text: "予「貿」得其一（購買）" },
+          { key: "D", text: "若所「市」於人者（市場）" }
+        ],
+        answer: "D",
+        paraRef: "第①、②段",
+        explanation: "【實詞與一詞多義】「市」在「置於市」中作名詞「市場」解；但在第②段「若所市於人者」（你賣給別人的東西）中作動詞「賣、出售」解，故 D 項解釋錯誤。「鬻」（yù）本義為賣，在「人爭鬻之」中作「買」解；「貿」為購買。"
+      },
+      {
+        id: 3,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "詞類活用（使動／意動）",
+        question: "下列哪一句中加引號詞語的活用現象，與「吾賴是以『食』吾軀」中的「食」字用法相同（使動用法）？",
+        options: [
+          { key: "A", text: "予「怪」而問之曰" },
+          { key: "B", text: "又何往而不「金玉」其外" },
+          { key: "C", text: "將以「實」籩豆" },
+          { key: "D", text: "而「託」於柑以諷耶" }
+        ],
+        answer: "C",
+        paraRef: "第②、③段",
+        explanation: "【詞類活用分析】「食吾軀」中的「食」（sì）是使動用法，意為「使自己的身體有飯吃（養活自己）」。C 項「實籩豆」中的「實」也是使動用法，意為「使籩豆充實（裝滿祭器）」。A 項「怪」（覺得奇怪）與 B 項「金玉」（把……裝飾得像金玉一樣）均為意動用法。"
+      },
+      {
+        id: 4,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "特殊句式（賓語前置）",
+        question: "文言文中，代詞作賓語在否定句中常前置，或用「之」字把賓語提前。下列哪一組句子全部屬於「賓語前置句」？",
+        options: [
+          { key: "A", text: "① 吾子未之思也　② 今子是之不察" },
+          { key: "B", text: "① 杭有賣果者　　② 予貿得其一" },
+          { key: "C", text: "① 善藏柑，涉寒暑不潰　② 退而思其言" },
+          { key: "D", text: "① 盗起而不知禦　② 民困而不知救" }
+        ],
+        answer: "A",
+        paraRef: "第③段",
+        explanation: "【文言特殊句式】①「吾子未之思也」即「吾子未思之也」，否定句中代詞賓語「之」前置於動詞「思」前；②「今子是之不察」即「今子不察是」，用結構助詞「之」將賓語「是」（這件事）提前。兩句皆為標準的賓語前置句。"
+      },
+      {
+        id: 5,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "倒裝句式（主謂倒裝）",
+        question: "第②段「甚矣哉，為欺也！」屬於哪一種文言特殊句式，表達了作者怎樣的語氣？",
+        options: [
+          { key: "A", text: "被動句；表達作者無可奈何的哀歎語氣" },
+          { key: "B", text: "判斷句；客觀冷靜地陳述賣柑者欺騙人的事實" },
+          { key: "C", text: "主謂倒裝句；將謂語「甚矣哉」提前，強烈表達作者的憤慨與斥責" },
+          { key: "D", text: "省略句；省略了賣柑者欺騙顧客的具體過程" }
+        ],
+        answer: "C",
+        paraRef: "第②段",
+        explanation: "【主謂倒裝句】正常語序應為「為欺也，甚矣哉！」（欺騙人真是太過分了！）。作者把謂語「甚矣哉」置於主語「為欺也」之前，連用「矣」「哉」兩個語氣詞，強烈抒發被欺騙後的憤怒與斥責。"
+      },
+      {
+        id: 6,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "虛詞用法辨析",
+        question: "第④段「豈其憤世嫉邪者耶？而託於柑以諷耶？」中，「豈……耶？」所表達的語氣是甚麼？",
+        options: [
+          { key: "A", text: "表示完全否定，認為賣柑者絕不是憤世嫉俗的人" },
+          { key: "B", text: "表示委婉揣測與反問，意為「難道他是……的人嗎？」" },
+          { key: "C", text: "表示命令與要求，催促賣柑者立即交代真實身份" },
+          { key: "D", text: "表示假設條件，意為「如果他是一個憤世嫉俗的人」" }
+        ],
+        answer: "B",
+        paraRef: "第④段",
+        explanation: "【虛詞辨析】「豈……耶？」是文言文常見的揣測兼反問固定句式。「豈」相當於「難道、莫非」，「耶」是疑問語氣詞。此句表現劉基在冷靜思考後，恍然揣測賣柑者莫非是位憤世嫉俗、借柑諷世的隱士。"
+      },
+      {
+        id: 7,
+        dimension: "classical",
+        dimLabel: "文言知識",
+        category: "文言詞語與典故",
+        question: "第③段中「佩虎符、坐皋比者」和「峨大冠、拖長紳者」分別指代哪兩類人？",
+        options: [
+          { key: "A", text: "民間獵戶與富商巨賈" },
+          { key: "B", text: "統兵的武將與朝廷的文官" },
+          { key: "C", text: "隱居山林的道士與儒生" },
+          { key: "D", text: "市場上的商販與地方差役" }
+        ],
+        answer: "B",
+        paraRef: "第③段",
+        explanation: "【文化常識與借代】「虎符」（調兵憑證）與「皋比」（虎皮椅墊）皆為將帥軍旅之物，借代「武將」（下文「干城之具」「孫、吳之略」亦印證）；「峨大冠」（高帽子）與「拖長紳」（長腰帶）是文臣朝服，借代「文官」（下文「廟堂之器」「伊、皋之業」亦印證）。"
+      },
+
+      // --- 範疇二：內容深究（5題） ---
+      {
+        id: 8,
+        dimension: "content",
+        dimLabel: "內容深究",
+        category: "情節起因與矛盾",
+        question: "作者最初為甚麼會責問賣柑者，並指責他「為欺也」？",
+        options: [
+          { key: "A", text: "因為賣柑者把柑子價格抬高十倍，卻拒絕賣給作者" },
+          { key: "B", text: "因為柑子外表如玉質金色般光鮮，剖開後卻冒煙且乾癟如破棉絮" },
+          { key: "C", text: "因為賣柑者在祭祀大典上公開售賣腐爛的水果" },
+          { key: "D", text: "因為賣柑者對顧客態度傲慢，出言不遜" }
+        ],
+        answer: "B",
+        paraRef: "第①、②段",
+        explanation: "【依據第①、②段】作者見柑子「出之燁然，玉質而金色」，便花十倍高價買了一個，不料「剖之，如有煙撲口鼻，視其中，則乾若敗絮」，名實嚴重不符，因此作者認為賣柑者以華美外表欺騙世人。"
+      },
+      {
+        id: 9,
+        dimension: "content",
+        dimLabel: "內容深究",
+        category: "人物論辯邏輯",
+        question: "面對作者的嚴厲指責，賣柑者是透過哪三個步驟進行反駁，令作者無言以對的？",
+        options: [
+          { key: "A", text: "先道歉認錯 → 再退還十倍購柑錢 → 最後訴說生活艱辛" },
+          { key: "B", text: "先言賴此謀生且眾人未怨 → 再舉文武百官欺世盜名為例 → 最後反詰作者捨本逐末" },
+          { key: "C", text: "先批評杭州市場物價過高 → 再讚美古代名將孫武與吳起 → 最後勸作者隱居" },
+          { key: "D", text: "先否認柑子內部乾癟 → 再指責作者不懂辨別好柑 → 最後憤然離去" }
+        ],
+        answer: "B",
+        paraRef: "第③段",
+        explanation: "【依據第③段】賣柑者的反駁層次極為嚴密：第一步說明自己以此謀生、你情我願（「吾賴是以食吾軀……未嘗有言」）；第二步指出世上欺世者甚多，痛陳文臣武將欺君誤國；第三步反詰作者只察小柑而不察朝政大弊（「今子是之不察，而以察吾柑」）。"
+      },
+      {
+        id: 10,
+        dimension: "content",
+        dimLabel: "內容深究",
+        category: "文意細節理解",
+        question: "賣柑者在文中揭露了當時朝廷官僚哪些具體的腐敗與無能表現？",
+        options: [
+          { key: "A", text: "盜起不知禦、民困不知救、吏奸不知禁、法斁不知理，只知貪圖享樂" },
+          { key: "B", text: "只顧鑽研兵法與治國之道，卻忽略了自身衣著與儀表" },
+          { key: "C", text: "經常微服私訪民間，與市井小販爭奪商業利益" },
+          { key: "D", text: "雖然軍事與政績平平，但生活節儉清廉，不浪費國家一粒米" }
+        ],
+        answer: "A",
+        paraRef: "第③段",
+        explanation: "【依據第③段】文中用四個「不知」揭露官員失職：「盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理」，並斥責他們「坐糜廩粟而不知恥」，只顧「坐高堂，騎大馬，醉醇醴而飫肥鮮」。"
+      },
+      {
+        id: 11,
+        dimension: "content",
+        dimLabel: "內容深究",
+        category: "作者心理深究",
+        question: "第④段寫作者聽完賣柑者一番話後「予默默無以應」，作者當時「無以應」的深層原因是甚麼？",
+        options: [
+          { key: "A", text: "作者害怕賣柑者人多勢眾，不敢在集市上與他爭吵" },
+          { key: "B", text: "作者認為賣柑者滿口胡言，不屑與市井小民計較" },
+          { key: "C", text: "賣柑者一針見血地道出朝政腐敗的社會現實，令作者深感震撼與共鳴" },
+          { key: "D", text: "作者突然想起家中有急事需要處理，只好匆忙離開" }
+        ],
+        answer: "C",
+        paraRef: "第④段",
+        explanation: "【依據第④段】劉基身為有識之士，深知賣柑者所揭露的官場腐敗全屬事實；自己責備小販賣敗柑，卻對當權者欺世誤國無能為力，賣柑者的話正擊中時代痛處，故作者無言以對，退而深思。"
+      },
+      {
+        id: 12,
+        dimension: "content",
+        dimLabel: "內容深究",
+        category: "主旨思想概括",
+        question: "綜觀全文，作者借賣柑者之口批評「金玉其外，敗絮其中」的現象，最核心的諷刺對象是誰？",
+        options: [
+          { key: "A", text: "杭州集市上所有哄抬物價的無良商販" },
+          { key: "B", text: "只看重外表而盲目搶購高價商品的愚昧百姓" },
+          { key: "C", text: "威儀赫赫卻德不配位、禍國殃民的朝廷文武官僚" },
+          { key: "D", text: "古代只懂紙上談兵的軍事家孫武和吳起" }
+        ],
+        answer: "C",
+        paraRef: "第③、④段",
+        explanation: "【全篇主旨】賣柑者賣敗柑只是引子，文章真正矛頭直指「佩虎符、坐皋比」的武將與「峨大冠、拖長紳」的文官——他們表面威風凛凛，實則無德無能、貪腐誤國，才是最大的欺世者。"
+      },
+
+      // --- 範疇三：寫作背景（3題） ---
+      {
+        id: 13,
+        dimension: "background",
+        dimLabel: "寫作背景",
+        category: "時代背景與社會現實",
+        question: "劉基創作《賣柑者言》的時代背景是甚麼？文中哪一句最能反映當時民不聊生、社會動盪的現實？",
+        options: [
+          { key: "A", text: "唐代安史之亂時期；「置於市，賈十倍，人爭鬻之」" },
+          { key: "B", text: "元末朝政腐敗時期；「盜起而不知禦，民困而不知救」" },
+          { key: "C", text: "北宋積貧積弱時期；「善藏柑，涉寒暑不潰」" },
+          { key: "D", text: "明末宦官專權時期；「將以實籩豆、奉祭祀、供賓客乎」" }
+        ],
+        answer: "B",
+        paraRef: "第③段及寫作背景",
+        explanation: "【寫作背景考點】《賣柑者言》作於元末。當時政治黑暗、民變四起、官吏貪腐，文中所寫「盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理」正是元末社會危機的真實寫照。"
+      },
+      {
+        id: 14,
+        dimension: "background",
+        dimLabel: "寫作背景",
+        category: "作者遭際與創作動機",
+        question: "劉基當時辭官隱居杭州，為甚麼不直接寫奏章彈劾官員，而要虛構一位「賣柑者」來發言？",
+        options: [
+          { key: "A", text: "因為劉基當時只是一介平民，從未在朝廷擔任過任何官職" },
+          { key: "B", text: "元末言路堵塞、政治高壓，借市井小販之口「託物諷諭」既能避禍，又更具諷刺力量" },
+          { key: "C", text: "因為劉基非常喜愛吃杭州的柑子，順便記錄一次購物經歷" },
+          { key: "D", text: "因為當時朝廷規定文人只能撰寫民間故事，禁止議論政治" }
+        ],
+        answer: "B",
+        paraRef: "第④段及寫作背景",
+        explanation: "【創作動機分析】劉基在元朝任官時因剛直遭排擠而歸隱杭州。在言論受壓的黑暗年代，直接抨擊朝政易招殺身之禍，借「賣柑者」這一市井小人物之口揭露大官僚的虛偽，形成強烈反差，既安全又犀利。"
+      },
+      {
+        id: 15,
+        dimension: "background",
+        dimLabel: "寫作背景",
+        category: "文化典故與人物評價",
+        question: "文末作者將賣柑者比作「東方生滑稽之流」，作者提及漢代「東方生」（東方朔）的用意是甚麼？",
+        options: [
+          { key: "A", text: "嘲笑賣柑者像小丑一樣只會講笑話逗人開心，毫無真才實學" },
+          { key: "B", text: "暗示賣柑者其實是東方朔的後代子孫，祖傳種柑手藝" },
+          { key: "C", text: "借東方朔善用詼諧言辭諷諫時政的形象，肯定賣柑者是位「憤世嫉邪、託物諷世」的智者" },
+          { key: "D", text: "批評賣柑者說話油腔滑調，故意轉移話題逃避責任" }
+        ],
+        answer: "C",
+        paraRef: "第④段",
+        explanation: "【典故作用分析】漢武帝時的東方朔以滑稽多智著稱，常在看似玩笑的言辭中蘊含諷諫朝政的深意。作者說賣柑者「類東方生滑稽之流。豈其憤世嫉邪者耶？而託於柑以諷耶？」，正是對其深沉憂世情懷的高度肯定。"
+      },
+
+      // --- 範疇四：寫作技巧（5題） ---
+      {
+        id: 16,
+        dimension: "technique",
+        dimLabel: "寫作技巧",
+        category: "表現手法（借物喻人／託物諷諭）",
+        question: "本文最核心的寫作手法是「借物喻人／託物諷諭」。文中的「柑」與現實中的哪一類人形成精準的對應關係？",
+        options: [
+          { key: "A", text: "「玉質而金色」的外皮喻指官員顯赫的威儀與華麗的排場；「乾若敗絮」的內裡喻指官員腐敗無能的本質" },
+          { key: "B", text: "「涉寒暑不潰」的柑喻指那些歷經磨難仍堅守節操的忠臣良將" },
+          { key: "C", text: "「煙撲口鼻」的柑喻指杭州集市上空氣污染嚴重的環境問題" },
+          { key: "D", text: "「賈十倍」的柑喻指國家徵收的賦稅過於沉重" }
+        ],
+        answer: "A",
+        paraRef: "第①、③段",
+        explanation: "【託物諷諭分析】作者巧妙設喻：柑子「玉質而金色」對應官員「坐高堂，騎大馬……巍巍乎可畏，赫赫乎可象」的華美外表；柑子內裡「乾若敗絮」則對應官員「盗起不知禦、民困不知救」的腐朽本質，扣合極為緊密。"
+      },
+      {
+        id: 17,
+        dimension: "technique",
+        dimLabel: "寫作技巧",
+        category: "對比手法與表達效果",
+        question: "文中多處運用鮮明的「對比手法」，下列哪一項對比<strong>並未</strong>在文中出現？",
+        options: [
+          { key: "A", text: "柑子「玉質而金色」的華麗外表與「乾若敗絮」的腐敗內裡作對比" },
+          { key: "B", text: "古代名將賢相（孫、吳、伊、皋）的豐功偉績與當朝官僚的無能失職作對比" },
+          { key: "C", text: "百姓「民困」的悲慘處境與官員「醉醇醴而飫肥鮮」的奢靡生活作對比" },
+          { key: "D", text: "杭州集市的繁華喧鬧與北方邊塞的荒涼蕭條作對比" }
+        ],
+        answer: "D",
+        paraRef: "第①、③段",
+        explanation: "【對比手法辨析】A 項見第①段；B 項以孫武、吳起、伊尹、皋陶反襯當朝官員（第③段）；C 項以「民困」對比官員「醉醇醴而飫肥鮮」（第③段）。文中並未描寫「北方邊塞的荒涼蕭條」，故 D 項未出現。"
+      },
+      {
+        id: 18,
+        dimension: "technique",
+        dimLabel: "寫作技巧",
+        category: "排比與反問的氣勢",
+        question: "第③段連用「盜起而不知禦，民困而不知救，吏奸而不知禁，法斁而不知理」四句排比，並多次使用反問句，這樣寫有甚麼藝術效果？",
+        options: [
+          { key: "A", text: "使文章音節和諧舒緩，營造溫柔婉約的抒情氛圍" },
+          { key: "B", text: "增強語言氣勢與說理力量，層層揭露官場腐敗，使批判如利刃般犀利痛快" },
+          { key: "C", text: "顯示賣柑者學識淵博，喜歡賣弄四字詞語" },
+          { key: "D", text: "刻意重複相似內容，以湊足文章字數" }
+        ],
+        answer: "B",
+        paraRef: "第③段",
+        explanation: "【修辭表達效果】四句結構整齊的排比句，從軍事、民生、吏治、法度四個方面全面揭露官員的全面失職；配合接連的反問句（「果能授孫、吳之略耶？」「而獨我也乎？」），氣勢磅礴，發人深省。"
+      },
+      {
+        id: 19,
+        dimension: "technique",
+        dimLabel: "寫作技巧",
+        category: "行文結構（先抑後揚）",
+        question: "作者在刻畫「賣柑者」這一人物形象時，運用了「先抑後揚」的筆法，具體體現在哪裡？",
+        options: [
+          { key: "A", text: "先寫賣柑者以十倍高價售賣敗柑、欺騙顧客（抑）；後寫他慷慨陳詞揭露時弊、實為憤世嫉邪的隱士（揚）" },
+          { key: "B", text: "先讚揚賣柑者善於保存柑子（揚）；後批評他不該在集市上與顧客爭吵（抑）" },
+          { key: "C", text: "先寫賣柑者外貌英俊瀟灑（揚）；後寫他其實是個目不識丁的騙子（抑）" },
+          { key: "D", text: "先寫作者對賣柑者恭敬有加（揚）；後寫作者憤怒地把柑子扔在地上（抑）" }
+        ],
+        answer: "A",
+        paraRef: "第①至④段",
+        explanation: "【結構技巧分析】文章開篇寫賣柑者用腐敗之柑騙取十倍高價，令讀者與作者一樣對其產生反感（「抑」）；第③、④段他一番痛快淋漓的諷世言論，使其形象瞬間高大，成為借柑諷世的奇人（「揚」），形成極具戲劇性的波瀾。"
+      },
+      {
+        id: 20,
+        dimension: "technique",
+        dimLabel: "寫作技巧",
+        category: "首尾呼應與文章立意",
+        question: "文章結尾以「豈其憤世嫉邪者耶？而託於柑以諷耶？」兩個反問句收束全文，而不直接給出肯定答案，這樣寫有甚麼妙處？",
+        options: [
+          { key: "A", text: "說明作者直到最後也沒有聽懂賣柑者說話的真正意思" },
+          { key: "B", text: "言有盡而意無窮，引發讀者掩卷深思社會上的「敗絮」現象，深化諷刺主題" },
+          { key: "C", text: "表現作者性格優柔寡斷，對任何事情都不敢下判斷" },
+          { key: "D", text: "為下文繼續描寫賣柑者的身世來歷埋下伏筆" }
+        ],
+        answer: "B",
+        paraRef: "第④段",
+        explanation: "【結尾藝術效果】以揣測性的反問作結，既含蓄地揭示了賣柑者的真實用心，又留給讀者廣闊的思考空間，令讀者反思身邊甚至朝廷中「金玉其外，敗絮其中」的現象，達到「言有盡而意無窮」的藝術境界。"
+      }
+    ];
+
+    // ==========================================
+    // 2. 15 分鐘計時器與狀態管理
+    // ==========================================
+    const TOTAL_SECONDS = 900; // 15 分鐘 = 900 秒
+    const READING_REMIND_SECONDS = 600; // 剩餘 10:00（即已過 5 分鐘建議疏通文意時間）
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isRunning = false;
+    let isSubmitted = false;
+    let isWrongFilterOn = false;
+    let showParaBadges = true;
+    let firstUnansweredId = null;
+    let toastTimeout = null;
+    let scoreAnimFrame = null;
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 120 && remainingSeconds > 0) {
+        display.classList.remove('text-inkGreenDark', 'text-rose-600');
+        display.classList.add('text-amber-600');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-inkGreenDark', 'text-amber-600');
+        display.classList.add('text-rose-600');
+      } else {
+        display.classList.remove('text-amber-600', 'text-rose-600');
+        display.classList.add('text-inkGreenDark');
+      }
+    }
+
+    function toggleTimer() {
+      if (isSubmitted) return;
+
+      const btnText = document.getElementById('timer-btn-text');
+      const btnIcon = document.getElementById('timer-btn-icon');
+      const btnToggle = document.getElementById('btn-toggle-timer');
+
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        btnText.textContent = '繼續計時';
+        btnIcon.textContent = '▶';
+        btnToggle.classList.replace('bg-amber-600', 'bg-inkGreen');
+        btnToggle.classList.replace('hover:bg-amber-700', 'hover:bg-inkGreenDark');
+      } else {
+        if (remainingSeconds === 0) {
+          remainingSeconds = TOTAL_SECONDS;
+        }
+        isRunning = true;
+        btnText.textContent = '暫停';
+        btnIcon.textContent = '⏸';
+        btnToggle.classList.replace('bg-inkGreen', 'bg-amber-600');
+        btnToggle.classList.replace('hover:bg-inkGreenDark', 'hover:bg-amber-700');
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+
+            // 倒數至 10:00（已過 5 分鐘疏通文意時間）發出溫和視覺提示
+            if (remainingSeconds === READING_REMIND_SECONDS) {
+              showToast(
+                '📜 疏通文意時間（5 分鐘）已到',
+                '建議已讀完原文並參考註釋，現在請專注作答右邊的 20 道選擇題（建議 10 分鐘內完成）！',
+                'info',
+                false
+              );
+            }
+
+            // 時間歸零 00:00 溫和提示（標記已超時，仍允許完成所有題目）
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isRunning = false;
+              btnText.textContent = '已超時';
+              btnIcon.textContent = '⏰';
+              btnToggle.classList.replace('bg-amber-600', 'bg-rose-600');
+              showToast(
+                '⏰ 15 分鐘限時已到（已超時）',
+                '系統已標記超時狀態，但你仍可繼續完成餘下題目，完成後再點擊「提交試卷並查看分數」！',
+                'warning',
+                false
+              );
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerUI();
+
+      const btnText = document.getElementById('timer-btn-text');
+      const btnIcon = document.getElementById('timer-btn-icon');
+      const btnToggle = document.getElementById('btn-toggle-timer');
+      btnText.textContent = '開始計時';
+      btnIcon.textContent = '▶';
+      btnToggle.className = 'px-3 py-1.5 rounded-xl bg-inkGreen hover:bg-inkGreenDark text-white text-xs sm:text-sm font-semibold transition shadow-xs flex items-center gap-1 cursor-pointer';
+    }
+
+    // 總分動畫跳動效果
+    function animateScoreCounter(targetScore) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      const scoreEl = document.getElementById('score-number');
+      const duration = 750;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        scoreEl.textContent = Math.round(eased * targetScore);
+
+        if (progress < 1) {
+          scoreAnimFrame = requestAnimationFrame(step);
+        } else {
+          scoreEl.textContent = targetScore;
+        }
+      }
+
+      scoreAnimFrame = requestAnimationFrame(step);
+    }
+
+    // ==========================================
+    // 3. 溫和視覺提示橫幅（替代 alert）
+    // ==========================================
+    function showToast(title, message, type = 'info', showUnansweredActions = false) {
+      const banner = document.getElementById('toast-banner');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+      const actionsEl = document.getElementById('toast-actions');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl rounded-2xl shadow-xl border px-4 py-3.5 transition-all duration-300';
+
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        iconEl.textContent = '⏰';
+      } else if (type === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        iconEl.textContent = '📝';
+      } else {
+        banner.classList.add('bg-inkGreenSoft', 'border-emerald-300', 'text-inkGreenDark');
+        iconEl.textContent = '📜';
+      }
+
+      if (showUnansweredActions) {
+        actionsEl.classList.remove('hidden');
+      } else {
+        actionsEl.classList.add('hidden');
+      }
+
+      banner.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      if (!showUnansweredActions) {
+        toastTimeout = setTimeout(() => {
+          hideToast();
+        }, 7000);
+      }
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    function jumpToFirstUnanswered() {
+      if (firstUnansweredId) {
+        const target = document.getElementById(`question-card-${firstUnansweredId}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+      hideToast();
+    }
+
+    // ==========================================
+    // 4. 閱讀輔助功能（字體切換、段落編號、摺疊註釋與背景）
+    // ==========================================
+    function setFontSize(size) {
+      const article = document.getElementById('article-content');
+      const btnNormal = document.getElementById('font-normal');
+      const btnLarge = document.getElementById('font-large');
+
+      if (size === 'large') {
+        article.classList.remove('text-[17px]', 'sm:text-[18.5px]');
+        article.classList.add('text-[19px]', 'sm:text-[21px]');
+        btnLarge.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-inkGreen shadow-xs cursor-pointer';
+        btnNormal.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 cursor-pointer';
+      } else {
+        article.classList.remove('text-[19px]', 'sm:text-[21px]');
+        article.classList.add('text-[17px]', 'sm:text-[18.5px]');
+        btnNormal.className = 'px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-inkGreen shadow-xs cursor-pointer';
+        btnLarge.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 cursor-pointer';
+      }
+    }
+
+    function toggleParaNumbers() {
+      showParaBadges = !showParaBadges;
+      const badges = document.querySelectorAll('.para-badge');
+      const btn = document.getElementById('btn-para-toggle');
+      const dot = document.getElementById('para-toggle-dot');
+
+      badges.forEach(badge => {
+        if (showParaBadges) {
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+
+      if (showParaBadges) {
+        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-emerald-900/20 bg-inkGreenSoft text-inkGreen hover:bg-emerald-100/70 transition cursor-pointer flex items-center gap-1.5';
+        dot.className = 'w-2 h-2 rounded-full bg-inkGreen';
+      } else {
+        btn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-stone-200 bg-stone-100 text-stone-500 hover:bg-stone-200/70 transition cursor-pointer flex items-center gap-1.5';
+        dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+      }
+    }
+
+    function toggleAccordion(bodyId, chevronId) {
+      const body = document.getElementById(bodyId);
+      const chevron = document.getElementById(chevronId);
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function scrollToArticle() {
+      const articleSec = document.getElementById('article-section');
+      if (articleSec) {
+        articleSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ==========================================
+    // 5. 渲染 20 道四選一選擇題與作答進度更新
+    // ==========================================
+    function renderQuestions() {
+      const form = document.getElementById('quiz-form');
+      form.innerHTML = '';
+
+      quizData.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `question-card-${item.id}`;
+        card.dataset.correct = 'false';
+        card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-stone-200/90 transition-all';
+
+        // 範疇徽章配色
+        let dimBadgeClass = 'bg-inkGreenSoft text-inkGreen';
+        if (item.dimension === 'content') dimBadgeClass = 'bg-ochreSoft text-ochre';
+        if (item.dimension === 'background') dimBadgeClass = 'bg-goldSoft text-amber-900';
+        if (item.dimension === 'technique') dimBadgeClass = 'bg-teal-50 text-teal-800';
+
+        const headerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-inkGreenSoft text-inkGreen font-bold text-sm flex items-center justify-center border border-emerald-900/15">
+                ${item.id}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg ${dimBadgeClass} text-xs font-bold">
+                ${item.dimLabel}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 text-xs font-medium">
+                ${item.category}
+              </span>
+            </div>
+            <span id="status-badge-${item.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-stone-800 leading-relaxed mb-4">
+            ${item.question}
+          </h3>
+        `;
+
+        const optionsHTML = item.options.map(opt => `
+          <label id="label-q${item.id}-${opt.key}" class="option-card flex items-start gap-3 p-3.5 rounded-2xl border border-stone-200 hover:border-inkGreen/60 hover:bg-inkGreenSoft/35 cursor-pointer select-none">
+            <input 
+              type="radio" 
+              name="q${item.id}" 
+              value="${opt.key}" 
+              onchange="handleOptionChange(${item.id}, '${opt.key}')"
+              class="mt-1 w-4 h-4 text-inkGreen focus:ring-inkGreen border-stone-300 cursor-pointer shrink-0"
+            />
+            <span class="font-bold text-inkGreen text-sm sm:text-base">${opt.key}.</span>
+            <span class="text-stone-700 text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+            <span id="opt-icon-q${item.id}-${opt.key}" class="hidden font-bold text-xs shrink-0 self-center"></span>
+          </label>
+        `).join('');
+
+        const explanationHTML = `
+          <div id="explanation-${item.id}" class="hidden mt-4 p-4 rounded-2xl bg-xuanPaper border border-stone-200/90 text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center gap-2 font-bold text-inkGreen mb-1.5">
+              <span>📖 考點與白話解析（定位：${item.paraRef}）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">正確答案：${item.answer}</span>
+            </div>
+            <p class="text-stone-700">${item.explanation}</p>
+          </div>
+        `;
+
+        card.innerHTML = headerHTML + `<div class="space-y-2.5">${optionsHTML}</div>` + explanationHTML;
+        form.appendChild(card);
+      });
+    }
+
+    function handleOptionChange(questionId, selectedKey) {
+      if (isSubmitted) return;
+
+      // 首次作答自動貼心啟動計時器
+      if (!isRunning && remainingSeconds === TOTAL_SECONDS) {
+        toggleTimer();
+      }
+
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const label = document.getElementById(`label-q${questionId}-${key}`);
+        if (key === selectedKey) {
+          label.classList.add('border-inkGreen', 'bg-inkGreenSoft/70', 'ring-1', 'ring-inkGreen');
+          label.classList.remove('border-stone-200');
+        } else {
+          label.classList.remove('border-inkGreen', 'bg-inkGreenSoft/70', 'ring-1', 'ring-inkGreen');
+          label.classList.add('border-stone-200');
+        }
+      });
+
+      const card = document.getElementById(`question-card-${questionId}`);
+      card.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      quizData.forEach(item => {
+        const checked = document.querySelector(`input[name="q${item.id}"]:checked`);
+        if (checked) answered++;
+      });
+
+      const percent = `${(answered / quizData.length) * 100}%`;
+      document.getElementById('answered-count').textContent = answered;
+      document.getElementById('header-answered').textContent = answered;
+      document.getElementById('mobile-answered').textContent = answered;
+      document.getElementById('progress-bar').style.width = percent;
+      document.getElementById('header-progress-bar').style.width = percent;
+      document.getElementById('mobile-progress-bar').style.width = percent;
+    }
+
+    // ==========================================
+    // 6. 交卷批改、即時評分與四大範疇診斷
+    // ==========================================
+    function submitQuiz() {
+      if (isSubmitted) return;
+
+      const unansweredIds = [];
+      quizData.forEach(item => {
+        const checked = document.querySelector(`input[name="q${item.id}"]:checked`);
+        if (!checked) {
+          unansweredIds.push(item.id);
+        }
+      });
+
+      if (unansweredIds.length > 0) {
+        firstUnansweredId = unansweredIds[0];
+        unansweredIds.forEach(id => {
+          const card = document.getElementById(`question-card-${id}`);
+          card.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
+        });
+
+        const previewList = unansweredIds.length > 8
+          ? `第 ${unansweredIds.slice(0, 8).join('、')} 等共 ${unansweredIds.length} 題`
+          : `第 ${unansweredIds.join('、')} 題`;
+
+        showToast(
+          '📝 尚有未作答題目',
+          `你還有 ${previewList} 尚未選擇答案。可點擊「跳轉至未答題目」繼續完成，或選擇「確認強制交卷」。`,
+          'error',
+          true
+        );
+        return;
+      }
+
+      forceSubmitQuiz();
+    }
+
+    function forceSubmitQuiz() {
+      if (isSubmitted) return;
+
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+      }
+      isSubmitted = true;
+      hideToast();
+
+      let correctCount = 0;
+      const dimStats = {
+        classical: { correct: 0, total: 0 },
+        content: { correct: 0, total: 0 },
+        background: { correct: 0, total: 0 },
+        technique: { correct: 0, total: 0 }
+      };
+
+      quizData.forEach(item => {
+        const selectedInput = document.querySelector(`input[name="q${item.id}"]:checked`);
+        const userAns = selectedInput ? selectedInput.value : null;
+        const isCorrect = userAns === item.answer;
+
+        dimStats[item.dimension].total++;
+        if (isCorrect) {
+          correctCount++;
+          dimStats[item.dimension].correct++;
+        }
+
+        const card = document.getElementById(`question-card-${item.id}`);
+        card.dataset.correct = isCorrect ? 'true' : 'false';
+        card.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+
+        const inputs = document.querySelectorAll(`input[name="q${item.id}"]`);
+        inputs.forEach(inp => inp.disabled = true);
+
+        const badge = document.getElementById(`status-badge-${item.id}`);
+        badge.classList.remove('hidden');
+        if (isCorrect) {
+          badge.textContent = '答對 ✓ (+5分)';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+        } else if (userAns === null) {
+          badge.textContent = '未作答 ✗';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+        } else {
+          badge.textContent = '答錯 ✗';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+        }
+
+        ['A', 'B', 'C', 'D'].forEach(key => {
+          const label = document.getElementById(`label-q${item.id}-${key}`);
+          const icon = document.getElementById(`opt-icon-q${item.id}-${key}`);
+          label.classList.remove('cursor-pointer', 'hover:border-inkGreen/60', 'hover:bg-inkGreenSoft/35', 'ring-1', 'ring-inkGreen');
+          label.classList.add('cursor-default');
+
+          if (key === item.answer) {
+            label.classList.remove('border-stone-200', 'bg-inkGreenSoft/70');
+            label.classList.add('border-emerald-600', 'bg-emerald-50/85');
+            icon.textContent = '✓ 正確答案';
+            icon.className = 'font-bold text-xs text-emerald-700 shrink-0 self-center';
+          } else if (key === userAns && !isCorrect) {
+            label.classList.remove('border-stone-200', 'bg-inkGreenSoft/70');
+            label.classList.add('border-rose-400', 'bg-rose-50/85');
+            icon.textContent = '✗ 你的選擇';
+            icon.className = 'font-bold text-xs text-rose-600 shrink-0 self-center';
+          }
+        });
+
+        document.getElementById(`explanation-${item.id}`).classList.remove('hidden');
+      });
+
+      // 計算總分（每題 5 分，滿分 100 分）與實際用時
+      const totalScore = correctCount * 5;
+      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+      const spentMins = Math.floor(elapsedSeconds / 60);
+      const spentSecs = elapsedSeconds % 60;
+
+      animateScoreCounter(totalScore);
+      document.getElementById('correct-count').textContent = correctCount;
+      document.getElementById('time-spent').textContent = elapsedSeconds === 0 ? '未啟動計時' : `${spentMins} 分 ${spentSecs} 秒`;
+
+      // 更新四大範疇得分率分析條與針對性建議
+      const classPct = Math.round((dimStats.classical.correct / dimStats.classical.total) * 100);
+      document.getElementById('dim-classical-text').textContent = `${dimStats.classical.correct}/${dimStats.classical.total} 題 (${classPct}%)`;
+      document.getElementById('dim-classical-bar').style.width = `${classPct}%`;
+      document.getElementById('dim-classical-advice').textContent =
+        classPct >= 80 ? '✓ 文言實詞與特殊句式基礎極為紮實！' : '💡 建議多溫習通假字、使動/意動用法及賓語前置句。';
+
+      const contPct = Math.round((dimStats.content.correct / dimStats.content.total) * 100);
+      document.getElementById('dim-content-text').textContent = `${dimStats.content.correct}/${dimStats.content.total} 題 (${contPct}%)`;
+      document.getElementById('dim-content-bar').style.width = `${contPct}%`;
+      document.getElementById('dim-content-advice').textContent =
+        contPct >= 80 ? '✓ 精準掌握對話交鋒與諷諭主旨！' : '💡 建議梳理賣柑者反駁的三個層次及作者態度轉變。';
+
+      const bgPct = Math.round((dimStats.background.correct / dimStats.background.total) * 100);
+      document.getElementById('dim-background-text').textContent = `${dimStats.background.correct}/${dimStats.background.total} 題 (${bgPct}%)`;
+      document.getElementById('dim-background-bar').style.width = `${bgPct}%`;
+      document.getElementById('dim-background-advice').textContent =
+        bgPct >= 67 ? '✓ 準確結合元末時代背景與典故理解文章！' : '💡 建議展開左側「寫作背景小錦囊」重溫劉基創作動機。';
+
+      const techPct = Math.round((dimStats.technique.correct / dimStats.technique.total) * 100);
+      document.getElementById('dim-technique-text').textContent = `${dimStats.technique.correct}/${dimStats.technique.total} 題 (${techPct}%)`;
+      document.getElementById('dim-technique-bar').style.width = `${techPct}%`;
+      document.getElementById('dim-technique-advice').textContent =
+        techPct >= 80 ? '✓ 深刻領悟託物諷諭、對比與先抑後揚筆法！' : '💡 建議多留意「柑」與「官僚」的對應喻義及排比反問效果。';
+
+      // 限時完成狀態徽章
+      const timeStatusBadge = document.getElementById('time-status-badge');
+      if (remainingSeconds > 0) {
+        timeStatusBadge.textContent = '✓ 15分鐘限時內完成！';
+        timeStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        timeStatusBadge.textContent = '⏰ 已超時（已完成全卷，下次可加快速度）';
+        timeStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      }
+
+      // 分級鼓勵評語
+      const greetingEl = document.getElementById('result-greeting');
+      const commentEl = document.getElementById('result-comment');
+      if (totalScore === 100) {
+        greetingEl.textContent = '評級：甲上（滿分佳績）！文言功底極深厚！🌟';
+        commentEl.textContent = '你全面掌握了劉基《賣柑者言》的文言句式、元末寫作背景與託物諷諭技巧，洞察力非凡！';
+      } else if (totalScore >= 80) {
+        greetingEl.textContent = '評級：優良（80分以上）！表現十分出色！👏';
+        commentEl.textContent = '你已掌握絕大部分文言字詞與深層寓意，建議點擊「只看錯題」複習微細失分點，向滿分邁進！';
+      } else if (totalScore >= 60) {
+        greetingEl.textContent = '評級：達標（60-79分）！基礎穩健，繼續加油！💪';
+        commentEl.textContent = '你理解了文章主要情節與諷刺對象，建議展開左側「重點難詞註釋」並細閱逐題解析，強化特殊句式辨析。';
+      } else {
+        greetingEl.textContent = '完成訓練！循序漸進，再接再厲！🌱';
+        commentEl.textContent = '文言文需要積累實詞與文化常識。建議先展開左側「重點難詞註釋」與「寫作背景小錦囊」，對照逐題解析重溫後再挑戰一次！';
+      }
+
+      const resultCard = document.getElementById('result-card');
+      resultCard.classList.remove('hidden');
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '已完成批改';
+      submitBtn.className = 'flex-1 sm:flex-initial px-6 py-2.5 rounded-2xl bg-stone-300 text-stone-500 font-bold text-sm sm:text-base cursor-not-allowed';
+
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==========================================
+    // 7. 「只看錯題 / 顯示全部題目」篩選開關
+    // ==========================================
+    function toggleWrongFilter() {
+      if (!isSubmitted) return;
+
+      isWrongFilterOn = !isWrongFilterOn;
+      const btn = document.getElementById('btn-filter-wrong');
+      const btnText = document.getElementById('filter-wrong-text');
+      const noWrongMsg = document.getElementById('no-wrong-msg');
+      let wrongCount = 0;
+
+      quizData.forEach(item => {
+        const card = document.getElementById(`question-card-${item.id}`);
+        const isCorrect = card.dataset.correct === 'true';
+        if (!isCorrect) wrongCount++;
+
+        if (isWrongFilterOn && isCorrect) {
+          card.classList.add('hidden');
+        } else {
+          card.classList.remove('hidden');
+        }
+      });
+
+      if (isWrongFilterOn) {
+        btn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        btnText.textContent = '顯示全部題目';
+        if (wrongCount === 0) {
+          noWrongMsg.classList.remove('hidden');
+        } else {
+          noWrongMsg.classList.add('hidden');
+        }
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+        btnText.textContent = '只看錯題';
+        noWrongMsg.classList.add('hidden');
+      }
+    }
+
+    // ==========================================
+    // 8. 重新練習（重置作答狀態與計時器）
+    // ==========================================
+    function resetQuiz() {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      isSubmitted = false;
+      isWrongFilterOn = false;
+      firstUnansweredId = null;
+      resetTimer();
+      hideToast();
+
+      document.getElementById('result-card').classList.add('hidden');
+      document.getElementById('no-wrong-msg').classList.add('hidden');
+
+      const filterBtn = document.getElementById('btn-filter-wrong');
+      filterBtn.className = 'px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+      document.getElementById('filter-wrong-text').textContent = '只看錯題';
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提交試卷並查看分數';
+      submitBtn.className = 'flex-1 sm:flex-initial px-6 py-2.5 rounded-2xl bg-inkGreen hover:bg-inkGreenDark text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition cursor-pointer';
+
+      renderQuestions();
+      updateProgress();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const quizPane = document.querySelector('.quiz-pane');
+      if (quizPane) quizPane.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 初始化頁面
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestions();
+      updateTimerUI();
+    });
+  </script>
+
+</body></html>
