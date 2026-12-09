@@ -184,8 +184,11 @@
         <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-chestnut-900 text-parchment-50 border border-chestnut-900">
           全部練習 (33)
         </button>
+        <button data-filter="prek" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
+          學前教育 (5)
+        </button>
         <button data-filter="p1p2" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
-          小一至小二 (12)
+          小一至小二 (7)
         </button>
         <button data-filter="p3p4" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
           小三至小四 (5)
@@ -257,6 +260,11 @@
 
   <script>
     const GROUP_STYLES = {
+      'prek': {
+        stripe: 'bg-[#C9A47B]',
+        dot: 'bg-[#BA9267]',
+        badge: 'bg-[#F7ECD8] text-chestnut-800 border-[#E5D3B3]'
+      },
       'p1p2': {
         stripe: 'bg-[#B3C16E]',
         dot: 'bg-[#A8B75D]',
@@ -281,9 +289,14 @@
 
     const GRADE_SECTIONS = [
       {
+        key: 'prek',
+        title: '學前教育',
+        subtitle: '看圖認詞、組詞小火車與常用部首啟蒙'
+      },
+      {
         key: 'p1p2',
         title: '小一至小二',
-        subtitle: '看圖認詞（含學前）、識字配詞、重組句子與初小閱讀起步'
+        subtitle: '識字配詞、詞語填充、重組句子與初小閱讀理解'
       },
       {
         key: 'p3p4',
@@ -307,21 +320,21 @@
         id: 'prek-picture-words',
         order: 1,
         title: '看圖認詞大挑戰｜學前小朋友快樂認字園',
-        shortTitle: '看圖認詞大挑戰（學前・小一）',
-        grade: '學前至小一',
-        group: 'p1p2',
+        shortTitle: '看圖認詞大挑戰（學前）',
+        grade: '學前教育',
+        group: 'prek',
         category: '看圖認詞與聽讀',
         info: '共 20 題 · 粵語語音朗讀 · 圖文對照',
-        description: '專為學前幼兒及初小起步設計的配圖認詞遊戲，涵蓋動物、水果、交通工具與自然景物，設廣東話發音與例句。',
+        description: '專為學前幼兒設計的配圖認詞遊戲，涵蓋動物、水果、交通工具與自然景物，設廣東話發音與例句。',
         file: 'games/29-prek-picture-words.html'
       },
       {
         id: 'prek-word-train-connect',
         order: 2,
         title: '組詞小火車・部件連連看｜學前小朋友快樂認字園',
-        shortTitle: '組詞小火車・部件連連看（學前・小一）',
-        grade: '學前至小一',
-        group: 'p1p2',
+        shortTitle: '組詞小火車・部件連連看（學前）',
+        grade: '學前教育',
+        group: 'prek',
         category: '部件連線組詞',
         info: '共 20 題 · 滑動/點擊連線 · 粵語朗讀',
         description: '將左邊和右邊字卡連成詞語小火車，支援手指滑動連線或點選配對，設粵語語音、線索提示與錯題回顧。',
@@ -331,9 +344,9 @@
         id: 'prek-radical-detective',
         order: 3,
         title: '部首小偵探・認部首樂園｜學前小朋友快樂認字園',
-        shortTitle: '部首小偵探（學前・小一）',
-        grade: '學前至小一',
-        group: 'p1p2',
+        shortTitle: '部首小偵探（學前）',
+        grade: '學前教育',
+        group: 'prek',
         category: '部首認識探索',
         info: '共 20 題 · 田字格漢字 · 同部首字群',
         description: '看田字格漢字與圖畫認識 20 個常用部首（水、木、艸、口、手等），設粵語發音及同部首好朋友延伸學習。',
@@ -343,9 +356,9 @@
         id: 'prek-radical-find-friend',
         order: 4,
         title: '部首找朋友・單字配對樂園｜學前小朋友快樂認字園',
-        shortTitle: '部首找朋友・單字配對（學前・小一）',
-        grade: '學前至小一',
-        group: 'p1p2',
+        shortTitle: '部首找朋友・單字配對（學前）',
+        grade: '學前教育',
+        group: 'prek',
         category: '部首配對單字',
         info: '共 20 題 · 部首反推單字 · 粵語朗讀',
         description: '看「部首寶寶」與圖畫線索，從四張大字卡找出對應的漢字好朋友，設粵語發音、詞語示範及錯題重溫。',
@@ -355,9 +368,9 @@
         id: 'prek-radical-word-match',
         order: 5,
         title: '部首找朋友・詞語配對樂園｜學前小朋友快樂認字園',
-        shortTitle: '部首找朋友・詞語配對（學前・小一）',
-        grade: '學前至小一',
-        group: 'p1p2',
+        shortTitle: '部首找朋友・詞語配對（學前）',
+        grade: '學前教育',
+        group: 'prek',
         category: '部首配對詞語',
         info: '共 20 題 · 2×2 詞語大卡 · 粵語朗讀',
         description: '由部首出發配對生活常用雙字詞語，含高亮字義解釋、粵語語音朗讀及親子共讀短句。',
