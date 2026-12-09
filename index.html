@@ -125,7 +125,7 @@
             </span>
           </div>
           <p class="text-xs text-chestnut-600">
-            小一至中三中國語文科互動學習空間
+            學前至中三中國語文科互動學習空間
           </p>
         </div>
       </a>
@@ -151,13 +151,13 @@
     <section class="mb-8 rounded-2xl bg-parchment-200/75 border border-parchment-300 p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex-1 text-center sm:text-left">
         <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-pear-100 text-pear-700 border border-pear-200 mb-3">
-          互動學習專區 · 共 27 個練習
+          互動學習專區 · 共 28 個練習
         </span>
         <h1 class="font-serif font-bold text-[21px] sm:text-3xl text-chestnut-900 tracking-tight mb-2.5">
           循序漸進，培養閱讀與語文素養
         </h1>
         <p class="text-sm sm:text-base text-chestnut-600 leading-relaxed max-w-2xl mb-4">
-          收錄小一至中三中文科互動練習，涵蓋識字配詞、現代散文賞析、段落大意歸納、修辭技巧辨析及文言經典導讀，支援站內即時作答與限時模擬訓練。
+          收錄學前至中三中文科互動練習，涵蓋看圖認詞、識字配詞、現代散文賞析、段落大意歸納、修辭技巧辨析及文言經典導讀，支援站內即時作答與限時模擬訓練。
         </p>
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-chestnut-600">
           <span class="px-2.5 py-1 rounded-lg bg-parchment-50 border border-parchment-300">現代散文與記敍文</span>
@@ -182,10 +182,10 @@
     <section class="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div id="filter-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="年級篩選">
         <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-chestnut-900 text-parchment-50 border border-chestnut-900">
-          全部練習 (27)
+          全部練習 (28)
         </button>
         <button data-filter="p1p2" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
-          小一至小二 (6)
+          小一至小二 (7)
         </button>
         <button data-filter="p3p4" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-parchment-50 text-chestnut-800 border border-parchment-300 hover:bg-parchment-200">
           小三至小四 (5)
@@ -199,7 +199,7 @@
       </div>
 
       <p id="result-count" class="text-sm text-chestnut-600 font-medium">
-        顯示 27 / 27 個練習
+        顯示 28 / 28 個練習
       </p>
     </section>
 
@@ -220,7 +220,7 @@
   <!-- 頁尾 -->
   <footer class="border-t border-parchment-300 bg-parchment-200/50 py-5 text-xs sm:text-sm text-chestnut-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <span>鴨梨砥礪學堂 PearCherFun · 收錄 27 個中文互動學習練習</span>
+      <span>鴨梨砥礪學堂 PearCherFun · 收錄 28 個中文互動學習練習</span>
       <span>電話 / WhatsApp：9843 6368 · IG：<a href="https://www.instagram.com/pearcherfun/?hl=en" target="_blank" rel="noopener" class="underline hover:text-chestnut-900">pearcherfun</a> · Email：<a href="mailto:pearcherfun@gmail.com" class="underline hover:text-chestnut-900">pearcherfun@gmail.com</a></span>
     </div>
   </footer>
@@ -283,7 +283,7 @@
       {
         key: 'p1p2',
         title: '小一至小二',
-        subtitle: '識字配詞、重組句子與初小閱讀起步'
+        subtitle: '看圖認詞（含學前）、識字配詞、重組句子與初小閱讀起步'
       },
       {
         key: 'p3p4',
@@ -304,8 +304,20 @@
 
     const GAMES = [
       {
-        id: 'p1-word-matching',
+        id: 'prek-picture-words',
         order: 1,
+        title: '看圖認詞大挑戰｜學前小朋友快樂認字園',
+        shortTitle: '看圖認詞大挑戰（學前・小一）',
+        grade: '學前至小一',
+        group: 'p1p2',
+        category: '看圖認詞與聽讀',
+        info: '共 20 題 · 粵語語音朗讀 · 圖文對照',
+        description: '專為學前幼兒及初小起步設計的配圖認詞遊戲，涵蓋動物、水果、交通工具與自然景物，設廣東話發音與例句。',
+        file: 'games/29-prek-picture-words.html'
+      },
+      {
+        id: 'p1-word-matching',
+        order: 2,
         title: '單字配詞大挑戰｜小學一年級識字樂園',
         shortTitle: '單字配詞大挑戰（小一）',
         grade: '小一 (P1)',
