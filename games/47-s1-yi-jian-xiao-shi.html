@@ -1,0 +1,2074 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中一中文經典閱讀理解：《一件小事》（魯迅）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文書卷字體 (Noto Serif TC & Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',        // 溫潤宣紙米白底色
+            paperDark: '#F2ECE1',    // 次要書卷底色
+            ink: '#2C2A29',          // 深墨炭黑主文字
+            inkLight: '#5E5854',     // 次要墨灰文字
+            borderSoft: '#E2DCD3',   // 柔和石板灰邊框
+            vermilion: {
+              50: '#FDF5F5',
+              100: '#F9E6E6',
+              200: '#F0C7C7',
+              300: '#E29E9E',
+              500: '#A63A3A',        // 傳統版畫硃砂紅主色
+              600: '#8F2E2E',        // 深硃砂互動色
+              700: '#732323',
+              800: '#591B1B',
+            },
+            pine: {
+              50: '#F2F7F4',
+              100: '#E1EDE6',
+              200: '#C2DBC9',
+              600: '#2E6B4E',        // 松石青玉答對色
+              700: '#22523B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C2A29;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    .article-font {
+      font-family: 'Noto Serif TC', serif;
+      line-height: 2.05;
+      letter-spacing: 0.03em;
+    }
+
+    /* 詞語註釋高亮樣式 */
+    .vocab-word {
+      border-bottom: 2px dashed #A63A3A;
+      background-color: rgba(166, 58, 58, 0.10);
+      color: #8F2E2E;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .vocab-word:hover {
+      background-color: #A63A3A;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .vocab-hidden .vocab-word {
+      border-bottom: none;
+      background-color: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+      cursor: text;
+    }
+
+    .vocab-hidden .vocab-word:hover {
+      background-color: transparent;
+      color: inherit;
+      transform: none;
+    }
+
+    /* 原文段落定位高亮效果 */
+    .para-highlight {
+      background-color: #F9E6E6;
+      border-left: 4px solid #A63A3A;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(166, 58, 58, 0.08);
+      transition: all 0.35s ease;
+    }
+
+    /* 桌面版雙欄獨立捲軸 */
+    @media (min-width: 1024px) {
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #F2ECE1;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #CFC6B8;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #A63A3A;
+      }
+    }
+
+    /* 彈窗與卡片淡入動畫 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mr-1{margin-right:0.25rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-28{width:7rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-\[92vw\]{max-width:92vw}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-borderSoft{--tw-border-opacity:1;border-color:rgb(226 220 211 / var(--tw-border-opacity, 1))}.border-vermilion-200{--tw-border-opacity:1;border-color:rgb(240 199 199 / var(--tw-border-opacity, 1))}.border-vermilion-300{--tw-border-opacity:1;border-color:rgb(226 158 158 / var(--tw-border-opacity, 1))}.border-vermilion-500{--tw-border-opacity:1;border-color:rgb(166 58 58 / var(--tw-border-opacity, 1))}.border-vermilion-700{--tw-border-opacity:1;border-color:rgb(115 35 35 / var(--tw-border-opacity, 1))}.border-borderSoft\/70{border-color:rgb(226 220 211 / 0.7)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(44 42 41 / var(--tw-bg-opacity, 1))}.bg-ink\/45{background-color:rgb(44 42 41 / 0.45)}.bg-paper{--tw-bg-opacity:1;background-color:rgb(250 247 242 / var(--tw-bg-opacity, 1))}.bg-paper\/95{background-color:rgb(250 247 242 / 0.95)}.bg-paperDark{--tw-bg-opacity:1;background-color:rgb(242 236 225 / var(--tw-bg-opacity, 1))}.bg-paperDark\/70{background-color:rgb(242 236 225 / 0.7)}.bg-paperDark\/85{background-color:rgb(242 236 225 / 0.85)}.bg-transparent{background-color:transparent}.bg-vermilion-100{--tw-bg-opacity:1;background-color:rgb(249 230 230 / var(--tw-bg-opacity, 1))}.bg-vermilion-50{--tw-bg-opacity:1;background-color:rgb(253 245 245 / var(--tw-bg-opacity, 1))}.bg-vermilion-500{--tw-bg-opacity:1;background-color:rgb(166 58 58 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-paper\/45{background-color:rgb(250 247 242 / 0.45)}.bg-paper\/50{background-color:rgb(250 247 242 / 0.5)}.bg-paper\/65{background-color:rgb(250 247 242 / 0.65)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-paper{--tw-gradient-from:#FAF7F2 var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 247 242 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-vermilion-500{--tw-gradient-from:#A63A3A var(--tw-gradient-from-position);--tw-gradient-to:rgb(166 58 58 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-pine-600{--tw-gradient-to:#2E6B4E var(--tw-gradient-to-position)}.to-vermilion-50{--tw-gradient-to:#FDF5F5 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.pb-10{padding-bottom:2.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.text-right{text-align:right}.indent-8{text-indent:2rem}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.text-ink{--tw-text-opacity:1;color:rgb(44 42 41 / var(--tw-text-opacity, 1))}.text-inkLight{--tw-text-opacity:1;color:rgb(94 88 84 / var(--tw-text-opacity, 1))}.text-pine-700{--tw-text-opacity:1;color:rgb(34 82 59 / var(--tw-text-opacity, 1))}.text-vermilion-500{--tw-text-opacity:1;color:rgb(166 58 58 / var(--tw-text-opacity, 1))}.text-vermilion-600{--tw-text-opacity:1;color:rgb(143 46 46 / var(--tw-text-opacity, 1))}.text-vermilion-700{--tw-text-opacity:1;color:rgb(115 35 35 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dashed{-webkit-text-decoration-style:dashed;text-decoration-style:dashed}.accent-vermilion-600{accent-color:#8F2E2E}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-vermilion-200 *::selection{--tw-bg-opacity:1;background-color:rgb(240 199 199 / var(--tw-bg-opacity, 1))}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(44 42 41 / var(--tw-text-opacity, 1))}.selection\:bg-vermilion-200::selection{--tw-bg-opacity:1;background-color:rgb(240 199 199 / var(--tw-bg-opacity, 1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(44 42 41 / var(--tw-text-opacity, 1))}.placeholder\:text-inkLight\/50::placeholder{color:rgb(94 88 84 / 0.5)}.last\:border-b-0:last-child{border-bottom-width:0px}.last\:pb-0:last-child{padding-bottom:0px}.focus-within\:border-vermilion-500:focus-within{--tw-border-opacity:1;border-color:rgb(166 58 58 / var(--tw-border-opacity, 1))}.hover\:border-vermilion-300:hover{--tw-border-opacity:1;border-color:rgb(226 158 158 / var(--tw-border-opacity, 1))}.hover\:bg-paperDark:hover{--tw-bg-opacity:1;background-color:rgb(242 236 225 / var(--tw-bg-opacity, 1))}.hover\:bg-vermilion-100:hover{--tw-bg-opacity:1;background-color:rgb(249 230 230 / var(--tw-bg-opacity, 1))}.hover\:bg-vermilion-600:hover{--tw-bg-opacity:1;background-color:rgb(143 46 46 / var(--tw-bg-opacity, 1))}.hover\:bg-vermilion-50:hover{--tw-bg-opacity:1;background-color:rgb(253 245 245 / var(--tw-bg-opacity, 1))}.hover\:bg-vermilion-50\/40:hover{background-color:rgb(253 245 245 / 0.4)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(44 42 41 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-vermilion-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(166 58 58 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-32{width:8rem}.sm\:w-40{width:10rem}.sm\:flex-none{flex:none}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[17px\]{font-size:17px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-28{top:7rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:max-h-\[calc\(100vh-8\.5rem\)\]{max-height:calc(100vh - 8.5rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}@media (min-width: 1280px){.xl\:col-span-5{grid-column:span 5 / span 5}.xl\:col-span-7{grid-column:span 7 / span 7}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-vermilion-200 selection:text-ink">
+
+  <!-- ==================== 頂部黏性控制導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b border-borderSoft shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 左側標題與印章徽章 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-vermilion-500 text-white flex items-center justify-center shadow-sm shrink-0 border border-vermilion-700 font-serif font-black text-lg select-none">
+            魯
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-vermilion-100 text-vermilion-700 border border-vermilion-200">香港中一中文科</span>
+              <span class="text-xs text-inkLight hidden sm:inline">現代文學經典閱讀理解（20 題 · 滿分 100 分）</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-serif font-bold text-ink tracking-wide">中一中文經典閱讀理解：《一件小事》（魯迅）</h1>
+          </div>
+        </div>
+
+        <!-- 右側學生姓名與閱讀輔助工具 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 學生姓名輸入框 -->
+          <div class="flex items-center bg-white border border-borderSoft rounded-xl px-2.5 py-1.5 shadow-2xs focus-within:border-vermilion-500 transition">
+            <span class="text-xs text-inkLight mr-1.5 select-none whitespace-nowrap">👤 學生姓名：</span>
+            <input type="text" id="student-name-input" maxlength="20" placeholder="請輸入姓名（選填）" class="w-28 sm:w-32 text-xs sm:text-sm text-ink bg-transparent focus:outline-none placeholder:text-inkLight/50">
+          </div>
+
+          <!-- 字體大小切換 -->
+          <div class="inline-flex rounded-xl bg-paperDark p-1 border border-borderSoft" role="group" aria-label="字體大小切換">
+            <button type="button" id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg bg-white text-vermilion-700 shadow-2xs transition">
+              標準字
+            </button>
+            <button type="button" id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-lg text-inkLight hover:text-ink transition">
+              放大字
+            </button>
+          </div>
+
+          <!-- 詞語註釋顯示開關 -->
+          <button type="button" id="btn-toggle-vocab" onclick="toggleVocabHighlight()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-vermilion-50 text-vermilion-700 border border-vermilion-200 hover:bg-vermilion-100 transition shadow-2xs">
+            <svg class="w-4 h-4 text-vermilion-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span id="vocab-toggle-text">隱藏詞語註釋</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 即時作答進度條 -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 bg-paperDark rounded-full h-2.5 overflow-hidden border border-borderSoft">
+          <div id="progress-bar" class="bg-gradient-to-r from-vermilion-500 to-pine-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-vermilion-700 whitespace-nowrap">已完成 0 / 20 題</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主體雙欄內容區 (桌面版左 46% / 右 54%) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左側欄：魯迅《一件小事》原文與詞語註釋 (桌面版 46% -> 佔 5.5 欄，用 lg:col-span-5 配合自訂網格) -->
+      <section aria-label="閱讀文章" class="lg:col-span-5 xl:col-span-5 bg-white/95 rounded-2xl border border-borderSoft shadow-xs lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] flex flex-col overflow-hidden">
+        <!-- 文章頂部標題列 -->
+        <div class="px-5 py-3.5 bg-paperDark/85 border-b border-borderSoft flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-vermilion-500"></span>
+            <h2 class="font-bold text-ink text-sm sm:text-base">《一件小事》原文（全 17 段）</h2>
+          </div>
+          <p id="vocab-hint-banner" class="text-xs text-vermilion-700 bg-vermilion-50 px-2.5 py-1 rounded-lg border border-vermilion-200">
+            💡 點擊文中<span class="underline decoration-dashed font-bold mx-0.5">虛線詞語</span>查看註釋
+          </p>
+        </div>
+
+        <!-- 原文可捲動閱讀區 -->
+        <div id="article-container" class="p-5 sm:p-6 overflow-y-auto custom-scrollbar article-font text-base sm:text-[17px] text-ink space-y-4">
+          <div class="p-3.5 rounded-xl bg-paperDark/70 border border-borderSoft text-xs sm:text-sm font-sans text-inkLight leading-relaxed">
+            <strong class="text-vermilion-700">【作者與背景簡介】</strong> 魯迅（1881–1936），原名周樹人，中國現代文學奠基人。《一件小事》寫於 1919 年（「五四運動」時期），透過人力車夫扶助老婦人的平凡善舉，反襯知識分子的自我反省。
+          </div>
+
+          <p id="para-1" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第1段</span>我從鄉下跑到京城裏，一轉眼已經六年了。其間<span class="vocab-word" onclick="openVocabModal('耳聞目睹')">耳聞目睹</span>的所謂國家大事，算起來也很不少；但在我心裏，都不留甚麼痕跡，倘要我尋出這些事的影響來說，便只是增長了我的壞脾氣，——老實說，便是教我一天比一天的看不起人。
+          </p>
+
+          <p id="para-2" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第2段</span>但有一件小事，卻於我有意義，將我從壞脾氣裏拖開，使我至今忘記不得。
+          </p>
+
+          <p id="para-3" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第3段</span>這是民國六年的冬天，大北風刮得正猛，我因為生計關係，不得不一早在路上走。一路幾乎遇不見人，好容易才僱定了一輛人力車，教他拉到Ｓ門去。不一會，北風小了，路上浮塵早已刮淨，剩下一條潔白的大道來，車夫也跑得更快。剛近Ｓ門，忽而車把上帶著一個人，慢慢地倒了。
+          </p>
+
+          <p id="para-4" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第4段</span>跌倒的是一個女人，花白頭髮，衣服都很破爛。<span class="vocab-word" onclick="openVocabModal('伊')">伊</span>從馬路上突然向車前橫截過來；車夫已經讓開道，但伊的破棉背心沒有上扣，微風吹著，向外展開，所以終於<span class="vocab-word" onclick="openVocabModal('兜著')">兜著</span>車把。幸而車夫早有點停步，否則伊定要栽一個大斛斗，跌到頭破血出了。
+          </p>
+
+          <p id="para-5" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第5段</span>伊伏在地上；車夫便也立住腳。我料定這老女人並沒有傷，又沒有別人看見，便很怪他多事，要自己惹出是非，也誤了我的路。
+          </p>
+
+          <p id="para-6" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第6段</span>我便對他說，「沒有甚麼的。走你的罷！」
+          </p>
+
+          <p id="para-7" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第7段</span>車夫毫不理會，——或者並沒有聽到，——卻放下車子，扶那老女人慢慢起來，攙著臂膊立定，問伊說：
+          </p>
+
+          <p id="para-8" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第8段</span>「你怎麼啦？」
+          </p>
+
+          <p id="para-9" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第9段</span>「我摔壞了。」
+          </p>
+
+          <p id="para-10" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第10段</span>我想，我眼見你慢慢倒地，怎麼會摔壞呢，<span class="vocab-word" onclick="openVocabModal('裝腔作勢')">裝腔作勢</span>罷了，這真可憎惡。車夫多事，也正是自討苦吃，現在你自己想法去。
+          </p>
+
+          <p id="para-11" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第11段</span>車夫聽了這老女人的話，卻<span class="vocab-word" onclick="openVocabModal('毫不躊躇')">毫不躊躇</span>，仍然攙著伊的臂膊，便一步一步的向前走。我有些<span class="vocab-word" onclick="openVocabModal('詫異')">詫異</span>，忙看前面，是一所巡警分駐所，大風之後，外面也不見人。這車夫扶著那老女人，便正是向那大門走去。
+          </p>
+
+          <p id="para-12" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第12段</span>我這時突然感到一種異樣的感覺，覺得他滿身灰塵的後影，剎時高大了，而且愈走愈大，<span class="vocab-word" onclick="openVocabModal('須仰視才見')">須仰視才見</span>。而且他對於我，漸漸的又幾乎變成一種威壓，甚而至於要<span class="vocab-word" onclick="openVocabModal('搾出')">搾出</span>皮袍下面藏著的「小」來。
+          </p>
+
+          <p id="para-13" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第13段</span>我的活力這時大約有些<span class="vocab-word" onclick="openVocabModal('凝滯')">凝滯</span>了，坐著沒有動，也沒有想，直到看見分駐所裏走出一個巡警，才下了車。
+          </p>
+
+          <p id="para-14" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第14段</span>巡警走近我說，「你自己雇車罷，他不能拉你了。」
+          </p>
+
+          <p id="para-15" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第15段</span>我沒有思索的從外套袋裏抓出一大把銅元，交給巡警，說，「請你給他……」
+          </p>
+
+          <p id="para-16" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第16段</span>風全住了，路上還很靜。我走著，一面想，幾乎怕敢想到我自己。以前的事姑且擱起，這一大把銅元又是甚麼意思？獎他麼？我還能裁判車夫麼？我不能回答自己。
+          </p>
+
+          <p id="para-17" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-paperDark text-inkLight border border-borderSoft mr-1.5 select-none">第17段</span>這事到了現在，還是時時記起。我因此也時時熬了苦痛，努力的要想到我自己。幾年來的文治武力，在我早如幼小時候所讀過的「<span class="vocab-word" onclick="openVocabModal('子曰詩云')">子曰詩云</span>」一般，背不上半句了。獨有這一件小事，卻總是浮在我眼前，有時反更分明，教我慚愧，催我自新，並且增長我的勇氣和希望。
+          </p>
+
+          <!-- 文末詞語註釋總表 -->
+          <div id="vocab-summary-box" class="mt-6 p-4 rounded-xl bg-paperDark border border-borderSoft font-sans text-sm">
+            <h3 class="font-bold text-vermilion-700 mb-2.5 flex items-center gap-1.5">
+              <span>📜 課文重點詞語註釋一覽（共 10 項）</span>
+            </h3>
+            <ul class="space-y-2 text-inkLight text-xs sm:text-sm">
+              <li><strong class="text-ink">1. 耳聞目睹（第 1 段）：</strong>親耳聽到，親眼看到。</li>
+              <li><strong class="text-ink">2. 伊（第 4 段）：</strong>「五四」時期白話文常用的第三人稱代詞，相當於現在的「她」。</li>
+              <li><strong class="text-ink">3. 兜著（第 4 段）：</strong>勾住、碰住。</li>
+              <li><strong class="text-ink">4. 裝腔作勢（第 10 段）：</strong>故意裝出某種腔調或姿態（這裡指「我」懷疑老女人故意裝出受傷的樣子）。</li>
+              <li><strong class="text-ink">5. 毫不躊躇（第 11 段）：</strong>一點也不猶豫。躊躇，猶豫不決。</li>
+              <li><strong class="text-ink">6. 詫異（第 11 段）：</strong>覺得十分奇怪。</li>
+              <li><strong class="text-ink">7. 須仰視才見（第 12 段）：</strong>必須抬起頭向上看才能看見，形容形象極其高大。</li>
+              <li><strong class="text-ink">8. 搾出（第 12 段）：</strong>逼出、擠出（這裡指車夫的高尚品格逼出了「我」內心的自私與渺小）。</li>
+              <li><strong class="text-ink">9. 凝滯（第 13 段）：</strong>停止流動、呆滯不動。</li>
+              <li><strong class="text-ink">10. 子曰詩云（第 17 段）：</strong>泛指儒家經典與古書（這裡比喻那些空洞、沒有實際意義的「文治武力」）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側欄：20 道互動評估題目區 (桌面版佔 7 欄，約 58% / 54% 比例) -->
+      <section aria-label="互動測驗題目" class="lg:col-span-7 xl:col-span-7 space-y-5">
+
+        <!-- 即時自動批改成績單 (提交後顯示) -->
+        <div id="result-banner" class="hidden bg-white rounded-2xl border-2 border-vermilion-500 p-5 sm:p-6 shadow-md animate-pop-in">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-borderSoft pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-vermilion-100 text-vermilion-700 border border-vermilion-200">即時自動批改成績單</span>
+                <span id="result-student-name" class="text-xs font-bold text-ink bg-paperDark px-2.5 py-0.5 rounded-full"></span>
+              </div>
+              <h2 id="grade-title" class="text-2xl font-serif font-bold text-ink">文學鑑賞大師 🏆</h2>
+              <p id="grade-comment" class="text-sm text-inkLight mt-1">理解極為透徹，展現出優秀的文學分析能力！</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-paper to-vermilion-50 border border-vermilion-200 rounded-2xl px-5 py-3 text-center shrink-0 self-stretch sm:self-auto flex flex-col justify-center">
+              <span class="text-xs text-inkLight font-bold">測驗總得分</span>
+              <div class="text-3xl sm:text-4xl font-black text-vermilion-600 my-0.5">
+                <span id="total-score-display">0</span><span class="text-base font-bold text-inkLight"> / 100 分</span>
+              </div>
+              <div class="text-xs font-bold text-pine-700 space-x-2">
+                <span id="accuracy-display">答對率：0%</span>
+                <span>·</span>
+                <span id="correct-count-display">全對：0 / 20 題</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-inkLight">👇 向下檢視各題批改與詳解，點擊<strong class="text-vermilion-700">「📍 定位原文第 X 段」</strong>可直接在左側高亮對應段落！</p>
+            <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-ink text-white text-xs sm:text-sm font-bold hover:bg-vermilion-600 transition shadow-xs">
+              🔄 重新作答
+            </button>
+          </div>
+        </div>
+
+        <!-- 測驗指引說明卡 -->
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">閱讀理解練習（共 20 題 · 每題 5 分）</h2>
+            <p class="text-xs text-inkLight mt-0.5">涵蓋詞語辨識、情節細節、人物心理、寫作手法與主旨探究。完成後按底部「提交試卷」即時計算分數。</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-paperDark text-ink border border-borderSoft">
+            中一閱讀評估
+          </span>
+        </div>
+
+        <!-- 20 道題目動態渲染容器 -->
+        <div id="quiz-questions-container" class="space-y-5"><div id="q-card-1" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                詞語理解 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">1. 第 1 段「耳聞目睹的所謂國家大事」中，「耳聞目睹」是什麼意思？</h3>
+            </div>
+            <span id="q-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-1-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(1, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>聽別人轉述的消息
+              </span>
+            </label>
+          
+            <label id="q-1-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(1, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>親耳聽到、親眼看到
+              </span>
+            </label>
+          
+            <label id="q-1-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(1, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>隨便聽聽、毫不在意
+              </span>
+            </label>
+          
+            <label id="q-1-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(1, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>閱讀報章得來的知識
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-1" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-2" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                詞語辨識 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">2. 文中多次出現的「伊」字（如「伊伏在地上」），在「五四」時期的白話文中相當於現代漢語的哪個字？</h3>
+            </div>
+            <span id="q-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-2-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(2, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>我
+              </span>
+            </label>
+          
+            <label id="q-2-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(2, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>你
+              </span>
+            </label>
+          
+            <label id="q-2-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(2, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>她
+              </span>
+            </label>
+          
+            <label id="q-2-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(2, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>他們
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-2" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-3" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                字詞釋義 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">3. 第 11 段「車夫聽了這老女人的話，卻毫不躊躇」中，「躊躇」的意思是：</h3>
+            </div>
+            <span id="q-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-3-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(3, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>慌張害怕
+              </span>
+            </label>
+          
+            <label id="q-3-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(3, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>猶豫不決
+              </span>
+            </label>
+          
+            <label id="q-3-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(3, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>憤怒不滿
+              </span>
+            </label>
+          
+            <label id="q-3-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(3, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>得意洋洋
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-3" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-4" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                成語理解 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">4. 第 17 段作者把幾年來的「文治武力」比作幼時讀過的「子曰詩云」，這反映了他對這些「國家大事」有什麼看法？</h3>
+            </div>
+            <span id="q-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-4-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(4, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>認為它們像聖賢經典般值得牢記
+              </span>
+            </label>
+          
+            <label id="q-4-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(4, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>認為它們空洞無物，在心中不留痕跡
+              </span>
+            </label>
+          
+            <label id="q-4-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(4, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>認為自己學識淵博，精通古今
+              </span>
+            </label>
+          
+            <label id="q-4-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(4, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>認為國家大事比小事更有教育意義
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-4" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-5" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                內容理解 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">5. 根據第 1 段，六年來京城裡的「國家大事」對「我」造成了什麼影響？</h3>
+            </div>
+            <span id="q-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-5-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(5, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>激發了「我」報效國家的熱情
+              </span>
+            </label>
+          
+            <label id="q-5-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(5, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>令「我」變得謙虛有禮、熱愛人民
+              </span>
+            </label>
+          
+            <label id="q-5-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(5, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>增長了「我」的壞脾氣，教「我」一天比一天看不起人
+              </span>
+            </label>
+          
+            <label id="q-5-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(5, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>令「我」決心離開京城返回鄉下
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-5" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-6" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                背景與起因 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">6. 故事發生在什麼時間和天氣環境下？</h3>
+            </div>
+            <span id="q-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-6-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(6, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>民國六年的夏天，烈日當空
+              </span>
+            </label>
+          
+            <label id="q-6-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(6, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>民國六年的冬天，大北風刮得正猛
+              </span>
+            </label>
+          
+            <label id="q-6-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(6, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>民國十年的秋天，細雨紛飛
+              </span>
+            </label>
+          
+            <label id="q-6-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(6, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>民國六年的春天，微風和煦
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-6" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-7" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                細節探究 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">7. 第 4 段中，老女人為什麼會跌倒？</h3>
+            </div>
+            <span id="q-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-7-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(7, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>車夫跑得太快，故意撞倒她
+              </span>
+            </label>
+          
+            <label id="q-7-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(7, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>路上結了冰，老女人自己滑倒
+              </span>
+            </label>
+          
+            <label id="q-7-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(7, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>她突然橫截過來，破棉背心沒上扣向外展開，兜著車把
+              </span>
+            </label>
+          
+            <label id="q-7-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(7, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>她為了騙取車夫的錢財而故意撲向人力車
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-7" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-8" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                因果分析 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">8. 幸虧發生了什麼情況，老女人才沒有「栽一個大斛斗，跌到頭破血出」？</h3>
+            </div>
+            <span id="q-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-8-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(8, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>路邊有巡警及時扶住了她
+              </span>
+            </label>
+          
+            <label id="q-8-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(8, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>車夫早有點停步，減慢了車速
+              </span>
+            </label>
+          
+            <label id="q-8-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(8, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>「我」在車上大聲呼叫提醒
+              </span>
+            </label>
+          
+            <label id="q-8-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(8, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>她的棉衣十分厚實，起到了保護作用
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-8" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-9" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                人物心理 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">9. 第 5 段中，老女人跌倒後，「我」最初為什麼怪車夫「多事」？</h3>
+            </div>
+            <span id="q-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-9-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(9, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>因為「我」認定老女人沒受傷，又沒別人看見，怕車夫惹出是非並耽誤自己的路
+              </span>
+            </label>
+          
+            <label id="q-9-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(9, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>因為「我」急著趕去巡警分駐所報案
+              </span>
+            </label>
+          
+            <label id="q-9-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(9, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>因為「我」想親自下車扶起老女人
+              </span>
+            </label>
+          
+            <label id="q-9-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(9, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>因為「我」討厭車夫跑得太慢
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-9" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-10" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                人物對比 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">10. 面對老女人說「我摔壞了」，「我」與車夫的反應形成鮮明對比。下列哪項描述正確？</h3>
+            </div>
+            <span id="q-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-10-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(10, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>「我」同情老女人；車夫卻冷漠離開
+              </span>
+            </label>
+          
+            <label id="q-10-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(10, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>「我」懷疑她裝腔作勢、認為她可憎惡；車夫卻毫不猶豫地扶她走向巡警分駐所
+              </span>
+            </label>
+          
+            <label id="q-10-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(10, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>「我」與車夫都認為老女人在演戲
+              </span>
+            </label>
+          
+            <label id="q-10-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(10, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>「我」主動賠償醫藥費；車夫卻推卸責任
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-10" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-11" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                環境描寫作用 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">11. 第 11 段寫巡警分駐所「大風之後，外面也不見人」，這處環境描寫有什麼作用？</h3>
+            </div>
+            <span id="q-badge-11" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-11-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(11, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>說明天氣太冷，巡警都回家休息了
+              </span>
+            </label>
+          
+            <label id="q-11-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(11, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>襯托車夫在無人目睹、無外在壓力下仍主動承擔責任的高尚品格
+              </span>
+            </label>
+          
+            <label id="q-11-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(11, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>暗示車夫想趁著沒人看見把老女人丟在門口
+              </span>
+            </label>
+          
+            <label id="q-11-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(11, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>表現當時京城治安極差，街上荒無人煙
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-11" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-12" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                修辭與細節描寫 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">12. 第 12 段寫車夫「滿身灰塵的後影，剎時高大了，而且愈走愈大，須仰視才見」，這裡運用了什麼手法來表達「我」對車夫的感受？</h3>
+            </div>
+            <span id="q-badge-12" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-12-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(12, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>誇張與心理描寫；突出車夫在「我」心目中精神形象的崇高與偉大
+              </span>
+            </label>
+          
+            <label id="q-12-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(12, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>擬人與排比；描寫車夫身材原本就非常魁梧
+              </span>
+            </label>
+          
+            <label id="q-12-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(12, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>反語與諷刺；嘲笑車夫滿身灰塵卻裝模作樣
+              </span>
+            </label>
+          
+            <label id="q-12-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(12, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>借代與對偶；說明「我」坐在車上視線受阻
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-12" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-13" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                詞語深層含義 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">13. 第 12 段中，作者寫車夫的高大形象「甚至於要搾出皮袍下面藏著的『小』來」，這裡的「皮袍」和「小」分別象徵什麼？</h3>
+            </div>
+            <span id="q-badge-13" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-13-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(13, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>「皮袍」象徵天氣寒冷；「小」象徵「我」身材矮小
+              </span>
+            </label>
+          
+            <label id="q-13-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(13, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>「皮袍」象徵知識分子的優越身份與虛偽外表；「小」象徵「我」內心的自私、冷漠與渺小
+              </span>
+            </label>
+          
+            <label id="q-13-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(13, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>「皮袍」象徵車夫的貧窮；「小」象徵老女人的軟弱
+              </span>
+            </label>
+          
+            <label id="q-13-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(13, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>「皮袍」象徵權力與地位；「小」象徵微不足道的金錢
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-13" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-14" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                情節與心理轉變 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">14. 第 15 段「我沒有思索的從外套袋裏抓出一大把銅元，交給巡警」，「我」當時為什麼會做出這個舉動？</h3>
+            </div>
+            <span id="q-badge-14" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-14-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(14, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>因為車夫開口向「我」索取額外的車資
+              </span>
+            </label>
+          
+            <label id="q-14-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(14, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>因為巡警要求「我」代替車夫賠償醫藥費
+              </span>
+            </label>
+          
+            <label id="q-14-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(14, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>因為「我」內心受到車夫高尚行為的震撼與壓迫，急於用金錢來彌補自己的愧疚
+              </span>
+            </label>
+          
+            <label id="q-14-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(14, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>因為「我」想用金錢收買巡警，好讓自己趕快離開
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-14" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-15" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                反問句作用 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">15. 第 16 段「這一大把銅元又是甚麼意思？獎他麼？我還能裁判車夫麼？」連用三個問句，表現了「我」當時怎樣的心情？</h3>
+            </div>
+            <span id="q-badge-15" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-15-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(15, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>驕傲自滿，認為自己十分慷慨大方
+              </span>
+            </label>
+          
+            <label id="q-15-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(15, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>憤憤不平，覺得自己不應該多給車資
+              </span>
+            </label>
+          
+            <label id="q-15-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(15, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>困惑與深深的自我解剖，意識到自己沒有資格用施捨去「獎賞」品格高尚的車夫
+              </span>
+            </label>
+          
+            <label id="q-15-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(15, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>後悔莫及，心疼自己給了太多銅元
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-15" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-16" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">16. 全文以「國家大事」與「一件小事」作對比，這樣安排有什麼寫作效果？</h3>
+            </div>
+            <span id="q-badge-16" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-16-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(16, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>以小見大，突出平凡勞動人民身上閃耀的無私與擔當精神，遠勝於空洞的「國家大事」
+              </span>
+            </label>
+          
+            <label id="q-16-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(16, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>說明「我」在京城六年經歷了許多驚天動地的歷史事件
+              </span>
+            </label>
+          
+            <label id="q-16-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(16, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>批評車夫只顧眼前小事，不關心國家大事
+              </span>
+            </label>
+          
+            <label id="q-16-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(16, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>結構首尾呼應，使文章情節更加曲折離奇
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-16" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-17" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                主旨探究 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">17. 根據第 17 段，這「一件小事」對「我」產生了什麼長遠的影響？</h3>
+            </div>
+            <span id="q-badge-17" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-17-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(17, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>令「我」從此不敢再乘坐人力車
+              </span>
+            </label>
+          
+            <label id="q-17-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(17, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>教「我」感到慚愧，催促「我」自我反省與革新，並增長了勇氣和希望
+              </span>
+            </label>
+          
+            <label id="q-17-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(17, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>令「我」徹底忘記了過去的痛苦經歷
+              </span>
+            </label>
+          
+            <label id="q-17-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(17, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>讓「我」決定寫信向巡警分駐所表揚車夫
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-17" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-18" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                敘事視角 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">18. 本文採用第幾人稱敘事？這樣寫有什麼好處？</h3>
+            </div>
+            <span id="q-badge-18" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-18-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="A" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(18, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">A.</strong>第一人稱（「我」）；便於直接剖析內心的矛盾、自私與自我反省，使情感更真實深刻
+              </span>
+            </label>
+          
+            <label id="q-18-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="B" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(18, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">B.</strong>第二人稱（「你」）；拉近與讀者的距離，直接向讀者說教
+              </span>
+            </label>
+          
+            <label id="q-18-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="C" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(18, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">C.</strong>第三人稱（「他」）；客觀冷靜地描寫車夫與巡警的對話
+              </span>
+            </label>
+          
+            <label id="q-18-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="D" class="mt-1 w-4 h-4 accent-vermilion-600" onchange="handleMcqChange(18, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">D.</strong>雙重視角；交替描寫老女人與巡警的心理活動
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-18" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-19" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                段落序列重組 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">19. 請根據文章情節發展的先後次序，為下列四個事件選擇正確的順序（第 1 步至第 4 步，全部答對得 5 分，每項 1.25 分）：</h3>
+            </div>
+            <span id="q-badge-19" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-paper/65 p-4 rounded-xl border border-borderSoft">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-19-step_a" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-vermilion-700 font-bold">A.</span>「我」催促車夫趕快離開，不要多事。
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-19-step_a" onchange="handleSequenceChange(19, 'step_a', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vermilion-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步</option>
+                  </select>
+                  <div id="q-19-step_a-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-19-step_b" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-vermilion-700 font-bold">B.</span>車夫毫無猶豫地攙扶老女人走向巡警分駐所。
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-19-step_b" onchange="handleSequenceChange(19, 'step_b', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vermilion-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步</option>
+                  </select>
+                  <div id="q-19-step_b-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-19-step_c" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-vermilion-700 font-bold">C.</span>老女人橫過馬路，破棉背心兜著車把而跌倒。
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-19-step_c" onchange="handleSequenceChange(19, 'step_c', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vermilion-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步</option>
+                  </select>
+                  <div id="q-19-step_c-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-19-step_d" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-vermilion-700 font-bold">D.</span>「我」抓出一大把銅元交給巡警轉交車夫，並陷入深思。
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-19-step_d" onchange="handleSequenceChange(19, 'step_d', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vermilion-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步</option>
+                  </select>
+                  <div id="q-19-step_d-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-19" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-20" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                是非判斷題 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">20. 請判斷下列兩項關於文章內容與寫作特色的陳述是否正確（每小題 2.5 分，合共 5 分）：</h3>
+            </div>
+            <span id="q-badge-20" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5">
+              <div id="q-20-tf_a-box" class="p-3.5 rounded-xl border border-borderSoft bg-paper/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(1) 車夫扶老女人去巡警分駐所，是因為他害怕被路人指責而迫不得已這樣做。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-20-tf_a-T" onclick="handleTfSelect(20, 'tf_a', 'T')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-vermilion-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-20-tf_a-F" onclick="handleTfSelect(20, 'tf_a', 'F')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-vermilion-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-20-tf_a-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            
+              <div id="q-20-tf_b-box" class="p-3.5 rounded-xl border border-borderSoft bg-paper/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(2) 文中多次描寫北風的變化（從「大北風刮得正猛」到「北風小了」再到「風全住了」），既推動情節發展，也映襯了「我」內心從冷漠到被溫暖感化的轉變。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-20-tf_b-T" onclick="handleTfSelect(20, 'tf_b', 'T')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-vermilion-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-20-tf_b-F" onclick="handleTfSelect(20, 'tf_b', 'F')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-vermilion-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-20-tf_b-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            </div>
+          <div id="q-exp-20" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div></div>
+
+        <!-- 底部提交與重設操作列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-10">
+          <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-xl border border-borderSoft bg-white text-inkLight hover:text-ink hover:bg-paperDark text-sm font-bold transition">
+            🔄 重新作答
+          </button>
+
+          <div class="flex items-center gap-2.5 flex-1 sm:flex-none justify-end">
+            <button type="button" id="btn-force-submit" onclick="submitQuiz(true)" class="hidden px-4 py-3 rounded-xl border border-vermilion-300 bg-vermilion-50 text-vermilion-700 hover:bg-vermilion-100 text-xs sm:text-sm font-bold transition">
+              略過未答題並強制交卷
+            </button>
+
+            <button type="button" id="btn-submit-quiz" onclick="submitQuiz(false)" class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <span>提交試卷並即時評分</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 詞語註釋彈出視窗 (Modal) ==================== -->
+  <div id="vocab-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeVocabModal()">
+    <div class="bg-white rounded-2xl border-2 border-vermilion-300 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-borderSoft pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-vermilion-100 text-vermilion-700 text-xs font-bold" id="modal-vocab-para">第 1 段</span>
+          <h3 id="modal-vocab-title" class="text-xl font-serif font-bold text-ink">耳聞目睹</h3>
+        </div>
+        <button type="button" onclick="closeVocabModal()" class="w-8 h-8 rounded-full bg-paperDark hover:bg-vermilion-100 text-inkLight flex items-center justify-center transition" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <span class="text-xs font-bold text-vermilion-600 block mb-0.5">【詞語釋義】</span>
+          <p id="modal-vocab-meaning" class="text-ink leading-relaxed text-base"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-paper border border-borderSoft">
+          <span class="text-xs font-bold text-inkLight block mb-0.5">【課文語境】</span>
+          <p id="modal-vocab-context" class="text-inkLight italic"></p>
+        </div>
+      </div>
+      <div class="mt-5 text-right">
+        <button type="button" onclick="closeVocabModal()" class="px-5 py-2 rounded-xl bg-vermilion-500 text-white text-sm font-bold hover:bg-vermilion-600 transition">
+          明白了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自訂訊息提示框 (取代 alert/confirm) ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-pop-in max-w-[92vw]">
+    <span id="toast-icon">⚠️</span>
+    <span id="toast-message">提示訊息</span>
+  </div>
+
+  <!-- ==================== 互動邏輯與 20 題自動批改引擎 ==================== -->
+  <script>
+    // 1. 課文詞語註釋庫
+    const VOCAB_DICT = {
+      '耳聞目睹': {
+        para: '第 1 段',
+        meaning: '親耳聽到，親眼看到。',
+        context: '「其間耳聞目睹的所謂國家大事，算起來也很不少……」'
+      },
+      '伊': {
+        para: '第 4 段',
+        meaning: '「五四」時期白話文常用的第三人稱代詞，相當於現在的「她」。',
+        context: '「伊從馬路上突然向車前橫截過來……」'
+      },
+      '兜著': {
+        para: '第 4 段',
+        meaning: '勾住、碰住。',
+        context: '「但伊的破棉背心沒有上扣，微風吹著，向外展開，所以終於兜著車把。」'
+      },
+      '裝腔作勢': {
+        para: '第 10 段',
+        meaning: '故意裝出某種腔調或姿態（這裡指「我」懷疑老女人故意裝出受傷的樣子）。',
+        context: '「我眼見你慢慢倒地，怎麼會摔壞呢，裝腔作勢罷了，這真可憎惡。」'
+      },
+      '毫不躊躇': {
+        para: '第 11 段',
+        meaning: '一點也不猶豫。躊躇，猶豫不決。',
+        context: '「車夫聽了這老女人的話，卻毫不躊躇，仍然攙著伊的臂膊……」'
+      },
+      '詫異': {
+        para: '第 11 段',
+        meaning: '覺得十分奇怪。',
+        context: '「我有些詫異，忙看前面，是一所巡警分駐所……」'
+      },
+      '須仰視才見': {
+        para: '第 12 段',
+        meaning: '必須抬起頭向上看才能看見，形容形象極其高大。',
+        context: '「覺得他滿身灰塵的後影，剎時高大了，而且愈走愈大，須仰視才見。」'
+      },
+      '搾出': {
+        para: '第 12 段',
+        meaning: '逼出、擠出（這裡指車夫的高尚品格逼出了「我」內心的自私與渺小）。',
+        context: '「甚而至於要搾出皮袍下面藏著的『小』來。」'
+      },
+      '凝滯': {
+        para: '第 13 段',
+        meaning: '停止流動、呆滯不動。',
+        context: '「我的活力這時大約有些凝滯了，坐著沒有動，也沒有想……」'
+      },
+      '子曰詩云': {
+        para: '第 17 段',
+        meaning: '泛指儒家經典與古書（這裡比喻那些空洞、沒有實際意義的「文治武力」）。',
+        context: '「幾年來的文治武力，在我早如幼小時候所讀過的『子曰詩云』一般，背不上半句了。」'
+      }
+    };
+
+    // 2. 中一程度 20 道客觀練習題庫（每題 5 分，合共 100 分）
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        type: 'mcq',
+        category: '詞語理解',
+        paraRef: 1,
+        question: '1. 第 1 段「耳聞目睹的所謂國家大事」中，「耳聞目睹」是什麼意思？',
+        options: [
+          { key: 'A', text: '聽別人轉述的消息' },
+          { key: 'B', text: '親耳聽到、親眼看到' },
+          { key: 'C', text: '隨便聽聽、毫不在意' },
+          { key: 'D', text: '閱讀報章得來的知識' }
+        ],
+        answer: 'B',
+        explanation: '「耳聞」指親耳聽到，「目睹」指親眼看到，合起來形容親自經歷與見聞。'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        category: '詞語辨識',
+        paraRef: 4,
+        question: '2. 文中多次出現的「伊」字（如「伊伏在地上」），在「五四」時期的白話文中相當於現代漢語的哪個字？',
+        options: [
+          { key: 'A', text: '我' },
+          { key: 'B', text: '你' },
+          { key: 'C', text: '她' },
+          { key: 'D', text: '他們' }
+        ],
+        answer: 'C',
+        explanation: '在「五四」新文化運動初期，「她」字尚未普及，作家常借用古漢語中的「伊」字作為女性第三人稱代詞。'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        category: '字詞釋義',
+        paraRef: 11,
+        question: '3. 第 11 段「車夫聽了這老女人的話，卻毫不躊躇」中，「躊躇」的意思是：',
+        options: [
+          { key: 'A', text: '慌張害怕' },
+          { key: 'B', text: '猶豫不決' },
+          { key: 'C', text: '憤怒不滿' },
+          { key: 'D', text: '得意洋洋' }
+        ],
+        answer: 'B',
+        explanation: '「躊躇」指猶豫不決。「毫不躊躇」表現出車夫在聽到老女人說摔壞後，沒有半點遲疑便決定承擔責任。'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        category: '成語理解',
+        paraRef: 17,
+        question: '4. 第 17 段作者把幾年來的「文治武力」比作幼時讀過的「子曰詩云」，這反映了他對這些「國家大事」有什麼看法？',
+        options: [
+          { key: 'A', text: '認為它們像聖賢經典般值得牢記' },
+          { key: 'B', text: '認為它們空洞無物，在心中不留痕跡' },
+          { key: 'C', text: '認為自己學識淵博，精通古今' },
+          { key: 'D', text: '認為國家大事比小事更有教育意義' }
+        ],
+        answer: 'B',
+        explanation: '作者說這些「文治武力」像幼時死記硬背的「子曰詩云」般「背不上半句」，諷刺當時軍閥政客爭權奪利的所謂「國家大事」空洞無物，對人民毫無意義。'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        category: '內容理解',
+        paraRef: 1,
+        question: '5. 根據第 1 段，六年來京城裡的「國家大事」對「我」造成了什麼影響？',
+        options: [
+          { key: 'A', text: '激發了「我」報效國家的熱情' },
+          { key: 'B', text: '令「我」變得謙虛有禮、熱愛人民' },
+          { key: 'C', text: '增長了「我」的壞脾氣，教「我」一天比一天看不起人' },
+          { key: 'D', text: '令「我」決心離開京城返回鄉下' }
+        ],
+        answer: 'C',
+        explanation: '第 1 段明確指出：「倘要我尋出這些事的影響來說，便只是增長了我的壞脾氣，——老實說，便是教我一天比一天的看不起人。」'
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        category: '背景與起因',
+        paraRef: 3,
+        question: '6. 故事發生在什麼時間和天氣環境下？',
+        options: [
+          { key: 'A', text: '民國六年的夏天，烈日當空' },
+          { key: 'B', text: '民國六年的冬天，大北風刮得正猛' },
+          { key: 'C', text: '民國十年的秋天，細雨紛飛' },
+          { key: 'D', text: '民國六年的春天，微風和煦' }
+        ],
+        answer: 'B',
+        explanation: '第 3 段開首交代：「這是民國六年的冬天，大北風刮得正猛，我因為生計關係，不得不一早在路上走。」'
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        category: '細節探究',
+        paraRef: 4,
+        question: '7. 第 4 段中，老女人為什麼會跌倒？',
+        options: [
+          { key: 'A', text: '車夫跑得太快，故意撞倒她' },
+          { key: 'B', text: '路上結了冰，老女人自己滑倒' },
+          { key: 'C', text: '她突然橫截過來，破棉背心沒上扣向外展開，兜著車把' },
+          { key: 'D', text: '她為了騙取車夫的錢財而故意撲向人力車' }
+        ],
+        answer: 'C',
+        explanation: '第 4 段說明車夫其實「已經讓開道」，但老女人突然橫截過來，加上破棉背心沒扣好被風吹開，「兜著車把」才導致慢慢倒下。'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        category: '因果分析',
+        paraRef: 4,
+        question: '8. 幸虧發生了什麼情況，老女人才沒有「栽一個大斛斗，跌到頭破血出」？',
+        options: [
+          { key: 'A', text: '路邊有巡警及時扶住了她' },
+          { key: 'B', text: '車夫早有點停步，減慢了車速' },
+          { key: 'C', text: '「我」在車上大聲呼叫提醒' },
+          { key: 'D', text: '她的棉衣十分厚實，起到了保護作用' }
+        ],
+        answer: 'B',
+        explanation: '第 4 段末句指出：「幸而車夫早有點停步，否則伊定要栽一個大斛斗，跌到頭破血出了。」這也證明車夫十分謹慎負責。'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        category: '人物心理',
+        paraRef: 5,
+        question: '9. 第 5 段中，老女人跌倒後，「我」最初為什麼怪車夫「多事」？',
+        options: [
+          { key: 'A', text: '因為「我」認定老女人沒受傷，又沒別人看見，怕車夫惹出是非並耽誤自己的路' },
+          { key: 'B', text: '因為「我」急著趕去巡警分駐所報案' },
+          { key: 'C', text: '因為「我」想親自下車扶起老女人' },
+          { key: 'D', text: '因為「我」討厭車夫跑得太慢' }
+        ],
+        answer: 'A',
+        explanation: '第 5 段寫道：「我料定這老女人並沒有傷，又沒有別人看見，便很怪他多事，要自己惹出是非，也誤了我的路。」反映出「我」當時的自私與冷漠。'
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        category: '人物對比',
+        paraRef: 10,
+        question: '10. 面對老女人說「我摔壞了」，「我」與車夫的反應形成鮮明對比。下列哪項描述正確？',
+        options: [
+          { key: 'A', text: '「我」同情老女人；車夫卻冷漠離開' },
+          { key: 'B', text: '「我」懷疑她裝腔作勢、認為她可憎惡；車夫卻毫不猶豫地扶她走向巡警分駐所' },
+          { key: 'C', text: '「我」與車夫都認為老女人在演戲' },
+          { key: 'D', text: '「我」主動賠償醫藥費；車夫卻推卸責任' }
+        ],
+        answer: 'B',
+        explanation: '第 10 至 11 段將兩者對比：「我」心裡罵老女人「裝腔作勢」、「可憎惡」，而車夫卻「毫不躊躇」地攙扶她走向巡警分駐所。'
+      },
+      {
+        id: 11,
+        type: 'mcq',
+        category: '環境描寫作用',
+        paraRef: 11,
+        question: '11. 第 11 段寫巡警分駐所「大風之後，外面也不見人」，這處環境描寫有什麼作用？',
+        options: [
+          { key: 'A', text: '說明天氣太冷，巡警都回家休息了' },
+          { key: 'B', text: '襯托車夫在無人目睹、無外在壓力下仍主動承擔責任的高尚品格' },
+          { key: 'C', text: '暗示車夫想趁著沒人看見把老女人丟在門口' },
+          { key: 'D', text: '表現當時京城治安極差，街上荒無人煙' }
+        ],
+        answer: 'B',
+        explanation: '「外面也不見人」呼應第 5 段「又沒有別人看見」，說明車夫本可以一走了之，但他完全出於內心良知而主動負責，更顯其品格高尚。'
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        category: '修辭與細節描寫',
+        paraRef: 12,
+        question: '12. 第 12 段寫車夫「滿身灰塵的後影，剎時高大了，而且愈走愈大，須仰視才見」，這裡運用了什麼手法來表達「我」對車夫的感受？',
+        options: [
+          { key: 'A', text: '誇張與心理描寫；突出車夫在「我」心目中精神形象的崇高與偉大' },
+          { key: 'B', text: '擬人與排比；描寫車夫身材原本就非常魁梧' },
+          { key: 'C', text: '反語與諷刺；嘲笑車夫滿身灰塵卻裝模作樣' },
+          { key: 'D', text: '借代與對偶；說明「我」坐在車上視線受阻' }
+        ],
+        answer: 'A',
+        explanation: '人的背影不可能真的「愈走愈大，須仰視才見」，作者運用誇張與主觀心理感受，寫出車夫在精神道德上的崇高，令「我」產生敬仰之情。'
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        category: '詞語深層含義',
+        paraRef: 12,
+        question: '13. 第 12 段中，作者寫車夫的高大形象「甚至於要搾出皮袍下面藏著的『小』來」，這裡的「皮袍」和「小」分別象徵什麼？',
+        options: [
+          { key: 'A', text: '「皮袍」象徵天氣寒冷；「小」象徵「我」身材矮小' },
+          { key: 'B', text: '「皮袍」象徵知識分子的優越身份與虛偽外表；「小」象徵「我」內心的自私、冷漠與渺小' },
+          { key: 'C', text: '「皮袍」象徵車夫的貧窮；「小」象徵老女人的軟弱' },
+          { key: 'D', text: '「皮袍」象徵權力與地位；「小」象徵微不足道的金錢' }
+        ],
+        answer: 'B',
+        explanation: '「皮袍」是當時知識分子與有地位者的衣著，「小」則指「我」只顧自己趕路、冷漠自私的卑劣念頭。在車夫的無私面前，這份「小」無所遁形。'
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        category: '情節與心理轉變',
+        paraRef: 15,
+        question: '14. 第 15 段「我沒有思索的從外套袋裏抓出一大把銅元，交給巡警」，「我」當時為什麼會做出這個舉動？',
+        options: [
+          { key: 'A', text: '因為車夫開口向「我」索取額外的車資' },
+          { key: 'B', text: '因為巡警要求「我」代替車夫賠償醫藥費' },
+          { key: 'C', text: '因為「我」內心受到車夫高尚行為的震撼與壓迫，急於用金錢來彌補自己的愧疚' },
+          { key: 'D', text: '因為「我」想用金錢收買巡警，好讓自己趕快離開' }
+        ],
+        answer: 'C',
+        explanation: '「我」受到車夫道德光輝的震撼，感到無地自容，於是不假思索地抓出一大把銅元，希望藉著給予金錢來減輕內心的愧疚與不安。'
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        category: '反問句作用',
+        paraRef: 16,
+        question: '15. 第 16 段「這一大把銅元又是甚麼意思？獎他麼？我還能裁判車夫麼？」連用三個問句，表現了「我」當時怎樣的心情？',
+        options: [
+          { key: 'A', text: '驕傲自滿，認為自己十分慷慨大方' },
+          { key: 'B', text: '憤憤不平，覺得自己不應該多給車資' },
+          { key: 'C', text: '困惑與深深的自我解剖，意識到自己沒有資格用施捨去「獎賞」品格高尚的車夫' },
+          { key: 'D', text: '後悔莫及，心疼自己給了太多銅元' }
+        ],
+        answer: 'C',
+        explanation: '這三個問句層層深入地展現「我」的自我拷問：車夫的高尚品格不是金錢可以衡量的，自私的「我」根本沒有資格去「獎賞」或「裁判」他。'
+      },
+      {
+        id: 16,
+        type: 'mcq',
+        category: '寫作手法',
+        paraRef: 1,
+        question: '16. 全文以「國家大事」與「一件小事」作對比，這樣安排有什麼寫作效果？',
+        options: [
+          { key: 'A', text: '以小見大，突出平凡勞動人民身上閃耀的無私與擔當精神，遠勝於空洞的「國家大事」' },
+          { key: 'B', text: '說明「我」在京城六年經歷了許多驚天動地的歷史事件' },
+          { key: 'C', text: '批評車夫只顧眼前小事，不關心國家大事' },
+          { key: 'D', text: '結構首尾呼應，使文章情節更加曲折離奇' }
+        ],
+        answer: 'A',
+        explanation: '作者運用「以小見大」和對比手法：所謂「國家大事」只令人看不起人，而車夫扶助老婦的「一件小事」卻能淨化靈魂，凸顯底層勞動人民的偉大。'
+      },
+      {
+        id: 17,
+        type: 'mcq',
+        category: '主旨探究',
+        paraRef: 17,
+        question: '17. 根據第 17 段，這「一件小事」對「我」產生了什麼長遠的影響？',
+        options: [
+          { key: 'A', text: '令「我」從此不敢再乘坐人力車' },
+          { key: 'B', text: '教「我」感到慚愧，催促「我」自我反省與革新，並增長了勇氣和希望' },
+          { key: 'C', text: '令「我」徹底忘記了過去的痛苦經歷' },
+          { key: 'D', text: '讓「我」決定寫信向巡警分駐所表揚車夫' }
+        ],
+        answer: 'B',
+        explanation: '第 17 段結尾總結全篇主旨：「獨有這一件小事，卻總是浮在我眼前，有時反更分明，教我慚愧，催我自新，並且增長我的勇氣和希望。」'
+      },
+      {
+        id: 18,
+        type: 'mcq',
+        category: '敘事視角',
+        paraRef: 1,
+        question: '18. 本文採用第幾人稱敘事？這樣寫有什麼好處？',
+        options: [
+          { key: 'A', text: '第一人稱（「我」）；便於直接剖析內心的矛盾、自私與自我反省，使情感更真實深刻' },
+          { key: 'B', text: '第二人稱（「你」）；拉近與讀者的距離，直接向讀者說教' },
+          { key: 'C', text: '第三人稱（「他」）；客觀冷靜地描寫車夫與巡警的對話' },
+          { key: 'D', text: '雙重視角；交替描寫老女人與巡警的心理活動' }
+        ],
+        answer: 'A',
+        explanation: '全文以第一人稱「我」作為見證者與自我解剖者，毫不掩飾「我」最初的冷漠與自私，使心理轉變與懺悔顯得格外真摯動人。'
+      },
+      {
+        id: 19,
+        type: 'sequence',
+        category: '段落序列重組',
+        paraRef: 4,
+        question: '19. 請根據文章情節發展的先後次序，為下列四個事件選擇正確的順序（第 1 步至第 4 步，全部答對得 5 分，每項 1.25 分）：',
+        subItems: [
+          {
+            key: 'step_a',
+            label: '「我」催促車夫趕快離開，不要多事。',
+            answer: '2',
+            answerText: '第 2 步'
+          },
+          {
+            key: 'step_b',
+            label: '車夫毫無猶豫地攙扶老女人走向巡警分駐所。',
+            answer: '3',
+            answerText: '第 3 步'
+          },
+          {
+            key: 'step_c',
+            label: '老女人橫過馬路，破棉背心兜著車把而跌倒。',
+            answer: '1',
+            answerText: '第 1 步'
+          },
+          {
+            key: 'step_d',
+            label: '「我」抓出一大把銅元交給巡警轉交車夫，並陷入深思。',
+            answer: '4',
+            answerText: '第 4 步'
+          }
+        ],
+        explanation: '事件發展順序為：(1) 第 4 段老女人橫過馬路跌倒 → (2) 第 6 段「我」叫車夫「走你的罷」 → (3) 第 11 段車夫攙扶她走向巡警分駐所 → (4) 第 15 至 16 段「我」交出銅元並自省。'
+      },
+      {
+        id: 20,
+        type: 'tf',
+        category: '是非判斷題',
+        paraRef: 16,
+        question: '20. 請判斷下列兩項關於文章內容與寫作特色的陳述是否正確（每小題 2.5 分，合共 5 分）：',
+        subItems: [
+          {
+            key: 'tf_a',
+            statement: '(1) 車夫扶老女人去巡警分駐所，是因為他害怕被路人指責而迫不得已這樣做。',
+            answer: 'F',
+            reason: '第 5 段和第 11 段都交代當時街上「沒有別人看見」、「外面也不見人」，車夫完全是出於高尚的責任感與同情心自願承擔。'
+          },
+          {
+            key: 'tf_b',
+            statement: '(2) 文中多次描寫北風的變化（從「大北風刮得正猛」到「北風小了」再到「風全住了」），既推動情節發展，也映襯了「我」內心從冷漠到被溫暖感化的轉變。',
+            answer: 'T',
+            reason: '風勢由猛烈到平息，不僅是自然的環境線索，也巧妙烘托出「我」心中的寒意與壞脾氣被車夫的善舉融化，內心歸於平靜與反思。'
+          }
+        ],
+        explanation: '陳述 (1) 錯誤（車夫在無人看見時仍主動承擔責任）；陳述 (2) 正確（北風變化具有雙重藝術作用）。'
+      }
+    ];
+
+    // 狀態變數
+    let userAnswers = {};
+    let isVocabVisible = true;
+    let isSubmitted = false;
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllQuestions();
+      updateProgress();
+    });
+
+    // 渲染全部 20 道題目
+    function renderAllQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      QUESTIONS_DATA.forEach((q) => {
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition';
+
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          // 四選一選擇題
+          bodyHtml = `<div class="space-y-2.5 mt-3.5">` + q.options.map(opt => `
+            <label id="q-${q.id}-opt-${opt.key}"
+              class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-paper/45 hover:border-vermilion-300 hover:bg-vermilion-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-${q.id}" value="${opt.key}" class="mt-1 w-4 h-4 accent-vermilion-600"
+                onchange="handleMcqChange(${q.id}, '${opt.key}')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-vermilion-700 mr-1">${opt.key}.</strong>${opt.text}
+              </span>
+            </label>
+          `).join('') + `</div>`;
+        } else if (q.type === 'sequence') {
+          // 第 19 題：段落序列重組 (Dropdown matching)
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-paper/65 p-4 rounded-xl border border-borderSoft">` +
+            q.subItems.map((sub, idx) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-vermilion-700 font-bold">${String.fromCharCode(65 + idx)}.</span>${sub.label}
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSequenceChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vermilion-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步</option>
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'tf') {
+          // 第 20 題：是非判斷題
+          bodyHtml = `<div class="space-y-3 mt-3.5">` +
+            q.subItems.map((sub) => `
+              <div id="q-${q.id}-${sub.key}-box" class="p-3.5 rounded-xl border border-borderSoft bg-paper/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">${sub.statement}</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-${q.id}-${sub.key}-T" onclick="handleTfSelect(${q.id}, '${sub.key}', 'T')"
+                    class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-vermilion-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-${q.id}-${sub.key}-F" onclick="handleTfSelect(${q.id}, '${sub.key}', 'F')"
+                    class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-vermilion-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-${q.id}-${sub.key}-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            `).join('') + `</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-paperDark text-inkLight border border-borderSoft mb-1.5">
+                ${q.category} · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">${q.question}</h3>
+            </div>
+            <span id="q-badge-${q.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          ${bodyHtml}
+          <div id="q-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // 處理四選一作答
+    function handleMcqChange(qId, optKey) {
+      if (isSubmitted) return;
+      userAnswers[qId] = optKey;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const label = document.getElementById(`q-${qId}-opt-${k}`);
+        if (k === optKey) {
+          label.classList.add('border-vermilion-500', 'bg-vermilion-50', 'ring-1', 'ring-vermilion-500');
+        } else {
+          label.classList.remove('border-vermilion-500', 'bg-vermilion-50', 'ring-1', 'ring-vermilion-500');
+        }
+      });
+
+      updateProgress();
+    }
+
+    // 處理第 19 題順序下拉作答
+    function handleSequenceChange(qId, subKey, val) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = val;
+      updateProgress();
+    }
+
+    // 處理第 20 題是非判斷作答
+    function handleTfSelect(qId, subKey, choice) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = choice;
+
+      const btnT = document.getElementById(`btn-${qId}-${subKey}-T`);
+      const btnF = document.getElementById(`btn-${qId}-${subKey}-F`);
+
+      [btnT, btnF].forEach(b => {
+        b.classList.remove('bg-vermilion-500', 'text-white', 'border-vermilion-500');
+        b.classList.add('bg-white', 'text-ink', 'border-borderSoft');
+      });
+
+      const activeBtn = choice === 'T' ? btnT : btnF;
+      activeBtn.classList.remove('bg-white', 'text-ink', 'border-borderSoft');
+      activeBtn.classList.add('bg-vermilion-500', 'text-white', 'border-vermilion-500');
+
+      updateProgress();
+    }
+
+    // 檢查單題是否已完成作答
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'mcq') return Boolean(ans);
+      if (q.type === 'sequence') return Boolean(ans.step_a && ans.step_b && ans.step_c && ans.step_d);
+      if (q.type === 'tf') return Boolean(ans.tf_a && ans.tf_b);
+      return false;
+    }
+
+    // 更新頂部進度條
+    function updateProgress() {
+      let completed = 0;
+      QUESTIONS_DATA.forEach(q => {
+        if (isQuestionAnswered(q)) completed++;
+      });
+
+      const percentage = Math.round((completed / QUESTIONS_DATA.length) * 100);
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      document.getElementById('progress-text').textContent = `已完成 ${completed} / 20 題`;
+    }
+
+    // 切換字體大小
+    function setFontSize(size) {
+      const article = document.getElementById('article-container');
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnLarge = document.getElementById('btn-font-large');
+
+      if (size === 'large') {
+        article.classList.remove('text-base', 'sm:text-[17px]');
+        article.classList.add('text-lg', 'sm:text-[20px]');
+        btnLarge.classList.add('bg-white', 'text-vermilion-700', 'shadow-2xs');
+        btnLarge.classList.remove('text-inkLight');
+        btnNormal.classList.remove('bg-white', 'text-vermilion-700', 'shadow-2xs');
+        btnNormal.classList.add('text-inkLight');
+      } else {
+        article.classList.remove('text-lg', 'sm:text-[20px]');
+        article.classList.add('text-base', 'sm:text-[17px]');
+        btnNormal.classList.add('bg-white', 'text-vermilion-700', 'shadow-2xs');
+        btnNormal.classList.remove('text-inkLight');
+        btnLarge.classList.remove('bg-white', 'text-vermilion-700', 'shadow-2xs');
+        btnLarge.classList.add('text-inkLight');
+      }
+    }
+
+    // 顯示／隱藏詞語註釋開關
+    function toggleVocabHighlight() {
+      isVocabVisible = !isVocabVisible;
+      const article = document.getElementById('article-container');
+      const toggleText = document.getElementById('vocab-toggle-text');
+      const hintBanner = document.getElementById('vocab-hint-banner');
+      const summaryBox = document.getElementById('vocab-summary-box');
+
+      if (isVocabVisible) {
+        article.classList.remove('vocab-hidden');
+        toggleText.textContent = '隱藏詞語註釋';
+        hintBanner.classList.remove('hidden');
+        summaryBox.classList.remove('hidden');
+      } else {
+        article.classList.add('vocab-hidden');
+        toggleText.textContent = '顯示詞語註釋';
+        hintBanner.classList.add('hidden');
+        summaryBox.classList.add('hidden');
+      }
+    }
+
+    // 開啟詞語註釋彈窗
+    function openVocabModal(word) {
+      if (!isVocabVisible) return;
+      const data = VOCAB_DICT[word];
+      if (!data) return;
+
+      document.getElementById('modal-vocab-para').textContent = data.para;
+      document.getElementById('modal-vocab-title').textContent = word;
+      document.getElementById('modal-vocab-meaning').textContent = data.meaning;
+      document.getElementById('modal-vocab-context').textContent = data.context;
+      document.getElementById('vocab-modal').classList.remove('hidden');
+    }
+
+    // 關閉詞語註釋彈窗
+    function closeVocabModal() {
+      document.getElementById('vocab-modal').classList.add('hidden');
+    }
+
+    // 定位並臨時高亮原文段落
+    function highlightParagraph(paraNum) {
+      for (let i = 1; i <= 17; i++) {
+        const p = document.getElementById(`para-${i}`);
+        if (p) p.classList.remove('para-highlight');
+      }
+
+      const targetPara = document.getElementById(`para-${paraNum}`);
+      if (targetPara) {
+        targetPara.classList.add('para-highlight');
+        targetPara.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已為你定位並標示《一件小事》第 ${paraNum} 段！`, '📍');
+      }
+    }
+
+    // 自訂訊息提示框 (取代 alert/confirm)
+    function showToast(msg, icon = '⚠️') {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    // 提交試卷並執行即時自動批改（20 題 × 5 分 = 100 分）
+    function submitQuiz(forceSubmit = false) {
+      const unansweredList = QUESTIONS_DATA.filter(q => !isQuestionAnswered(q));
+
+      if (unansweredList.length > 0 && !forceSubmit) {
+        const firstUnanswered = unansweredList[0];
+        showToast(`你還有 ${unansweredList.length} 題未完成（首題為第 ${firstUnanswered.id} 題）。請補答或按「略過未答題並強制交卷」。`, '✍️');
+        document.getElementById('btn-force-submit').classList.remove('hidden');
+        document.getElementById(`q-card-${firstUnanswered.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      isSubmitted = true;
+      document.getElementById('btn-force-submit').classList.add('hidden');
+
+      let rawScore = 0;
+      let fullCorrectCount = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        let qEarned = 0;
+
+        if (q.type === 'mcq') {
+          const userAns = userAnswers[q.id];
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) {
+            qEarned = 5;
+            fullCorrectCount++;
+          }
+
+          q.options.forEach(opt => {
+            const input = document.querySelector(`input[name="q-${q.id}"][value="${opt.key}"]`);
+            const label = document.getElementById(`q-${q.id}-opt-${opt.key}`);
+            input.disabled = true;
+            label.classList.remove('cursor-pointer', 'hover:border-vermilion-300', 'hover:bg-vermilion-50/40');
+
+            if (opt.key === q.answer) {
+              label.classList.add('border-pine-600', 'bg-pine-50', 'ring-1', 'ring-pine-600');
+            } else if (opt.key === userAns && !isCorrect) {
+              label.classList.add('border-vermilion-500', 'bg-vermilion-50', 'ring-1', 'ring-vermilion-500');
+            }
+          });
+        } else if (q.type === 'sequence') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrectCount = 0;
+
+          q.subItems.forEach(sub => {
+            const selectEl = document.getElementById(`q-${q.id}-${sub.key}`);
+            const fbEl = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            selectEl.disabled = true;
+            fbEl.classList.remove('hidden');
+
+            if (ansObj[sub.key] === sub.answer) {
+              subCorrectCount++;
+              selectEl.classList.add('border-pine-600', 'bg-pine-50', 'text-pine-700', 'font-bold');
+              fbEl.innerHTML = `<span class="text-pine-700">✔ 正確 (+1.25分)</span>`;
+            } else {
+              selectEl.classList.add('border-vermilion-500', 'bg-vermilion-50', 'text-vermilion-700');
+              fbEl.innerHTML = `<span class="text-vermilion-700">✘ 正確為：${sub.answerText}</span>`;
+            }
+          });
+
+          qEarned = subCorrectCount * 1.25;
+          if (subCorrectCount === 4) fullCorrectCount++;
+        } else if (q.type === 'tf') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrectCount = 0;
+
+          q.subItems.forEach(sub => {
+            const userChoice = ansObj[sub.key];
+            const isSubCorrect = userChoice === sub.answer;
+            const fbEl = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            const btnT = document.getElementById(`btn-${q.id}-${sub.key}-T`);
+            const btnF = document.getElementById(`btn-${q.id}-${sub.key}-F`);
+            btnT.disabled = true;
+            btnF.disabled = true;
+            fbEl.classList.remove('hidden');
+
+            if (isSubCorrect) {
+              subCorrectCount++;
+              fbEl.innerHTML = `<span class="text-pine-700 font-bold">✔ 判斷正確（+2.5分）</span> — ${sub.reason}`;
+            } else {
+              const correctLabel = sub.answer === 'T' ? '正確' : '錯誤';
+              fbEl.innerHTML = `<span class="text-vermilion-700 font-bold">✘ 判斷錯誤（0分），正確答案為「${correctLabel}」</span> — ${sub.reason}`;
+            }
+          });
+
+          qEarned = subCorrectCount * 2.5;
+          if (subCorrectCount === 2) fullCorrectCount++;
+        }
+
+        rawScore += qEarned;
+
+        // 更新每題右上角得分徽章
+        const badge = document.getElementById(`q-badge-${q.id}`);
+        badge.classList.remove('hidden');
+        if (qEarned === 5) {
+          badge.textContent = '✔ 全對 (+5分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-pine-100 text-pine-700';
+        } else if (qEarned > 0) {
+          badge.textContent = `◐ 部分正確 (+${qEarned}分)`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-amber-100 text-amber-800';
+        } else {
+          badge.textContent = '✘ 答錯 (0分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-vermilion-100 text-vermilion-700';
+        }
+
+        // 顯示題解與「定位原文第 X 段」按鈕
+        const expBox = document.getElementById(`q-exp-${q.id}`);
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+          qEarned === 5 ? 'bg-pine-50/75 border-pine-200 text-ink' : 'bg-vermilion-50/75 border-vermilion-200 text-ink'
+        }`;
+        expBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <strong class="${qEarned === 5 ? 'text-pine-700' : 'text-vermilion-700'}">【題解說明】</strong>
+            <button type="button" onclick="highlightParagraph(${q.paraRef})"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-vermilion-100 text-vermilion-700 border border-vermilion-200 text-xs font-bold transition shadow-2xs">
+              📍 定位原文第 ${q.paraRef} 段
+            </button>
+          </div>
+          <p>${q.explanation}</p>
+        `;
+      });
+
+      // 結算總分（保留小數或整數顯示，若為整數則不顯示 .0）
+      const finalScore = Number.isInteger(rawScore) ? rawScore : Number(rawScore.toFixed(2));
+      const accuracyPct = Math.round((rawScore / 100) * 100);
+
+      const studentName = document.getElementById('student-name-input').value.trim();
+      const nameBadge = document.getElementById('result-student-name');
+      if (studentName) {
+        nameBadge.textContent = `👤 考生：${studentName}`;
+        nameBadge.classList.remove('hidden');
+      } else {
+        nameBadge.classList.add('hidden');
+      }
+
+      document.getElementById('total-score-display').textContent = finalScore;
+      document.getElementById('accuracy-display').textContent = `得分率：${accuracyPct}%`;
+      document.getElementById('correct-count-display').textContent = `全對：${fullCorrectCount} / 20 題`;
+
+      const titleEl = document.getElementById('grade-title');
+      const commentEl = document.getElementById('grade-comment');
+
+      if (finalScore >= 90) {
+        titleEl.textContent = '文學鑑賞大師 🏆';
+        commentEl.textContent = '卓越表現！你對魯迅《一件小事》的字詞運用、人物心理對比及深層主旨掌握得極為透徹！';
+      } else if (finalScore >= 75) {
+        titleEl.textContent = '閱讀理解優等生 🌟';
+        commentEl.textContent = '表現相當出色！你已能準確把握情節發展與人物性格特點，細閱題解可更上一層樓！';
+      } else if (finalScore >= 60) {
+        titleEl.textContent = '穩步上進學子 👍';
+        commentEl.textContent = '基礎穩健，已達合格水平！建議善用「定位原文段落」功能重溫修辭與深層含義題目。';
+      } else {
+        titleEl.textContent = '再接再厲，重溫原文細節 💪';
+        commentEl.textContent = '別氣餒！經典文學需要細細品味，先閱讀每題解析並對照左側原文段落，再重新挑戰一次吧！';
+      }
+
+      document.getElementById('btn-submit-quiz').classList.add('hidden');
+      document.getElementById('result-banner').classList.remove('hidden');
+      document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`自動批改完成！你的總得分為 ${finalScore} / 100 分！`, '🎉');
+    }
+
+    // 重新作答重置功能
+    function resetQuiz() {
+      isSubmitted = false;
+      userAnswers = {};
+
+      for (let i = 1; i <= 17; i++) {
+        const p = document.getElementById(`para-${i}`);
+        if (p) p.classList.remove('para-highlight');
+      }
+
+      renderAllQuestions();
+      updateProgress();
+
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('btn-force-submit').classList.add('hidden');
+      document.getElementById('btn-submit-quiz').classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已重設所有題目，你可以重新開始作答！', '🔄');
+    }
+  </script>
+
+</body></html>
