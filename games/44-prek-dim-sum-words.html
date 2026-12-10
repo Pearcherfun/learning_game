@@ -1,0 +1,1123 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>點心小食神・茶樓點心單字配對樂 - 學前小朋友快樂認字園</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 圓潤清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與中式茶樓竹籠童趣視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 48%, #FECDD3 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 單字選項大按鈕立體觸感（適合幼兒小手點擊） */
+        .char-choice-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 7px 0 #CBD5E1;
+        }
+        .char-choice-btn:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 11px 0 #94A3B8;
+        }
+        .char-choice-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 答對狀態 */
+        .btn-correct {
+            background-color: #10B981 !important;
+            border-color: #059669 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 7px 0 #047857 !important;
+            transform: scale(1.05);
+        }
+
+        /* 答錯狀態 */
+        .btn-wrong {
+            background-color: #F43F5E !important;
+            border-color: #E11D48 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 7px 0 #BE123C !important;
+        }
+
+        /* 點心籠緩慢彈跳動畫 */
+        @keyframes steamerBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.05); }
+        }
+        .animate-steamer-bounce {
+            animation: steamerBounce 2.5s ease-in-out infinite;
+        }
+
+        /* 空格呼吸閃爍動畫 */
+        @keyframes pulseSlot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .slot-pulse {
+            animation: pulseSlot 1.8s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3\.5{height:0.875rem}.h-7{height:1.75rem}.max-h-80{max-height:20rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-amber-700{--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-900{--tw-bg-opacity:1;background-color:rgb(120 53 15 / var(--tw-bg-opacity, 1))}.bg-amber-900\/90{background-color:rgb(120 53 15 / 0.9)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-600{--tw-gradient-from:#e11d48 var(--tw-gradient-from-position);--tw-gradient-to:rgb(225 29 72 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-500{--tw-gradient-to:rgb(245 158 11 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f59e0b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-600{--tw-gradient-to:rgb(217 119 6 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #d97706 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/95{color:rgb(255 255 255 / 0.95)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-rose-500\/30{--tw-shadow-color:rgb(244 63 94 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:from-rose-700:hover{--tw-gradient-from:#be123c var(--tw-gradient-from-position);--tw-gradient-to:rgb(190 18 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-orange-600:hover{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-3\.5{gap:0.875rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-amber-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-12 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-rose-600 text-white px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-4 shadow">
+                <span>🥟 中式茶樓飲茶樂</span>
+                <span>•</span>
+                <span>共 20 款點心挑戰</span>
+            </div>
+            
+            <div class="text-6xl sm:text-8xl mb-4 animate-steamer-bounce">🥟🫖</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                點心小食神<span class="text-rose-600">單字配對樂</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
+                各位小小飲茶家你好呀！歡迎來到「快樂大茶樓」！請看一看香噴噴的點心竹籠牌和圖畫線索，幫點心選出缺少的單字吧（例如：看到「<span class="font-black text-amber-600">〔？〕餃</span>」，就要選出有「虫」字旁的「<span class="font-black text-rose-600">蝦</span>」字組成「<span class="font-black text-emerald-600">蝦餃</span>」）！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，吃完 20 籠點心就能獲封小食神稱號！
+            </p>
+
+            <!-- 遊戲特色卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl mb-8 text-left">
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="text-3xl mb-1">🥢</div>
+                    <h3 class="font-black text-amber-900 mb-1">20 款茶樓經典點心</h3>
+                    <p class="text-xs sm:text-sm text-amber-800">精選蝦餃、燒賣、叉燒包、蛋撻、腸粉、春卷、馬拉糕、蘿蔔糕等 20 款美食！</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200">
+                    <div class="text-3xl mb-1">🔊</div>
+                    <h3 class="font-black text-emerald-900 mb-1">廣東話叫賣＋即時計分</h3>
+                    <p class="text-xs sm:text-sm text-emerald-800">點選單字卡馬上知道對錯和分數，還會像茶樓點心車一樣大聲讀出點心名！</p>
+                </div>
+                <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200">
+                    <div class="text-3xl mb-1">👑</div>
+                    <h3 class="font-black text-rose-900 mb-1">獲封茶樓榮譽稱號</h3>
+                    <p class="text-xs sm:text-sm text-rose-800">品嚐完 20 款點心就能拿到閃亮食神獎章，還能看圖複習點心名稱。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-5 bg-gradient-to-r from-rose-600 via-amber-500 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white font-black text-2xl rounded-3xl shadow-xl shadow-rose-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🫖 飲茶時間到！（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-amber-950 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-rose-600 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 款
+                    </span>
+                    <span id="question-category" class="bg-amber-900 text-amber-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-amber-700">
+                        🥟 蒸籠點心
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-amber-900/90 px-4 py-1.5 rounded-2xl border border-amber-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-amber-200 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-amber-300">分</span>
+                    </div>
+
+                    <!-- 音效與語音開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換聲音" class="p-2 bg-amber-900 hover:bg-amber-800 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3.5">
+                <div id="progress-bar" class="bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500 h-3.5 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-base sm:text-lg font-black text-slate-700">
+                        🥢 香噴噴的點心出籠啦！選出缺少的單字吧！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 聽聽點心線索</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-center gap-2.5">
+                    <span class="text-2xl">🔍</span>
+                    <div>
+                        <span class="font-black">點心線索：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 中式茶樓竹籠點心牌大卡片（動態套用溫暖茶樓主題色） -->
+                <div id="dimsum-banner" class="rounded-[2rem] p-6 sm:p-9 shadow-xl border-4 border-amber-200 flex flex-col items-center justify-center relative transition-colors duration-300" style="background-color: #B45309;">
+                    <!-- 點心特色圖示與點心點菜紙小牌 -->
+                    <div class="flex items-center gap-3 mb-4 bg-white/95 px-4 py-1.5 rounded-full shadow">
+                        <span id="question-emoji" class="text-3xl sm:text-4xl">🥟</span>
+                        <span id="dimsum-tag-label" class="text-xs sm:text-sm font-black tracking-wider text-amber-900">中式茶樓美點</span>
+                        <button onclick="speakCurrentHintOrDimSum()" title="聽聽提示" class="w-7 h-7 bg-rose-500 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm cursor-pointer transition transform hover:scale-110">
+                            🔊
+                        </button>
+                    </div>
+
+                    <!-- 點心名稱大字方塊組（動態生成 2 至 5 個方塊） -->
+                    <div id="dimsum-tiles-container" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 my-1">
+                        <!-- 動態插入單字方塊與空格方塊 -->
+                    </div>
+
+                    <div class="mt-3 text-white/95 text-xs sm:text-sm font-bold tracking-widest flex items-center gap-1.5">
+                        <span>🏮</span>
+                        <span>快樂大茶樓・點心紙牌</span>
+                        <span>🏮</span>
+                    </div>
+                </div>
+
+                <!-- 四個單字選項按鈕（方便幼兒小手點擊） -->
+                <div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-3 text-center">
+                        👇 點選下面正確的單字卡片（馬上知道分數和答案喔！）
+                    </div>
+                    <div id="options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+                        <!-- 動態生成 4 個超大單字按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 即時回饋與點心介紹面板 (點選後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">答對了！小食神真棒！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3.5 bg-amber-950 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-lg">
+                            <span id="next-btn-text">下一款點心 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確完整點心名稱與介紹 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-rose-600 text-white px-3 py-1 rounded-xl">茶樓美點</span>
+                            <span id="correct-dimsum-display" class="text-2xl sm:text-3xl font-black text-emerald-600 tracking-widest">🥟 蝦餃</span>
+                            <button onclick="speakFullDimSum()" class="px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer flex items-center gap-1">
+                                <span>🔊 聽聽點心名</span>
+                            </button>
+                        </div>
+                        <div class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-rose-700">🫖 點心小介紹：</span>
+                            <span id="dimsum-fact-display">熱騰騰的蝦餃皮薄餡靚，裡面有爽口的大蝦仁！</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-rose-600 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 款茶樓點心全部品嚐完畢啦！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-steamer-bounce">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封中式茶樓榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-amber-600 to-orange-600 mb-3">
+                超級點心小食神
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太厲害啦！20 款茶樓點心名你全都認得清清楚楚，你是茶樓裡最受歡迎的小小食神！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">總得分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對點心</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-rose-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-rose-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">款</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊（點心牌對照，方便家長陪讀） -->
+            <div id="wrong-answers-section" class="w-full max-w-xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>🥟 再看一次這些茶樓點心名</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 款</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入點心錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 款茶樓點心全部配對成功，你是最厲害的點心小食神！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-rose-600 via-amber-500 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white font-black text-xl rounded-3xl shadow-lg shadow-rose-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再去飲茶一次（重新出題）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 學前小朋友繁體中文「中式茶樓點心名配對單字」題庫 (共 20 題)
+         * 涵蓋 20 款香港酒樓經典點心與甜品：
+         * 1.蝦餃 2.燒賣 3.叉燒包 4.蛋撻 5.腸粉 6.春卷 7.小籠包 8.鳳爪 9.排骨 10.流沙包
+         * 11.馬拉糕 12.蘿蔔糕 13.糯米雞 14.煎堆 15.奶黃包 16.皮蛋瘦肉粥 17.鹹水角 18.豆腐花 19.紅豆沙 20.薑汁糕
+         */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                category: "🥟 蒸籠點心",
+                color: "#B45309",
+                emoji: "🥟",
+                tagLabel: "茶樓四大天王",
+                chars: ["蝦", "餃"],
+                blankIndex: 0,
+                options: ["蝦", "魚", "蟹", "豬"],
+                hint: "左邊是「虫」字旁，晶瑩剔透的外皮裡面包著爽口的大「蝦」仁！",
+                fact: "熱騰騰的蝦餃皮薄餡靚，是去茶樓飲茶必點的經典點心！"
+            },
+            {
+                id: 2,
+                category: "🥟 蒸籠點心",
+                color: "#D97706",
+                emoji: "🟡",
+                tagLabel: "茶樓四大天王",
+                chars: ["燒", "賣"],
+                blankIndex: 1,
+                options: ["賣", "買", "吃", "蒸"],
+                hint: "黃色外皮上面放著橙色蟹籽，跟「買」東西相反的「賣」字！",
+                fact: "黃澄澄的燒賣又香又彈牙，小朋友最喜歡一口吃一粒！"
+            },
+            {
+                id: 3,
+                category: "🥯 包點類",
+                color: "#BE123C",
+                emoji: "🥯",
+                tagLabel: "鬆軟香甜美點",
+                chars: ["叉", "燒", "包"],
+                blankIndex: 2,
+                options: ["包", "餃", "餅", "糕"],
+                hint: "白白胖胖、鬆軟軟的「包」子，掰開裡面有甜甜的蜜汁叉燒！",
+                fact: "白白胖胖的叉燒包像一朵笑開懷的白雲，味道甜滋滋的！"
+            },
+            {
+                id: 4,
+                category: "🥧 烘焙美點",
+                color: "#EAB308",
+                emoji: "🥧",
+                tagLabel: "香脆出爐點心",
+                chars: ["蛋", "撻"],
+                blankIndex: 0,
+                options: ["蛋", "奶", "糖", "油"],
+                hint: "母雞生下來的雞「蛋」，做成中間黃澄澄、香滑滑的點心！",
+                fact: "剛出爐的蛋撻外皮酥脆、中間滑溜溜，充滿濃濃蛋香味！"
+            },
+            {
+                id: 5,
+                category: "🥢 布拉腸粉",
+                color: "#0284C7",
+                emoji: "🥢",
+                tagLabel: "滑溜溜點心",
+                chars: ["腸", "粉"],
+                blankIndex: 1,
+                options: ["粉", "米", "麵", "飯"],
+                hint: "左邊有一個「米」字，白白滑滑淋上甜豉油的布拉腸「粉」！",
+                fact: "白白滑滑的腸粉淋上香甜豉油，口感軟軟嫩嫩超好吃！"
+            },
+            {
+                id: 6,
+                category: "🥢 香脆炸點",
+                color: "#EA580C",
+                emoji: "🌯",
+                tagLabel: "金黃香脆點心",
+                chars: ["春", "卷"],
+                blankIndex: 0,
+                options: ["春", "夏", "秋", "冬"],
+                hint: "一年四季第一個季節是「春」天，炸得金黃香脆長長一條的點心！",
+                fact: "金黃香脆的春卷咬起來卡滋卡滋響，裡面包著香噴噴的餡料！"
+            },
+            {
+                id: 7,
+                category: "🥟 蒸籠點心",
+                color: "#9A3412",
+                emoji: "🥟",
+                tagLabel: "多汁湯包點心",
+                chars: ["小", "籠", "包"],
+                blankIndex: 0,
+                options: ["小", "大", "多", "少"],
+                hint: "跟「大」相反的「小」字，放在竹籠裡蒸、裡面有鮮甜湯汁的包子！",
+                fact: "小籠包裡面藏著熱呼呼的鮮甜湯汁，吃的時候要小心燙口喔！"
+            },
+            {
+                id: 8,
+                category: "🍗 蒸籠點心",
+                color: "#B91C1C",
+                emoji: "🍗",
+                tagLabel: "傳統茶樓點心",
+                chars: ["鳳", "爪"],
+                blankIndex: 1,
+                options: ["爪", "手", "足", "尾"],
+                hint: "小鳥和小動物的腳「爪」，蒸得軟軟糯糯非常入味！",
+                fact: "醬汁濃郁的鳳爪蒸得又軟又香，是大人小孩都愛的茶樓點心！"
+            },
+            {
+                id: 9,
+                category: "🍖 蒸籠點心",
+                color: "#7C2D12",
+                emoji: "🍖",
+                tagLabel: "豉汁蒸籠美點",
+                chars: ["排", "骨"],
+                blankIndex: 1,
+                options: ["骨", "肉", "皮", "筋"],
+                hint: "身體裡面硬硬的「骨」頭，加上香濃豆豉一起蒸的點心！",
+                fact: "豉汁蒸排骨香氣撲鼻，肉質嫩滑又多汁！"
+            },
+            {
+                id: 10,
+                category: "🥯 包點類",
+                color: "#D97706",
+                emoji: "🟡",
+                tagLabel: "香甜流心包點",
+                chars: ["流", "沙", "包"],
+                blankIndex: 0,
+                options: ["流", "水", "海", "河"],
+                hint: "左邊有三點水（氵），輕輕掰開包子，金黃色內餡會「流」出來喔！",
+                fact: "熱騰騰的流沙包一掰開，香濃的金黃蛋黃餡就會慢慢流出來！"
+            },
+            {
+                id: 11,
+                category: "🍰 蒸籠糕點",
+                color: "#CA8A04",
+                emoji: "🍰",
+                tagLabel: "鬆軟香甜糕點",
+                chars: ["馬", "拉", "糕"],
+                blankIndex: 0,
+                options: ["馬", "牛", "羊", "豬"],
+                hint: "在草原上跑得很快的小動物「馬」，做成咖啡色鬆鬆軟軟的蛋糕！",
+                fact: "鬆鬆軟軟的馬拉糕帶著淡淡焦糖香氣，小朋友最愛吃！"
+            },
+            {
+                id: 12,
+                category: "🥞 香煎糕點",
+                color: "#C2410C",
+                emoji: "🥞",
+                tagLabel: "賀年茶樓美點",
+                chars: ["蘿", "蔔", "糕"],
+                blankIndex: 2,
+                options: ["糕", "餅", "包", "飯"],
+                hint: "右邊有一個「羔」字，用白蘿蔔和粘米粉煎得金黃香口的「糕」點！",
+                fact: "煎得兩面金黃的蘿蔔糕外脆內軟，吃得到清甜的白蘿蔔絲！"
+            },
+            {
+                id: 13,
+                category: "🍃 荷葉蒸點",
+                color: "#15803D",
+                emoji: "🍃",
+                tagLabel: "荷葉清香點心",
+                chars: ["糯", "米", "雞"],
+                blankIndex: 2,
+                options: ["雞", "鴨", "鵝", "鳥"],
+                hint: "早上喔喔啼的大公「雞」，和香軟糯米一起包在綠色的荷葉裡面！",
+                fact: "打開香噴噴的荷葉，裡面有軟糯的米飯和嫩滑的雞肉！"
+            },
+            {
+                id: 14,
+                category: "🟠 香脆炸點",
+                color: "#EA580C",
+                emoji: "🟠",
+                tagLabel: "芝麻圓球美點",
+                chars: ["煎", "堆"],
+                blankIndex: 0,
+                options: ["煎", "蒸", "煮", "炒"],
+                hint: "圓滾滾、外皮沾滿白芝麻，炸得金黃膨脹像小皮球的「煎」堆！",
+                fact: "圓圓滿滿的煎堆外皮香脆、沾滿芝麻，寓意笑口常開！"
+            },
+            {
+                id: 15,
+                category: "🥯 包點類",
+                color: "#EAB308",
+                emoji: "🥯",
+                tagLabel: "香滑甜包點心",
+                chars: ["奶", "黃", "包"],
+                blankIndex: 1,
+                options: ["黃", "白", "紅", "藍"],
+                hint: "香蕉和檸檬的顏色，香香甜甜的「奶〔？〕包」內餡就是這個顏色！",
+                fact: "奶黃包鬆軟可口，裡面是香甜滑溜的奶黃餡！"
+            },
+            {
+                id: 16,
+                category: "🥣 綿滑粥品",
+                color: "#0369A1",
+                emoji: "🥣",
+                tagLabel: "暖胃綿滑粥品",
+                chars: ["皮", "蛋", "瘦", "肉", "粥"],
+                blankIndex: 4,
+                options: ["粥", "湯", "水", "茶"],
+                hint: "中間有一個「米」字，用白米熬得綿綿滑滑、暖呼呼的「粥」！",
+                fact: "綿綿滑滑的皮蛋瘦肉粥暖胃又營養，配上脆脆油條最美味！"
+            },
+            {
+                id: 17,
+                category: "🥟 香脆炸點",
+                color: "#B45309",
+                emoji: "🥟",
+                tagLabel: "外脆內糯點心",
+                chars: ["鹹", "水", "角"],
+                blankIndex: 1,
+                options: ["水", "火", "木", "土"],
+                hint: "每天喝開「水」的「水」，外皮金黃酥脆、裡面軟糯糯的點心！",
+                fact: "鹹水角外皮脆卜卜、裡面軟糯鹹香，口感非常豐富！"
+            },
+            {
+                id: 18,
+                category: "🍮 傳統甜品",
+                color: "#D97706",
+                emoji: "🍮",
+                tagLabel: "滑溜溜甜品",
+                chars: ["豆", "腐", "花"],
+                blankIndex: 2,
+                options: ["花", "草", "葉", "果"],
+                hint: "頭頂戴著草字頭（艹），白白嫩嫩、撒上黃糖粉的豆腐「花」！",
+                fact: "木桶裝著的豆腐花嫩滑無比，加上黃糖甜滋滋的！"
+            },
+            {
+                id: 19,
+                category: "🥣 傳統甜品",
+                color: "#9F1239",
+                emoji: "🥣",
+                tagLabel: "暖心甜蜜糖水",
+                chars: ["紅", "豆", "沙"],
+                blankIndex: 0,
+                options: ["紅", "綠", "黃", "黑"],
+                hint: "蘋果和利是封的顏色，煮得起沙綿密的甜蜜糖水「〔？〕豆沙」！",
+                fact: "香甜綿密的紅豆沙帶著淡淡陳皮香氣，是茶樓經典糖水！"
+            },
+            {
+                id: 20,
+                category: "🍰 蒸籠糕點",
+                color: "#D97706",
+                emoji: "🍮",
+                tagLabel: "傳統懷舊美點",
+                chars: ["薑", "汁", "糕"],
+                blankIndex: 1,
+                options: ["汁", "水", "茶", "湯"],
+                hint: "左邊有三點水（氵），把生薑榨出來的香濃薑「汁」，做成煙韌美味的糕點！",
+                fact: "半透明煙韌彈牙的薑汁糕帶著淡淡薑香和甜味，是傳統茶樓的懷舊甜品！"
+            }
+        ];
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效與語音開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 使用瀏覽器內建語音朗讀廣東話點心名（適合學前幼兒聽讀）
+        function speakText(text) {
+            if (!soundEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'zh-HK';
+                    utter.rate = 0.85;
+                    utter.pitch = 1.1;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {
+                console.warn("語音朗讀略過:", e);
+            }
+        }
+
+        function speakCurrentHintOrDimSum() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            if (isAnswered) {
+                speakFullDimSum();
+            } else {
+                speakText(`呢款係咩點心呢？${q.hint}`);
+            }
+        }
+
+        function speakFullDimSum() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            const fullName = q.chars.join('');
+            speakText(`熱騰騰嘅${fullName}`);
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 渲染點心牌上的單字方塊（自動適應 2 至 5 字點心名稱）
+        function renderDimSumTiles(q, filledChar = null, isCorrect = null) {
+            const container = document.getElementById('dimsum-tiles-container');
+            container.innerHTML = '';
+
+            // 5 字點心（如「皮蛋瘦肉粥」）稍微調整方塊寬度避免手機換行擁擠
+            const sizeClass = q.chars.length >= 5
+                ? "w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 text-3xl sm:text-4xl"
+                : "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 text-4xl sm:text-5xl";
+
+            q.chars.forEach((char, idx) => {
+                const isBlank = idx === q.blankIndex;
+                const box = document.createElement('div');
+
+                if (!isBlank) {
+                    // 已知點心單字（白底深字茶樓名牌方格）
+                    box.textContent = char;
+                    box.className = `${sizeClass} bg-white rounded-2xl shadow-md flex items-center justify-center font-black text-slate-900 border-2 border-amber-100`;
+                } else {
+                    // 挖空等待配對的單字格
+                    if (filledChar === null) {
+                        box.textContent = "？";
+                        box.className = `slot-pulse ${sizeClass} bg-amber-200 border-4 border-dashed border-white rounded-2xl shadow-inner flex items-center justify-center font-black text-amber-950`;
+                    } else if (isCorrect) {
+                        box.textContent = filledChar;
+                        box.className = `${sizeClass} bg-emerald-400 border-4 border-white rounded-2xl shadow-lg flex items-center justify-center font-black text-white transform scale-105 transition-all`;
+                    } else {
+                        box.textContent = filledChar;
+                        box.className = `${sizeClass} bg-rose-500 border-4 border-white rounded-2xl shadow-lg flex items-center justify-center font-black text-white animate-shake`;
+                    }
+                }
+                container.appendChild(box);
+            });
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 款茶樓點心題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前點心題目
+        function loadQuestion() {
+            isAnswered = false;
+            const q = gameQuestions[currentIndex];
+
+            // 更新點心分類標籤、茶樓卡片背景色、點心圖示與副標
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('dimsum-banner').style.backgroundColor = q.color;
+            document.getElementById('question-emoji').textContent = q.emoji;
+            document.getElementById('dimsum-tag-label').textContent = q.tagLabel;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // 渲染點心牌單字格
+            renderDimSumTiles(q, null);
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個單字選項並渲染大按鈕
+            const shuffledOptions = shuffleArray(q.options);
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            shuffledOptions.forEach(char => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = char;
+                btn.dataset.char = char;
+                btn.className = "char-choice-btn py-5 sm:py-6 px-3 bg-white hover:bg-amber-50 text-slate-800 border-3 border-slate-200 font-black text-4xl sm:text-5xl rounded-3xl cursor-pointer flex items-center justify-center";
+                btn.onclick = () => selectCharOption(char, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        // 顯示點心線索
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 小朋友點選其中一個單字卡片（即時判定分數與答案）
+        function selectCharOption(chosenChar, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = gameQuestions[currentIndex];
+            const correctChar = q.chars[q.blankIndex];
+            const isCorrect = chosenChar === correctChar;
+
+            // 組合完整點心名與學生選出的名稱
+            const fullDimSumName = q.chars.join('');
+            const userChars = [...q.chars];
+            userChars[q.blankIndex] = chosenChar;
+            const userDimSumName = userChars.join('');
+
+            // 更新上方點心牌單字格
+            renderDimSumTiles(q, chosenChar, isCorrect);
+
+            // 鎖定所有選項按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#options-grid button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-amber-50');
+                if (btn.dataset.char === correctChar) {
+                    btn.classList.add('btn-correct');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('btn-wrong');
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctDimSumDisplay = document.getElementById('correct-dimsum-display');
+            const dimsumFactDisplay = document.getElementById('dimsum-fact-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 款點心！` : "配對成功！點心小食神真聰明！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    emoji: q.emoji,
+                    category: q.category,
+                    color: q.color,
+                    userDimSum: userDimSumName,
+                    correctDimSum: fullDimSumName,
+                    correctChar: correctChar,
+                    fact: q.fact
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `沒關係！這款點心是「${fullDimSumName}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 廣東話朗讀完整茶樓點心名
+            setTimeout(() => speakText(`熱騰騰嘅${fullDimSumName}`), 350);
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示正確完整點心名與介紹
+            correctDimSumDisplay.textContent = `${q.emoji} ${fullDimSumName}`;
+            dimsumFactDisplay.textContent = q.fact;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取小食神稱號";
+            } else {
+                nextBtnText.textContent = "下一款點心 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一款點心或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合學前小朋友的茶樓點心小食神榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "超級點心小食神";
+                rankComment.textContent = "太厲害啦！20 款中式茶樓點心名你全都認得清清楚楚，你是茶樓裡最棒的小小食神！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🌟";
+                rankTitle.textContent = "聰明飲茶小博士";
+                rankComment.textContent = "表現一級棒！你認識好多好味道的茶樓點心喔，再玩一次就能拿 100 分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "🎈";
+                rankTitle.textContent = "快樂點心小達人";
+                rankComment.textContent = "飲茶時間大成功！你已經學會不少點心名稱了，和爸爸媽媽一起看看下面的點心牌複習一下吧！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "可愛品茶小寶貝";
+                rankComment.textContent = "拍拍手！你已經品嚐完 20 款茶樓點心囉！下次和家人去茶樓飲茶時可以一起看點心紙認字！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 款`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex items-center gap-4";
+                    card.innerHTML = `
+                        <div class="w-16 h-16 rounded-2xl border-2 border-white shadow flex items-center justify-center text-3xl shrink-0" style="background-color: ${item.color};">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                <span class="text-emerald-700 font-black text-lg">✅ ${item.correctDimSum}（缺字：${item.correctChar}）</span>
+                                <span class="text-rose-500 line-through text-xs sm:text-sm">你選成：${item.userDimSum}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-600">
+                                ${item.category} • ${item.fact}
+                            </div>
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#E11D48', '#F59E0B', '#10B981', '#D97706', '#8B5CF6', '#EC4899'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
