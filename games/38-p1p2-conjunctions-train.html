@@ -1,0 +1,1593 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>連接詞小火車大冒險：小一、小二闖關遊戲</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文圓體與黑體字型，最適合初小學生閱讀 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamSky: '#FFFDF7',
+            sunSoft: '#FEF9C3',
+            sunMain: '#EAB308',
+            peachSoft: '#FFEDD5',
+            peachMain: '#F97316',
+            peachDark: '#EA580C',
+            mintSoft: '#DCFCE7',
+            mintMain: '#16A34A',
+            skySoft: '#E0F2FE',
+            skyMain: '#0284C7',
+            berrySoft: '#FCE7F3',
+            berryMain: '#DB2777',
+            inkDark: '#1E293B'
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', '"PingFang HK"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFFDF7 35%, #F0F9FF 100%);
+      color: #1E293B;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang HK', sans-serif;
+    }
+
+    /* 可愛自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FDBA74;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FB923C;
+    }
+
+    /* 遊戲大按鈕立體按壓效果 */
+    .kid-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .kid-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .kid-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* 答對彈跳動畫 */
+    @keyframes bounceHappy {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    .animate-happy {
+      animation: bounceHappy 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 答錯輕輕搖晃動畫 */
+    @keyframes wiggleGentle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-wiggle {
+      animation: wiggleGentle 0.38s ease-in-out;
+    }
+
+    /* 小火車頭輕微晃動動畫 */
+    @keyframes trainChug {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-train {
+      animation: trainChug 1.8s ease-in-out infinite;
+    }
+
+    /* 慶祝彩紙 Canvas */
+    #celebration-canvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Zen Maru Gothic", "Noto Sans TC", "PingFang HK", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.left-1\/2{left:50%}.top-0{top:0px}.top-20{top:5rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:0.125rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-32{height:8rem}.h-4{height:1rem}.h-full{height:100%}.h-3\.5{height:0.875rem}.h-8{height:2rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-32{width:8rem}.w-4{width:1rem}.w-\[94\%\]{width:94%}.w-full{width:100%}.w-px{width:1px}.w-9{width:2.25rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-300\/80{border-color:rgb(252 211 77 / 0.8)}.border-amber-50{--tw-border-opacity:1;border-color:rgb(255 251 235 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-orange-200\/80{border-color:rgb(254 215 170 / 0.8)}.border-peachMain{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/70{border-color:rgb(186 230 253 / 0.7)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-800\/30{background-color:rgb(146 64 14 / 0.3)}.bg-berryMain{--tw-bg-opacity:1;background-color:rgb(219 39 119 / var(--tw-bg-opacity, 1))}.bg-berrySoft\/50{background-color:rgb(252 231 243 / 0.5)}.bg-berrySoft\/60{background-color:rgb(252 231 243 / 0.6)}.bg-mintMain{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-mintSoft\/50{background-color:rgb(220 252 231 / 0.5)}.bg-mintSoft\/70{background-color:rgb(220 252 231 / 0.7)}.bg-mintSoft\/80{background-color:rgb(220 252 231 / 0.8)}.bg-peachMain{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-peachSoft{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-peachSoft\/50{background-color:rgb(255 237 213 / 0.5)}.bg-peachSoft\/60{background-color:rgb(255 237 213 / 0.6)}.bg-peachSoft\/70{background-color:rgb(255 237 213 / 0.7)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/80{background-color:rgb(255 241 242 / 0.8)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-skyMain{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-skySoft{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-skySoft\/50{background-color:rgb(224 242 254 / 0.5)}.bg-skySoft\/60{background-color:rgb(224 242 254 / 0.6)}.bg-skySoft\/70{background-color:rgb(224 242 254 / 0.7)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-sunSoft{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-mintMain{--tw-gradient-from:#16A34A var(--tw-gradient-from-position);--tw-gradient-to:rgb(22 163 74 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-400{--tw-gradient-from:#fb923c var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 146 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-peachMain{--tw-gradient-from:#F97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-100{--tw-gradient-from:#e0f2fe var(--tw-gradient-from-position);--tw-gradient-to:rgb(224 242 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-skyMain{--tw-gradient-from:#0284C7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sunSoft{--tw-gradient-from:#FEF9C3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 249 195 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sunSoft\/80{--tw-gradient-from:rgb(254 249 195 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 249 195 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sky-50{--tw-gradient-to:rgb(240 249 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f0f9ff var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-emerald-100\/80{--tw-gradient-to:rgb(209 250 229 / 0.8) var(--tw-gradient-to-position)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-peachSoft{--tw-gradient-to:#FFEDD5 var(--tw-gradient-to-position)}.to-peachSoft\/60{--tw-gradient-to:rgb(255 237 213 / 0.6) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-1{padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-berryMain{--tw-text-opacity:1;color:rgb(219 39 119 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-mintMain{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18 / var(--tw-text-opacity, 1))}.text-peachDark{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-peachMain{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-skyMain{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-orange-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 186 116 / var(--tw-ring-opacity, 1))}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-amber-200 *::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-900 *::selection{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.selection\:bg-amber-200::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-900::selection{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:border-peachMain\/70:hover{border-color:rgb(249 115 22 / 0.7)}.hover\:bg-green-700:hover{--tw-bg-opacity:1;background-color:rgb(21 128 61 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-sunSoft:hover{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.hover\:bg-sunSoft\/40:hover{background-color:rgb(254 249 195 / 0.4)}.hover\:from-green-700:hover{--tw-gradient-from:#15803d var(--tw-gradient-from-position);--tw-gradient-to:rgb(21 128 61 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-peachDark:hover{--tw-gradient-from:#EA580C var(--tw-gradient-from-position);--tw-gradient-to:rgb(234 88 12 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-sky-700:hover{--tw-gradient-from:#0369a1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(3 105 161 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-sunSoft:hover{--tw-gradient-from:#FEF9C3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 249 195 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.hover\:to-blue-700:hover{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.hover\:to-emerald-700:hover{--tw-gradient-to:#047857 var(--tw-gradient-to-position)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-amber-900:hover{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-12{height:3rem}.sm\:h-4{height:1rem}.sm\:w-12{width:3rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-1\.5{gap:0.375rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[23px\]{font-size:23px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- 慶祝彩紙 Canvas -->
+  <canvas id="celebration-canvas" width="730" height="359"></canvas>
+
+  <!-- 頂部固定（Sticky）遊戲狀態欄：標題、分數、連對星星、特大字體切換、10分鐘計時器 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-amber-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 左側遊戲標題與年級徽章 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 text-white flex items-center justify-center shadow-sm shrink-0 border-2 border-amber-200 text-2xl animate-train select-none">
+          🚂
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs sm:text-sm font-black rounded-full bg-peachMain text-white tracking-wide">小一 · 小二 P1-P2</span>
+            <h1 class="text-base sm:text-xl font-black text-slate-800 tracking-tight">連接詞小火車大冒險</h1>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            答對題目接上彩色車廂！共 20 站 · 每站 5 分 · 滿分 100 分
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側遊戲數據與控制按鈕 -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+        <!-- 實時得分與連對徽章 -->
+        <div class="flex items-center gap-2 bg-sunSoft px-3 py-1.5 rounded-2xl border-2 border-amber-300/80">
+          <div class="flex items-center gap-1 text-xs sm:text-sm font-black text-amber-900">
+            <span>⭐</span>
+            <span id="live-score">0</span>
+            <span class="text-xs font-bold">分</span>
+          </div>
+          <div class="h-4 w-px bg-amber-300"></div>
+          <div id="combo-badge" class="flex items-center gap-1 text-xs sm:text-sm font-black text-peachDark transition-transform">
+            <span>🔥</span>
+            <span id="live-combo">0</span>
+            <span class="text-xs font-bold">連對</span>
+          </div>
+        </div>
+
+        <!-- 標準字 / 特大字體切換（方便初小學生閱讀） -->
+        <div class="flex items-center gap-1 bg-peachSoft/60 p-1 rounded-xl border border-orange-200" title="切換文字大小">
+          <button type="button" id="font-normal" class="px-2.5 py-1 text-xs font-extrabold rounded-lg bg-peachMain text-white shadow-xs cursor-pointer">標準字</button>
+          <button type="button" id="font-large" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer">特大字</button>
+        </div>
+
+        <!-- 10 分鐘溫馨倒數計時器 -->
+        <div class="flex items-center gap-1.5 bg-skySoft/70 px-2.5 sm:px-3 py-1.5 rounded-2xl border border-sky-200">
+          <span class="text-base select-none">⏰</span>
+          <span id="timer-display" class="font-mono text-base sm:text-lg font-black text-skyMain tracking-wider select-none">09:59</span>
+          <button id="btn-toggle-timer" type="button" class="ml-1 px-2.5 py-1 rounded-xl text-white text-xs font-extrabold transition cursor-pointer bg-amber-500 hover:bg-amber-600">
+            <span id="timer-btn-text">暫停</span>
+          </button>
+          <button id="btn-reset-timer" type="button" title="重新計時" class="px-2 py-1 rounded-xl bg-white border border-sky-200 text-slate-600 hover:bg-sky-50 text-xs font-bold transition cursor-pointer">
+            重設
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 溫馨提示橫幅（替代 alert） -->
+  <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-5 py-4 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span id="toast-icon" class="text-2xl leading-none mt-0.5">🚂</span>
+        <div>
+          <h3 id="toast-title" class="font-black text-base">車長小提示</h3>
+          <p id="toast-message" class="text-sm mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <button type="button" id="btn-hide-toast" class="text-slate-400 hover:text-slate-700 p-1 rounded-xl font-black text-lg cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 主遊戲舞台容器 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- 1. 可收合「🎒 連接詞小錦囊（五大魔法好朋友）」 -->
+    <section aria-label="連接詞小錦囊" class="bg-white rounded-3xl shadow-xs border-2 border-amber-200 overflow-hidden">
+      <button type="button" id="btn-toggle-guide" class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-sunSoft/80 via-white to-peachSoft/60 hover:from-sunSoft transition cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-400 text-white flex items-center justify-center text-xl shadow-xs shrink-0">🎒</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-amber-950">連接詞小錦囊（五大魔法好朋友）</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">忘記怎麼用連接詞嗎？點這裡打開小錦囊看例句吧！</p>
+          </div>
+        </div>
+        <span id="guide-chevron" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm shrink-0">
+          打開錦囊 ▼
+        </span>
+      </button>
+
+      <div id="guide-body" class="hidden px-4 sm:px-6 pb-5 pt-3 border-t border-amber-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+        <!-- 1. 並列關係 -->
+        <div class="p-3.5 rounded-2xl bg-skySoft/60 border border-sky-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-skyMain">
+            <span class="px-2.5 py-0.5 rounded-lg bg-skyMain text-white text-xs">1. 並列關係</span>
+            <span>一邊……一邊 ／ 又……又</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">兩件事同時做，或同時有兩種特點。<br><span class="text-skyMain font-bold">例句：</span>妹妹<strong>一邊</strong>唱歌，<strong>一邊</strong>跳舞。<br><span class="text-skyMain font-bold">例句：</span>西瓜<strong>又</strong>大<strong>又</strong>甜。</p>
+        </div>
+
+        <!-- 2. 遞進關係 -->
+        <div class="p-3.5 rounded-2xl bg-berrySoft/60 border border-pink-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-berryMain">
+            <span class="px-2.5 py-0.5 rounded-lg bg-berryMain text-white text-xs">2. 遞進關係</span>
+            <span>不但……而且 ／ 除了……還</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">後面一句的意思比前面更進一步、更多。<br><span class="text-berryMain font-bold">例句：</span>小明<strong>不但</strong>愛看書，<strong>而且</strong>愛畫畫。</p>
+        </div>
+
+        <!-- 3. 因果關係 -->
+        <div class="p-3.5 rounded-2xl bg-peachSoft/70 border border-orange-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-peachDark">
+            <span class="px-2.5 py-0.5 rounded-lg bg-peachMain text-white text-xs">3. 因果關係</span>
+            <span>因為……所以</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">先說原因，再說結果（前因後果）。<br><span class="text-peachDark font-bold">例句：</span><strong>因為</strong>下雨了，<strong>所以</strong>我們帶雨傘上學。</p>
+        </div>
+
+        <!-- 4. 轉折關係 -->
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-rose-700">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-xs">4. 轉折關係</span>
+            <span>雖然……但是 ／ 雖然……可是</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">後面一句的意思轉了彎，和前面相反。<br><span class="text-rose-700 font-bold">例句：</span><strong>雖然</strong>小龜爬得慢，<strong>可是</strong>牠沒有放棄。</p>
+        </div>
+
+        <!-- 5. 條件與假設關係 -->
+        <div class="p-3.5 rounded-2xl bg-mintSoft/70 border border-emerald-200 space-y-1 md:col-span-2">
+          <div class="flex items-center gap-2 font-black text-mintMain">
+            <span class="px-2.5 py-0.5 rounded-lg bg-mintMain text-white text-xs">5. 條件與假設關係</span>
+            <span>如果……就 ／ 只要……就 ／ 無論……都</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">提出一個假設或條件，說明會發生的結果。<br><span class="text-mintMain font-bold">例句：</span><strong>如果</strong>明天晴天，我們<strong>就</strong>去公園玩。　／　<strong>只要</strong>用心寫字，<strong>就</strong>能寫得整齊。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 連接詞小火車進度舞台 & 20 站小地圖 -->
+    <section aria-label="小火車車廂進度" class="bg-white rounded-3xl shadow-xs border-2 border-orange-200/80 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🚃</span>
+          <h2 class="text-base sm:text-lg font-black text-slate-800">小火車車廂連接進度</h2>
+        </div>
+        <div class="text-sm sm:text-base font-extrabold text-peachDark">
+          已接上車廂：<span id="carriages-count" class="text-mintMain text-lg font-black">0</span> / 20 節
+        </div>
+      </div>
+
+      <!-- 視覺化小火車軌道場景 -->
+      <div class="relative rounded-2xl bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100/80 border-2 border-sky-200/70 p-3 sm:p-4 overflow-hidden">
+        <div class="flex items-end gap-1.5 sm:gap-2">
+          <!-- 火車頭 -->
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-2xl sm:text-3xl select-none animate-train">🚂</span>
+            <span class="text-[11px] font-black text-slate-700">車頭</span>
+          </div>
+
+          <!-- 20 節彩色車廂槽位 -->
+          <div id="train-carriages" class="flex-1 grid grid-cols-10 sm:grid-cols-20 gap-1 sm:gap-1.5 items-end pb-1"><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 1 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 2 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 3 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 4 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 5 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 6 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 7 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 8 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 9 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 10 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 11 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 12 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 13 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 14 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 15 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 16 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 17 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 18 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 19 站：尚未接上車廂"></div><div class="h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300" title="第 20 站：尚未接上車廂"></div></div>
+
+          <!-- 終點：彩虹樂園 -->
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-2xl sm:text-3xl select-none">🎡</span>
+            <span class="text-[11px] font-black text-slate-700">樂園</span>
+          </div>
+        </div>
+        <!-- 鐵軌線 -->
+        <div class="w-full h-1.5 bg-amber-800/30 rounded-full mt-1"></div>
+      </div>
+
+      <!-- 20 車站快捷跳轉按鈕 -->
+      <div class="mt-3 pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+          <span class="font-bold">🚉 車站地圖（點數字可以跳去那一站喔）：</span>
+          <span class="hidden sm:inline font-bold">🟢 答對　🔴 答錯　🟠 現在這一站</span>
+        </div>
+        <div id="station-map" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-peachMain text-white ring-2 ring-orange-300 scale-105 shadow-xs">1</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">2</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">3</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">4</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">5</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">6</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">7</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">8</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">9</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">10</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">11</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">12</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">13</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">14</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">15</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">16</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">17</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">18</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">19</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900">20</button></div>
+      </div>
+    </section>
+
+    <!-- 3. 單題闖關互動卡片區（遊戲進行時顯示） -->
+    <section id="gameplay-section" aria-label="闖關題目卡片" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-5 sm:p-7 transition-all">
+      <!-- 關卡頂部標籤列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-amber-50">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="current-stage-badge" class="px-3.5 py-1 rounded-full bg-sunSoft text-amber-950 text-xs sm:text-sm font-black border border-amber-300">第一關：連接詞填空站</span>
+          <span class="px-3.5 py-1 rounded-full bg-skySoft text-skyMain text-xs sm:text-sm font-black">
+            第 <span id="current-q-num">1</span> / 20 站（5 分）
+          </span>
+        </div>
+
+        <span id="current-q-status" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-peachSoft text-peachDark">🚂 請點選一個答案</span>
+      </div>
+
+      <!-- 題目題幹區 -->
+      <div id="question-box" class="mb-6">
+        <h3 id="question-text" class="text-xl sm:text-[23px] font-black text-slate-800 leading-relaxed">（　　　）今天下大雨，（　　　）我們要帶雨傘上學。</h3>
+      </div>
+
+      <!-- 三個大選項按鈕（A、B、C 三選一，最適合小一小二） -->
+      <div id="options-grid" class="grid grid-cols-1 gap-3.5 mb-6"><button type="button" class="kid-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-peachMain/70 hover:bg-sunSoft/40 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunSoft text-amber-900 border border-amber-200">A</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug">因為……所以</span>
+          
+        </button><button type="button" class="kid-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-peachMain/70 hover:bg-sunSoft/40 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunSoft text-amber-900 border border-amber-200">B</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug">雖然……但是</span>
+          
+        </button><button type="button" class="kid-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-peachMain/70 hover:bg-sunSoft/40 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunSoft text-amber-900 border border-amber-200">C</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug">一邊……一邊</span>
+          
+        </button></div>
+
+      <!-- 即時加油回饋與小貼士橫幅（提交本題後立即顯示） -->
+      <div id="instant-feedback-box" class="hidden mb-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+        <div class="flex items-start gap-3">
+          <span id="feedback-emoji" class="text-3xl leading-none mt-0.5">🎉</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h4 id="feedback-heading" class="font-black text-base sm:text-lg">答對啦！成功接上一節彩色車廂！</h4>
+              <span id="feedback-relation-tag" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white border"></span>
+            </div>
+            <p id="feedback-explanation" class="text-base sm:text-lg leading-relaxed mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部闖關操作按鈕列 -->
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <!-- 上一站按鈕 -->
+        <button type="button" id="btn-prev-q" class="kid-btn px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-sm sm:text-base cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+          ◀ 上一站
+        </button>
+
+        <!-- 右側主要動作按鈕：確定答案 / 下一站 / 抵達終點看成績 -->
+        <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+          <button type="button" id="btn-submit-q" class="kid-btn flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-peachMain to-amber-500 hover:from-peachDark hover:to-amber-600 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            ✨ 確定答案
+          </button>
+
+          <button type="button" id="btn-next-q" class="hidden kid-btn flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-skyMain to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            下一站 ▶
+          </button>
+
+          <button type="button" id="btn-finish-game" class="hidden kid-btn flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-mintMain to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            🏆 抵達樂園，看分數！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 終點結算成績單（完成全部 20 題後顯示） -->
+    <section id="result-lobby" aria-label="終點結算成績單" class="hidden space-y-6">
+      <!-- 華麗總分與星級獎章卡片 -->
+      <div class="bg-white rounded-3xl shadow-lg border-4 border-amber-300 p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b-2 border-amber-100">
+          <div class="text-center md:text-left space-y-2">
+            <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
+              <span class="px-3.5 py-1 rounded-full bg-peachSoft text-peachDark text-xs sm:text-sm font-black">🎊 抵達彩虹樂園</span>
+              <span id="final-time-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold"></span>
+            </div>
+            <div id="final-stars-row" class="text-2xl sm:text-3xl tracking-widest py-0.5">⭐⭐⭐⭐⭐</div>
+            <div class="inline-block px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-black text-base sm:text-xl shadow-xs" id="train-rank-badge">
+              🏆 稱號：金牌小車長
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 pt-1" id="final-greeting">太厲害了！小火車平安抵達彩虹樂園啦！</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" id="final-comment"></p>
+          </div>
+
+          <!-- 圓形跳動總分徽章 -->
+          <div class="flex items-center shrink-0">
+            <div class="w-32 h-32 rounded-full bg-gradient-to-b from-sunSoft to-peachSoft border-4 border-peachMain flex flex-col items-center justify-center shadow-inner">
+              <span class="text-xs font-black text-peachDark">你的總分</span>
+              <div class="flex items-baseline">
+                <span id="final-score-number" class="text-4xl sm:text-5xl font-black text-peachMain">0</span>
+                <span class="text-sm font-black text-peachDark ml-0.5">分</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">滿分 100 分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四項遊戲戰績數據卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-b-2 border-amber-100 text-center">
+          <div class="p-3 rounded-2xl bg-mintSoft/70 border border-emerald-200">
+            <p class="text-xs font-bold text-emerald-900">答對站數</p>
+            <p class="text-xl sm:text-2xl font-black text-mintMain mt-0.5"><span id="stat-correct">0</span> / 20</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <p class="text-xs font-bold text-rose-900">答錯站數</p>
+            <p class="text-xl sm:text-2xl font-black text-rose-600 mt-0.5"><span id="stat-wrong">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-peachSoft/70 border border-orange-200">
+            <p class="text-xs font-bold text-orange-900">最高連對</p>
+            <p class="text-xl sm:text-2xl font-black text-peachMain mt-0.5">🔥 <span id="stat-max-combo">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-skySoft/70 border border-sky-200">
+            <p class="text-xs font-bold text-skyMain">冒險用時</p>
+            <p class="text-lg sm:text-xl font-black text-skyMain mt-0.5" id="stat-time-spent">0 分 0 秒</p>
+          </div>
+        </div>
+
+        <!-- 五大連接詞關係表現條 -->
+        <div class="py-5 border-b-2 border-amber-100">
+          <h3 class="text-base sm:text-lg font-black text-slate-800 mb-3">📊 五大連接詞好朋友掌握度</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- 1. 並列關係 -->
+            <div class="p-3.5 rounded-2xl bg-skySoft/50 border border-sky-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>1. 並列關係（一邊…一邊 / 又…又）</span>
+                <span id="rel-parallel-text" class="text-skyMain">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-sky-200">
+                <div id="rel-parallel-bar" class="bg-skyMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 2. 遞進關係 -->
+            <div class="p-3.5 rounded-2xl bg-berrySoft/50 border border-pink-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>2. 遞進關係（不但…而且 / 除了…還）</span>
+                <span id="rel-progressive-text" class="text-berryMain">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-pink-200">
+                <div id="rel-progressive-bar" class="bg-berryMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 3. 因果關係 -->
+            <div class="p-3.5 rounded-2xl bg-peachSoft/50 border border-orange-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>3. 因果關係（因為…所以）</span>
+                <span id="rel-causal-text" class="text-peachDark">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-orange-200">
+                <div id="rel-causal-bar" class="bg-peachMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 4. 轉折關係 -->
+            <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>4. 轉折關係（雖然…但是 / 可是）</span>
+                <span id="rel-contrast-text" class="text-rose-600">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-rose-200">
+                <div id="rel-contrast-bar" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 5. 條件與假設關係 -->
+            <div class="p-3.5 rounded-2xl bg-mintSoft/50 border border-emerald-200 sm:col-span-2">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>5. 條件與假設關係（如果…就 / 只要…就 / 無論…都）</span>
+                <span id="rel-condition-text" class="text-mintMain">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-emerald-200">
+                <div id="rel-condition-bar" class="bg-mintMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 再玩一次控制列 -->
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+            <span>🎮 還想再開一次小火車嗎？</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer bg-sunSoft px-3 py-1.5 rounded-xl border border-amber-300">
+              <input type="checkbox" id="chk-shuffle-replay" class="w-4 h-4 text-peachMain rounded cursor-pointer">
+              <span>隨機打亂題目順序</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-restart-adventure" class="kid-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-peachMain to-amber-500 hover:from-peachDark hover:to-amber-600 text-white font-black text-base shadow-md cursor-pointer">
+            🔄 再玩一次（重新出發）
+          </button>
+        </div>
+      </div>
+
+      <!-- 全部 20 題答案與小貼士回顧清單 -->
+      <div class="bg-white rounded-3xl shadow-sm border-2 border-amber-200 p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-amber-50">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">📜 全部 20 題答案與小貼士</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">每題都有標示你的答案、正確答案和老師小貼士喔！</p>
+          </div>
+
+          <button type="button" id="btn-review-wrong-only" class="px-4 py-2 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+            <span>🔍</span>
+            <span id="review-filter-text">只看答錯的題目</span>
+          </button>
+        </div>
+
+        <div id="no-wrong-review-msg" class="hidden bg-mintSoft/80 border-2 border-emerald-200 rounded-2xl p-6 text-center text-emerald-900">
+          <p class="text-base sm:text-lg font-black">🎉 哇！20 題全部答對了，一題都沒有錯喔！</p>
+          <p class="text-xs sm:text-sm mt-1">點一下「顯示全部題目」可以再看一次所有題目。</p>
+        </div>
+
+        <div id="review-list-container" class="space-y-4">
+          <!-- 20 題回顧卡片由 JS 動態生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. 20 道小一、小二連接詞三選一題庫（每題 5 分，滿分 100 分）
+    // 句子簡短生動、貼近校園與日常生活，涵蓋五大關係（每類 4 題）：
+    //   - parallel    (並列關係: 4題)
+    //   - progressive (遞進關係: 4題)
+    //   - causal      (因果關係: 4題)
+    //   - contrast    (轉折關係: 4題)
+    //   - condition   (條件與假設關係: 4題)
+    // ==========================================
+    const baseQuestions = [
+      // === 第 1–10 題【第一關：連接詞填空站】 ===
+      {
+        id: 1,
+        stage: "第一關：連接詞填空站",
+        relation: "causal",
+        relationName: "因果關係",
+        question: "（　　　）今天下大雨，（　　　）我們要帶雨傘上學。",
+        options: ["因為……所以", "雖然……但是", "一邊……一邊"],
+        answer: 0,
+        explanation: "「下大雨」是原因，「要帶雨傘上學」是結果，前因後果，所以選「因為……所以」。"
+      },
+      {
+        id: 2,
+        stage: "第一關：連接詞填空站",
+        relation: "parallel",
+        relationName: "並列關係",
+        question: "妹妹坐在沙發上，（　　　）唱歌，（　　　）拍手。",
+        options: ["因為……所以", "一邊……一邊", "如果……就"],
+        answer: 1,
+        explanation: "「唱歌」和「拍手」是妹妹同時做的兩個動作，所以要用「一邊……一邊」。"
+      },
+      {
+        id: 3,
+        stage: "第一關：連接詞填空站",
+        relation: "contrast",
+        relationName: "轉折關係",
+        question: "（　　　）小龜爬得很慢，（　　　）牠一直沒有放棄。",
+        options: ["因為……所以", "一邊……一邊", "雖然……可是"],
+        answer: 2,
+        explanation: "前面說「爬得很慢」，後面意思轉了彎，說「沒有放棄」，所以要用「雖然……可是」。"
+      },
+      {
+        id: 4,
+        stage: "第一關：連接詞填空站",
+        relation: "progressive",
+        relationName: "遞進關係",
+        question: "小美（　　　）會彈鋼琴，（　　　）會跳芭蕾舞。",
+        options: ["不但……而且", "因為……所以", "雖然……但是"],
+        answer: 0,
+        explanation: "小美既會彈鋼琴，又會跳芭蕾舞，本領多了一樣，更進一步，所以選「不但……而且」。"
+      },
+      {
+        id: 5,
+        stage: "第一關：連接詞填空站",
+        relation: "condition",
+        relationName: "假設關係",
+        question: "（　　　）明天天氣晴朗，爸爸（　　　）帶我去公園放風箏。",
+        options: ["因為……所以", "如果……就", "一邊……一邊"],
+        answer: 1,
+        explanation: "先假設「明天天氣晴朗」，再說出結果「帶我去放風箏」，所以要用「如果……就」。"
+      },
+      {
+        id: 6,
+        stage: "第一關：連接詞填空站",
+        relation: "parallel",
+        relationName: "並列關係",
+        question: "媽媽買回來的西瓜（　　　）大（　　　）甜，真好吃！",
+        options: ["又……又", "因為……所以", "如果……就"],
+        answer: 0,
+        explanation: "「大」和「甜」同時形容西瓜的兩個特點，應該用「又……又」。"
+      },
+      {
+        id: 7,
+        stage: "第一關：連接詞填空站",
+        relation: "causal",
+        relationName: "因果關係",
+        question: "（　　　）弟弟每天早睡早起，（　　　）他的精神特別好。",
+        options: ["雖然……可是", "一邊……一邊", "因為……所以"],
+        answer: 2,
+        explanation: "「早睡早起」是原因，「精神特別好」是結果，前因後果，所以選「因為……所以」。"
+      },
+      {
+        id: 8,
+        stage: "第一關：連接詞填空站",
+        relation: "progressive",
+        relationName: "遞進關係",
+        question: "書包裡（　　　）有課本和練習簿，（　　　）有一個可愛的小水壺。",
+        options: ["除了……還", "雖然……但是", "如果……就"],
+        answer: 0,
+        explanation: "先說書包裡有課本，再補充還有小水壺，在原本的東西上再增加，應該用「除了……還」。"
+      },
+      {
+        id: 9,
+        stage: "第一關：連接詞填空站",
+        relation: "condition",
+        relationName: "條件關係",
+        question: "（　　　）你每天用心練習寫字，字體（　　　）會越來越整齊。",
+        options: ["雖然……可是", "只要……就", "一邊……一邊"],
+        answer: 1,
+        explanation: "「每天用心練習」是把字寫整齊的條件，具備這個條件就會有好結果，所以選「只要……就」。"
+      },
+      {
+        id: 10,
+        stage: "第一關：連接詞填空站",
+        relation: "contrast",
+        relationName: "轉折關係",
+        question: "（　　　）這顆檸檬看起來黃澄澄的，（　　　）吃起來非常酸。",
+        options: ["雖然……但是", "因為……所以", "又……又"],
+        answer: 0,
+        explanation: "「看起來黃澄澄」好像很甜，但「吃起來非常酸」，意思相反轉彎了，所以用「雖然……但是」。"
+      },
+
+      // === 第 11–15 題【第二關：火眼金睛辨關係】 ===
+      {
+        id: 11,
+        stage: "第二關：火眼金睛辨關係",
+        relation: "parallel",
+        relationName: "並列關係辨析",
+        question: "下面哪一句最適合填入「<strong>一邊……一邊</strong>」？",
+        options: [
+          "哥哥（　　）走路，（　　）聽音樂。",
+          "這隻小狗（　　）可愛（　　）聰明。",
+          "（　　）今天是星期天，（　　）不用上學。"
+        ],
+        answer: 0,
+        explanation: "「一邊……一邊」要用在兩個可以同時做的動作上（走路＋聽音樂）。第二句形容小狗的兩個特點應用「又……又」；第三句是因果關係。"
+      },
+      {
+        id: 12,
+        stage: "第二關：火眼金睛辨關係",
+        relation: "causal",
+        relationName: "因果關係辨析",
+        question: "「<strong>因為</strong>志明生病了，<strong>所以</strong>今天沒有來上學。」這句話是甚麼關係？",
+        options: ["轉折關係", "因果關係", "並列關係"],
+        answer: 1,
+        explanation: "「生病了」是原因，「沒有來上學」是結果，用「因為……所以」連接，這是「因果關係」。"
+      },
+      {
+        id: 13,
+        stage: "第二關：火眼金睛辨關係",
+        relation: "contrast",
+        relationName: "轉折關係辨析",
+        question: "「<strong>雖然</strong>天氣很冷，<strong>可是</strong>大家依然準時回校做早操。」這句話是甚麼關係？",
+        options: ["轉折關係", "因果關係", "假設關係"],
+        answer: 0,
+        explanation: "「天氣很冷」和「依然準時做早操」意思相反，用「雖然……可是」連接，這是「轉折關係」。"
+      },
+      {
+        id: 14,
+        stage: "第二關：火眼金睛辨關係",
+        relation: "progressive",
+        relationName: "遞進關係辨析",
+        question: "下面哪一句話表示「更進一步」的意思？",
+        options: [
+          "如果下雨，我們就在課室裡玩遊戲。",
+          "小鳥在樹枝上又蹦又跳。",
+          "陳老師不但教我們認字，而且常講有趣的故事給我們聽。"
+        ],
+        answer: 2,
+        explanation: "第三句用「不但……而且」，先說老師教認字，再進一步說老師講故事，意思更進一層！"
+      },
+      {
+        id: 15,
+        stage: "第二關：火眼金睛辨關係",
+        relation: "condition",
+        relationName: "條件關係辨析",
+        question: "「（　　　）刮風還是下雨，爸爸（　　　）會準時送我上學。」這裏應該填哪一組？",
+        options: ["無論……都", "因為……所以", "一邊……一邊"],
+        answer: 0,
+        explanation: "不管是刮風還是下雨，爸爸送我上學的行動都不變，所以要用表示任何情況都一樣的「無論……都」。"
+      },
+
+      // === 第 16–20 題【第三關：句子小醫生】 ===
+      {
+        id: 16,
+        stage: "第三關：句子小醫生",
+        relation: "contrast",
+        relationName: "病句小醫生",
+        question: "句子小醫生：下面哪一句話的連接詞用<strong>錯</strong>了？",
+        options: [
+          "雖然這道題目很難，所以他算出來了。",
+          "因為小貓餓了，所以喵喵地叫。",
+          "妹妹一邊吃餅乾，一邊看圖畫書。"
+        ],
+        answer: 0,
+        explanation: "第一句錯用了「雖然……所以」！「雖然」要配「但是」或「可是」，正確應該說：「雖然這道題目很難，可是他算出來了。」"
+      },
+      {
+        id: 17,
+        stage: "第三關：句子小醫生",
+        relation: "causal",
+        relationName: "病句修復",
+        question: "錯句：「<strong>如果</strong>今天是媽媽的生日，<strong>所以</strong>我畫了一張生日卡送給她。」<br>應該把「如果」改成哪一個詞才對？",
+        options: ["一邊", "因為", "雖然"],
+        answer: 1,
+        explanation: "「今天是媽媽的生日」是已經發生的原因，「畫生日卡」是結果，應該把「如果」改成「因為」，變成「因為……所以」。"
+      },
+      {
+        id: 18,
+        stage: "第三關：句子小醫生",
+        relation: "condition",
+        relationName: "句子手拉手",
+        question: "請把下面兩句話連成一句通順的話：",
+        subSentences: [
+          "第一句：我們每天早晚刷牙。",
+          "第二句：我們能保護好牙齒。"
+        ],
+        options: [
+          "只要我們每天早晚刷牙，就能保護好牙齒。",
+          "雖然我們每天早晚刷牙，可是能保護好牙齒。",
+          "我們一邊每天早晚刷牙，一邊能保護好牙齒。"
+        ],
+        answer: 0,
+        explanation: "「每天早晚刷牙」是保護牙齒的好方法（條件），用「只要……就」連起來最通順！"
+      },
+      {
+        id: 19,
+        stage: "第三關：句子小醫生",
+        relation: "parallel",
+        relationName: "句子手拉手",
+        question: "請把下面兩句話連成一句通順的話：",
+        subSentences: [
+          "第一句：這隻小兔子白白的。",
+          "第二句：這隻小兔子胖胖的。"
+        ],
+        options: [
+          "因為這隻小兔子白白的，所以胖胖的。",
+          "這隻小兔子又白又胖。",
+          "如果這隻小兔子白白的，就胖胖的。"
+        ],
+        answer: 1,
+        explanation: "「白白的」和「胖胖的」都在形容小兔子的可愛樣子，用「又……又」連成「這隻小兔子又白又胖」最自然！"
+      },
+      {
+        id: 20,
+        stage: "第三關：句子小醫生",
+        relation: "progressive",
+        relationName: "終點大考驗",
+        question: "終點大考驗！下面哪一句話<strong>完全正確</strong>，沒有錯字也沒有用錯連接詞？",
+        options: [
+          "只要明天下大雨，我們就去公園野餐。",
+          "因為他不愛吃蔬菜，可是身體很健康。",
+          "公園裡除了有美麗的鮮花，還有綠油油的草地。"
+        ],
+        answer: 2,
+        explanation: "第三句「除了……還」完全正確！第一句下大雨不適合去野餐；第二句「因為……可是」配搭錯誤。"
+      }
+    ];
+
+    // ==========================================
+    // 2. 遊戲狀態管理變數
+    // ==========================================
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let selectedOptionTemp = null;
+    let liveScore = 0;
+    let currentCombo = 0;
+    let maxCombo = 0;
+    let fontSizeMode = 'normal';
+    let isReviewWrongOnly = false;
+
+    // 10 分鐘計時器變數
+    const TOTAL_SECONDS = 600;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isGameFinished = false;
+    let toastTimeout = null;
+    let scoreAnimFrame = null;
+
+    // ==========================================
+    // 3. 初始化與題目準備
+    // ==========================================
+    function cloneAndPrepareQuestions(shuffleMode = false) {
+      let cloned = baseQuestions.map(q => ({
+        ...q,
+        options: [...q.options],
+        subSentences: q.subSentences ? [...q.subSentences] : undefined
+      }));
+
+      if (shuffleMode) {
+        cloned = cloned.map(q => {
+          const correctText = q.options[q.answer];
+          const shuffledOpts = [...q.options];
+          for (let i = shuffledOpts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+          }
+          return {
+            ...q,
+            options: shuffledOpts,
+            answer: shuffledOpts.indexOf(correctText)
+          };
+        });
+
+        for (let i = cloned.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+        }
+      }
+
+      return cloned;
+    }
+
+    function initGame(shuffleMode = false) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      questions = cloneAndPrepareQuestions(shuffleMode);
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      selectedOptionTemp = null;
+      liveScore = 0;
+      currentCombo = 0;
+      maxCombo = 0;
+      isGameFinished = false;
+      isReviewWrongOnly = false;
+
+      document.getElementById('live-score').textContent = '0';
+      document.getElementById('live-combo').textContent = '0';
+      document.getElementById('result-lobby').classList.add('hidden');
+      document.getElementById('gameplay-section').classList.remove('hidden');
+
+      resetTimer(true);
+      renderTrainAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 4. 10 分鐘溫馨倒數計時器邏輯
+    // ==========================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 60 && remainingSeconds > 0) {
+        display.classList.remove('text-skyMain', 'text-rose-600');
+        display.classList.add('text-amber-600');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-skyMain', 'text-amber-600');
+        display.classList.add('text-rose-600');
+      } else {
+        display.classList.remove('text-amber-600', 'text-rose-600');
+        display.classList.add('text-skyMain');
+      }
+    }
+
+    function toggleTimer() {
+      if (isGameFinished) return;
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btnText.textContent = '繼續';
+        btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+        btn.classList.add('bg-mintMain', 'hover:bg-green-700');
+      } else {
+        if (remainingSeconds === 0) remainingSeconds = TOTAL_SECONDS;
+        isTimerRunning = true;
+        btnText.textContent = '暫停';
+        btn.classList.remove('bg-mintMain', 'hover:bg-green-700');
+        btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+
+            if (remainingSeconds === 120) {
+              showToast('⏰ 還餘 2 分鐘囉！', '小車長加油！小火車快要開到彩虹樂園啦！', 'info');
+            }
+
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isTimerRunning = false;
+              btnText.textContent = '時間到';
+              btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+              btn.classList.add('bg-slate-400');
+              showToast('⌛ 10 分鐘時間到囉！', '別緊張！小火車會等你完成所有題目才查看總成績喔！', 'warning');
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(autoStart = false) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerDisplay();
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+      btnText.textContent = '開始計時';
+      btn.className = 'ml-1 px-2.5 py-1 rounded-xl bg-mintMain hover:bg-green-700 text-white text-xs font-extrabold transition cursor-pointer';
+
+      if (autoStart) {
+        toggleTimer();
+      }
+    }
+
+    // ==========================================
+    // 5. 溫馨提示橫幅與小錦囊開關
+    // ==========================================
+    function showToast(title, message, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-5 py-4 transition-all duration-300';
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        iconEl.textContent = '⌛';
+      } else if (type === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        iconEl.textContent = '🚃';
+      } else {
+        banner.classList.add('bg-skySoft', 'border-sky-300', 'text-sky-950');
+        iconEl.textContent = '🚂';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function toggleGuideBook() {
+      const body = document.getElementById('guide-body');
+      const chevron = document.getElementById('guide-chevron');
+      if (!body || !chevron) return;
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        chevron.textContent = '收合錦囊 ▲';
+      } else {
+        body.classList.add('hidden');
+        chevron.textContent = '打開錦囊 ▼';
+      }
+    }
+
+    function setFontSize(mode) {
+      fontSizeMode = mode;
+      const btnNormal = document.getElementById('font-normal');
+      const btnLarge = document.getElementById('font-large');
+
+      if (mode === 'large') {
+        btnLarge.className = 'px-2.5 py-1 text-xs font-extrabold rounded-lg bg-peachMain text-white shadow-xs cursor-pointer';
+        btnNormal.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnNormal.className = 'px-2.5 py-1 text-xs font-extrabold rounded-lg bg-peachMain text-white shadow-xs cursor-pointer';
+        btnLarge.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer';
+      }
+
+      if (!isGameFinished) {
+        renderCurrentQuestion();
+      } else {
+        renderReviewList();
+      }
+    }
+
+    // ==========================================
+    // 6. 小火車車廂進度 & 20 車站地圖
+    // ==========================================
+    const carriageColors = [
+      'bg-rose-400', 'bg-orange-400', 'bg-amber-400', 'bg-emerald-400', 'bg-sky-400',
+      'bg-pink-400', 'bg-purple-400', 'bg-teal-400', 'bg-lime-500', 'bg-indigo-400'
+    ];
+
+    function renderTrainAndMap() {
+      const trainContainer = document.getElementById('train-carriages');
+      const mapContainer = document.getElementById('station-map');
+      trainContainer.innerHTML = '';
+      mapContainer.innerHTML = '';
+
+      let connectedCount = 0;
+
+      questions.forEach((q, idx) => {
+        const record = userAnswers[idx];
+        const isCurrent = idx === currentIndex && !isGameFinished;
+
+        // 小火車彩色車廂塊
+        const car = document.createElement('div');
+        if (record && record.isCorrect) {
+          connectedCount++;
+          const colorCls = carriageColors[idx % carriageColors.length];
+          car.className = `h-4 sm:h-5 rounded-md ${colorCls} shadow-xs border border-white flex items-center justify-center transition-all duration-300`;
+          car.title = `第 ${idx + 1} 站：已接上彩色車廂 ✓`;
+        } else if (record && !record.isCorrect) {
+          car.className = 'h-4 sm:h-5 rounded-md bg-amber-300 border border-dashed border-amber-600 transition-all duration-300';
+          car.title = `第 ${idx + 1} 站：備用小木車（答錯）`;
+        } else {
+          car.className = 'h-3.5 sm:h-4 rounded-md bg-white/80 border border-dashed border-sky-300 transition-all duration-300';
+          car.title = `第 ${idx + 1} 站：尚未接上車廂`;
+        }
+        trainContainer.appendChild(car);
+
+        // 1~20 車站快捷按鈕
+        const mapBtn = document.createElement('button');
+        mapBtn.type = 'button';
+        mapBtn.textContent = idx + 1;
+        mapBtn.addEventListener('click', () => jumpToQuestion(idx));
+
+        let btnStyle = 'h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center ';
+        if (isCurrent) {
+          btnStyle += 'bg-peachMain text-white ring-2 ring-orange-300 scale-105 shadow-xs';
+        } else if (record && record.isCorrect) {
+          btnStyle += 'bg-mintSoft text-mintMain border border-emerald-300 hover:bg-emerald-200/70';
+        } else if (record && !record.isCorrect) {
+          btnStyle += 'bg-rose-100 text-rose-700 border border-rose-300 hover:bg-rose-200/70';
+        } else {
+          btnStyle += 'bg-slate-100 text-slate-600 hover:bg-sunSoft hover:text-amber-900';
+        }
+
+        mapBtn.className = btnStyle;
+        mapContainer.appendChild(mapBtn);
+      });
+
+      document.getElementById('carriages-count').textContent = connectedCount;
+    }
+
+    function jumpToQuestion(idx) {
+      if (isGameFinished) return;
+      currentIndex = idx;
+      selectedOptionTemp = null;
+      renderTrainAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 7. 渲染當前題目與即時鼓勵回饋
+    // ==========================================
+    const optionLetters = ['A', 'B', 'C'];
+
+    function renderCurrentQuestion() {
+      const q = questions[currentIndex];
+      const record = userAnswers[currentIndex];
+      const isAnswered = record !== null;
+
+      document.getElementById('current-stage-badge').textContent = q.stage;
+      document.getElementById('current-q-num').textContent = currentIndex + 1;
+
+      const qTextEl = document.getElementById('question-text');
+      const subHTML = q.subSentences
+        ? `<div class="mt-2.5 px-4 py-3 rounded-2xl bg-sunSoft/60 border border-amber-200 text-slate-800 font-bold text-base sm:text-lg space-y-1.5">${q.subSentences.map(s => `<div>${s}</div>`).join('')}</div>`
+        : '';
+      qTextEl.innerHTML = q.question + subHTML;
+      qTextEl.className = fontSizeMode === 'large'
+        ? 'text-2xl sm:text-[26px] font-black text-slate-800 leading-relaxed'
+        : 'text-xl sm:text-[23px] font-black text-slate-800 leading-relaxed';
+
+      const statusEl = document.getElementById('current-q-status');
+      if (!isAnswered) {
+        statusEl.textContent = '🚂 請點選一個答案';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-peachSoft text-peachDark';
+      } else if (record.isCorrect) {
+        statusEl.textContent = '⭐ 答對啦（+5 分）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-mintSoft text-mintMain';
+      } else {
+        statusEl.textContent = '💡 已作答（看看小貼士）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+      }
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      const optTextClass = fontSizeMode === 'large' ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl';
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let cardCls = 'kid-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none ';
+        let badgeCls = 'w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 ';
+        let tagHTML = '';
+
+        if (!isAnswered) {
+          btn.addEventListener('click', () => selectOption(optIdx));
+          if (selectedOptionTemp === optIdx) {
+            cardCls += 'border-peachMain bg-peachSoft/70 ring-2 ring-orange-300 cursor-pointer';
+            badgeCls += 'bg-peachMain text-white';
+          } else {
+            cardCls += 'border-slate-200 bg-white hover:border-peachMain/70 hover:bg-sunSoft/40 cursor-pointer';
+            badgeCls += 'bg-sunSoft text-amber-900 border border-amber-200';
+          }
+        } else {
+          cardCls += 'cursor-default ';
+          if (optIdx === q.answer) {
+            cardCls += 'border-mintMain bg-mintSoft/80';
+            badgeCls += 'bg-mintMain text-white';
+            tagHTML = '<span class="ml-auto text-xs sm:text-sm font-black text-mintMain shrink-0">✓ 正確答案</span>';
+          } else if (optIdx === record.selectedIdx && !record.isCorrect) {
+            cardCls += 'border-rose-400 bg-rose-50/90';
+            badgeCls += 'bg-rose-500 text-white';
+            tagHTML = '<span class="ml-auto text-xs sm:text-sm font-black text-rose-600 shrink-0">✗ 你選的</span>';
+          } else {
+            cardCls += 'border-slate-200 bg-slate-50/60 opacity-70';
+            badgeCls += 'bg-slate-200 text-slate-600';
+          }
+        }
+
+        btn.className = cardCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${optionLetters[optIdx]}</span>
+          <span class="${optTextClass} font-extrabold text-slate-800 leading-snug">${optText}</span>
+          ${tagHTML}
+        `;
+        grid.appendChild(btn);
+      });
+
+      // 即時回饋卡
+      const feedbackBox = document.getElementById('instant-feedback-box');
+      if (isAnswered) {
+        feedbackBox.classList.remove('hidden');
+        const emojiEl = document.getElementById('feedback-emoji');
+        const headingEl = document.getElementById('feedback-heading');
+        const relTagEl = document.getElementById('feedback-relation-tag');
+        const expEl = document.getElementById('feedback-explanation');
+
+        relTagEl.textContent = `好朋友類型：${q.relationName}`;
+        expEl.textContent = q.explanation;
+
+        if (record.isCorrect) {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-mintSoft/75 text-emerald-950 animate-happy';
+          emojiEl.textContent = '🎉';
+          headingEl.textContent = currentCombo >= 2
+            ? `太棒了！連續答對 ${currentCombo} 題！小火車接上一節彩色車廂（+5 分）！`
+            : '答對啦！小火車成功接上一節彩色車廂（+5 分）！';
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-mintMain border border-emerald-200';
+        } else {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50/90 text-rose-950 animate-wiggle';
+          emojiEl.textContent = '💡';
+          headingEl.textContent = `沒關係，再試試看！正確答案是【${optionLetters[q.answer]}. ${q.options[q.answer]}】`;
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-rose-700 border border-rose-200';
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // 底部操作按鈕顯示切換
+      const btnPrev = document.getElementById('btn-prev-q');
+      const btnSubmit = document.getElementById('btn-submit-q');
+      const btnNext = document.getElementById('btn-next-q');
+      const btnFinish = document.getElementById('btn-finish-game');
+
+      btnPrev.disabled = currentIndex === 0;
+
+      if (!isAnswered) {
+        btnSubmit.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+        btnFinish.classList.add('hidden');
+      } else {
+        btnSubmit.classList.add('hidden');
+        const allAnswered = userAnswers.every(ans => ans !== null);
+        if (allAnswered) {
+          btnFinish.classList.remove('hidden');
+          if (currentIndex < questions.length - 1) {
+            btnNext.classList.remove('hidden');
+          } else {
+            btnNext.classList.add('hidden');
+          }
+        } else {
+          btnFinish.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.textContent = currentIndex < questions.length - 1 ? '下一站 ▶' : '前往未答的車站 ▶';
+        }
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      selectedOptionTemp = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function submitCurrentQuestion() {
+      if (userAnswers[currentIndex] !== null) return;
+
+      if (selectedOptionTemp === null) {
+        showToast('🚂 還沒點選答案喔！', '請先點選 A、B 或 C 其中一個答案，再按「確定答案」！', 'error');
+        return;
+      }
+
+      if (!isTimerRunning && remainingSeconds === TOTAL_SECONDS) {
+        toggleTimer();
+      }
+
+      const q = questions[currentIndex];
+      const isCorrect = selectedOptionTemp === q.answer;
+
+      userAnswers[currentIndex] = {
+        selectedIdx: selectedOptionTemp,
+        isCorrect: isCorrect
+      };
+
+      if (isCorrect) {
+        liveScore += 5;
+        currentCombo++;
+        if (currentCombo > maxCombo) maxCombo = currentCombo;
+      } else {
+        currentCombo = 0;
+      }
+
+      document.getElementById('live-score').textContent = liveScore;
+      document.getElementById('live-combo').textContent = currentCombo;
+
+      const comboBadge = document.getElementById('combo-badge');
+      comboBadge.classList.add('scale-125');
+      setTimeout(() => comboBadge.classList.remove('scale-125'), 250);
+
+      renderTrainAndMap();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        selectedOptionTemp = null;
+        renderTrainAndMap();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      } else {
+        const firstUnanswered = userAnswers.findIndex(ans => ans === null);
+        if (firstUnanswered !== -1) {
+          currentIndex = firstUnanswered;
+        }
+      }
+      selectedOptionTemp = null;
+      renderTrainAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 8. 終點結算成績單與五大連接詞表現分析
+    // ==========================================
+    function showFinalLobby() {
+      const missingIdx = userAnswers.findIndex(ans => ans === null);
+      if (missingIdx !== -1) {
+        currentIndex = missingIdx;
+        selectedOptionTemp = null;
+        renderTrainAndMap();
+        renderCurrentQuestion();
+        showToast('🚉 還有車站沒有完成喔！', `小火車幫你停在第 ${missingIdx + 1} 站啦，完成全部 20 站就能抵達終點看總分！`, 'info');
+        return;
+      }
+
+      isGameFinished = true;
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      }
+
+      renderTrainAndMap();
+
+      document.getElementById('gameplay-section').classList.add('hidden');
+      const lobby = document.getElementById('result-lobby');
+      lobby.classList.remove('hidden');
+
+      let correctCount = 0;
+      const relStats = {
+        parallel: { correct: 0, total: 0 },
+        progressive: { correct: 0, total: 0 },
+        causal: { correct: 0, total: 0 },
+        contrast: { correct: 0, total: 0 },
+        condition: { correct: 0, total: 0 }
+      };
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        relStats[q.relation].total++;
+        if (rec && rec.isCorrect) {
+          correctCount++;
+          relStats[q.relation].correct++;
+        }
+      });
+
+      const finalScore = correctCount * 5;
+      const wrongCount = questions.length - correctCount;
+      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+      const spentMins = Math.floor(elapsedSeconds / 60);
+      const spentSecs = elapsedSeconds % 60;
+
+      animateFinalScore(finalScore);
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-max-combo').textContent = maxCombo;
+      document.getElementById('stat-time-spent').textContent = elapsedSeconds === 0 ? '未計時' : `${spentMins} 分 ${spentSecs} 秒`;
+
+      const timeBadge = document.getElementById('final-time-badge');
+      if (remainingSeconds > 0) {
+        timeBadge.textContent = '⏱️ 10分鐘內準時到站！';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-mintSoft text-mintMain';
+      } else {
+        timeBadge.textContent = '⌛ 堅持完成全部 20 站！';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-peachSoft text-peachDark';
+      }
+
+      const starsRow = document.getElementById('final-stars-row');
+      const rankBadge = document.getElementById('train-rank-badge');
+      const greetingEl = document.getElementById('final-greeting');
+      const commentEl = document.getElementById('final-comment');
+
+      if (finalScore >= 90) {
+        starsRow.textContent = '⭐⭐⭐⭐⭐';
+        rankBadge.textContent = '🏆 稱號：超級金牌小車長（90–100分）';
+        greetingEl.textContent = '太棒了！你駕駛著最閃亮的彩色小火車抵達樂園！🌟';
+        commentEl.textContent = '你把五種連接詞好朋友都記得清清楚楚，真是一年級、二年級的語文小明星！';
+        launchCelebration();
+      } else if (finalScore >= 75) {
+        starsRow.textContent = '⭐⭐⭐⭐';
+        rankBadge.textContent = '🥇 稱號：優秀駕駛員（75–89分）';
+        greetingEl.textContent = '表現非常棒！你是優秀的小火車駕駛員！👏';
+        commentEl.textContent = '你答對了大部分題目！點一下「只看答錯的題目」看看小貼士，下次一定能拿 100 分！';
+        launchCelebration();
+      } else if (finalScore >= 60) {
+        starsRow.textContent = '⭐⭐⭐';
+        rankBadge.textContent = '🚂 稱號：勇敢見習車長（60–74分）';
+        greetingEl.textContent = '順利到站！恭喜你成為「勇敢見習車長」！💪';
+        commentEl.textContent = '建議打開上面的「連接詞小錦囊」，對照答錯的題目多讀幾次例句喔！';
+      } else {
+        starsRow.textContent = '⭐⭐';
+        rankBadge.textContent = '🌱 稱號：努力小乘客（60分以下）';
+        greetingEl.textContent = '勇敢完成 20 站大冒險！給你拍拍手！✨';
+        commentEl.textContent = '先看看下面的老師小貼士和上面的「連接詞小錦囊」，再按「再玩一次」挑戰吧！';
+      }
+
+      updateRelationBar('parallel', relStats.parallel);
+      updateRelationBar('progressive', relStats.progressive);
+      updateRelationBar('causal', relStats.causal);
+      updateRelationBar('contrast', relStats.contrast);
+      updateRelationBar('condition', relStats.condition);
+
+      renderReviewList();
+      lobby.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateRelationBar(key, stat) {
+      const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+      document.getElementById(`rel-${key}-text`).textContent = `${stat.correct}/${stat.total} 題`;
+      document.getElementById(`rel-${key}-bar`).style.width = `${pct}%`;
+    }
+
+    function animateFinalScore(target) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      const el = document.getElementById('final-score-number');
+      const duration = 750;
+      const start = performance.now();
+
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) {
+          scoreAnimFrame = requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      }
+      scoreAnimFrame = requestAnimationFrame(step);
+    }
+
+    // ==========================================
+    // 9. 渲染全部 20 題答案回顧清單 & 只看答錯的題目
+    // ==========================================
+    function renderReviewList() {
+      const container = document.getElementById('review-list-container');
+      container.innerHTML = '';
+
+      const qTextSize = fontSizeMode === 'large' ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl';
+      let wrongTotal = 0;
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        const isCorrect = rec && rec.isCorrect;
+        if (!isCorrect) wrongTotal++;
+
+        if (isReviewWrongOnly && isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = isCorrect
+          ? 'p-4 sm:p-5 rounded-2xl border-2 border-emerald-200 bg-mintSoft/30 space-y-2.5'
+          : 'p-4 sm:p-5 rounded-2xl border-2 border-rose-200 bg-rose-50/45 space-y-2.5';
+
+        const statusBadge = isCorrect
+          ? '<span class="px-3 py-0.5 rounded-full bg-mintSoft text-mintMain text-xs sm:text-sm font-black">✓ 答對（+5分）</span>'
+          : '<span class="px-3 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-black">✗ 答錯</span>';
+
+        const userChoiceText = rec ? `${optionLetters[rec.selectedIdx]}. ${q.options[rec.selectedIdx]}` : '未作答';
+        const correctChoiceText = `${optionLetters[q.answer]}. ${q.options[q.answer]}`;
+        const reviewSubHTML = q.subSentences
+          ? `<div class="mt-2 px-3.5 py-2.5 rounded-xl bg-sunSoft/60 border border-amber-200 text-slate-700 font-bold text-sm sm:text-base space-y-1">${q.subSentences.map(s => `<div>${s}</div>`).join('')}</div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-peachMain text-white font-black text-xs sm:text-sm flex items-center justify-center">${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white border border-amber-200 text-amber-900 text-xs font-bold">${q.relationName}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="${qTextSize} font-extrabold text-slate-800 leading-relaxed">${q.question}${reviewSubHTML}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base pt-1">
+            <div class="px-3.5 py-2 rounded-xl ${isCorrect ? 'bg-emerald-100/80 text-emerald-950' : 'bg-rose-100/80 text-rose-950'} font-bold">
+              你選的：${userChoiceText}
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-emerald-100/90 text-emerald-950 font-bold">
+              正確答案：${correctChoiceText}
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-amber-200/80 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <strong class="text-peachDark">💡 老師小貼士：</strong>${q.explanation}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      const noWrongMsg = document.getElementById('no-wrong-review-msg');
+      if (isReviewWrongOnly && wrongTotal === 0) {
+        noWrongMsg.classList.remove('hidden');
+      } else {
+        noWrongMsg.classList.add('hidden');
+      }
+    }
+
+    function toggleReviewWrongFilter() {
+      isReviewWrongOnly = !isReviewWrongOnly;
+      const btn = document.getElementById('btn-review-wrong-only');
+      const textEl = document.getElementById('review-filter-text');
+
+      if (isReviewWrongOnly) {
+        btn.className = 'px-4 py-2 rounded-2xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '顯示全部題目';
+      } else {
+        btn.className = 'px-4 py-2 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '只看答錯的題目';
+      }
+      renderReviewList();
+    }
+
+    function restartAdventure() {
+      const shuffleChecked = document.getElementById('chk-shuffle-replay').checked;
+      initGame(shuffleChecked);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 10. 純 Canvas 慶祝彩紙動畫
+    // ==========================================
+    function launchCelebration() {
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#F97316', '#EAB308', '#16A34A', '#0284C7', '#DB2777', '#8B5CF6'];
+      const pieces = [];
+
+      for (let i = 0; i < 100; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3,
+          vy: Math.random() * 3.5 + 2,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.15
+        });
+      }
+
+      let frameCount = 0;
+      function draw() {
+        frameCount++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frameCount < 150) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('celebration-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // 統一綁定事件監聽器並初始化遊戲
+    function setupApp() {
+      const bindClick = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', handler);
+      };
+
+      bindClick('font-normal', () => setFontSize('normal'));
+      bindClick('font-large', () => setFontSize('large'));
+      bindClick('btn-toggle-timer', toggleTimer);
+      bindClick('btn-reset-timer', () => resetTimer(false));
+      bindClick('btn-hide-toast', hideToast);
+      bindClick('btn-toggle-guide', toggleGuideBook);
+      bindClick('btn-prev-q', prevQuestion);
+      bindClick('btn-submit-q', submitCurrentQuestion);
+      bindClick('btn-next-q', nextQuestion);
+      bindClick('btn-finish-game', showFinalLobby);
+      bindClick('btn-restart-adventure', restartAdventure);
+      bindClick('btn-review-wrong-only', toggleReviewWrongFilter);
+
+      initGame(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupApp);
+    } else {
+      setupApp();
+    }
+  </script>
+
+</body></html>
