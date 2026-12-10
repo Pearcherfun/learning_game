@@ -1,0 +1,1601 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>複句邏輯星艦：小六多元複句闖關挑戰（20 題）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文 Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spaceBg: '#F4F7FB',
+            cardWhite: '#FFFFFF',
+            navyMain: '#1E3A8A',
+            navyDark: '#172554',
+            navySoft: '#DBEAFE',
+            cyanMain: '#0284C7',
+            cyanSoft: '#E0F2FE',
+            goldMain: '#D97706',
+            goldSoft: '#FEF3C7',
+            emeraldMain: '#059669',
+            emeraldSoft: '#D1FAE5',
+            crimsonMain: '#DC2626',
+            crimsonSoft: '#FEE2E2'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang HK"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Noto Sans TC"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #E0E7FF 0%, #F4F7FB 35%, #F8FAFC 100%);
+      color: #1E293B;
+      font-family: 'Noto Sans TC', 'PingFang HK', sans-serif;
+    }
+    .font-title {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+    }
+
+    /* 現代太空艙自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* 遊戲立體互動按鈕 */
+    .ship-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .ship-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .ship-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* 答對脈衝動畫 */
+    @keyframes pulseHit {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+    .animate-hit {
+      animation: pulseHit 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 答錯震動動畫 */
+    @keyframes shakeHull {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-hull-shake {
+      animation: shakeHull 0.38s ease-in-out;
+    }
+
+    /* 星艦推進器微浮動 */
+    @keyframes hoverShip {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-ship {
+      animation: hoverShip 2.4s ease-in-out infinite;
+    }
+
+    /* 禮花慶祝 Canvas */
+    #victory-canvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", "PingFang HK", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.left-1\/2{left:50%}.top-0{top:0px}.top-20{top:5rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:0.125rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-32{height:8rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.h-7{height:1.75rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-32{width:8rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-\[94\%\]{width:94%}.w-full{width:100%}.w-px{width:1px}.w-7{width:1.75rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-sm{border-radius:0.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-400\/40{border-color:rgb(96 165 250 / 0.4)}.border-blue-800\/60{border-color:rgb(30 64 175 / 0.6)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-navyMain{--tw-border-opacity:1;border-color:rgb(30 58 138 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-600\/70{border-color:rgb(71 85 105 / 0.7)}.bg-blue-300{--tw-bg-opacity:1;background-color:rgb(147 197 253 / var(--tw-bg-opacity, 1))}.bg-crimsonSoft\/60{background-color:rgb(254 226 226 / 0.6)}.bg-cyanMain{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-cyanSoft{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-cyanSoft\/50{background-color:rgb(224 242 254 / 0.5)}.bg-cyanSoft\/60{background-color:rgb(224 242 254 / 0.6)}.bg-cyanSoft\/70{background-color:rgb(224 242 254 / 0.7)}.bg-emeraldMain{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emeraldSoft\/60{background-color:rgb(209 250 229 / 0.6)}.bg-emeraldSoft\/80{background-color:rgb(209 250 229 / 0.8)}.bg-goldMain{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-goldSoft\/60{background-color:rgb(254 243 199 / 0.6)}.bg-goldSoft\/70{background-color:rgb(254 243 199 / 0.7)}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-indigo-50\/80{background-color:rgb(238 242 255 / 0.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-700{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.bg-navyMain{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-navySoft{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-navySoft\/70{background-color:rgb(219 234 254 / 0.7)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.bg-rose-50\/80{background-color:rgb(255 241 242 / 0.8)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-slate-800\/80{background-color:rgb(30 41 59 / 0.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-700{--tw-gradient-from:#1d4ed8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(29 78 216 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyanMain{--tw-gradient-from:#0284C7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emeraldMain{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-navyMain{--tw-gradient-from:#1E3A8A var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 58 138 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-navySoft{--tw-gradient-from:#DBEAFE var(--tw-gradient-from-position);--tw-gradient-to:rgb(219 234 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-navySoft\/60{--tw-gradient-from:rgb(219 234 254 / 0.6) var(--tw-gradient-from-position);--tw-gradient-to:rgb(219 234 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-950{--tw-gradient-to:rgb(23 37 84 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #172554 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-cyanSoft{--tw-gradient-to:#E0F2FE var(--tw-gradient-to-position)}.to-cyanSoft\/60{--tw-gradient-to:rgb(224 242 254 / 0.6) var(--tw-gradient-to-position)}.to-indigo-700{--tw-gradient-to:#4338ca var(--tw-gradient-to-position)}.to-indigo-900{--tw-gradient-to:#312e81 var(--tw-gradient-to-position)}.to-indigo-950{--tw-gradient-to:#1e1b4b var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-crimsonMain{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-cyanMain{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-emeraldMain{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-goldMain{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-navyDark{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-navyMain{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-blue-300{--tw-ring-opacity:1;--tw-ring-color:rgb(147 197 253 / var(--tw-ring-opacity, 1))}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-blue-200 *::selection{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.selection\:text-navyDark *::selection{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.selection\:bg-blue-200::selection{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.selection\:text-navyDark::selection{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.hover\:border-cyanMain:hover{--tw-border-opacity:1;border-color:rgb(2 132 199 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-cyanSoft\/35:hover{background-color:rgb(224 242 254 / 0.35)}.hover\:bg-navySoft:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-700:hover{--tw-gradient-from:#047857 var(--tw-gradient-from-position);--tw-gradient-to:rgb(4 120 87 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-navyDark:hover{--tw-gradient-from:#172554 var(--tw-gradient-from-position);--tw-gradient-to:rgb(23 37 84 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-navySoft:hover{--tw-gradient-from:#DBEAFE var(--tw-gradient-from-position);--tw-gradient-to:rgb(219 234 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-sky-700:hover{--tw-gradient-from:#0369a1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(3 105 161 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-blue-700:hover{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.hover\:to-blue-800:hover{--tw-gradient-to:#1e40af var(--tw-gradient-to-position)}.hover\:to-indigo-800:hover{--tw-gradient-to:#3730a3 var(--tw-gradient-to-position)}.hover\:to-teal-700:hover{--tw-gradient-to:#0f766e var(--tw-gradient-to-position)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-navyDark:hover{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-11{height:2.75rem}.sm\:h-3\.5{height:0.875rem}.sm\:h-8{height:2rem}.sm\:w-11{width:2.75rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-1\.5{gap:0.375rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[20px\]{font-size:20px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[19px\]{font-size:19px}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-200 selection:text-navyDark">
+
+  <!-- 過關慶祝 Canvas -->
+  <canvas id="victory-canvas" width="730" height="359"></canvas>
+
+  <!-- 頂部固定（Sticky）星艦指揮狀態列 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 左側星艦標題與年級徽章 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-700 to-indigo-900 text-white flex items-center justify-center shadow-sm shrink-0 border border-blue-400/40 animate-ship">
+          <!-- 星艦與邏輯羅盤 SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-navyMain text-white tracking-wide">小六 P6 · 呈分試實戰</span>
+            <h1 class="text-sm sm:text-lg font-black text-slate-800 tracking-tight font-title">複句邏輯星艦：多元複句闖關挑戰</h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block">
+            涵蓋七大複句與多重複句 ｜ 共 20 關 · 每關 5 分 · 滿分 100 分
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側儀表板：能量積分、連擊、字體切換、10分鐘限時計時器 -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+        <!-- 能量積分與連擊 -->
+        <div class="flex items-center gap-2 bg-navySoft/70 px-2.5 sm:px-3 py-1.5 rounded-2xl border border-blue-200">
+          <div class="flex items-center gap-1 text-xs sm:text-sm font-black text-navyDark">
+            <span>⚡</span>
+            <span id="live-score">0</span>
+            <span class="text-[11px] font-bold text-blue-700">分</span>
+          </div>
+          <div class="h-4 w-px bg-blue-300"></div>
+          <div id="combo-badge" class="flex items-center gap-1 text-xs sm:text-sm font-black text-goldMain transition-transform">
+            <span>🔥</span>
+            <span id="live-combo">0</span>
+            <span class="text-[11px] font-bold">連擊</span>
+          </div>
+        </div>
+
+        <!-- 標準字 / 大字體切換 -->
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200" title="切換文字大小">
+          <button type="button" id="font-normal" class="px-2 py-1 text-xs font-bold rounded-lg bg-navyMain text-white shadow-xs cursor-pointer">標準字</button>
+          <button type="button" id="font-large" class="px-2 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">大字體</button>
+        </div>
+
+        <!-- 10 分鐘限時挑戰計時器 -->
+        <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 sm:px-3 py-1.5 rounded-2xl border border-slate-200">
+          <span class="text-sm sm:text-base select-none">⏱️</span>
+          <span id="timer-display" class="font-mono text-base sm:text-lg font-black text-navyDark tracking-wider select-none">09:59</span>
+          <button id="btn-toggle-timer" type="button" class="ml-1 px-2 py-1 rounded-lg text-white text-xs font-bold transition cursor-pointer bg-amber-600 hover:bg-amber-700">
+            <span id="timer-btn-text">暫停</span>
+          </button>
+          <button id="btn-reset-timer" type="button" title="重設計時器" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold transition cursor-pointer">
+            重設
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 溫和視覺提示橫幅（替代 alert） -->
+  <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-4 py-3.5 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span id="toast-icon" class="text-2xl leading-none mt-0.5">🛸</span>
+        <div>
+          <h3 id="toast-title" class="font-black text-sm sm:text-base">星艦通訊提示</h3>
+          <p id="toast-message" class="text-xs sm:text-sm mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <button type="button" id="btn-hide-toast" class="text-slate-400 hover:text-slate-700 p-1 rounded-xl font-black cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 主遊戲舞台 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- 1. 可收合「🧭 小六多元複句邏輯星圖（七大核心複句速查）」 -->
+    <section aria-label="多元複句邏輯星圖" class="bg-white rounded-3xl shadow-xs border border-slate-200/90 overflow-hidden">
+      <button type="button" id="btn-toggle-starmap" class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-navySoft/60 via-white to-cyanSoft/60 hover:from-navySoft transition cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-navyMain text-white flex items-center justify-center text-lg shadow-xs shrink-0">🧭</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-navyDark">小六多元複句邏輯星圖（七大核心關係速查）</h2>
+            <p class="text-xs text-slate-600 mt-0.5">點擊展開／收合高小常考複句結構、易混關聯詞辨析與紧縮複句秘訣</p>
+          </div>
+        </div>
+        <span id="starmap-chevron" class="px-2.5 py-1 rounded-xl bg-white border border-blue-200 text-navyMain font-extrabold text-xs shrink-0">
+          展開星圖 ▼
+        </span>
+      </button>
+
+      <div id="starmap-body" class="hidden px-4 sm:px-6 pb-5 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <!-- 1. 因果與推論 -->
+        <div class="p-3.5 rounded-2xl bg-cyanSoft/60 border border-sky-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-cyanMain">
+            <span class="px-2 py-0.5 rounded-lg bg-cyanMain text-white text-xs">1. 因果與推論</span>
+            <span>因為……所以 ／ 既然……就 ／ 之所以……是因為</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">「之所以……是因為」為<strong>倒裝因果</strong>（先果後因）；「既然……就」基於既成事實推論應採取的行動。</p>
+        </div>
+
+        <!-- 2. 轉折與讓步 -->
+        <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-rose-700">
+            <span class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-xs">2. 轉折與讓步</span>
+            <span>雖然……可是 ／ 固然……可是 ／ 儘管……還是</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">「固然……可是」先承認某事實沒錯，再轉折指出更關鍵的一面，說理更客觀嚴謹。</p>
+        </div>
+
+        <!-- 3. 遞進與並列 -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-indigo-800">
+            <span class="px-2 py-0.5 rounded-lg bg-indigo-700 text-white text-xs">3. 遞進與並列</span>
+            <span>不但……而且 ／ 尚且……何況 ／ 既……又</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">「尚且……何況」用反問語氣進一步襯托遞進程度（連前者都如此，更不用說後者了）。</p>
+        </div>
+
+        <!-- 4. 條件關係 -->
+        <div class="p-3.5 rounded-2xl bg-emeraldSoft/60 border border-emerald-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-emeraldMain">
+            <span class="px-2 py-0.5 rounded-lg bg-emeraldMain text-white text-xs">4. 條件關係</span>
+            <span>只有……才 ／ 只要……就 ／ 無論……都</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">「只有……才」表<strong>必要條件</strong>（唯一途徑）；「只要……就」表<strong>充分條件</strong>；「無論……都」表<strong>無條件</strong>。</p>
+        </div>
+
+        <!-- 5. 假設與取捨 -->
+        <div class="p-3.5 rounded-2xl bg-goldSoft/70 border border-amber-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-amber-900">
+            <span class="px-2 py-0.5 rounded-lg bg-goldMain text-white text-xs">5. 假設與取捨</span>
+            <span>即使……也 ／ 與其……不如 ／ 寧可……也不</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">「與其……不如」是<strong>捨前取後</strong>；「寧可……也不」是<strong>取前捨後</strong>，切勿混淆方向！</p>
+        </div>
+
+        <!-- 6. 緊縮複句與多重複句 -->
+        <div class="p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-slate-800">
+            <span class="px-2 py-0.5 rounded-lg bg-slate-700 text-white text-xs">6. 緊縮與多重複句</span>
+            <span>不……不…… ／ 越……越…… ／ 一……就……</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed"><strong>緊縮複句</strong>省去語音停頓（逗號），把兩層分句緊密壓縮成單句形式（如「不入虎穴，焉得虎子」）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 星艦能量躍遷軌道 & 20 關卡星圖導航 -->
+    <section aria-label="星艦能量躍遷進度" class="bg-white rounded-3xl shadow-xs border border-slate-200/90 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🚀</span>
+          <h2 class="text-sm sm:text-base font-black text-slate-800">星艦超空間躍遷能量軌道</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-navyMain">
+          已充能核心：<span id="energy-cells-count" class="text-emeraldMain text-base font-black">0</span> / 20 格
+        </div>
+      </div>
+
+      <!-- 視覺化星艦躍遷軌道 -->
+      <div class="relative rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 border border-blue-800/60 p-3 sm:p-4 overflow-hidden">
+        <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+          <!-- 起點：地球太空站 -->
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-xl sm:text-2xl select-none">🌍</span>
+            <span class="text-[10px] font-bold text-blue-200 mt-0.5">起航</span>
+          </div>
+
+          <!-- 20 格能量核心槽 -->
+          <div id="energy-track" class="flex-1 grid grid-cols-10 sm:grid-cols-20 gap-1 sm:gap-1.5 items-center"><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 1 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 2 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 3 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 4 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 5 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 6 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 7 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 8 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 9 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 10 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 11 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 12 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 13 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 14 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 15 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 16 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 17 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 18 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 19 關：待充能"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300" title="第 20 關：待充能"></div></div>
+
+          <!-- 終點：智慧星系終點站 -->
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-xl sm:text-2xl select-none">🪐</span>
+            <span class="text-[10px] font-bold text-amber-300 mt-0.5">終點</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20 關卡傳送陣 -->
+      <div class="mt-3 pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+          <span class="font-bold">🛰️ 關卡座標導航（點擊題號可隨時檢視或跳轉）：</span>
+          <span class="hidden sm:inline">🟢 答對　🔴 答錯　🔵 當前關卡</span>
+        </div>
+        <div id="stage-map" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-navyMain text-white ring-2 ring-blue-300 scale-105 shadow-xs">1</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">2</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">3</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">4</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">5</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">6</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">7</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">8</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">9</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">10</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">11</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">12</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">13</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">14</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">15</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">16</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">17</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">18</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">19</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark">20</button></div>
+      </div>
+    </section>
+
+    <!-- 3. 單題互動闖關控制台（遊戲進行中顯示） -->
+    <section id="gameplay-section" aria-label="複句挑戰控制台" class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 transition-all">
+      <!-- 關卡頂部資訊欄 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="current-stage-badge" class="px-3 py-1 rounded-full bg-navySoft text-navyDark text-xs sm:text-sm font-black border border-blue-200">第一星域：高階複句精準填空</span>
+          <span class="px-3 py-1 rounded-full bg-cyanSoft text-cyanMain text-xs sm:text-sm font-extrabold">
+            第 <span id="current-q-num">1</span> / 20 關（5 分）
+          </span>
+        </div>
+
+        <span id="current-q-status" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-navySoft text-navyDark">🧭 請選擇最嚴謹的邏輯選項</span>
+      </div>
+
+      <!-- 題目題幹區 -->
+      <div id="question-box" class="mb-6">
+        <h3 id="question-text" class="text-base sm:text-[19px] font-bold text-slate-800 leading-relaxed">我們（　　　）能夠在這次全港小學機械人設計大賽中脫穎而出，（　　　）全隊成員在過去半年裡團結協作、反覆改良程式。</h3>
+      </div>
+
+      <!-- 四個選項卡片（桌面版雙欄，手機單欄） -->
+      <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6"><button type="button" class="ship-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-start gap-3 select-none border-slate-200 bg-white hover:border-cyanMain hover:bg-cyanSoft/35 cursor-pointer">
+          <span class="w-7 h-7 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 bg-slate-100 text-slate-700">A</span>
+          <span class="text-sm sm:text-base font-bold text-slate-800 leading-snug flex-1">雖然……可是</span>
+          
+        </button><button type="button" class="ship-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-start gap-3 select-none border-slate-200 bg-white hover:border-cyanMain hover:bg-cyanSoft/35 cursor-pointer">
+          <span class="w-7 h-7 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 bg-slate-100 text-slate-700">B</span>
+          <span class="text-sm sm:text-base font-bold text-slate-800 leading-snug flex-1">之所以……是因為</span>
+          
+        </button><button type="button" class="ship-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-start gap-3 select-none border-slate-200 bg-white hover:border-cyanMain hover:bg-cyanSoft/35 cursor-pointer">
+          <span class="w-7 h-7 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 bg-slate-100 text-slate-700">C</span>
+          <span class="text-sm sm:text-base font-bold text-slate-800 leading-snug flex-1">即使……也</span>
+          
+        </button><button type="button" class="ship-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-start gap-3 select-none border-slate-200 bg-white hover:border-cyanMain hover:bg-cyanSoft/35 cursor-pointer">
+          <span class="w-7 h-7 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 bg-slate-100 text-slate-700">D</span>
+          <span class="text-sm sm:text-base font-bold text-slate-800 leading-snug flex-1">與其……不如</span>
+          
+        </button></div>
+
+      <!-- 即時批改與邏輯深度解析面板（提交本題後顯示） -->
+      <div id="instant-feedback-box" class="hidden mb-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+        <div class="flex items-start gap-3">
+          <span id="feedback-emoji" class="text-2xl sm:text-3xl leading-none mt-0.5">⚡</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <h4 id="feedback-heading" class="font-black text-base sm:text-lg">充能成功！星艦向前躍遷一格！</h4>
+              <span id="feedback-relation-tag" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white border"></span>
+            </div>
+            <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按鈕列 -->
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="btn-prev-q" class="ship-btn px-4 py-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+          ◀ 上一關
+        </button>
+
+        <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+          <button type="button" id="btn-submit-q" class="ship-btn flex-1 sm:flex-initial px-7 py-3 rounded-2xl bg-gradient-to-r from-navyMain to-blue-700 hover:from-navyDark hover:to-blue-800 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            ⚡ 啟動推進（確定答案）
+          </button>
+
+          <button type="button" id="btn-next-q" class="hidden ship-btn flex-1 sm:flex-initial px-7 py-3 rounded-2xl bg-gradient-to-r from-cyanMain to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            下一關 ▶
+          </button>
+
+          <button type="button" id="btn-finish-game" class="hidden ship-btn flex-1 sm:flex-initial px-7 py-3 rounded-2xl bg-gradient-to-r from-emeraldMain to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            🏆 抵達終點，檢視總評！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 通關總評與多維度診斷報告（完成全部 20 題後顯示） -->
+    <section id="result-lobby" aria-label="星艦通關評估報告" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-blue-200 p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div class="text-center md:text-left space-y-2">
+            <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
+              <span class="px-3.5 py-1 rounded-full bg-navySoft text-navyDark text-xs sm:text-sm font-black">🪐 星艦航行總結報告</span>
+              <span id="final-time-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold"></span>
+            </div>
+            <div class="inline-block px-4 py-1.5 rounded-2xl bg-gradient-to-r from-navyMain to-indigo-700 text-white font-black text-base sm:text-xl shadow-xs" id="ship-rank-badge">
+              🏆 軍銜：星際邏輯大統帥
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 pt-1" id="final-greeting">恭喜完成全部 20 關多元複句邏輯挑戰！</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" id="final-comment"></p>
+          </div>
+
+          <!-- 圓形總分徽章 -->
+          <div class="flex items-center shrink-0">
+            <div class="w-32 h-32 rounded-full bg-gradient-to-b from-navySoft to-cyanSoft border-4 border-navyMain flex flex-col items-center justify-center shadow-inner">
+              <span class="text-xs font-black text-navyDark">最終得分</span>
+              <div class="flex items-baseline">
+                <span id="final-score-number" class="text-4xl sm:text-5xl font-black text-navyMain">0</span>
+                <span class="text-sm font-black text-navyDark ml-0.5">分</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">滿分 100 分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四項核心數據卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-b border-slate-100 text-center">
+          <div class="p-3 rounded-2xl bg-emeraldSoft/60 border border-emerald-200">
+            <p class="text-xs font-bold text-emerald-900">答對關卡</p>
+            <p class="text-xl sm:text-2xl font-black text-emeraldMain mt-0.5"><span id="stat-correct">0</span> / 20</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-crimsonSoft/60 border border-red-200">
+            <p class="text-xs font-bold text-red-900">失分關卡</p>
+            <p class="text-xl sm:text-2xl font-black text-crimsonMain mt-0.5"><span id="stat-wrong">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-goldSoft/70 border border-amber-200">
+            <p class="text-xs font-bold text-amber-900">最高連擊</p>
+            <p class="text-xl sm:text-2xl font-black text-goldMain mt-0.5">🔥 <span id="stat-max-combo">0</span> 連擊</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-cyanSoft/70 border border-sky-200">
+            <p class="text-xs font-bold text-sky-900">航行用時</p>
+            <p class="text-lg sm:text-xl font-black text-cyanMain mt-0.5" id="stat-time-spent">0 分 0 秒</p>
+          </div>
+        </div>
+
+        <!-- 四大多元複句維度診斷進度條 -->
+        <div class="py-5 border-b border-slate-100">
+          <h3 class="text-sm sm:text-base font-black text-slate-800 mb-3">📊 小六多元複句四大能力維度診斷</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- 維度一：因果・推論・條件複句 (6題) -->
+            <div class="p-3.5 rounded-2xl bg-cyanSoft/50 border border-sky-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>1. 因果・推論・條件複句</span>
+                <span id="dim-causalCond-text" class="text-cyanMain">0/6 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-sky-200">
+                <div id="dim-causalCond-bar" class="bg-cyanMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">之所以…是因為 / 既然…就 / 只有…才 / 無論…都</p>
+            </div>
+
+            <!-- 維度二：轉折・讓步・取捨複句 (5題) -->
+            <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>2. 轉折・讓步・取捨複句</span>
+                <span id="dim-contrastChoice-text" class="text-rose-600">0/5 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-rose-200">
+                <div id="dim-contrastChoice-bar" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">固然…可是 / 即使…也 / 與其…不如 / 寧可…也不</p>
+            </div>
+
+            <!-- 維度三：遞進・緊縮複句 (4題) -->
+            <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>3. 遞進與緊縮複句</span>
+                <span id="dim-progCompact-text" class="text-indigo-700">0/4 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-indigo-200">
+                <div id="dim-progCompact-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">尚且…何況 / 不但…反而 / 越…越… / 不…不…</p>
+            </div>
+
+            <!-- 維度四：多重複句與病句修復 (5題) -->
+            <div class="p-3.5 rounded-2xl bg-goldSoft/60 border border-amber-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>4. 多重複句層次與病句診斷</span>
+                <span id="dim-multiRepair-text" class="text-goldMain">0/5 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-amber-200">
+                <div id="dim-multiRepair-bar" class="bg-goldMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">兩層邏輯嵌套分析、關聯詞誤用與位置錯置修改</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 再玩一次控制列 -->
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+            <span>🎮 準備好再次啟航嗎？</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+              <input type="checkbox" id="chk-shuffle-replay" class="w-4 h-4 text-navyMain rounded cursor-pointer">
+              <span>隨機打亂題目與選項順序</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-restart-adventure" class="ship-btn w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-navyMain to-indigo-700 hover:from-navyDark hover:to-indigo-800 text-white font-black text-sm sm:text-base shadow-md cursor-pointer">
+            🔄 重新啟航（再玩一次）
+          </button>
+        </div>
+      </div>
+
+      <!-- 全部 20 題作答紀錄與詳細文法解析 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">📜 全部 20 關複句邏輯詳解清單</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">每道題目均附有你的選擇、正確答案及呈分試考點剖析</p>
+          </div>
+
+          <button type="button" id="btn-review-wrong-only" class="px-4 py-2 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+            <span>🔍</span>
+            <span id="review-filter-text">只看錯題</span>
+          </button>
+        </div>
+
+        <div id="no-wrong-review-msg" class="hidden bg-emeraldSoft/80 border border-emerald-200 rounded-2xl p-6 text-center text-emerald-900">
+          <p class="text-base sm:text-lg font-black">🎉 滿分表現！20 題全部答對，無懈可擊！</p>
+          <p class="text-xs sm:text-sm mt-1">點擊「顯示全部題目」可以再次檢視所有題目的文法分析。</p>
+        </div>
+
+        <div id="review-list-container" class="space-y-4">
+          <!-- 20 題回顧卡片由 JS 動態生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. 小六（P6）20 道多元複句選擇題題庫（每題 5 分，滿分 100 分）
+    // 四大能力維度：
+    //   - causalCond     (因果・推論・條件複句: 6題)
+    //   - contrastChoice (轉折・讓步・取捨複句: 5題)
+    //   - progCompact    (遞進與緊縮複句: 4題)
+    //   - multiRepair    (多重複句層次與病句診斷: 5題)
+    // ==========================================
+    const baseQuestions = [
+      // === 第一星域：高階複句精準填空（第 1–8 題） ===
+      {
+        id: 1,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "causalCond",
+        relationName: "倒裝因果複句（先果後因）",
+        question: "我們（　　　）能夠在這次全港小學機械人設計大賽中脫穎而出，（　　　）全隊成員在過去半年裡團結協作、反覆改良程式。",
+        options: ["雖然……可是", "之所以……是因為", "即使……也", "與其……不如"],
+        answer: 1,
+        explanation: "【倒裝因果複句】前半句先點出結果「能夠脫穎而出」，後半句再追述原因「全隊團結協作、反覆改良」，屬於先果後因的倒裝因果關係，必須選用「之所以……是因為」。"
+      },
+      {
+        id: 2,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "contrastChoice",
+        relationName: "讓步轉折複句",
+        question: "這座大型購物商場的建築設計（　　　）美輪美奐，（　　　）內部指示牌不夠清晰，令初次到訪的市民容易迷路。",
+        options: ["固然……可是", "不但……而且", "只要……就", "因為……所以"],
+        answer: 0,
+        explanation: "【讓步轉折複句】「固然……可是」先客觀承認某個事實沒有錯（設計美輪美奐），再轉折指出存在的不足或更重要的問題（指示牌不清晰），在議論文與說明文中極為常見。"
+      },
+      {
+        id: 3,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "progCompact",
+        relationName: "反問遞進複句",
+        question: "連經驗豐富的專業登山隊員面對如此惡劣的暴風雪（　　　）感到舉步維艱，（　　　）我們這些缺乏訓練的中小學生呢？",
+        options: ["既然……就", "尚且……何況", "雖然……但是", "寧可……也不"],
+        answer: 1,
+        explanation: "【反問遞進複句】「尚且……何況」先舉出程度較高的例子（專業隊員尚且感到困難），再用反問語氣進一步推論出程度更深的情況（更何況缺乏訓練的學生），遞進意味極強。"
+      },
+      {
+        id: 4,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "causalCond",
+        relationName: "必要條件 vs 充分條件",
+        question: "（　　　）從源頭培養市民減廢回收的環保意識，（　　　）從根本上解決香港堆填區日益飽和的難題。",
+        options: ["只要……就", "只有……才", "即使……也", "除了……還"],
+        answer: 1,
+        explanation: "【必要條件複句】「從源頭培養意識」是從根本解決堆填區飽和問題不可或缺的唯一條件，缺少它就無法達成目標，因此應選用表示必要條件的「只有……才」。"
+      },
+      {
+        id: 5,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "contrastChoice",
+        relationName: "取捨複句（捨前取後）",
+        question: "面對考前最後一星期的溫習時間，（　　　）盲目熬夜做大量重複的練習題，（　　　）靜下心來系統地梳理錯題簿，找出自己的知識盲點。",
+        options: ["寧可……也不", "與其……不如", "既然……就", "不但……而且"],
+        answer: 1,
+        explanation: "【取捨複句辨析】「與其……不如」表示「捨前取後」——放棄前面不理想的做法（盲目熬夜刷題），選擇後面更有效的方法（梳理錯題簿）。"
+      },
+      {
+        id: 6,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "contrastChoice",
+        relationName: "取捨複句（取前捨後）",
+        question: "歷史上許多愛國志士（　　　）犧牲自己寶貴的生命，（　　　）向侵略者低頭屈服，展現了崇高的民族氣節。",
+        options: ["與其……不如", "寧可……也不", "固然……可是", "無論……都"],
+        answer: 1,
+        explanation: "【取捨複句辨析】「寧可……也不」表示「取前捨後」，態度堅決：寧願承受前面的重大代價（犧牲生命），也絕不做出後面的行為（向侵略者屈服）。"
+      },
+      {
+        id: 7,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "causalCond",
+        relationName: "推論因果複句",
+        question: "（　　　）你已經充分認識到自己平時寫作過於草率的毛病，（　　　）應該從今天起下定決心，每寫完一段都仔細推敲修改。",
+        options: ["既然……就", "雖然……可是", "即使……也", "只有……才"],
+        answer: 0,
+        explanation: "【推論因果複句】「既然……就」的「既然」先提出已經存在或已確認的事實（已經認識到毛病），「就」順理成章推論出應該採取的行動（下決心修改）。"
+      },
+      {
+        id: 8,
+        stage: "第一星域：高階複句精準填空",
+        dimension: "progCompact",
+        relationName: "反向遞進複句",
+        question: "這場突如其來的挫折（　　　）沒有擊垮他的意志，（　　　）激發了他越戰越勇、迎難而上的鬥志。",
+        options: ["不但……反而", "因為……所以", "如果……那麼", "不管……還是"],
+        answer: 0,
+        explanation: "【反向遞進複句】「不但……反而」表示後句的結果與一般人預期的方向完全相反，且程度更進一步（不僅沒有被擊垮，相反還激發了更強的鬥志）。"
+      },
+
+      // === 第二星域：複句類型與緊縮複句辨析（第 9–13 題） ===
+      {
+        id: 9,
+        stage: "第二星域：複句類型與緊縮複句辨析",
+        dimension: "progCompact",
+        relationName: "緊縮複句辨識",
+        question: "「緊縮複句」是指省去語音停頓、把兩個分句緊密壓縮成單句形式的複句。下列哪一句<strong>不屬於</strong>緊縮複句？",
+        options: [
+          "不入虎穴，焉得虎子。",
+          "他一回到家就立刻打開書包溫習功課。",
+          "我們只要肯虛心請教，就能不斷進步。",
+          "天氣越冷，他堅持晨跑的決心就越堅定。"
+        ],
+        answer: 2,
+        explanation: "【緊縮複句考點】A 項「不……焉……」（假設緊縮）、B 項「一……就……」（條件/承接緊縮）、D 項「越……越……」（條件緊縮）均將兩層分句高度緊縮（B 甚至無逗號）；C 項是標準的「只要……就」一般條件複句，不屬於緊縮複句。"
+      },
+      {
+        id: 10,
+        stage: "第二星域：複句類型與緊縮複句辨析",
+        dimension: "causalCond",
+        relationName: "並列 vs 選擇 vs 條件",
+        question: "下列各組複句中，哪一項的<strong>複句關係類型判斷正確</strong>？",
+        options: [
+          "「這篇文章結構既嚴謹，語言又生動。」—— 遞進複句",
+          "「星期日我們要麼去香港故宮文化博物館，要麼去西九海濱長廊。」—— 選擇複句",
+          "「除非得到家長簽署同意，否則學生不得參加此次戶外考察。」—— 因果複句",
+          "「即使明天下起傾盆大雨，義工活動也照常舉行。」—— 並列複句"
+        ],
+        answer: 1,
+        explanation: "【複句關係精準判斷】B 項用「要麼……要麼……」列出兩項並存的可能供選擇，屬於「選擇複句」，判斷正確！A 項「既……又……」是並列複句；C 項「除非……否則……」是條件複句；D 項「即使……也……」是假設讓步複句。"
+      },
+      {
+        id: 11,
+        stage: "第二星域：複句類型與緊縮複句辨析",
+        dimension: "progCompact",
+        relationName: "緊縮複句語意分析",
+        question: "「<strong>不</strong>經歷風雨，<strong>怎麼</strong>見彩虹？」這句緊縮複句隱含了哪一種邏輯關係？",
+        options: [
+          "並列關係",
+          "條件（假設）關係",
+          "選擇關係",
+          "時間先後關係"
+        ],
+        answer: 1,
+        explanation: "【緊縮複句邏輯還原】把緊縮句還原為完整複句，即是「如果不經歷風雨，就不能見到彩虹」或「只有經歷風雨，才能見到彩虹」，可見「經歷風雨」是「見彩虹」的必要條件/假設前提。"
+      },
+      {
+        id: 12,
+        stage: "第二星域：複句類型與緊縮複句辨析",
+        dimension: "contrastChoice",
+        relationName: "轉折複句辨析",
+        question: "下列四個句子中，哪一句屬於<strong>轉折複句</strong>？",
+        options: [
+          "無論時代如何變遷，中華民族尊師重道的傳統美德都永遠不會褪色。",
+          "只要我們每天堅持閱讀半小時，詞彙量就會在潛移默化中豐富起來。",
+          "儘管這項科研實驗經歷了數十次失敗，科學家們卻從未動搖過信念。",
+          "他不但精通中英雙語，而且掌握了基本的程式編寫技巧。"
+        ],
+        answer: 2,
+        explanation: "【複句辨析】C 項使用「儘管……卻……」，前半句指出遭遇數十次失敗的事實，後半句語意轉折，強調「從未動搖信念」，屬於轉折複句。A、B 為條件複句，D 為遞進複句。"
+      },
+      {
+        id: 13,
+        stage: "第二星域：複句類型與緊縮複句辨析",
+        dimension: "causalCond",
+        relationName: "無條件複句辨析",
+        question: "「（　　　）在學習上遇到順境（　　　）逆境，我們都應該保持謙虛冷靜的心態。」括號內最適合填入哪一組連接詞？",
+        options: ["因為……所以", "無論……還是", "與其……不如", "只有……才"],
+        answer: 1,
+        explanation: "【無條件複句】「順境」與「逆境」並列舉出所有可能處境，後半句「都應該保持謙虛冷靜」表示結論在任何情況下都不變，應選「無論……還是……（都）」。"
+      },
+
+      // === 第三星域：多重複句層次與病句診斷（第 14–20 題） ===
+      {
+        id: 14,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "multiRepair",
+        relationName: "多重複句第一層關係判斷",
+        question: "請分析以下多重複句的邏輯層次，選出其<strong>第一層（最主要）</strong>的關係：<br><span class='inline-block mt-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm sm:text-base'>「<strong>雖然</strong>智能科技為人類帶來了極大的便利，<strong>但是</strong>如果我們過度依賴電子產品，<strong>就</strong>會逐漸削弱獨立思考的能力。」</span>",
+        options: [
+          "第一層為「假設關係」，第二層為「轉折關係」",
+          "第一層為「轉折關係」，第二層為「假設關係」",
+          "第一層為「因果關係」，第二層為「遞進關係」",
+          "第一層為「並列關係」，第二層為「條件關係」"
+        ],
+        answer: 1,
+        explanation: "【多重複句層次剖析】全句先用「雖然……但是……」把前後兩大板塊分開，構成第一層「轉折關係」；在「但是」之後的後半部分，又用「如果……就……」構成第二層「假設關係」。先抓主幹關聯詞即可準確分層！"
+      },
+      {
+        id: 15,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "multiRepair",
+        relationName: "多重複句關聯詞填空",
+        question: "請為以下兩層邏輯複句選出最恰當的連接詞組合：<br><span class='inline-block mt-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm sm:text-base'>「（　①　）這項環保計劃在推行初期遇到不少阻力，（　②　）只要政府與市民攜手合作，最終（　③　）能取得圓滿成功。」</span>",
+        options: [
+          "① 因為　② 所以　③ 才",
+          "① 儘管　② 可是　③ 就",
+          "① 如果　② 那麼　③ 也",
+          "① 與其　② 不如　③ 卻"
+        ],
+        answer: 1,
+        explanation: "【多重複句搭配】第一層為轉折關係：「儘管」推行初期遇到阻力，「可是」後面出現轉機；第二層在轉機內部構成條件關係：「只要」攜手合作，最終「就」能成功。故選 B。"
+      },
+      {
+        id: 16,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "multiRepair",
+        relationName: "關聯詞位置錯置病句",
+        question: "高小語病診斷：當前後兩個分句的主語<strong>相同</strong>時，關聯詞應放在主語<strong>後面</strong>；當主語<strong>不同</strong>時，關聯詞應放在主語<strong>前面</strong>。下列哪一句的關聯詞<strong>位置擺放錯誤</strong>？",
+        options: [
+          "他不但喜歡閱讀歷史典籍，而且善於撰寫讀書筆記。",
+          "因為天氣突然轉涼，所以許多同學都添上了外套。",
+          "雖然陳老師身體略感不適，但是他依然堅持回校為我們授課。",
+          "不但小敏在鋼琴比賽中奪冠，而且她在朗誦比賽中也獲得優異獎。"
+        ],
+        answer: 3,
+        explanation: "【關聯詞位置語法規則】D 項前後兩個分句的主語都是「小敏」（主語相同），因此關聯詞「不但」必須放在主語「小敏」之後，應改為：「小敏不但在鋼琴比賽中奪冠，而且（她）在朗誦比賽中也獲得優異獎。」A、B、C 位置均正確。"
+      },
+      {
+        id: 17,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "multiRepair",
+        relationName: "關聯詞誤用與冗餘診斷",
+        question: "下列哪一個句子存在連接詞<strong>搭配不當或邏輯矛盾</strong>的語病？",
+        options: [
+          "既然決定了參加校際辯論隊，我們就應該抽出課餘時間認真準備資料。",
+          "這本科普讀物內容固然豐富，可是插圖太少，對初小學生而言略顯枯燥。",
+          "除非你平時不肯下苦功溫習，否則這次期終考試一定不會取得好成績。",
+          "我們與其怨天尤人，不如立即行動起來，用雙手改變現狀。"
+        ],
+        answer: 2,
+        explanation: "【否定詞與條件邏輯語病】C 項雙重否定導致邏輯完全相反：「除非你不溫習，否則不會取得好成績」等於說「只要你溫習，就不會取得好成績」！應改為「除非你平時肯下苦功溫習，否則這次期終考試一定不會取得好成績。」"
+      },
+      {
+        id: 18,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "contrastChoice",
+        relationName: "讓步與轉折綜合運用",
+        question: "病句修改：「<strong>即使</strong>他平時成績十分優異，<strong>可是</strong>這次考試因為粗心大意而失分不少。」<br>這句話混淆了「假設讓步」與「既成事實轉折」，應該怎樣修改最準確？",
+        options: [
+          "把「即使」改為「雖然」，因為「成績優異」是已經存在的事實，而非假設",
+          "把「可是」改為「也」，構成「即使……也」的假設讓步關係",
+          "把「即使」改為「只要」，構成「只要……可是」的條件關係",
+          "把「可是」改為「所以」，構成「即使……所以」的因果關係"
+        ],
+        answer: 0,
+        explanation: "【「雖然」vs「即使」辨析】「即使」用於尚未發生或假設性的情況；而句中「他平時成績十分優異」是客觀既成的事實，因此前半句必須用「雖然」，與後半句的「可是」呼應。"
+      },
+      {
+        id: 19,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "multiRepair",
+        relationName: "三句整合為多重複句",
+        question: "請將下面三個短句整合成一句邏輯嚴密的多重複句：<br><span class='inline-block mt-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm sm:text-base'>① 人工智能技術發展得非常迅速。<br>② 它永遠無法取代人類獨特的創造力與同理心。<br>③ 我們應該積極學習如何駕馭科技，而不是被科技淘汰。</span>",
+        options: [
+          "因為人工智能技術發展得非常迅速，所以它永遠無法取代人類獨特的創造力與同理心，可是我們應該積極學習如何駕馭科技。",
+          "儘管人工智能技術發展得非常迅速，但它永遠無法取代人類獨特的創造力與同理心，因此我們應該積極學習如何駕馭科技，而不是被科技淘汰。",
+          "與其人工智能技術發展得非常迅速，不如它永遠無法取代人類獨特的創造力與同理心，只要我們應該積極學習如何駕馭科技。",
+          "只有人工智能技術發展得非常迅速，它才會永遠無法取代人類獨特的創造力與同理心，既然我們應該積極學習如何駕馭科技。"
+        ],
+        answer: 1,
+        explanation: "【多重複句整合】句①與句②之間是轉折關係（用「儘管……但……」連接）；句①②合起來作為原因，推導出句③的結論與行動建議（用「因此」連接），邏輯環環相扣，最為嚴密通順。"
+      },
+      {
+        id: 20,
+        stage: "第三星域：多重複句層次與病句診斷",
+        dimension: "causalCond",
+        relationName: "終極呈分試綜合辨析",
+        question: "終極通關挑戰！下列四個複句中，關聯詞運用、語序位置及邏輯關係<strong>完全正確</strong>的一項是：",
+        options: [
+          "之所以他能在百米短跑決賽中打破紀錄，是因為教練為他制定了科學的訓練計劃。",
+          "無論你在學習過程中遇到任何難題，可是都要保持冷靜思考的習慣。",
+          "這座百年古蹟不僅見證了香港的歷史變遷，而且凝聚了幾代人的集體回憶。",
+          "寧可我們每天浪費時間沉迷手機，也不把精力放在有益身心的課外閱讀上。"
+        ],
+        answer: 2,
+        explanation: "【終極綜合辨析】C 項前後主語均為「這座百年古蹟」，「不僅……而且……」置於主語之後，遞進邏輯完全正確！A 項主語「他」應放在「之所以」之前（「他之所以能……」）；B 項「無論」不能配「可是」；D 項「寧可……也不」取捨方向完全顛倒。"
+      }
+    ];
+
+    // ==========================================
+    // 2. 遊戲狀態管理變數
+    // ==========================================
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let selectedOptionTemp = null;
+    let liveScore = 0;
+    let currentCombo = 0;
+    let maxCombo = 0;
+    let fontSizeMode = 'normal';
+    let isReviewWrongOnly = false;
+
+    // 10 分鐘計時器變數
+    const TOTAL_SECONDS = 600;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isGameFinished = false;
+    let toastTimeout = null;
+    let scoreAnimFrame = null;
+
+    // ==========================================
+    // 3. 初始化與題目準備
+    // ==========================================
+    function cloneAndPrepareQuestions(shuffleMode = false) {
+      let cloned = baseQuestions.map(q => ({
+        ...q,
+        options: [...q.options]
+      }));
+
+      if (shuffleMode) {
+        cloned = cloned.map(q => {
+          const correctText = q.options[q.answer];
+          const shuffledOpts = [...q.options];
+          for (let i = shuffledOpts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+          }
+          return {
+            ...q,
+            options: shuffledOpts,
+            answer: shuffledOpts.indexOf(correctText)
+          };
+        });
+
+        for (let i = cloned.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+        }
+      }
+
+      return cloned;
+    }
+
+    function initGame(shuffleMode = false) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      questions = cloneAndPrepareQuestions(shuffleMode);
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      selectedOptionTemp = null;
+      liveScore = 0;
+      currentCombo = 0;
+      maxCombo = 0;
+      isGameFinished = false;
+      isReviewWrongOnly = false;
+
+      document.getElementById('live-score').textContent = '0';
+      document.getElementById('live-combo').textContent = '0';
+      document.getElementById('result-lobby').classList.add('hidden');
+      document.getElementById('gameplay-section').classList.remove('hidden');
+
+      resetTimer(true);
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 4. 10 分鐘限時挑戰計時器
+    // ==========================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 60 && remainingSeconds > 0) {
+        display.classList.remove('text-navyDark', 'text-crimsonMain');
+        display.classList.add('text-goldMain');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-navyDark', 'text-goldMain');
+        display.classList.add('text-crimsonMain');
+      } else {
+        display.classList.remove('text-goldMain', 'text-crimsonMain');
+        display.classList.add('text-navyDark');
+      }
+    }
+
+    function toggleTimer() {
+      if (isGameFinished) return;
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btnText.textContent = '繼續';
+        btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+        btn.classList.add('bg-emeraldMain', 'hover:bg-emerald-700');
+      } else {
+        if (remainingSeconds === 0) remainingSeconds = TOTAL_SECONDS;
+        isTimerRunning = true;
+        btnText.textContent = '暫停';
+        btn.classList.remove('bg-emeraldMain', 'hover:bg-emerald-700');
+        btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+
+            if (remainingSeconds === 120) {
+              showToast('⏱️ 航行倒數 2 分鐘！', '艦長請注意！距離 10 分鐘限時還有 2 分鐘，請抓緊節奏完成餘下複句關卡！', 'info');
+            }
+
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isTimerRunning = false;
+              btnText.textContent = '已超時';
+              btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+              btn.classList.add('bg-slate-400');
+              showToast('⌛ 10 分鐘限時已到！', '系統已標記限時狀態，但不會鎖定題目，你仍可從容完成全部 20 題以檢視完整診斷報告！', 'warning');
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(autoStart = false) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerDisplay();
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+      btnText.textContent = '開始計時';
+      btn.className = 'ml-1 px-2 py-1 rounded-lg bg-emeraldMain hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer';
+
+      if (autoStart) {
+        toggleTimer();
+      }
+    }
+
+    // ==========================================
+    // 5. 溫和通訊提示與星圖開關
+    // ==========================================
+    function showToast(title, message, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-4 py-3.5 transition-all duration-300';
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        iconEl.textContent = '⌛';
+      } else if (type === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        iconEl.textContent = '⚠️';
+      } else {
+        banner.classList.add('bg-navySoft', 'border-blue-300', 'text-navyDark');
+        iconEl.textContent = '🛸';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function toggleStarMap() {
+      const body = document.getElementById('starmap-body');
+      const chevron = document.getElementById('starmap-chevron');
+      if (!body || !chevron) return;
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        chevron.textContent = '收合星圖 ▲';
+      } else {
+        body.classList.add('hidden');
+        chevron.textContent = '展開星圖 ▼';
+      }
+    }
+
+    function setFontSize(mode) {
+      fontSizeMode = mode;
+      const btnNormal = document.getElementById('font-normal');
+      const btnLarge = document.getElementById('font-large');
+
+      if (mode === 'large') {
+        btnLarge.className = 'px-2 py-1 text-xs font-bold rounded-lg bg-navyMain text-white shadow-xs cursor-pointer';
+        btnNormal.className = 'px-2 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnNormal.className = 'px-2 py-1 text-xs font-bold rounded-lg bg-navyMain text-white shadow-xs cursor-pointer';
+        btnLarge.className = 'px-2 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+
+      if (!isGameFinished) {
+        renderCurrentQuestion();
+      } else {
+        renderReviewList();
+      }
+    }
+
+    // ==========================================
+    // 6. 星艦能量躍遷軌道 & 20 關卡導航
+    // ==========================================
+    function renderTrackAndMap() {
+      const trackContainer = document.getElementById('energy-track');
+      const mapContainer = document.getElementById('stage-map');
+      trackContainer.innerHTML = '';
+      mapContainer.innerHTML = '';
+
+      let chargedCount = 0;
+
+      questions.forEach((q, idx) => {
+        const record = userAnswers[idx];
+        const isCurrent = idx === currentIndex && !isGameFinished;
+
+        // 能量核心槽
+        const cell = document.createElement('div');
+        if (record && record.isCorrect) {
+          chargedCount++;
+          cell.className = 'h-3 sm:h-4 rounded-sm bg-gradient-to-t from-emerald-500 to-cyan-300 shadow-xs border border-white/70 transition-all duration-300';
+          cell.title = `第 ${idx + 1} 關：核心滿載充能 ✓`;
+        } else if (record && !record.isCorrect) {
+          cell.className = 'h-3 sm:h-4 rounded-sm bg-amber-500/85 border border-amber-300 transition-all duration-300';
+          cell.title = `第 ${idx + 1} 關：備用能源啟動（答錯）`;
+        } else {
+          cell.className = 'h-2.5 sm:h-3.5 rounded-sm bg-slate-800/80 border border-slate-600/70 transition-all duration-300';
+          cell.title = `第 ${idx + 1} 關：待充能`;
+        }
+        trackContainer.appendChild(cell);
+
+        // 1~20 關卡座標按鈕
+        const mapBtn = document.createElement('button');
+        mapBtn.type = 'button';
+        mapBtn.textContent = idx + 1;
+        mapBtn.addEventListener('click', () => jumpToQuestion(idx));
+
+        let btnStyle = 'h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center ';
+        if (isCurrent) {
+          btnStyle += 'bg-navyMain text-white ring-2 ring-blue-300 scale-105 shadow-xs';
+        } else if (record && record.isCorrect) {
+          btnStyle += 'bg-emeraldSoft text-emeraldMain border border-emerald-300 hover:bg-emerald-200/70';
+        } else if (record && !record.isCorrect) {
+          btnStyle += 'bg-rose-100 text-rose-700 border border-rose-300 hover:bg-rose-200/70';
+        } else {
+          btnStyle += 'bg-slate-100 text-slate-600 hover:bg-navySoft hover:text-navyDark';
+        }
+
+        mapBtn.className = btnStyle;
+        mapContainer.appendChild(mapBtn);
+      });
+
+      document.getElementById('energy-cells-count').textContent = chargedCount;
+    }
+
+    function jumpToQuestion(idx) {
+      if (isGameFinished) return;
+      currentIndex = idx;
+      selectedOptionTemp = null;
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 7. 渲染當前題目與即時逻辑解析回饋
+    // ==========================================
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
+    function renderCurrentQuestion() {
+      const q = questions[currentIndex];
+      const record = userAnswers[currentIndex];
+      const isAnswered = record !== null;
+
+      document.getElementById('current-stage-badge').textContent = q.stage;
+      document.getElementById('current-q-num').textContent = currentIndex + 1;
+
+      const qTextEl = document.getElementById('question-text');
+      qTextEl.innerHTML = q.question;
+      qTextEl.className = fontSizeMode === 'large'
+        ? 'text-lg sm:text-[22px] font-bold text-slate-800 leading-relaxed'
+        : 'text-base sm:text-[19px] font-bold text-slate-800 leading-relaxed';
+
+      const statusEl = document.getElementById('current-q-status');
+      if (!isAnswered) {
+        statusEl.textContent = '🧭 請選擇最嚴謹的邏輯選項';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-navySoft text-navyDark';
+      } else if (record.isCorrect) {
+        statusEl.textContent = '⚡ 充能成功（+5 分）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-emeraldSoft text-emeraldMain';
+      } else {
+        statusEl.textContent = '💡 已作答（請細閱邏輯解析）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+      }
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      const optTextClass = fontSizeMode === 'large' ? 'text-base sm:text-lg' : 'text-sm sm:text-base';
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let cardCls = 'ship-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-start gap-3 select-none ';
+        let badgeCls = 'w-7 h-7 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 ';
+        let tagHTML = '';
+
+        if (!isAnswered) {
+          btn.addEventListener('click', () => selectOption(optIdx));
+          if (selectedOptionTemp === optIdx) {
+            cardCls += 'border-navyMain bg-navySoft/75 ring-2 ring-blue-300 cursor-pointer';
+            badgeCls += 'bg-navyMain text-white';
+          } else {
+            cardCls += 'border-slate-200 bg-white hover:border-cyanMain hover:bg-cyanSoft/35 cursor-pointer';
+            badgeCls += 'bg-slate-100 text-slate-700';
+          }
+        } else {
+          cardCls += 'cursor-default ';
+          if (optIdx === q.answer) {
+            cardCls += 'border-emeraldMain bg-emeraldSoft/75';
+            badgeCls += 'bg-emeraldMain text-white';
+            tagHTML = '<span class="ml-auto text-xs font-black text-emeraldMain shrink-0 self-center">✓ 正確答案</span>';
+          } else if (optIdx === record.selectedIdx && !record.isCorrect) {
+            cardCls += 'border-crimsonMain bg-crimsonSoft/75';
+            badgeCls += 'bg-crimsonMain text-white';
+            tagHTML = '<span class="ml-auto text-xs font-black text-crimsonMain shrink-0 self-center">✗ 你的選擇</span>';
+          } else {
+            cardCls += 'border-slate-200 bg-slate-50/60 opacity-70';
+            badgeCls += 'bg-slate-200 text-slate-600';
+          }
+        }
+
+        btn.className = cardCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${optionLetters[optIdx]}</span>
+          <span class="${optTextClass} font-bold text-slate-800 leading-snug flex-1">${optText}</span>
+          ${tagHTML}
+        `;
+        grid.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('instant-feedback-box');
+      if (isAnswered) {
+        feedbackBox.classList.remove('hidden');
+        const emojiEl = document.getElementById('feedback-emoji');
+        const headingEl = document.getElementById('feedback-heading');
+        const relTagEl = document.getElementById('feedback-relation-tag');
+        const expEl = document.getElementById('feedback-explanation');
+
+        relTagEl.textContent = `考核複句：${q.relationName}`;
+        expEl.textContent = q.explanation;
+
+        if (record.isCorrect) {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emeraldSoft/65 text-emerald-950 animate-hit';
+          emojiEl.textContent = '⚡';
+          headingEl.textContent = currentCombo >= 2
+            ? `邏輯精準！達成 ${currentCombo} 連擊！核心能量充能完畢（+5 分）！`
+            : '回答正確！星艦推進器成功充能一格（+5 分）！';
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-emeraldMain border border-emerald-200';
+        } else {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50/90 text-rose-950 animate-hull-shake';
+          emojiEl.textContent = '🛠️';
+          headingEl.textContent = `邏輯偏差！正確選項為【${optionLetters[q.answer]}. ${q.options[q.answer]}】`;
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-rose-700 border border-rose-200';
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      const btnPrev = document.getElementById('btn-prev-q');
+      const btnSubmit = document.getElementById('btn-submit-q');
+      const btnNext = document.getElementById('btn-next-q');
+      const btnFinish = document.getElementById('btn-finish-game');
+
+      btnPrev.disabled = currentIndex === 0;
+
+      if (!isAnswered) {
+        btnSubmit.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+        btnFinish.classList.add('hidden');
+      } else {
+        btnSubmit.classList.add('hidden');
+        const allAnswered = userAnswers.every(ans => ans !== null);
+        if (allAnswered) {
+          btnFinish.classList.remove('hidden');
+          if (currentIndex < questions.length - 1) {
+            btnNext.classList.remove('hidden');
+          } else {
+            btnNext.classList.add('hidden');
+          }
+        } else {
+          btnFinish.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.textContent = currentIndex < questions.length - 1 ? '下一關 ▶' : '前往未答關卡 ▶';
+        }
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      selectedOptionTemp = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function submitCurrentQuestion() {
+      if (userAnswers[currentIndex] !== null) return;
+
+      if (selectedOptionTemp === null) {
+        showToast('⚠️ 尚未選擇答案！', '請先點選 A、B、C 或 D 其中一個選項，再按「啟動推進」！', 'error');
+        return;
+      }
+
+      if (!isTimerRunning && remainingSeconds === TOTAL_SECONDS) {
+        toggleTimer();
+      }
+
+      const q = questions[currentIndex];
+      const isCorrect = selectedOptionTemp === q.answer;
+
+      userAnswers[currentIndex] = {
+        selectedIdx: selectedOptionTemp,
+        isCorrect: isCorrect
+      };
+
+      if (isCorrect) {
+        liveScore += 5;
+        currentCombo++;
+        if (currentCombo > maxCombo) maxCombo = currentCombo;
+      } else {
+        currentCombo = 0;
+      }
+
+      document.getElementById('live-score').textContent = liveScore;
+      document.getElementById('live-combo').textContent = currentCombo;
+
+      const comboBadge = document.getElementById('combo-badge');
+      comboBadge.classList.add('scale-125');
+      setTimeout(() => comboBadge.classList.remove('scale-125'), 250);
+
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        selectedOptionTemp = null;
+        renderTrackAndMap();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      } else {
+        const firstUnanswered = userAnswers.findIndex(ans => ans === null);
+        if (firstUnanswered !== -1) {
+          currentIndex = firstUnanswered;
+        }
+      }
+      selectedOptionTemp = null;
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 8. 通關總評與四大複句能力維度診斷
+    // ==========================================
+    function showFinalLobby() {
+      const missingIdx = userAnswers.findIndex(ans => ans === null);
+      if (missingIdx !== -1) {
+        currentIndex = missingIdx;
+        selectedOptionTemp = null;
+        renderTrackAndMap();
+        renderCurrentQuestion();
+        showToast('🛰️ 尚有未完成的關卡！', `星艦已為你定位至第 ${missingIdx + 1} 關，完成全部 20 題即可檢視完整成績單！`, 'info');
+        return;
+      }
+
+      isGameFinished = true;
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      }
+
+      renderTrackAndMap();
+
+      document.getElementById('gameplay-section').classList.add('hidden');
+      const lobby = document.getElementById('result-lobby');
+      lobby.classList.remove('hidden');
+
+      let correctCount = 0;
+      const dimStats = {
+        causalCond: { correct: 0, total: 0 },
+        contrastChoice: { correct: 0, total: 0 },
+        progCompact: { correct: 0, total: 0 },
+        multiRepair: { correct: 0, total: 0 }
+      };
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        dimStats[q.dimension].total++;
+        if (rec && rec.isCorrect) {
+          correctCount++;
+          dimStats[q.dimension].correct++;
+        }
+      });
+
+      const finalScore = correctCount * 5;
+      const wrongCount = questions.length - correctCount;
+      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+      const spentMins = Math.floor(elapsedSeconds / 60);
+      const spentSecs = elapsedSeconds % 60;
+
+      animateFinalScore(finalScore);
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-max-combo').textContent = maxCombo;
+      document.getElementById('stat-time-spent').textContent = elapsedSeconds === 0 ? '未計時' : `${spentMins} 分 ${spentSecs} 秒`;
+
+      const timeBadge = document.getElementById('final-time-badge');
+      if (remainingSeconds > 0) {
+        timeBadge.textContent = '⏱️ 10分鐘限時內完成！';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emeraldSoft text-emeraldMain';
+      } else {
+        timeBadge.textContent = '⌛ 超時完成（已計入完整作答）';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-goldSoft text-amber-900';
+      }
+
+      const rankBadge = document.getElementById('ship-rank-badge');
+      const greetingEl = document.getElementById('final-greeting');
+      const commentEl = document.getElementById('final-comment');
+
+      if (finalScore >= 90) {
+        rankBadge.textContent = '🏆 軍銜：星際邏輯大統帥（90–100分）';
+        greetingEl.textContent = '無懈可擊！具備呈分試頂尖複句駕馭力！🌟';
+        commentEl.textContent = '你精準掌握了倒裝因果、反問遞進、緊縮複句與多重複句層次分析，表現極為出眾！';
+        launchVictoryConfetti();
+      } else if (finalScore >= 75) {
+        rankBadge.textContent = '🥇 軍銜：王牌星艦指揮官（75–89分）';
+        greetingEl.textContent = '成績優異！邏輯推理與語病辨析相當紮實！👏';
+        commentEl.textContent = '你已掌握絕大部分高小多元複句考點，建議點擊下方「只看錯題」複習微細陷阱，向滿分衝刺！';
+        launchVictoryConfetti();
+      } else if (finalScore >= 60) {
+        rankBadge.textContent = '🚀 軍銜：見習領航員（60–74分）';
+        greetingEl.textContent = '順利抵達終點！基礎穩固，繼續加油！💪';
+        commentEl.textContent = '建議展開頂部的「小六多元複句邏輯星圖」，重點重溫取捨方向（「與其…不如」vs「寧可…也不」）及關聯詞位置規則。';
+      } else {
+        rankBadge.textContent = '🌱 軍銜：星艦見習學員（60分以下）';
+        greetingEl.textContent = '完成 20 關挑戰！多重複句需要循序漸進練習！✨';
+        commentEl.textContent = '建議先展開頂部的「邏輯星圖」並細閱下方逐題解析，理清前後分句的主語和邏輯層次後再「重新啟航」！';
+      }
+
+      updateDimBar('causalCond', dimStats.causalCond);
+      updateDimBar('contrastChoice', dimStats.contrastChoice);
+      updateDimBar('progCompact', dimStats.progCompact);
+      updateDimBar('multiRepair', dimStats.multiRepair);
+
+      renderReviewList();
+      lobby.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateDimBar(key, stat) {
+      const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+      document.getElementById(`dim-${key}-text`).textContent = `${stat.correct}/${stat.total} 題 (${pct}%)`;
+      document.getElementById(`dim-${key}-bar`).style.width = `${pct}%`;
+    }
+
+    function animateFinalScore(target) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      const el = document.getElementById('final-score-number');
+      const duration = 800;
+      const start = performance.now();
+
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) {
+          scoreAnimFrame = requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      }
+      scoreAnimFrame = requestAnimationFrame(step);
+    }
+
+    // ==========================================
+    // 9. 渲染全部 20 題複句詳解清單 & 只看錯題
+    // ==========================================
+    function renderReviewList() {
+      const container = document.getElementById('review-list-container');
+      container.innerHTML = '';
+
+      const qTextSize = fontSizeMode === 'large' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg';
+      let wrongTotal = 0;
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        const isCorrect = rec && rec.isCorrect;
+        if (!isCorrect) wrongTotal++;
+
+        if (isReviewWrongOnly && isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = isCorrect
+          ? 'p-4 sm:p-5 rounded-2xl border border-emerald-200 bg-emeraldSoft/25 space-y-2.5'
+          : 'p-4 sm:p-5 rounded-2xl border border-rose-200 bg-rose-50/45 space-y-2.5';
+
+        const statusBadge = isCorrect
+          ? '<span class="px-3 py-0.5 rounded-full bg-emeraldSoft text-emeraldMain text-xs font-black">✓ 答對（+5分）</span>'
+          : '<span class="px-3 py-0.5 rounded-full bg-crimsonSoft text-crimsonMain text-xs font-black">✗ 答錯</span>';
+
+        const userChoiceText = rec ? `${optionLetters[rec.selectedIdx]}. ${q.options[rec.selectedIdx]}` : '未作答';
+        const correctChoiceText = `${optionLetters[q.answer]}. ${q.options[q.answer]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-navyMain text-white font-black text-xs sm:text-sm flex items-center justify-center">${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold">${q.stage}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-navySoft text-navyDark text-xs font-bold">${q.relationName}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="${qTextSize} font-bold text-slate-800 leading-relaxed">${q.question}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+            <div class="px-3 py-2 rounded-xl ${isCorrect ? 'bg-emerald-100/75 text-emerald-950' : 'bg-rose-100/80 text-rose-950'} font-bold">
+              你的選擇：${userChoiceText}
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-emerald-100/80 text-emerald-950 font-bold">
+              正確答案：${correctChoiceText}
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-navyMain">💡 文法邏輯解析：</strong>${q.explanation}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      const noWrongMsg = document.getElementById('no-wrong-review-msg');
+      if (isReviewWrongOnly && wrongTotal === 0) {
+        noWrongMsg.classList.remove('hidden');
+      } else {
+        noWrongMsg.classList.add('hidden');
+      }
+    }
+
+    function toggleReviewWrongFilter() {
+      isReviewWrongOnly = !isReviewWrongOnly;
+      const btn = document.getElementById('btn-review-wrong-only');
+      const textEl = document.getElementById('review-filter-text');
+
+      if (isReviewWrongOnly) {
+        btn.className = 'px-4 py-2 rounded-2xl bg-crimsonMain text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '顯示全部題目';
+      } else {
+        btn.className = 'px-4 py-2 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '只看錯題';
+      }
+      renderReviewList();
+    }
+
+    function restartAdventure() {
+      const shuffleChecked = document.getElementById('chk-shuffle-replay').checked;
+      initGame(shuffleChecked);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 10. 純 Canvas 慶祝禮花動畫
+    // ==========================================
+    function launchVictoryConfetti() {
+      const canvas = document.getElementById('victory-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#1E3A8A', '#0284C7', '#059669', '#D97706', '#6366F1', '#EC4899'];
+      const pieces = [];
+
+      for (let i = 0; i < 110; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3,
+          vy: Math.random() * 3.5 + 2,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.15
+        });
+      }
+
+      let frameCount = 0;
+      function draw() {
+        frameCount++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frameCount < 160) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('victory-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // 統一綁定事件監聽器並初始化遊戲
+    function setupApp() {
+      const bindClick = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', handler);
+      };
+
+      bindClick('font-normal', () => setFontSize('normal'));
+      bindClick('font-large', () => setFontSize('large'));
+      bindClick('btn-toggle-timer', toggleTimer);
+      bindClick('btn-reset-timer', () => resetTimer(false));
+      bindClick('btn-hide-toast', hideToast);
+      bindClick('btn-toggle-starmap', toggleStarMap);
+      bindClick('btn-prev-q', prevQuestion);
+      bindClick('btn-submit-q', submitCurrentQuestion);
+      bindClick('btn-next-q', nextQuestion);
+      bindClick('btn-finish-game', showFinalLobby);
+      bindClick('btn-restart-adventure', restartAdventure);
+      bindClick('btn-review-wrong-only', toggleReviewWrongFilter);
+
+      initGame(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupApp);
+    } else {
+      setupApp();
+    }
+  </script>
+
+</body></html>
