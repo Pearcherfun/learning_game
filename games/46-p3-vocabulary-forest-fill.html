@@ -1,0 +1,1532 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>詞語森林小冒險：小三常用詞填充闖關遊戲（20 題）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文圓體與黑體字型，最適合小三學生閱讀 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forestCream: '#FFFDF7',
+            leafLight: '#DCFCE7',
+            leafMain: '#16A34A',
+            leafDark: '#15803D',
+            sunLight: '#FEF9C3',
+            sunMain: '#EAB308',
+            peachLight: '#FFEDD5',
+            peachMain: '#F97316',
+            peachDark: '#EA580C',
+            skyLight: '#E0F2FE',
+            skyMain: '#0284C7',
+            roseLight: '#FEE2E2',
+            roseMain: '#DC2626',
+            inkDark: '#1E293B'
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', '"PingFang HK"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #DCFCE7 0%, #FFFDF7 38%, #FEF9C3 100%);
+      color: #1E293B;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang HK', sans-serif;
+    }
+
+    /* 童趣自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #86EFAC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4ADE80;
+    }
+
+    /* 遊戲立體互動按鈕 */
+    .forest-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .forest-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .forest-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* 答對彈跳動畫 */
+    @keyframes bounceFruit {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    .animate-fruit {
+      animation: bounceFruit 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 答錯輕輕搖晃動畫 */
+    @keyframes wiggleTree {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-wiggle {
+      animation: wiggleTree 0.38s ease-in-out;
+    }
+
+    /* 小松鼠輕微浮動動畫 */
+    @keyframes hopSquirrel {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-hop {
+      animation: hopSquirrel 2s ease-in-out infinite;
+    }
+
+    /* 慶祝彩紙 Canvas */
+    #celebration-canvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Zen Maru Gothic", "Noto Sans TC", "PingFang HK", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.left-1\/2{left:50%}.top-0{top:0px}.top-20{top:5rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:0.125rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-32{height:8rem}.h-4{height:1rem}.h-full{height:100%}.h-3\.5{height:0.875rem}.h-8{height:2rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-32{width:8rem}.w-4{width:1rem}.w-\[94\%\]{width:94%}.w-full{width:100%}.w-px{width:1px}.w-9{width:2.25rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-300\/80{border-color:rgb(252 211 77 / 0.8)}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-200\/80{border-color:rgb(167 243 208 / 0.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-50{--tw-border-opacity:1;border-color:rgb(236 253 245 / var(--tw-border-opacity, 1))}.border-emerald-900\/30{border-color:rgb(6 78 59 / 0.3)}.border-leafMain{--tw-border-opacity:1;border-color:rgb(22 163 74 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-leafLight{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-leafLight\/50{background-color:rgb(220 252 231 / 0.5)}.bg-leafLight\/60{background-color:rgb(220 252 231 / 0.6)}.bg-leafLight\/70{background-color:rgb(220 252 231 / 0.7)}.bg-leafLight\/80{background-color:rgb(220 252 231 / 0.8)}.bg-leafMain{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-peachLight\/60{background-color:rgb(255 237 213 / 0.6)}.bg-peachLight\/70{background-color:rgb(255 237 213 / 0.7)}.bg-peachMain{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-skyLight\/50{background-color:rgb(224 242 254 / 0.5)}.bg-skyLight\/60{background-color:rgb(224 242 254 / 0.6)}.bg-skyLight\/70{background-color:rgb(224 242 254 / 0.7)}.bg-skyMain{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-sunLight{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-sunLight\/65{background-color:rgb(254 249 195 / 0.65)}.bg-sunLight\/75{background-color:rgb(254 249 195 / 0.75)}.bg-sunMain{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/50{background-color:rgb(2 44 34 / 0.5)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-800{--tw-gradient-from:#065f46 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 95 70 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-leafLight\/80{--tw-gradient-from:rgb(220 252 231 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 252 231 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-leafMain{--tw-gradient-from:#16A34A var(--tw-gradient-from-position);--tw-gradient-to:rgb(22 163 74 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-peachMain{--tw-gradient-from:#F97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-skyMain{--tw-gradient-from:#0284C7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sunLight{--tw-gradient-from:#FEF9C3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 249 195 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-green-700{--tw-gradient-to:rgb(21 128 61 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #15803d var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-leafLight{--tw-gradient-to:#DCFCE7 var(--tw-gradient-to-position)}.to-sunLight\/70{--tw-gradient-to:rgb(254 249 195 / 0.7) var(--tw-gradient-to-position)}.to-teal-800{--tw-gradient-to:#115e59 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-leafDark{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-leafMain{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18 / var(--tw-text-opacity, 1))}.text-peachDark{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-peachMain{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-skyMain{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-orange-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 186 116 / var(--tw-ring-opacity, 1))}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-amber-200 *::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-900 *::selection{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.selection\:bg-amber-200::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-900::selection{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:border-leafMain\/70:hover{border-color:rgb(22 163 74 / 0.7)}.hover\:bg-leafDark:hover{--tw-bg-opacity:1;background-color:rgb(21 128 61 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-sunLight:hover{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.hover\:bg-sunLight\/45:hover{background-color:rgb(254 249 195 / 0.45)}.hover\:from-leafDark:hover{--tw-gradient-from:#15803D var(--tw-gradient-from-position);--tw-gradient-to:rgb(21 128 61 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-leafLight:hover{--tw-gradient-from:#DCFCE7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 252 231 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-peachDark:hover{--tw-gradient-from:#EA580C var(--tw-gradient-from-position);--tw-gradient-to:rgb(234 88 12 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-sky-700:hover{--tw-gradient-from:#0369a1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(3 105 161 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.hover\:to-blue-700:hover{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.hover\:to-emerald-700:hover{--tw-gradient-to:#047857 var(--tw-gradient-to-position)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-amber-900:hover{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-12{height:3rem}.sm\:h-4{height:1rem}.sm\:w-12{width:3rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-1\.5{gap:0.375rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[23px\]{font-size:23px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- 慶祝彩紙 Canvas -->
+  <canvas id="celebration-canvas" width="730" height="359"></canvas>
+
+  <!-- 頂部固定（Sticky）狀態列：標題、分數、連對、特大字體切換、10分鐘計時器 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-emerald-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 左側遊戲標題與年級徽章 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-white flex items-center justify-center shadow-sm shrink-0 border-2 border-emerald-200 text-2xl animate-hop select-none">
+          🐿️
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs sm:text-sm font-black rounded-full bg-leafMain text-white tracking-wide">小三 P3 · 常用詞專項</span>
+            <h1 class="text-base sm:text-xl font-black text-slate-800 tracking-tight">詞語森林小冒險：常用詞填充遊戲</h1>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            答對題目收集魔法松果！共 20 關 · 每關 5 分 · 滿分 100 分
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側遊戲儀表板 -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+        <!-- 實時得分與連對徽章 -->
+        <div class="flex items-center gap-2 bg-sunLight px-3 py-1.5 rounded-2xl border-2 border-amber-300/80">
+          <div class="flex items-center gap-1 text-xs sm:text-sm font-black text-amber-900">
+            <span>🌰</span>
+            <span id="live-score">0</span>
+            <span class="text-xs font-bold">分</span>
+          </div>
+          <div class="h-4 w-px bg-amber-300"></div>
+          <div id="combo-badge" class="flex items-center gap-1 text-xs sm:text-sm font-black text-peachDark transition-transform">
+            <span>🔥</span>
+            <span id="live-combo">0</span>
+            <span class="text-xs font-bold">連對</span>
+          </div>
+        </div>
+
+        <!-- 標準字 / 特大字切換 -->
+        <div class="flex items-center gap-1 bg-leafLight/60 p-1 rounded-xl border border-emerald-200" title="切換文字大小">
+          <button type="button" id="font-normal" class="px-2.5 py-1 text-xs font-extrabold rounded-lg bg-leafMain text-white shadow-xs cursor-pointer">標準字</button>
+          <button type="button" id="font-large" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer">特大字</button>
+        </div>
+
+        <!-- 10 分鐘溫馨倒數計時器 -->
+        <div class="flex items-center gap-1.5 bg-skyLight/70 px-2.5 sm:px-3 py-1.5 rounded-2xl border border-sky-200">
+          <span class="text-base select-none">⏰</span>
+          <span id="timer-display" class="font-mono text-base sm:text-lg font-black text-skyMain tracking-wider select-none">10:00</span>
+          <button id="btn-toggle-timer" type="button" class="ml-1 px-2.5 py-1 rounded-xl text-white text-xs font-extrabold transition cursor-pointer bg-amber-500 hover:bg-amber-600">
+            <span id="timer-btn-text">暫停</span>
+          </button>
+          <button id="btn-reset-timer" type="button" title="重新計時" class="px-2 py-1 rounded-xl bg-white border border-sky-200 text-slate-600 hover:bg-sky-50 text-xs font-bold transition cursor-pointer">
+            重設
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 溫馨提示橫幅（替代 alert） -->
+  <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-5 py-4 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span id="toast-icon" class="text-2xl leading-none mt-0.5">🐿️</span>
+        <div>
+          <h3 id="toast-title" class="font-black text-base">森林小提示</h3>
+          <p id="toast-message" class="text-sm mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <button type="button" id="btn-hide-toast" class="text-slate-400 hover:text-slate-700 p-1 rounded-xl font-black text-lg cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 主遊戲舞台容器 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- 1. 可收合「🎒 小三詞語填充小錦囊（四大選詞好方法）」 -->
+    <section aria-label="小三詞語填充小錦囊" class="bg-white rounded-3xl shadow-xs border-2 border-emerald-200 overflow-hidden">
+      <button type="button" id="btn-toggle-guide" class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-leafLight/80 via-white to-sunLight/70 hover:from-leafLight transition cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-leafMain text-white flex items-center justify-center text-xl shadow-xs shrink-0">🎒</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-emerald-950">小三詞語填充小錦囊（四大選詞好方法）</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">不知道該選哪個詞語嗎？點這裡打開小錦囊看例子吧！</p>
+          </div>
+        </div>
+        <span id="guide-chevron" class="px-3 py-1.5 rounded-xl bg-white border-2 border-emerald-200 text-leafDark font-extrabold text-xs sm:text-sm shrink-0">
+          打開錦囊 ▼
+        </span>
+      </button>
+
+      <div id="guide-body" class="hidden px-4 sm:px-6 pb-5 pt-3 border-t border-emerald-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+        <!-- 1. 搭配好朋友 -->
+        <div class="p-3.5 rounded-2xl bg-leafLight/50 border border-emerald-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-leafDark">
+            <span class="px-2.5 py-0.5 rounded-lg bg-leafMain text-white text-xs">1. 找找搭配好朋友</span>
+            <span>看看前面或後面的詞語</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">例如：「<strong>愛護</strong>花草」、「<strong>愛惜</strong>時間」、「<strong>改正</strong>錯誤」、「<strong>改善</strong>環境」，默讀一次看順不順口！</p>
+        </div>
+
+        <!-- 2. 形容詞對號入座 -->
+        <div class="p-3.5 rounded-2xl bg-skyLight/60 border border-sky-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-skyMain">
+            <span class="px-2.5 py-0.5 rounded-lg bg-skyMain text-white text-xs">2. 形容詞對號入座</span>
+            <span>看清楚形容人還是風景</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">例如：「<strong>熱鬧</strong>的市集」、「<strong>安靜</strong>的圖書館」、「<strong>寬闊</strong>的馬路」、「<strong>寬敞</strong>的課室」。</p>
+        </div>
+
+        <!-- 3. 四字詞語記情境 -->
+        <div class="p-3.5 rounded-2xl bg-sunLight/75 border border-amber-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-amber-900">
+            <span class="px-2.5 py-0.5 rounded-lg bg-sunMain text-amber-950 text-xs">3. 四字詞語記情境</span>
+            <span>抓住句子的關鍵提示</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">例如：看到「目不轉睛地看書」想到<strong>全神貫注</strong>；看到「大家拍手叫好」想到<strong>興高采烈</strong>。</p>
+        </div>
+
+        <!-- 4. 火眼金睛辨錯字 -->
+        <div class="p-3.5 rounded-2xl bg-peachLight/70 border border-orange-200 space-y-1">
+          <div class="flex items-center gap-2 font-black text-peachDark">
+            <span class="px-2.5 py-0.5 rounded-lg bg-peachMain text-white text-xs">4. 火眼金睛辨同音字</span>
+            <span>小心長得很像的字</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">例如：「<strong>急</strong>忙」（不是「及」）、「<strong>繼</strong>續」（不是「計」）、「<strong>整</strong>齊」（不是「正」）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 森林魔法松果收集軌道 & 20 關卡小地圖 -->
+    <section aria-label="魔法松果收集進度" class="bg-white rounded-3xl shadow-xs border-2 border-emerald-200/80 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🌰</span>
+          <h2 class="text-base sm:text-lg font-black text-slate-800">森林魔法松果收集進度</h2>
+        </div>
+        <div class="text-sm sm:text-base font-extrabold text-leafDark">
+          已收集松果：<span id="acorns-count" class="text-peachMain text-lg font-black">0</span> / 20 顆
+        </div>
+      </div>
+
+      <!-- 視覺化森林進度軌道 -->
+      <div class="relative rounded-2xl bg-gradient-to-r from-emerald-800 via-green-700 to-teal-800 border-2 border-emerald-900/30 p-3 sm:p-4 overflow-hidden">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-2xl sm:text-3xl select-none animate-hop">🐿️</span>
+            <span class="text-[11px] font-black text-emerald-100">出發</span>
+          </div>
+
+          <!-- 20 顆松果能量槽 -->
+          <div id="acorn-track" class="flex-1 grid grid-cols-10 sm:grid-cols-20 gap-1 sm:gap-1.5 items-center"><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 1 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 2 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 3 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 4 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 5 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 6 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 7 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 8 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 9 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 10 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 11 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 12 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 13 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 14 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 15 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 16 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 17 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 18 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 19 關：尚未開啟"></div><div class="h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300" title="第 20 關：尚未開啟"></div></div>
+
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-2xl sm:text-3xl select-none">🌳</span>
+            <span class="text-[11px] font-black text-amber-200">樹屋</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20 關卡快捷跳轉按鈕 -->
+      <div class="mt-3 pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+          <span class="font-bold">🗺️ 關卡地圖（點數字可以跳去那一關喔）：</span>
+          <span class="hidden sm:inline font-bold">🟢 答對　🔴 答錯　🟠 現在這一關</span>
+        </div>
+        <div id="stage-map" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-peachMain text-white ring-2 ring-orange-300 scale-105 shadow-xs">1</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">2</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">3</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">4</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">5</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">6</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">7</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">8</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">9</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">10</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">11</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">12</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">13</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">14</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">15</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">16</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">17</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">18</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">19</button><button type="button" class="h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900">20</button></div>
+      </div>
+    </section>
+
+    <!-- 3. 單題闖關互動卡片區（遊戲進行時顯示） -->
+    <section id="gameplay-section" aria-label="詞語填充挑戰卡片" class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-5 sm:p-7 transition-all">
+      <!-- 關卡頂部標籤列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-emerald-50">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="current-stage-badge" class="px-3.5 py-1 rounded-full bg-leafLight text-emerald-950 text-xs sm:text-sm font-black border border-emerald-300">第一關：動作搭配森林</span>
+          <span class="px-3.5 py-1 rounded-full bg-sunLight text-amber-950 text-xs sm:text-sm font-black border border-amber-200">
+            第 <span id="current-q-num">1</span> / 20 關（5 分）
+          </span>
+        </div>
+
+        <span id="current-q-status" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-leafLight text-leafDark">🐿️ 請選出最適合的詞語</span>
+      </div>
+
+      <!-- 題目題幹區 -->
+      <div id="question-box" class="mb-6">
+        <h3 id="question-text" class="text-xl sm:text-[23px] font-black text-slate-800 leading-relaxed">公園裡的花草樹木十分美麗，我們人人都應該（　　　）它們，不要隨便摘花和踐踏草地。</h3>
+      </div>
+
+      <!-- 四個大選項按鈕（桌面版 2x2，手機版單欄） -->
+      <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6"><button type="button" class="forest-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-leafMain/70 hover:bg-sunLight/45 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunLight text-amber-900 border border-amber-200">A</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-wide flex-1">愛護</span>
+          
+        </button><button type="button" class="forest-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-leafMain/70 hover:bg-sunLight/45 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunLight text-amber-900 border border-amber-200">B</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-wide flex-1">愛戴</span>
+          
+        </button><button type="button" class="forest-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-leafMain/70 hover:bg-sunLight/45 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunLight text-amber-900 border border-amber-200">C</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-wide flex-1">愛惜</span>
+          
+        </button><button type="button" class="forest-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-slate-200 bg-white hover:border-leafMain/70 hover:bg-sunLight/45 cursor-pointer">
+          <span class="w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 bg-sunLight text-amber-900 border border-amber-200">D</span>
+          <span class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-wide flex-1">喜愛</span>
+          
+        </button></div>
+
+      <!-- 即時加油回饋與小貼士橫幅（提交本題後立即顯示） -->
+      <div id="instant-feedback-box" class="hidden mb-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+        <div class="flex items-start gap-3">
+          <span id="feedback-emoji" class="text-3xl leading-none mt-0.5">🌰</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h4 id="feedback-heading" class="font-black text-base sm:text-lg">答對啦！收集到一顆魔法松果！</h4>
+              <span id="feedback-relation-tag" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white border"></span>
+            </div>
+            <p id="feedback-explanation" class="text-base sm:text-lg leading-relaxed mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部闖關操作按鈕列 -->
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <!-- 上一關按鈕 -->
+        <button type="button" id="btn-prev-q" class="forest-btn px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-sm sm:text-base cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+          ◀ 上一關
+        </button>
+
+        <!-- 右側主要動作按鈕：確定答案 / 下一關 / 抵達樹屋看分數 -->
+        <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+          <button type="button" id="btn-submit-q" class="forest-btn flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-leafMain to-emerald-600 hover:from-leafDark hover:to-emerald-700 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            🌰 確定答案
+          </button>
+
+          <button type="button" id="btn-next-q" class="hidden forest-btn flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-skyMain to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            下一關 ▶
+          </button>
+
+          <button type="button" id="btn-finish-game" class="hidden forest-btn flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-gradient-to-r from-peachMain to-amber-500 hover:from-peachDark hover:to-amber-600 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            🏆 抵達樹屋，看分數！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 終點結算成績單（完成全部 20 題後顯示） -->
+    <section id="result-lobby" aria-label="終點結算成績單" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-lg border-4 border-amber-300 p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b-2 border-emerald-100">
+          <div class="text-center md:text-left space-y-2">
+            <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
+              <span class="px-3.5 py-1 rounded-full bg-leafLight text-leafDark text-xs sm:text-sm font-black">🎊 抵達魔法大樹屋</span>
+              <span id="final-time-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold"></span>
+            </div>
+            <div id="final-stars-row" class="text-2xl sm:text-3xl tracking-widest py-0.5">⭐⭐⭐⭐⭐</div>
+            <div class="inline-block px-4 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-base sm:text-xl shadow-xs" id="forest-rank-badge">
+              🏆 稱號：森林詞語小狀元
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 pt-1" id="final-greeting">太厲害了！你幫小松鼠收集了滿滿的魔法松果！</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" id="final-comment"></p>
+          </div>
+
+          <!-- 圓形跳動總分徽章 -->
+          <div class="flex items-center shrink-0">
+            <div class="w-32 h-32 rounded-full bg-gradient-to-b from-sunLight to-leafLight border-4 border-leafMain flex flex-col items-center justify-center shadow-inner">
+              <span class="text-xs font-black text-leafDark">你的總分</span>
+              <div class="flex items-baseline">
+                <span id="final-score-number" class="text-4xl sm:text-5xl font-black text-leafMain">0</span>
+                <span class="text-sm font-black text-leafDark ml-0.5">分</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">滿分 100 分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四項遊戲戰績數據卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-b-2 border-emerald-100 text-center">
+          <div class="p-3 rounded-2xl bg-leafLight/70 border border-emerald-200">
+            <p class="text-xs font-bold text-emerald-900">答對關數</p>
+            <p class="text-xl sm:text-2xl font-black text-leafMain mt-0.5"><span id="stat-correct">0</span> / 20</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <p class="text-xs font-bold text-rose-900">答錯關數</p>
+            <p class="text-xl sm:text-2xl font-black text-rose-600 mt-0.5"><span id="stat-wrong">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-peachLight/70 border border-orange-200">
+            <p class="text-xs font-bold text-orange-900">最高連對</p>
+            <p class="text-xl sm:text-2xl font-black text-peachMain mt-0.5">🔥 <span id="stat-max-combo">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-skyLight/70 border border-sky-200">
+            <p class="text-xs font-bold text-skyMain">冒險用時</p>
+            <p class="text-lg sm:text-xl font-black text-skyMain mt-0.5" id="stat-time-spent">0 分 0 秒</p>
+          </div>
+        </div>
+
+        <!-- 四大詞語運用能力表現條 -->
+        <div class="py-5 border-b-2 border-emerald-100">
+          <h3 class="text-base sm:text-lg font-black text-slate-800 mb-3">📊 小三常用詞四大能力表現</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- 1. 動詞與生活搭配 (6題) -->
+            <div class="p-3.5 rounded-2xl bg-leafLight/50 border border-emerald-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>1. 動作與生活搭配詞語</span>
+                <span id="dim-actionColloc-text" class="text-leafMain">0/6 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-emerald-200">
+                <div id="dim-actionColloc-bar" class="bg-leafMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">愛護、愛惜、改正、幫忙、鼓勵、保護等</p>
+            </div>
+
+            <!-- 2. 形容詞與景物描寫 (6題) -->
+            <div class="p-3.5 rounded-2xl bg-skyLight/50 border border-sky-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>2. 形容詞與景物神態描寫</span>
+                <span id="dim-adjDesc-text" class="text-skyMain">0/6 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-sky-200">
+                <div id="dim-adjDesc-bar" class="bg-skyMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">熱鬧、安靜、整齊、溫暖、寬闊、秀麗等</p>
+            </div>
+
+            <!-- 3. 四字常用詞語運用 (4題) -->
+            <div class="p-3.5 rounded-2xl bg-sunLight/65 border border-amber-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>3. 小三常見四字詞語運用</span>
+                <span id="dim-fourChar-text" class="text-amber-700">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-amber-200">
+                <div id="dim-fourChar-bar" class="bg-sunMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">全神貫注、興高采烈、津津有味、迫不及待</p>
+            </div>
+
+            <!-- 4. 近義詞與同音字辨別 (4題) -->
+            <div class="p-3.5 rounded-2xl bg-peachLight/60 border border-orange-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>4. 近義詞與同音字辨別</span>
+                <span id="dim-wordDiff-text" class="text-peachDark">0/4 題</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-orange-200">
+                <div id="dim-wordDiff-bar" class="bg-peachMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">陸續/繼續、急忙/及忙、觀賞/欣賞等</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 再玩一次控制列 -->
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+            <span>🎮 還想再玩一次詞語森林冒險嗎？</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer bg-leafLight/70 px-3 py-1.5 rounded-xl border border-emerald-200">
+              <input type="checkbox" id="chk-shuffle-replay" class="w-4 h-4 text-leafMain rounded cursor-pointer">
+              <span>隨機打亂題目與選項順序</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-restart-adventure" class="forest-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-leafMain to-emerald-600 hover:from-leafDark hover:to-emerald-700 text-white font-black text-base shadow-md cursor-pointer">
+            🔄 再玩一次（重新出發）
+          </button>
+        </div>
+      </div>
+
+      <!-- 全部 20 題答案與老師小貼士回顧清單 -->
+      <div class="bg-white rounded-3xl shadow-sm border-2 border-emerald-200 p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-emerald-50">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">📜 全部 20 題答案與老師小貼士</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">每題都有標示你的選擇、正確答案和簡單易懂的詞語用法說明喔！</p>
+          </div>
+
+          <button type="button" id="btn-review-wrong-only" class="px-4 py-2 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+            <span>🔍</span>
+            <span id="review-filter-text">只看答錯的題目</span>
+          </button>
+        </div>
+
+        <div id="no-wrong-review-msg" class="hidden bg-leafLight/80 border-2 border-emerald-200 rounded-2xl p-6 text-center text-emerald-950">
+          <p class="text-base sm:text-lg font-black">🎉 哇！20 題全部答對了，一題都沒有錯喔！</p>
+          <p class="text-xs sm:text-sm mt-1">點一下「顯示全部題目」可以再看一次所有詞語的小貼士。</p>
+        </div>
+
+        <div id="review-list-container" class="space-y-4">
+          <!-- 20 題回顧卡片由 JS 動態生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. 20 道小三（P3）常用詞填充選擇題題庫（每題 5 分，滿分 100 分）
+    // 貼近香港小三課程與日常生活語境，語言淺白生動
+    // 四大能力維度：
+    //   - actionColloc (動作與生活搭配詞語: 6題)
+    //   - adjDesc      (形容詞與景物神態描寫: 6題)
+    //   - fourChar     (小三常見四字詞語運用: 4題)
+    //   - wordDiff     (近義詞與同音字辨別: 4題)
+    // ==========================================
+    const baseQuestions = [
+      // === 第一關：動作搭配森林（第 1–6 題） ===
+      {
+        id: 1,
+        stage: "第一關：動作搭配森林",
+        dimension: "actionColloc",
+        relationName: "「愛護」vs「愛惜」",
+        question: "公園裡的花草樹木十分美麗，我們人人都應該（　　　）它們，不要隨便摘花和踐踏草地。",
+        options: ["愛護", "愛戴", "愛惜", "喜愛"],
+        answer: 0,
+        explanation: "「愛護」常與「花草樹木、公物、環境、小動物」搭配，表示關心並保護；「愛惜」多用於「時間、糧食、生命」；「愛戴」多用於敬愛長輩或領袖。"
+      },
+      {
+        id: 2,
+        stage: "第一關：動作搭配森林",
+        dimension: "actionColloc",
+        relationName: "「改正」vs「改善」",
+        question: "老師批改完作業後，提醒我們要細心檢查並（　　　）錯別字，不要再犯同樣的毛病。",
+        options: ["改善", "改正", "改變", "改良"],
+        answer: 1,
+        explanation: "「改正」常與「錯誤、錯別字、缺點」搭配，意思是把錯誤改為正確；「改善」多搭配「環境、生活、關係」。"
+      },
+      {
+        id: 3,
+        stage: "第一關：動作搭配森林",
+        dimension: "actionColloc",
+        relationName: "「鼓勵」vs「獎勵」",
+        question: "運動會上，當我跑得氣喘吁吁、快要落後時，同學們在跑道旁大聲為我加油（　　　），讓我重新充滿力量。",
+        options: ["獎勵", "鼓勵", "勉勵", "表揚"],
+        answer: 1,
+        explanation: "「鼓勵」指用說話或行動激發別人的勇氣和信心，最符合同學在旁吶喊加油的情景；「獎勵」通常指送出獎品或獎狀。"
+      },
+      {
+        id: 4,
+        stage: "第一關：動作搭配森林",
+        dimension: "actionColloc",
+        relationName: "「愛惜」的搭配",
+        question: "光陰一去不復返，爸爸常教導我們要（　　　）時間，每天把功課做完後再玩遊戲。",
+        options: ["愛惜", "愛護", "保護", "愛戴"],
+        answer: 0,
+        explanation: "「愛惜時間」和「愛惜糧食」是小三最常用的固定搭配，意思是珍惜、不隨便浪費。"
+      },
+      {
+        id: 5,
+        stage: "第一關：動作搭配森林",
+        dimension: "actionColloc",
+        relationName: "「保護」的搭配",
+        question: "我們看書和寫字時要保持正確的坐姿，不要在光線太暗的地方閱讀，這樣才能（　　　）好眼睛。",
+        options: ["保衛", "保護", "保管", "保存"],
+        answer: 1,
+        explanation: "「保護眼睛」、「保護環境」是最常見的搭配，指好好照顧使不受傷害；「保衛」多用於「保衛國家」。"
+      },
+      {
+        id: 6,
+        stage: "第一關：動作搭配森林",
+        dimension: "actionColloc",
+        relationName: "「幫忙」vs「幫助」",
+        question: "小敏每天放學回家後，都會主動（　　　）媽媽收拾碗筷和擦桌子，真是一個乖巧孝順的孩子。",
+        options: ["幫助", "幫忙", "協助", "支援"],
+        answer: 0,
+        explanation: "「幫助」後面可以直接加上人稱（幫助媽媽、幫助同學）；「幫忙」後面通常不直接加人（可以說「幫媽媽的忙」或「請你幫忙」）。"
+      },
+
+      // === 第二關：景物神態樂園（第 7–12 題） ===
+      {
+        id: 7,
+        stage: "第二關：景物神態樂園",
+        dimension: "adjDesc",
+        relationName: "「熱鬧」vs「吵鬧」",
+        question: "農曆新年快到了，維多利亞公園的年宵花市裡人山人海，到處張燈結綵，顯得十分（　　　）。",
+        options: ["吵鬧", "熱鬧", "喧鬧", "胡鬧"],
+        answer: 1,
+        explanation: "「熱鬧」形容人多、歡樂、充滿節日氣氛（褒義詞），最適合形容過年花市；「吵鬧」和「胡鬧」則是令人討厭的聲音或行為。"
+      },
+      {
+        id: 8,
+        stage: "第二關：景物神態樂園",
+        dimension: "adjDesc",
+        relationName: "「安靜」vs「平靜」",
+        question: "午休時間到了，同學們都走進圖書館裡看書，裡面頓時變得非常（　　　），連翻書的聲音都能聽見。",
+        options: ["平靜", "安靜", "冷靜", "寧靜"],
+        answer: 1,
+        explanation: "「安靜」指沒有聲音、不吵鬧，最常用來形容課室或圖書館裡的環境；「平靜」多形容水面沒有波浪，或心情穩定。"
+      },
+      {
+        id: 9,
+        stage: "第二關：景物神態樂園",
+        dimension: "adjDesc",
+        relationName: "「寬闊」vs「寬敞」",
+        question: "學校新建成的禮堂又大又（　　　），可以同時容納全校六百多名師生一起舉行開學典禮。",
+        options: ["寬闊", "寬敞", "遼闊", "廣闊"],
+        answer: 1,
+        explanation: "「寬敞」專門用來形容室內、房間、課室或禮堂面積大、空間舒適；「寬闊」多形容馬路、河面；「遼闊」多形容草原和大海。"
+      },
+      {
+        id: 10,
+        stage: "第二關：景物神態樂園",
+        dimension: "adjDesc",
+        relationName: "「整齊」vs「整潔」",
+        question: "上體育課前，體育老師吹響哨子，全班同學立刻按照高矮次序排成兩列（　　　）的隊伍。",
+        options: ["整潔", "整齊", "清潔", "整理"],
+        answer: 1,
+        explanation: "「整齊」形容排得有條理、不凌亂（如排隊整齊、書本擺放整齊）；「整潔」則偏重乾淨衛生（如衣著整潔、房間整潔）。"
+      },
+      {
+        id: 11,
+        stage: "第二關：景物神態樂園",
+        dimension: "adjDesc",
+        relationName: "「溫暖」vs「炎熱」",
+        question: "寒冬的早晨，老奶奶接過小女孩雙手奉上的熱豆漿，不僅雙手暖呼呼的，心裡也感到十分（　　　）。",
+        options: ["炎熱", "溫暖", "悶熱", "温和"],
+        answer: 1,
+        explanation: "「溫暖」既可以形容天氣和煦不冷，也可以形容人與人之間的關愛讓人心裡暖洋洋的；「炎熱」則指夏天非常熱。"
+      },
+      {
+        id: 12,
+        stage: "第二關：景物神態樂園",
+        dimension: "adjDesc",
+        relationName: "「秀麗」vs「華麗」",
+        question: "秋高氣爽的星期天，我們一家人登上太平山頂，遠眺維多利亞港（　　　）的山水景色，令人心曠神怡。",
+        options: ["華麗", "秀麗", "美麗", "艷麗"],
+        answer: 1,
+        explanation: "「秀麗」專門用來讚美山河、風景清秀美麗（如「風景秀麗」）；「華麗」多形容服飾、宮殿或詞藻豪華。"
+      },
+
+      // === 第三關：四字詞語寶箱（第 13–16 題） ===
+      {
+        id: 13,
+        stage: "第三關：四字詞語寶箱",
+        dimension: "fourChar",
+        relationName: "「全神貫注」的運用",
+        question: "美勞課上，家豪正（　　　）地用彩紙摺一隻小紙鶴，連下課鈴聲響了也沒有察覺。",
+        options: ["東張西望", "全神貫注", "心不在焉", "手忙腳亂"],
+        answer: 1,
+        explanation: "「全神貫注」指全部精神高度集中，與後面「連下課鈴聲響了也沒有察覺」完全吻合；「東張西望」和「心不在焉」意思相反。"
+      },
+      {
+        id: 14,
+        stage: "第三關：四字詞語寶箱",
+        dimension: "fourChar",
+        relationName: "「興高采烈」的運用",
+        question: "老師宣布下星期五全級同學將前往香港科學館參觀，大家聽後都（　　　）地歡呼起來。",
+        options: ["垂頭喪氣", "興高采烈", "悶悶不樂", "無精打采"],
+        answer: 1,
+        explanation: "「興高采烈」形容興致很高、非常開心的樣子，貼合同學們聽到去參觀時歡呼雀躍的心情；其他三個詞都表示不開心或沒精神。"
+      },
+      {
+        id: 15,
+        stage: "第三關：四字詞語寶箱",
+        dimension: "fourChar",
+        relationName: "「津津有味」的運用",
+        question: "這本《西遊記》繪本故事非常精彩，弟弟坐在沙發上讀得（　　　），連最喜歡的動畫片開始了都忘了看。",
+        options: ["索然無味", "津津有味", "鴉雀無聲", "目瞪口呆"],
+        answer: 1,
+        explanation: "「津津有味」形容讀書、聽故事或吃東西時興趣濃厚、非常有味道；「索然無味」意思是枯燥無趣。"
+      },
+      {
+        id: 16,
+        stage: "第三關：四字詞語寶箱",
+        dimension: "fourChar",
+        relationName: "「迫不及待」的運用",
+        question: "生日派對上，小晴一收到爸爸送給她的百科全書，便（　　　）地拆開包裝紙，翻開第一頁讀了起來。",
+        options: ["猶豫不決", "迫不及待", "漫不經心", "慢條斯理"],
+        answer: 1,
+        explanation: "「迫不及待」形容心情十分急切，一刻也不能等待，符合小晴收到期盼已久的禮物時興奮急切的樣子。"
+      },
+
+      // === 第四關：火眼金睛辨詞屋（第 17–20 題） ===
+      {
+        id: 17,
+        stage: "第四關：火眼金睛辨詞屋",
+        dimension: "wordDiff",
+        relationName: "「陸續」vs「繼續」",
+        question: "早上七時四十五分，同學們背著書包（　　　）走進校園，跟站在校門口的老師問好。",
+        options: ["繼續", "陸續", "連續", "持續"],
+        answer: 1,
+        explanation: "「陸續」表示一個接一個、有先有後地來到，最符合同學們分批回校的情景；「繼續」指中斷後接著做（如「繼續寫字」）。"
+      },
+      {
+        id: 18,
+        stage: "第四關：火眼金睛辨詞屋",
+        dimension: "wordDiff",
+        relationName: "「欣賞」vs「觀賞」",
+        question: "週末晚上，我們一家人來到海濱長廊，吹著涼爽的海風，（　　　）維港兩岸璀璨美麗的燈光匯演。",
+        options: ["觀賞", "欣賞", "觀看", "張望"],
+        answer: 0,
+        explanation: "「觀賞」多用於用眼睛觀看風景、煙花、花燈或表演（如觀賞燈光匯演）；「欣賞」多用於領略音樂、文章或品德的美好。"
+      },
+      {
+        id: 19,
+        stage: "第四關：火眼金睛辨詞屋",
+        dimension: "wordDiff",
+        relationName: "同音字辨誤：「急忙」",
+        question: "眼看快要遲到了，志明（　　　）把課本放進書包裡，跟媽媽說聲再見便跑出家門。",
+        options: ["及忙", "急忙", "級忙", "極忙"],
+        answer: 1,
+        explanation: "【同音字辨誤】正確寫法是「急忙」（心字底的「急」，表示著急、趕快），形容因為著急而行動很快。千萬不要寫成「及忙」喔！"
+      },
+      {
+        id: 20,
+        stage: "第四關：火眼金睛辨詞屋",
+        dimension: "wordDiff",
+        relationName: "同音字辨誤：「繼續」",
+        question: "最後一關大挑戰！小息結束的鈴聲響起後，同學們立刻回到座位上，拿出課本（　　　）上課。",
+        options: ["計續", "繼續", "記續", "既續"],
+        answer: 1,
+        explanation: "【同音字辨誤】正確寫法是「繼續」（絞絲旁的「繼」，有連接、接著的意思），表示活動中斷後接著進行。千萬不要寫成「計續」或「記續」！"
+      }
+    ];
+
+    // ==========================================
+    // 2. 遊戲狀態管理變數
+    // ==========================================
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let selectedOptionTemp = null;
+    let liveScore = 0;
+    let currentCombo = 0;
+    let maxCombo = 0;
+    let fontSizeMode = 'normal';
+    let isReviewWrongOnly = false;
+
+    // 10 分鐘計時器變數
+    const TOTAL_SECONDS = 600;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isGameFinished = false;
+    let toastTimeout = null;
+    let scoreAnimFrame = null;
+
+    // ==========================================
+    // 3. 初始化與題目準備
+    // ==========================================
+    function cloneAndPrepareQuestions(shuffleMode = false) {
+      let cloned = baseQuestions.map(q => ({
+        ...q,
+        options: [...q.options]
+      }));
+
+      if (shuffleMode) {
+        cloned = cloned.map(q => {
+          const correctText = q.options[q.answer];
+          const shuffledOpts = [...q.options];
+          for (let i = shuffledOpts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+          }
+          return {
+            ...q,
+            options: shuffledOpts,
+            answer: shuffledOpts.indexOf(correctText)
+          };
+        });
+
+        for (let i = cloned.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+        }
+      }
+
+      return cloned;
+    }
+
+    function initGame(shuffleMode = false) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      questions = cloneAndPrepareQuestions(shuffleMode);
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      selectedOptionTemp = null;
+      liveScore = 0;
+      currentCombo = 0;
+      maxCombo = 0;
+      isGameFinished = false;
+      isReviewWrongOnly = false;
+
+      document.getElementById('live-score').textContent = '0';
+      document.getElementById('live-combo').textContent = '0';
+      document.getElementById('result-lobby').classList.add('hidden');
+      document.getElementById('gameplay-section').classList.remove('hidden');
+
+      resetTimer(true);
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 4. 10 分鐘溫馨倒數計時器邏輯
+    // ==========================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 60 && remainingSeconds > 0) {
+        display.classList.remove('text-skyMain', 'text-rose-600');
+        display.classList.add('text-amber-600');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-skyMain', 'text-amber-600');
+        display.classList.add('text-rose-600');
+      } else {
+        display.classList.remove('text-amber-600', 'text-rose-600');
+        display.classList.add('text-skyMain');
+      }
+    }
+
+    function toggleTimer() {
+      if (isGameFinished) return;
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btnText.textContent = '繼續';
+        btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+        btn.classList.add('bg-leafMain', 'hover:bg-leafDark');
+      } else {
+        if (remainingSeconds === 0) remainingSeconds = TOTAL_SECONDS;
+        isTimerRunning = true;
+        btnText.textContent = '暫停';
+        btn.classList.remove('bg-leafMain', 'hover:bg-leafDark');
+        btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+
+            if (remainingSeconds === 120) {
+              showToast('⏰ 還餘 2 分鐘囉！', '小冒險家加油！距離 10 分鐘還有 2 分鐘，細心讀句子完成餘下關卡吧！', 'info');
+            }
+
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isTimerRunning = false;
+              btnText.textContent = '時間到';
+              btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+              btn.classList.add('bg-slate-400');
+              showToast('⌛ 10 分鐘時間到囉！', '別緊張！小松鼠會等你完成全部 20 關才查看總分數喔！', 'warning');
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(autoStart = false) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerDisplay();
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+      btnText.textContent = '開始計時';
+      btn.className = 'ml-1 px-2.5 py-1 rounded-xl bg-leafMain hover:bg-leafDark text-white text-xs font-extrabold transition cursor-pointer';
+
+      if (autoStart) {
+        toggleTimer();
+      }
+    }
+
+    // ==========================================
+    // 5. 溫馨提示橫幅與小錦囊開關
+    // ==========================================
+    function showToast(title, message, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-5 py-4 transition-all duration-300';
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        iconEl.textContent = '⌛';
+      } else if (type === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        iconEl.textContent = '🌰';
+      } else {
+        banner.classList.add('bg-leafLight', 'border-emerald-300', 'text-emerald-950');
+        iconEl.textContent = '🐿️';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function toggleGuideBook() {
+      const body = document.getElementById('guide-body');
+      const chevron = document.getElementById('guide-chevron');
+      if (!body || !chevron) return;
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        chevron.textContent = '收合錦囊 ▲';
+      } else {
+        body.classList.add('hidden');
+        chevron.textContent = '打開錦囊 ▼';
+      }
+    }
+
+    function setFontSize(mode) {
+      fontSizeMode = mode;
+      const btnNormal = document.getElementById('font-normal');
+      const btnLarge = document.getElementById('font-large');
+
+      if (mode === 'large') {
+        btnLarge.className = 'px-2.5 py-1 text-xs font-extrabold rounded-lg bg-leafMain text-white shadow-xs cursor-pointer';
+        btnNormal.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnNormal.className = 'px-2.5 py-1 text-xs font-extrabold rounded-lg bg-leafMain text-white shadow-xs cursor-pointer';
+        btnLarge.className = 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer';
+      }
+
+      if (!isGameFinished) {
+        renderCurrentQuestion();
+      } else {
+        renderReviewList();
+      }
+    }
+
+    // ==========================================
+    // 6. 魔法松果收集進度 & 20 關卡小地圖
+    // ==========================================
+    function renderTrackAndMap() {
+      const trackContainer = document.getElementById('acorn-track');
+      const mapContainer = document.getElementById('stage-map');
+      trackContainer.innerHTML = '';
+      mapContainer.innerHTML = '';
+
+      let collectedCount = 0;
+
+      questions.forEach((q, idx) => {
+        const record = userAnswers[idx];
+        const isCurrent = idx === currentIndex && !isGameFinished;
+
+        // 松果進度槽
+        const acornSlot = document.createElement('div');
+        if (record && record.isCorrect) {
+          collectedCount++;
+          acornSlot.className = 'h-4 sm:h-5 rounded-md bg-gradient-to-t from-amber-500 to-yellow-200 shadow-xs border border-white transition-all duration-300';
+          acornSlot.title = `第 ${idx + 1} 關：已收集魔法松果 ✓`;
+        } else if (record && !record.isCorrect) {
+          acornSlot.className = 'h-4 sm:h-5 rounded-md bg-rose-400/90 border border-rose-200 transition-all duration-300';
+          acornSlot.title = `第 ${idx + 1} 關：小樹葉（答錯）`;
+        } else {
+          acornSlot.className = 'h-3.5 sm:h-4 rounded-md bg-emerald-950/50 border border-emerald-400/40 transition-all duration-300';
+          acornSlot.title = `第 ${idx + 1} 關：尚未開啟`;
+        }
+        trackContainer.appendChild(acornSlot);
+
+        // 1~20 關卡按鈕
+        const mapBtn = document.createElement('button');
+        mapBtn.type = 'button';
+        mapBtn.textContent = idx + 1;
+        mapBtn.addEventListener('click', () => jumpToQuestion(idx));
+
+        let btnStyle = 'h-8 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center ';
+        if (isCurrent) {
+          btnStyle += 'bg-peachMain text-white ring-2 ring-orange-300 scale-105 shadow-xs';
+        } else if (record && record.isCorrect) {
+          btnStyle += 'bg-leafLight text-leafDark border border-emerald-300 hover:bg-emerald-200/70';
+        } else if (record && !record.isCorrect) {
+          btnStyle += 'bg-rose-100 text-rose-700 border border-rose-300 hover:bg-rose-200/70';
+        } else {
+          btnStyle += 'bg-slate-100 text-slate-600 hover:bg-sunLight hover:text-amber-900';
+        }
+
+        mapBtn.className = btnStyle;
+        mapContainer.appendChild(mapBtn);
+      });
+
+      document.getElementById('acorns-count').textContent = collectedCount;
+    }
+
+    function jumpToQuestion(idx) {
+      if (isGameFinished) return;
+      currentIndex = idx;
+      selectedOptionTemp = null;
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 7. 渲染當前題目與即時鼓勵回饋
+    // ==========================================
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
+    function renderCurrentQuestion() {
+      const q = questions[currentIndex];
+      const record = userAnswers[currentIndex];
+      const isAnswered = record !== null;
+
+      document.getElementById('current-stage-badge').textContent = q.stage;
+      document.getElementById('current-q-num').textContent = currentIndex + 1;
+
+      const qTextEl = document.getElementById('question-text');
+      qTextEl.innerHTML = q.question;
+      qTextEl.className = fontSizeMode === 'large'
+        ? 'text-2xl sm:text-[26px] font-black text-slate-800 leading-relaxed'
+        : 'text-xl sm:text-[23px] font-black text-slate-800 leading-relaxed';
+
+      const statusEl = document.getElementById('current-q-status');
+      if (!isAnswered) {
+        statusEl.textContent = '🐿️ 請選出最適合的詞語';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-leafLight text-leafDark';
+      } else if (record.isCorrect) {
+        statusEl.textContent = '🌰 答對啦（+5 分）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-leafMain';
+      } else {
+        statusEl.textContent = '💡 已作答（看看小貼士）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+      }
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      const optTextClass = fontSizeMode === 'large' ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl';
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let cardCls = 'forest-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none ';
+        let badgeCls = 'w-9 h-9 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shrink-0 ';
+        let tagHTML = '';
+
+        if (!isAnswered) {
+          btn.addEventListener('click', () => selectOption(optIdx));
+          if (selectedOptionTemp === optIdx) {
+            cardCls += 'border-leafMain bg-leafLight/75 ring-2 ring-emerald-300 cursor-pointer';
+            badgeCls += 'bg-leafMain text-white';
+          } else {
+            cardCls += 'border-slate-200 bg-white hover:border-leafMain/70 hover:bg-sunLight/45 cursor-pointer';
+            badgeCls += 'bg-sunLight text-amber-900 border border-amber-200';
+          }
+        } else {
+          cardCls += 'cursor-default ';
+          if (optIdx === q.answer) {
+            cardCls += 'border-leafMain bg-leafLight/85';
+            badgeCls += 'bg-leafMain text-white';
+            tagHTML = '<span class="ml-auto text-xs sm:text-sm font-black text-leafMain shrink-0">✓ 正確答案</span>';
+          } else if (optIdx === record.selectedIdx && !record.isCorrect) {
+            cardCls += 'border-roseMain bg-roseLight/85';
+            badgeCls += 'bg-roseMain text-white';
+            tagHTML = '<span class="ml-auto text-xs sm:text-sm font-black text-roseMain shrink-0">✗ 你選的</span>';
+          } else {
+            cardCls += 'border-slate-200 bg-slate-50/60 opacity-70';
+            badgeCls += 'bg-slate-200 text-slate-600';
+          }
+        }
+
+        btn.className = cardCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${optionLetters[optIdx]}</span>
+          <span class="${optTextClass} font-extrabold text-slate-800 tracking-wide flex-1">${optText}</span>
+          ${tagHTML}
+        `;
+        grid.appendChild(btn);
+      });
+
+      // 即時回饋卡
+      const feedbackBox = document.getElementById('instant-feedback-box');
+      if (isAnswered) {
+        feedbackBox.classList.remove('hidden');
+        const emojiEl = document.getElementById('feedback-emoji');
+        const headingEl = document.getElementById('feedback-heading');
+        const relTagEl = document.getElementById('feedback-relation-tag');
+        const expEl = document.getElementById('feedback-explanation');
+
+        relTagEl.textContent = `詞語考點：${q.relationName}`;
+        expEl.textContent = q.explanation;
+
+        if (record.isCorrect) {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-leafLight/75 text-emerald-950 animate-fruit';
+          emojiEl.textContent = '🌰';
+          headingEl.textContent = currentCombo >= 2
+            ? `太棒了！連續答對 ${currentCombo} 題！小松鼠收到一顆魔法松果（+5 分）！`
+            : '答對啦！成功收集到一顆魔法松果（+5 分）！';
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-leafMain border border-emerald-200';
+        } else {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50/90 text-rose-950 animate-wiggle';
+          emojiEl.textContent = '💡';
+          headingEl.textContent = `沒關係，看看小貼士！正確答案是【${optionLetters[q.answer]}. ${q.options[q.answer]}】`;
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-rose-700 border border-rose-200';
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // 底部操作按鈕顯示切換
+      const btnPrev = document.getElementById('btn-prev-q');
+      const btnSubmit = document.getElementById('btn-submit-q');
+      const btnNext = document.getElementById('btn-next-q');
+      const btnFinish = document.getElementById('btn-finish-game');
+
+      btnPrev.disabled = currentIndex === 0;
+
+      if (!isAnswered) {
+        btnSubmit.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+        btnFinish.classList.add('hidden');
+      } else {
+        btnSubmit.classList.add('hidden');
+        const allAnswered = userAnswers.every(ans => ans !== null);
+        if (allAnswered) {
+          btnFinish.classList.remove('hidden');
+          if (currentIndex < questions.length - 1) {
+            btnNext.classList.remove('hidden');
+          } else {
+            btnNext.classList.add('hidden');
+          }
+        } else {
+          btnFinish.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.textContent = currentIndex < questions.length - 1 ? '下一關 ▶' : '前往未答的關卡 ▶';
+        }
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      selectedOptionTemp = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function submitCurrentQuestion() {
+      if (userAnswers[currentIndex] !== null) return;
+
+      if (selectedOptionTemp === null) {
+        showToast('🐿️ 還沒點選詞語喔！', '請先點選 A、B、C 或 D 其中一個詞語，再按「確定答案」！', 'error');
+        return;
+      }
+
+      if (!isTimerRunning && remainingSeconds === TOTAL_SECONDS) {
+        toggleTimer();
+      }
+
+      const q = questions[currentIndex];
+      const isCorrect = selectedOptionTemp === q.answer;
+
+      userAnswers[currentIndex] = {
+        selectedIdx: selectedOptionTemp,
+        isCorrect: isCorrect
+      };
+
+      if (isCorrect) {
+        liveScore += 5;
+        currentCombo++;
+        if (currentCombo > maxCombo) maxCombo = currentCombo;
+      } else {
+        currentCombo = 0;
+      }
+
+      document.getElementById('live-score').textContent = liveScore;
+      document.getElementById('live-combo').textContent = currentCombo;
+
+      const comboBadge = document.getElementById('combo-badge');
+      comboBadge.classList.add('scale-125');
+      setTimeout(() => comboBadge.classList.remove('scale-125'), 250);
+
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        selectedOptionTemp = null;
+        renderTrackAndMap();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      } else {
+        const firstUnanswered = userAnswers.findIndex(ans => ans === null);
+        if (firstUnanswered !== -1) {
+          currentIndex = firstUnanswered;
+        }
+      }
+      selectedOptionTemp = null;
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 8. 終點結算成績單與四大詞語能力表現分析
+    // ==========================================
+    function showFinalLobby() {
+      const missingIdx = userAnswers.findIndex(ans => ans === null);
+      if (missingIdx !== -1) {
+        currentIndex = missingIdx;
+        selectedOptionTemp = null;
+        renderTrackAndMap();
+        renderCurrentQuestion();
+        showToast('🗺️ 還有關卡沒有完成喔！', `小松鼠幫你跳到第 ${missingIdx + 1} 關啦，完成全部 20 關就能看總分數！`, 'info');
+        return;
+      }
+
+      isGameFinished = true;
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      }
+
+      renderTrackAndMap();
+
+      document.getElementById('gameplay-section').classList.add('hidden');
+      const lobby = document.getElementById('result-lobby');
+      lobby.classList.remove('hidden');
+
+      let correctCount = 0;
+      const dimStats = {
+        actionColloc: { correct: 0, total: 0 },
+        adjDesc: { correct: 0, total: 0 },
+        fourChar: { correct: 0, total: 0 },
+        wordDiff: { correct: 0, total: 0 }
+      };
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        dimStats[q.dimension].total++;
+        if (rec && rec.isCorrect) {
+          correctCount++;
+          dimStats[q.dimension].correct++;
+        }
+      });
+
+      const finalScore = correctCount * 5;
+      const wrongCount = questions.length - correctCount;
+      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+      const spentMins = Math.floor(elapsedSeconds / 60);
+      const spentSecs = elapsedSeconds % 60;
+
+      animateFinalScore(finalScore);
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-max-combo').textContent = maxCombo;
+      document.getElementById('stat-time-spent').textContent = elapsedSeconds === 0 ? '未計時' : `${spentMins} 分 ${spentSecs} 秒`;
+
+      const timeBadge = document.getElementById('final-time-badge');
+      if (remainingSeconds > 0) {
+        timeBadge.textContent = '⏱️ 10分鐘內準時完成！';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-leafLight text-leafDark';
+      } else {
+        timeBadge.textContent = '⌛ 堅持完成全部 20 關！';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-peachLight text-peachDark';
+      }
+
+      const starsRow = document.getElementById('final-stars-row');
+      const rankBadge = document.getElementById('forest-rank-badge');
+      const greetingEl = document.getElementById('final-greeting');
+      const commentEl = document.getElementById('final-comment');
+
+      if (finalScore >= 90) {
+        starsRow.textContent = '⭐⭐⭐⭐⭐';
+        rankBadge.textContent = '🏆 稱號：森林詞語小狀元（90–100分）';
+        greetingEl.textContent = '太厲害了！你幫小松鼠收集了滿滿一籃魔法松果！🌟';
+        commentEl.textContent = '你把三年級的常用詞語、四字詞語和同音字都記得清清楚楚，真是三年級的語文小明星！';
+        launchCelebration();
+      } else if (finalScore >= 75) {
+        starsRow.textContent = '⭐⭐⭐⭐';
+        rankBadge.textContent = '🥇 稱號：金牌森林探險家（75–89分）';
+        greetingEl.textContent = '表現非常棒！你是優秀的小三詞語探險家！👏';
+        commentEl.textContent = '你答對了大部分題目！點一下「只看答錯的題目」看看老師小貼士，下次一定能拿 100 分！';
+        launchCelebration();
+      } else if (finalScore >= 60) {
+        starsRow.textContent = '⭐⭐⭐';
+        rankBadge.textContent = '🐿️ 稱號：勇敢見習小護林員（60–74分）';
+        greetingEl.textContent = '順利過關！恭喜你成為「見習小護林員」！💪';
+        commentEl.textContent = '建議打開上面的「小三詞語填充小錦囊」，對照答錯的題目多讀幾次例句喔！';
+      } else {
+        starsRow.textContent = '⭐⭐';
+        rankBadge.textContent = '🌱 稱號：努力森林小學徒（60分以下）';
+        greetingEl.textContent = '勇敢完成 20 關詞語大冒險！給你拍拍手！✨';
+        commentEl.textContent = '先看看下面的老師小貼士和上面的「小三詞語填充小錦囊」，再按「再玩一次」挑戰吧！';
+      }
+
+      updateDimBar('actionColloc', dimStats.actionColloc);
+      updateDimBar('adjDesc', dimStats.adjDesc);
+      updateDimBar('fourChar', dimStats.fourChar);
+      updateDimBar('wordDiff', dimStats.wordDiff);
+
+      renderReviewList();
+      lobby.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateDimBar(key, stat) {
+      const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+      document.getElementById(`dim-${key}-text`).textContent = `${stat.correct}/${stat.total} 題`;
+      document.getElementById(`dim-${key}-bar`).style.width = `${pct}%`;
+    }
+
+    function animateFinalScore(target) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      const el = document.getElementById('final-score-number');
+      const duration = 750;
+      const start = performance.now();
+
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) {
+          scoreAnimFrame = requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      }
+      scoreAnimFrame = requestAnimationFrame(step);
+    }
+
+    // ==========================================
+    // 9. 渲染全部 20 題答案回顧清單 & 只看答錯的題目
+    // ==========================================
+    function renderReviewList() {
+      const container = document.getElementById('review-list-container');
+      container.innerHTML = '';
+
+      const qTextSize = fontSizeMode === 'large' ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl';
+      let wrongTotal = 0;
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        const isCorrect = rec && rec.isCorrect;
+        if (!isCorrect) wrongTotal++;
+
+        if (isReviewWrongOnly && isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = isCorrect
+          ? 'p-4 sm:p-5 rounded-2xl border-2 border-emerald-200 bg-leafLight/30 space-y-2.5'
+          : 'p-4 sm:p-5 rounded-2xl border-2 border-rose-200 bg-rose-50/45 space-y-2.5';
+
+        const statusBadge = isCorrect
+          ? '<span class="px-3 py-0.5 rounded-full bg-leafLight text-leafMain text-xs sm:text-sm font-black">✓ 答對（+5分）</span>'
+          : '<span class="px-3 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-black">✗ 答錯</span>';
+
+        const userChoiceText = rec ? `${optionLetters[rec.selectedIdx]}. ${q.options[rec.selectedIdx]}` : '未作答';
+        const correctChoiceText = `${optionLetters[q.answer]}. ${q.options[q.answer]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-leafMain text-white font-black text-xs sm:text-sm flex items-center justify-center">${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white border border-emerald-200 text-leafDark text-xs font-bold">${q.relationName}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="${qTextSize} font-extrabold text-slate-800 leading-relaxed">${q.question}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base pt-1">
+            <div class="px-3.5 py-2 rounded-xl ${isCorrect ? 'bg-emerald-100/80 text-emerald-950' : 'bg-rose-100/80 text-rose-950'} font-bold">
+              你選的：${userChoiceText}
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-emerald-100/90 text-emerald-950 font-bold">
+              正確答案：${correctChoiceText}
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-emerald-200/80 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <strong class="text-leafDark">💡 老師小貼士：</strong>${q.explanation}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      const noWrongMsg = document.getElementById('no-wrong-review-msg');
+      if (isReviewWrongOnly && wrongTotal === 0) {
+        noWrongMsg.classList.remove('hidden');
+      } else {
+        noWrongMsg.classList.add('hidden');
+      }
+    }
+
+    function toggleReviewWrongFilter() {
+      isReviewWrongOnly = !isReviewWrongOnly;
+      const btn = document.getElementById('btn-review-wrong-only');
+      const textEl = document.getElementById('review-filter-text');
+
+      if (isReviewWrongOnly) {
+        btn.className = 'px-4 py-2 rounded-2xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '顯示全部題目';
+      } else {
+        btn.className = 'px-4 py-2 rounded-2xl border-2 border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '只看答錯的題目';
+      }
+      renderReviewList();
+    }
+
+    function restartAdventure() {
+      const shuffleChecked = document.getElementById('chk-shuffle-replay').checked;
+      initGame(shuffleChecked);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 10. 純 Canvas 慶祝彩紙動畫
+    // ==========================================
+    function launchCelebration() {
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#16A34A', '#EAB308', '#F97316', '#0284C7', '#DB2777', '#8B5CF6'];
+      const pieces = [];
+
+      for (let i = 0; i < 100; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3,
+          vy: Math.random() * 3.5 + 2,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.15
+        });
+      }
+
+      let frameCount = 0;
+      function draw() {
+        frameCount++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frameCount < 150) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('celebration-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // 統一綁定事件監聽器並初始化遊戲
+    function setupApp() {
+      const bindClick = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', handler);
+      };
+
+      bindClick('font-normal', () => setFontSize('normal'));
+      bindClick('font-large', () => setFontSize('large'));
+      bindClick('btn-toggle-timer', toggleTimer);
+      bindClick('btn-reset-timer', () => resetTimer(false));
+      bindClick('btn-hide-toast', hideToast);
+      bindClick('btn-toggle-guide', toggleGuideBook);
+      bindClick('btn-prev-q', prevQuestion);
+      bindClick('btn-submit-q', submitCurrentQuestion);
+      bindClick('btn-next-q', nextQuestion);
+      bindClick('btn-finish-game', showFinalLobby);
+      bindClick('btn-restart-adventure', restartAdventure);
+      bindClick('btn-review-wrong-only', toggleReviewWrongFilter);
+
+      initGame(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupApp);
+    } else {
+      setupApp();
+    }
+  </script>
+
+</body></html>
