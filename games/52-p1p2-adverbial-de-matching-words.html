@@ -1,0 +1,1189 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動詞前面「地」字配對樂 - 小學一、二年級語文樂園</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 圓潤清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與陽光活力樂園視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FEF3C7 0%, #E0F2FE 48%, #DCFCE7 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 單字選項大按鈕立體觸感（適合一、二年級小手點擊） */
+        .char-choice-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 7px 0 #CBD5E1;
+        }
+        .char-choice-btn:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 11px 0 #94A3B8;
+        }
+        .char-choice-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 答對狀態 */
+        .btn-correct {
+            background-color: #10B981 !important;
+            border-color: #059669 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 7px 0 #047857 !important;
+            transform: scale(1.05);
+        }
+
+        /* 答錯狀態 */
+        .btn-wrong {
+            background-color: #F43F5E !important;
+            border-color: #E11D48 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 7px 0 #BE123C !important;
+        }
+
+        /* 活力動作緩慢跳躍動畫 */
+        @keyframes actionBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.06); }
+        }
+        .animate-action-bounce {
+            animation: actionBounce 2.2s ease-in-out infinite;
+        }
+
+        /* 空格呼吸閃爍動畫 */
+        @keyframes pulseSlot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .slot-pulse {
+            animation: pulseSlot 1.8s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3\.5{height:0.875rem}.h-7{height:1.75rem}.max-h-80{max-height:20rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-amber-700{--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-900{--tw-bg-opacity:1;background-color:rgb(120 53 15 / var(--tw-bg-opacity, 1))}.bg-amber-900\/90{background-color:rgb(120 53 15 / 0.9)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(69 26 3 / var(--tw-bg-opacity, 1))}.bg-black\/20{background-color:rgb(0 0 0 / 0.2)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-orange-400{--tw-gradient-to:rgb(251 146 60 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fb923c var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-orange-500{--tw-gradient-to:rgb(249 115 22 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f97316 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-orange-600{--tw-gradient-to:rgb(234 88 12 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #ea580c var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/95{color:rgb(255 255 255 / 0.95)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-amber-300{-webkit-text-decoration-color:#fcd34d;text-decoration-color:#fcd34d}.decoration-2{text-decoration-thickness:2px}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/30{--tw-shadow-color:rgb(245 158 11 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:from-amber-700:hover{--tw-gradient-from:#b45309 var(--tw-gradient-from-position);--tw-gradient-to:rgb(180 83 9 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-emerald-700:hover{--tw-gradient-to:#047857 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-3\.5{gap:0.875rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-amber-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-12 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-amber-600 text-white px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-4 shadow">
+                <span>🎯 小學一、二年級語文樂園</span>
+                <span>•</span>
+                <span>共 20 個「形容詞＋地＋動詞」挑戰</span>
+            </div>
+            
+            <div class="text-6xl sm:text-8xl mb-4 animate-action-bounce">🐝🎶</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                動詞前面「地」字<span class="text-amber-600">單字配對樂</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
+                各位一、二年級的小朋友你好呀！放在動詞前面、用來描寫動作樣子的詞語，後面通常會跟著土字旁的「<span class="font-black text-amber-700">地</span>」字喔！請看一看詞語字卡、後面的動作和圖畫線索，選出正確的單字吧（例如：看到「<span class="font-black text-amber-600">快〔？〕地</span> ＋ <span class="font-black text-emerald-700">唱歌</span>」，就要選出心情高興的「<span class="font-black text-pink-600">樂</span>」字組成「<span class="font-black text-sky-600">快樂地唱歌</span>」；看到「<span class="font-black text-amber-600">勤〔？〕地</span> ＋ <span class="font-black text-emerald-700">採花蜜</span>」，就要選出「<span class="font-black text-indigo-600">勞</span>」字組成「<span class="font-black text-sky-600">勤勞地採花蜜</span>」）！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，闖完 20 題就能獲封專屬榮譽稱號！
+            </p>
+
+            <!-- 遊戲特色卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl mb-8 text-left">
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="text-3xl mb-1">🏃</div>
+                    <h3 class="font-black text-amber-900 mb-1">20 個動詞前「地」字搭配</h3>
+                    <p class="text-xs sm:text-sm text-amber-800">精選快樂地唱歌、勤勞地採花蜜、勇敢地向前走、安靜地看書等 20 組必學短語！</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200">
+                    <div class="text-3xl mb-1">📖</div>
+                    <h3 class="font-black text-emerald-900 mb-1">詞義小意思＋即時計分</h3>
+                    <p class="text-xs sm:text-sm text-emerald-800">點選單字卡馬上知道對錯和分數，還有語音朗讀完整短語和造句示範！</p>
+                </div>
+                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="text-3xl mb-1">👑</div>
+                    <h3 class="font-black text-sky-900 mb-1">獲封語文小狀元稱號</h3>
+                    <p class="text-xs sm:text-sm text-sky-800">完成 20 題就能拿到閃亮獎章，還能回顧錯題複習「地」字用法。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-5 bg-gradient-to-r from-amber-600 via-orange-500 to-emerald-600 hover:from-amber-700 hover:to-emerald-700 text-white font-black text-2xl rounded-3xl shadow-xl shadow-amber-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🚀 開始挑戰（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-amber-950 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-amber-500 text-amber-950 font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-category" class="bg-amber-900 text-amber-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-amber-700">
+                        😄 心情動作描寫
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-amber-900/90 px-4 py-1.5 rounded-2xl border border-amber-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-amber-200 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-amber-300">分</span>
+                    </div>
+
+                    <!-- 音效與語音開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換聲音" class="p-2 bg-amber-900 hover:bg-amber-800 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3.5">
+                <div id="progress-bar" class="bg-gradient-to-r from-amber-500 via-orange-400 to-emerald-500 h-3.5 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-base sm:text-lg font-black text-slate-700">
+                        🎯 看看圖畫和後面的動作，選出正確的單字吧！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 聽聽詞語線索</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-center gap-2.5">
+                    <span class="text-2xl">🔍</span>
+                    <div>
+                        <span class="font-black">詞語線索：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 「形容詞 ＋ 地 ＋ 動詞」智慧字卡大看板 -->
+                <div id="phrase-banner" class="rounded-[2rem] p-6 sm:p-9 shadow-xl border-4 border-amber-200 flex flex-col items-center justify-center relative transition-colors duration-300" style="background-color: #D97706;">
+                    <!-- 特色圖示與動作分類小牌 -->
+                    <div class="flex items-center gap-3 mb-4 bg-white/95 px-4 py-1.5 rounded-full shadow">
+                        <span id="question-emoji" class="text-3xl sm:text-4xl">🎶</span>
+                        <span id="phrase-tag-label" class="text-xs sm:text-sm font-black tracking-wider text-amber-950">描寫「唱歌」的樣子</span>
+                        <button onclick="speakCurrentHintOrPhrase()" title="聽聽提示" class="w-7 h-7 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full flex items-center justify-center text-sm cursor-pointer transition transform hover:scale-110">
+                            🔊
+                        </button>
+                    </div>
+
+                    <!-- 大字方塊組（包含「地」字連接詞尾與後方的「動詞牌」） -->
+                    <div id="phrase-tiles-container" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 my-1">
+                        <!-- 動態插入單字方塊、空格方塊與動詞牌 -->
+                    </div>
+
+                    <!-- 動詞前修飾結構提示標籤 -->
+                    <div class="mt-3 text-white/95 text-xs sm:text-sm font-bold tracking-widest flex items-center gap-1.5 bg-black/20 px-4 py-1 rounded-full">
+                        <span>✨</span>
+                        <span>形容詞 ＋ 地（土部） ＋ <span id="verb-badge-text" class="underline decoration-amber-300 decoration-2">動詞</span></span>
+                        <span>✨</span>
+                    </div>
+                </div>
+
+                <!-- 四個單字選項按鈕 -->
+                <div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-3 text-center">
+                        👇 點選下面正確的單字卡片（馬上知道分數和答案喔！）
+                    </div>
+                    <div id="options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+                        <!-- 動態生成 4 個超大單字按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 即時回饋與詞語意思、造句示範面板 (點選後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">答對了！語文小達人真棒！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3.5 bg-amber-950 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確完整短語與淺白解釋、造句 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-amber-600 text-white px-3 py-1 rounded-xl">正確短語</span>
+                            <span id="correct-phrase-display" class="text-2xl sm:text-3xl font-black text-emerald-600 tracking-wider">🎶 快樂地唱歌</span>
+                            <button onclick="speakFullPhrase()" class="px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer flex items-center gap-1">
+                                <span>🔊 聽聽短語</span>
+                            </button>
+                        </div>
+                        <div class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-amber-700">📖 詞語小意思：</span>
+                            <span id="phrase-meaning-display">「快樂地」放在動詞「唱歌」前面，形容高興、開心地唱歌的樣子。</span>
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-600 leading-relaxed">
+                            <span class="font-black text-emerald-700">✏️ 造句示範：</span>
+                            <span id="phrase-example-display">小鳥站在樹枝上快樂地唱歌。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-amber-600 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 個動詞前「地」字搭配全部挑戰完成啦！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-action-bounce">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封小學語文榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600 mb-3">
+                超級「地」字小天王
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太厲害啦！20 個放在動詞前面的詞語你全都配對得清清楚楚，你已經完全學會「地」字的用法啦！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">總得分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對題數</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-sky-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-sky-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊（字卡對照，方便家長或老師陪讀） -->
+            <div id="wrong-answers-section" class="w-full max-w-xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>🎯 再認識一次這些動詞前「地」字詞語</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 個動詞前「地」字搭配全部配對成功，你是最厲害的超級「地」字小天王！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-amber-600 via-orange-500 to-emerald-600 hover:from-amber-700 hover:to-emerald-700 text-white font-black text-xl rounded-3xl shadow-lg shadow-amber-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新出題）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學一、二年級繁體中文「放在動詞前面的形容詞／狀態詞（＋地＋動詞）單字配對」題庫 (共 20 題)
+         * 每題皆為「形容詞 ＋ 地 ＋ 動詞」結構（包含「快樂地唱歌」、「勤勞地採花蜜」等 20 組生活化搭配）：
+         * 1.快樂地唱歌 2.勤勞地採花蜜 3.勇敢地向前走 4.安靜地看故事書 5.認真地寫功課
+         * 6.仔細地觀察 7.輕輕地撫摸 8.慢慢地爬行 9.飛快地奔跑 10.大聲地歡呼
+         * 11.整齊地排列 12.開心地拍手 13.有禮貌地問好 14.專心地聽講 15.自由地飛翔
+         * 16.溫暖地擁抱 17.甜甜地微笑 18.悄悄地躲藏 19.努力地攀登 20.細心地照顧
+         */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                category: "🎶 心情動作描寫",
+                color: "#D97706",
+                emoji: "🎶",
+                tagLabel: "描寫「唱歌」的心情",
+                chars: ["快", "樂", "地"],
+                verb: "唱歌",
+                blankIndex: 1,
+                options: ["樂", "心", "活", "笑"],
+                hint: "心情很高興、很歡喜，前面是「快」，後面加上「〔？〕地唱歌」！",
+                meaning: "「快樂地」放在動詞「唱歌」前面，形容心裡非常高興地唱歌。",
+                example: "小鳥站在綠油油的樹枝上快樂地唱歌。"
+            },
+            {
+                id: 2,
+                category: "🐝 態度動作描寫",
+                color: "#CA8A04",
+                emoji: "🐝",
+                tagLabel: "描寫「採花蜜」的態度",
+                chars: ["勤", "勞", "地"],
+                verb: "採花蜜",
+                blankIndex: 1,
+                options: ["勞", "力", "忙", "動"],
+                hint: "不怕辛苦、每天認真工作，前面是「勤」，後面加上「〔？〕地採花蜜」！",
+                meaning: "「勤勞地」放在動詞「採花蜜」前面，形容努力做事、不偷懶。",
+                example: "小蜜蜂每天一早就飛到花園裡勤勞地採花蜜。"
+            },
+            {
+                id: 3,
+                category: "🦁 膽量動作描寫",
+                color: "#EA580C",
+                emoji: "🦁",
+                tagLabel: "描寫「向前走」的膽量",
+                chars: ["勇", "敢", "地"],
+                verb: "向前走",
+                blankIndex: 0,
+                options: ["勇", "猛", "強", "大"],
+                hint: "不怕困難、很有膽量叫做「〔？〕敢地」，前面是「勇」字！",
+                meaning: "「勇敢地」放在動詞「向前走」前面，形容有膽量、不害怕地前進。",
+                example: "小獅子抬起頭勇敢地向前走，一點也不害怕。"
+            },
+            {
+                id: 4,
+                category: "🤫 環境動作描寫",
+                color: "#0284C7",
+                emoji: "🤫",
+                tagLabel: "描寫「看故事書」的樣子",
+                chars: ["安", "靜", "地"],
+                verb: "看故事書",
+                blankIndex: 1,
+                options: ["靜", "淨", "清", "平"],
+                hint: "在圖書館裡不出聲音、不吵鬧叫做「安〔？〕地看故事書」！",
+                meaning: "「安靜地」放在動詞「看故事書」前面，形容沒有吵鬧、靜悄悄地閱讀。",
+                example: "同學們坐在圖書館裡安靜地看故事書。"
+            },
+            {
+                id: 5,
+                category: "✏️ 學習動作描寫",
+                color: "#059669",
+                emoji: "✏️",
+                tagLabel: "描寫「寫功課」的態度",
+                chars: ["認", "真", "地"],
+                verb: "寫功課",
+                blankIndex: 1,
+                options: ["真", "正", "好", "心"],
+                hint: "一筆一畫寫工整、不馬虎叫做「認〔？〕地寫功課」！",
+                meaning: "「認真地」放在動詞「寫功課」前面，形容態度踏實、一點也不隨便。",
+                example: "放學回家後，姐姐坐在書桌前認真地寫功課。"
+            },
+            {
+                id: 6,
+                category: "🔍 探索動作描寫",
+                color: "#0D9488",
+                emoji: "🔍",
+                tagLabel: "描寫「觀察」的樣子",
+                chars: ["仔", "細", "地"],
+                verb: "觀察",
+                blankIndex: 1,
+                options: ["細", "小", "看", "見"],
+                hint: "左邊是絞絲旁（糹），看得很清楚、很周到叫做「仔〔？〕地觀察」！",
+                meaning: "「仔細地」放在動詞「觀察」前面，形容非常細心、不遺漏地看。",
+                example: "我們拿著放大鏡仔細地觀察小螞蟻搬食物。"
+            },
+            {
+                id: 7,
+                category: "🐱 力度動作描寫",
+                color: "#DB2777",
+                emoji: "🐱",
+                tagLabel: "描寫「撫摸」的力度",
+                chars: ["輕", "輕", "地"],
+                verb: "撫摸",
+                blankIndex: 0,
+                options: ["輕", "軟", "慢", "小"],
+                hint: "左邊是「車」字旁，動作很溫柔、不用力氣叫做「〔？〕輕地撫摸」！",
+                meaning: "「輕輕地」放在動詞「撫摸」前面，形容動作柔和、不用力。",
+                example: "妹妹伸出小手輕輕地撫摸小貓咪雪白的毛。"
+            },
+            {
+                id: 8,
+                category: "🐢 速度動作描寫",
+                color: "#16A34A",
+                emoji: "🐢",
+                tagLabel: "描寫「爬行」的速度",
+                chars: ["慢", "慢", "地"],
+                verb: "爬行",
+                blankIndex: 0,
+                options: ["慢", "快", "走", "行"],
+                hint: "左邊是豎心旁（忄），小烏龜一步一步不著急地「〔？〕慢地爬行」！",
+                meaning: "「慢慢地」放在動詞「爬行」前面，形容速度不快、從容移動。",
+                example: "小烏龜在金黃色的沙灘上慢慢地爬行。"
+            },
+            {
+                id: 9,
+                category: "🐆 速度動作描寫",
+                color: "#E11D48",
+                emoji: "🐆",
+                tagLabel: "描寫「奔跑」的速度",
+                chars: ["飛", "快", "地"],
+                verb: "奔跑",
+                blankIndex: 0,
+                options: ["飛", "跑", "跳", "走"],
+                hint: "像小鳥在天上「飛」一樣迅速，形容跑得非常快！",
+                meaning: "「飛快地」放在動詞「奔跑」前面，形容速度極快。",
+                example: "運動會上，選手們像風一樣飛快地奔跑。"
+            },
+            {
+                id: 10,
+                category: "🙌 聲音動作描寫",
+                color: "#9333EA",
+                emoji: "🙌",
+                tagLabel: "描寫「歡呼」的聲音",
+                chars: ["大", "聲", "地"],
+                verb: "歡呼",
+                blankIndex: 1,
+                options: ["聲", "叫", "喊", "音"],
+                hint: "下面有一個「耳」朵，高興得提高嗓門喊叫叫做「大〔？〕地歡呼」！",
+                meaning: "「大聲地」放在動詞「歡呼」前面，形容聲音響亮地慶祝。",
+                example: "看到球隊贏得比賽，大家開心地大聲地歡呼。"
+            },
+            {
+                id: 11,
+                category: "📚 秩序動作描寫",
+                color: "#0369A1",
+                emoji: "📚",
+                tagLabel: "描寫「排列」的樣子",
+                chars: ["整", "齊", "地"],
+                verb: "排列",
+                blankIndex: 1,
+                options: ["齊", "理", "好", "平"],
+                hint: "排成一條直線、有條理一點也不亂叫做「整〔？〕地排列」！",
+                meaning: "「整齊地」放在動詞「排列」前面，形容排得有秩序、不零亂。",
+                example: "圖書角的故事書整齊地排列在書架上。"
+            },
+            {
+                id: 12,
+                category: "👏 心情動作描寫",
+                color: "#EC4899",
+                emoji: "👏",
+                tagLabel: "描寫「拍手」的心情",
+                chars: ["開", "心", "地"],
+                verb: "拍手",
+                blankIndex: 0,
+                options: ["開", "高", "歡", "喜"],
+                hint: "打開心門笑嘻嘻，高高興興地拍掌叫做「〔？〕心地拍手」！",
+                meaning: "「開心地」放在動詞「拍手」前面，形容心情愉快地鼓掌。",
+                example: "看完精彩的魔術表演，小朋友們都開心地拍手。"
+            },
+            {
+                id: 13,
+                category: "🙇‍♂️ 禮貌動作描寫",
+                color: "#4F46E5",
+                emoji: "🙇‍♂️",
+                tagLabel: "描寫「問好」的態度",
+                chars: ["有", "禮", "貌", "地"],
+                verb: "問好",
+                blankIndex: 1,
+                options: ["禮", "理", "力", "里"],
+                hint: "早上見到老師鞠躬說早安，是很懂「〔？〕貌」的好孩子！",
+                meaning: "「有禮貌地」放在動詞「問好」前面，形容謙虛恭敬地向人打招呼。",
+                example: "每天早上校門前，同學們都會向老師有禮貌地問好。"
+            },
+            {
+                id: 14,
+                category: "👂 學習動作描寫",
+                color: "#15803D",
+                emoji: "👂",
+                tagLabel: "描寫「聽講」的態度",
+                chars: ["專", "心", "地"],
+                verb: "聽講",
+                blankIndex: 0,
+                options: ["專", "全", "用", "留"],
+                hint: "集中精神不分心，上課時「〔？〕心地聽講」！",
+                meaning: "「專心地」放在動詞「聽講」前面，形容集中注意力聽老師講課。",
+                example: "上課鐘聲響了，大家坐端正專心地聽講。"
+            },
+            {
+                id: 15,
+                category: "🕊️ 姿態動作描寫",
+                color: "#0284C7",
+                emoji: "🕊️",
+                tagLabel: "描寫「飛翔」的姿態",
+                chars: ["自", "由", "地"],
+                verb: "飛翔",
+                blankIndex: 1,
+                options: ["由", "在", "己", "然"],
+                hint: "不受拘束、想飛去哪裡就飛去哪裡叫做「自〔？〕地飛翔」！",
+                meaning: "「自由地」放在動詞「飛翔」前面，形容無拘無束地飛行。",
+                example: "白鴿展開雪白的翅膀在藍天上自由地飛翔。"
+            },
+            {
+                id: 16,
+                category: "🤗 情感動作描寫",
+                color: "#B45309",
+                emoji: "🤗",
+                tagLabel: "描寫「擁抱」的感覺",
+                chars: ["溫", "暖", "地"],
+                verb: "擁抱",
+                blankIndex: 1,
+                options: ["暖", "熱", "和", "柔"],
+                hint: "左邊是太陽公公（日），讓人心裡覺得暖洋洋的「溫〔？〕地擁抱」！",
+                meaning: "「溫暖地」放在動詞「擁抱」前面，形容充滿愛意與暖意地抱在一起。",
+                example: "好朋友見面時，開心地互相溫暖地擁抱。"
+            },
+            {
+                id: 17,
+                category: "😊 表情動作描寫",
+                color: "#E11D48",
+                emoji: "😊",
+                tagLabel: "描寫「微笑」的樣子",
+                chars: ["甜", "甜", "地"],
+                verb: "微笑",
+                blankIndex: 0,
+                options: ["甜", "香", "美", "好"],
+                hint: "像吃了蜂蜜一樣幸福快樂，嘴角彎彎「〔？〕甜地微笑」！",
+                meaning: "「甜甜地」放在動詞「微笑」前面，形容笑容非常甜美可愛。",
+                example: "小妹妹收到生日蛋糕時，露出了笑容甜甜地微笑。"
+            },
+            {
+                id: 18,
+                category: "🙈 遊戲動作描寫",
+                color: "#7C3AED",
+                emoji: "🙈",
+                tagLabel: "描寫「躲藏」的樣子",
+                chars: ["悄", "悄", "地"],
+                verb: "躲藏",
+                blankIndex: 0,
+                options: ["悄", "輕", "靜", "慢"],
+                hint: "左邊是豎心旁（忄），一點聲音也沒有地「〔？〕悄地躲藏」！",
+                meaning: "「悄悄地」放在動詞「躲藏」前面，形容不發出聲響、不讓人發現地躲起來。",
+                example: "玩捉迷藏時，弟弟悄悄地躲藏在大樹後面。"
+            },
+            {
+                id: 19,
+                category: "⛰️ 運動動作描寫",
+                color: "#16A34A",
+                emoji: "⛰️",
+                tagLabel: "描寫「攀登」的態度",
+                chars: ["努", "力", "地"],
+                verb: "攀登",
+                blankIndex: 1,
+                options: ["力", "心", "氣", "勁"],
+                hint: "把全部「力」氣都使出來往上爬，叫做「努〔？〕地攀登」！",
+                meaning: "「努力地」放在動詞「攀登」前面，形容使出全部力量堅持向上爬。",
+                example: "雖然山路很陡，大家還是堅持著努力地攀登到山頂。"
+            },
+            {
+                id: 20,
+                category: "🌱 愛護動作描寫",
+                color: "#059669",
+                emoji: "🌱",
+                tagLabel: "描寫「照顧」的態度",
+                chars: ["細", "心", "地"],
+                verb: "照顧",
+                blankIndex: 0,
+                options: ["細", "小", "愛", "好"],
+                hint: "左邊是絞絲旁（糹），每天澆水施肥、處處留心叫做「〔？〕心地照顧」！",
+                meaning: "「細心地」放在動詞「照顧」前面，形容用心周到地照料。",
+                example: "在我們細心地照顧下，陽台上的小花終於開花了。"
+            }
+        ];
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效與語音開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 使用瀏覽器內建語音朗讀繁體中文短語（適合一、二年級聽讀）
+        function speakText(text) {
+            if (!soundEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'zh-HK';
+                    utter.rate = 0.85;
+                    utter.pitch = 1.08;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {
+                console.warn("語音朗讀略過:", e);
+            }
+        }
+
+        function speakCurrentHintOrPhrase() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            if (isAnswered) {
+                speakFullPhrase();
+            } else {
+                speakText(`猜猜看係邊個單字？${q.hint}`);
+            }
+        }
+
+        function speakFullPhrase() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            const fullPhrase = q.chars.join('') + q.verb;
+            speakText(fullPhrase);
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 渲染「形容詞 ＋ 地 ＋ 動詞」智慧字卡方塊（清楚區分土部「地」字與後方動詞牌）
+        function renderPhraseTiles(q, filledChar = null, isCorrect = null) {
+            const container = document.getElementById('phrase-tiles-container');
+            container.innerHTML = '';
+
+            const sizeClass = q.chars.length >= 4
+                ? "w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20 text-3xl sm:text-4xl"
+                : "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 text-4xl sm:text-5xl";
+
+            // 1. 渲染「形容詞 ＋ 地」字卡方塊
+            q.chars.forEach((char, idx) => {
+                const isBlank = idx === q.blankIndex;
+                const isParticleDi = idx === q.chars.length - 1 && char === "地";
+                const box = document.createElement('div');
+
+                if (!isBlank) {
+                    box.textContent = char;
+                    if (isParticleDi) {
+                        // 土部「地」字連接詞尾採用柔和琥珀金底設計，提醒小朋友動詞前面用「地」
+                        box.className = `${sizeClass} bg-amber-100/95 rounded-2xl sm:rounded-3xl shadow-md flex items-center justify-center font-black text-amber-800 border-2 border-amber-300`;
+                    } else {
+                        // 已知形容詞單字（白底深字智慧方格）
+                        box.className = `${sizeClass} bg-white rounded-2xl sm:rounded-3xl shadow-md flex items-center justify-center font-black text-slate-900 border-2 border-amber-100`;
+                    }
+                } else {
+                    // 挖空等待配對的單字格
+                    if (filledChar === null) {
+                        box.textContent = "？";
+                        box.className = `slot-pulse ${sizeClass} bg-amber-200 border-4 border-dashed border-white rounded-2xl sm:rounded-3xl shadow-inner flex items-center justify-center font-black text-amber-950`;
+                    } else if (isCorrect) {
+                        box.textContent = filledChar;
+                        box.className = `${sizeClass} bg-emerald-400 border-4 border-white rounded-2xl sm:rounded-3xl shadow-lg flex items-center justify-center font-black text-white transform scale-105 transition-all`;
+                    } else {
+                        box.textContent = filledChar;
+                        box.className = `${sizeClass} bg-rose-500 border-4 border-white rounded-2xl sm:rounded-3xl shadow-lg flex items-center justify-center font-black text-white animate-shake`;
+                    }
+                }
+                container.appendChild(box);
+            });
+
+            // 2. 渲染後方被描寫的「動詞牌」（位於「地」字後面，以翠綠色底牌區隔）
+            const verbBadge = document.createElement('div');
+            verbBadge.className = "ml-1 sm:ml-2 px-4 sm:px-6 h-16 sm:h-20 md:h-24 bg-emerald-100 border-3 border-emerald-300 rounded-2xl sm:rounded-3xl shadow-md flex flex-col items-center justify-center";
+            verbBadge.innerHTML = `
+                <span class="text-[10px] sm:text-xs font-black text-emerald-700 tracking-wider leading-none mb-1">動詞</span>
+                <span class="text-2xl sm:text-4xl font-black text-emerald-950 leading-none tracking-wide">${q.verb}</span>
+            `;
+            container.appendChild(verbBadge);
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 個題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            const q = gameQuestions[currentIndex];
+
+            // 更新分類標籤、卡片背景色、圖示、副標與動詞標籤
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('phrase-banner').style.backgroundColor = q.color;
+            document.getElementById('question-emoji').textContent = q.emoji;
+            document.getElementById('phrase-tag-label').textContent = q.tagLabel;
+            document.getElementById('verb-badge-text').textContent = q.verb;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // 渲染字卡單字格
+            renderPhraseTiles(q, null);
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個單字選項並渲染大按鈕
+            const shuffledOptions = shuffleArray(q.options);
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            shuffledOptions.forEach(char => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = char;
+                btn.dataset.char = char;
+                btn.className = "char-choice-btn py-5 sm:py-6 px-3 bg-white hover:bg-amber-50 text-slate-800 border-3 border-slate-200 font-black text-4xl sm:text-5xl rounded-3xl cursor-pointer flex items-center justify-center";
+                btn.onclick = () => selectCharOption(char, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        // 顯示詞語線索
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 小朋友點選其中一個單字卡片（即時判定分數與答案）
+        function selectCharOption(chosenChar, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = gameQuestions[currentIndex];
+            const correctChar = q.chars[q.blankIndex];
+            const isCorrect = chosenChar === correctChar;
+
+            // 組合完整「形容詞＋地＋動詞」短語與學生選出的短語
+            const fullAdj = q.chars.join('');
+            const fullPhrase = fullAdj + q.verb;
+            const userChars = [...q.chars];
+            userChars[q.blankIndex] = chosenChar;
+            const userPhrase = userChars.join('') + q.verb;
+
+            // 更新上方字卡單字格
+            renderPhraseTiles(q, chosenChar, isCorrect);
+
+            // 鎖定所有選項按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#options-grid button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-amber-50');
+                if (btn.dataset.char === correctChar) {
+                    btn.classList.add('btn-correct');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('btn-wrong');
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctPhraseDisplay = document.getElementById('correct-phrase-display');
+            const phraseMeaningDisplay = document.getElementById('phrase-meaning-display');
+            const phraseExampleDisplay = document.getElementById('phrase-example-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "配對成功！語文小達人真聰明！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    emoji: q.emoji,
+                    category: q.category,
+                    color: q.color,
+                    userPhrase: userPhrase,
+                    correctPhrase: fullPhrase,
+                    correctChar: correctChar,
+                    meaning: q.meaning
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `沒關係！這組詞語是「${fullPhrase}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 語音朗讀完整「形容詞＋地＋動詞」短語
+            setTimeout(() => speakText(fullPhrase), 350);
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示正確完整短語、解釋與造句示範
+            correctPhraseDisplay.textContent = `${q.emoji} ${fullPhrase}`;
+            phraseMeaningDisplay.textContent = q.meaning;
+            phraseExampleDisplay.textContent = q.example;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取超級「地」字王稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學一、二年級的榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "超級「地」字小天王";
+                rankComment.textContent = "太厲害啦！20 個放在動詞前面的詞語你全都認得清清楚楚，你是班上最厲害的語文小達人！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🌟";
+                rankTitle.textContent = "聰明詞語小博士";
+                rankComment.textContent = "表現一級棒！你已經掌握好多「形容詞＋地＋動詞」的搭配喔，再玩一次就能拿 100 分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "🎈";
+                rankTitle.textContent = "快樂造句小達人";
+                rankComment.textContent = "闖關成功！你已經學會不少動詞前「地」字的詞語了，看看下面的詞語小意思複習一下會更厲害！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "努力學習小新星";
+                rankComment.textContent = "拍拍手！你已經完成 20 個挑戰囉！記住動詞前面要用土部的「地」，多讀幾遍下面的解釋，下次一定會拿高分！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex items-center gap-4";
+                    card.innerHTML = `
+                        <div class="w-16 h-16 rounded-2xl border-2 border-white shadow flex items-center justify-center text-3xl shrink-0" style="background-color: ${item.color};">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                <span class="text-emerald-700 font-black text-lg">✅ ${item.correctPhrase}（填字：${item.correctChar}）</span>
+                                <span class="text-rose-500 line-through text-xs sm:text-sm">你選成：${item.userPhrase}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-600">
+                                📖 ${item.meaning}
+                            </div>
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#D97706', '#10B981', '#0284C7', '#EA580C', '#8B5CF6', '#EC4899'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
