@@ -1,0 +1,1146 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成語動物園・動物單字配對樂 - 小學一、二年級語文樂園</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 圓潤清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與動物森林童趣視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #DCFCE7 0%, #FEF9C3 48%, #E0F2FE 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 單字選項大按鈕立體觸感（適合一、二年級小手點擊） */
+        .char-choice-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 7px 0 #CBD5E1;
+        }
+        .char-choice-btn:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 11px 0 #94A3B8;
+        }
+        .char-choice-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 答對狀態 */
+        .btn-correct {
+            background-color: #10B981 !important;
+            border-color: #059669 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 7px 0 #047857 !important;
+            transform: scale(1.05);
+        }
+
+        /* 答錯狀態 */
+        .btn-wrong {
+            background-color: #F43F5E !important;
+            border-color: #E11D48 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 7px 0 #BE123C !important;
+        }
+
+        /* 可愛動物緩慢彈跳動畫 */
+        @keyframes animalBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.05); }
+        }
+        .animate-animal-bounce {
+            animation: animalBounce 2.5s ease-in-out infinite;
+        }
+
+        /* 空格呼吸閃爍動畫 */
+        @keyframes pulseSlot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .slot-pulse {
+            animation: pulseSlot 1.8s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3\.5{height:0.875rem}.h-7{height:1.75rem}.max-h-80{max-height:20rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.bg-emerald-900\/90{background-color:rgb(6 78 59 / 0.9)}.bg-emerald-950{--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-teal-500{--tw-gradient-to:rgb(20 184 166 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #14b8a6 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-teal-600{--tw-gradient-to:rgb(13 148 136 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0d9488 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-sky-500{--tw-gradient-to:#0ea5e9 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/95{color:rgb(255 255 255 / 0.95)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-500\/30{--tw-shadow-color:rgb(16 185 129 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:from-emerald-700:hover{--tw-gradient-from:#047857 var(--tw-gradient-from-position);--tw-gradient-to:rgb(4 120 87 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-emerald-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-12 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-emerald-600 text-white px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-4 shadow">
+                <span>🦁 小學一、二年級語文樂園</span>
+                <span>•</span>
+                <span>共 20 個動物成語挑戰</span>
+            </div>
+            
+            <div class="text-6xl sm:text-8xl mb-4 animate-animal-bounce">🐰🐉</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                成語動物園<span class="text-emerald-600">單字配對樂</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
+                各位一、二年級的小朋友你好呀！許多成語裡面都藏著可愛的小動物喔！請看一看成語木牌和動物圖畫線索，幫成語選出正確的動物單字吧（例如：看到「<span class="font-black text-amber-600">守株待〔？〕</span>」，就要選出長耳朵的「<span class="font-black text-emerald-600">兔</span>」字組成「<span class="font-black text-sky-600">守株待兔</span>」）！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，闖完 20 題就能獲封專屬榮譽稱號！
+            </p>
+
+            <!-- 遊戲特色卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl mb-8 text-left">
+                <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200">
+                    <div class="text-3xl mb-1">🐾</div>
+                    <h3 class="font-black text-emerald-900 mb-1">20 個精選動物成語</h3>
+                    <p class="text-xs sm:text-sm text-emerald-800">精選守株待兔、畫蛇添足、狐假虎威、井底之蛙、亡羊補牢等 20 個經典成語！</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="text-3xl mb-1">📖</div>
+                    <h3 class="font-black text-amber-900 mb-1">淺白解釋＋即時計分</h3>
+                    <p class="text-xs sm:text-sm text-amber-800">點選單字卡馬上知道對錯和分數，還有語音朗讀和簡單易懂的成語意思！</p>
+                </div>
+                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="text-3xl mb-1">👑</div>
+                    <h3 class="font-black text-sky-900 mb-1">獲封成語動物王稱號</h3>
+                    <p class="text-xs sm:text-sm text-sky-800">完成 20 題就能拿到閃亮獎章，還能回顧錯題複習成語用法。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-5 bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 hover:from-emerald-700 hover:to-amber-600 text-white font-black text-2xl rounded-3xl shadow-xl shadow-emerald-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🚀 進入成語動物園（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-emerald-950 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-emerald-500 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-category" class="bg-emerald-900 text-emerald-200 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-emerald-700">
+                        🐰 寓言故事成語
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-emerald-900/90 px-4 py-1.5 rounded-2xl border border-emerald-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-emerald-200 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-emerald-300">分</span>
+                    </div>
+
+                    <!-- 音效與語音開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換聲音" class="p-2 bg-emerald-900 hover:bg-emerald-800 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3.5">
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-500 via-amber-400 to-sky-500 h-3.5 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-base sm:text-lg font-black text-slate-700">
+                        🐾 猜猜看！成語裡面藏著哪一種動物呢？
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 聽聽動物線索</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-center gap-2.5">
+                    <span class="text-2xl">🔍</span>
+                    <div>
+                        <span class="font-black">動物線索：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 成語動物園木牌大卡片（動態套用溫暖森林主題色） -->
+                <div id="idiom-banner" class="rounded-[2rem] p-6 sm:p-9 shadow-xl border-4 border-emerald-200 flex flex-col items-center justify-center relative transition-colors duration-300" style="background-color: #059669;">
+                    <!-- 動物特色圖示與成語小牌 -->
+                    <div class="flex items-center gap-3 mb-4 bg-white/95 px-4 py-1.5 rounded-full shadow">
+                        <span id="question-emoji" class="text-3xl sm:text-4xl">🐰</span>
+                        <span id="idiom-tag-label" class="text-xs sm:text-sm font-black tracking-wider text-emerald-900">趣味動物成語</span>
+                        <button onclick="speakCurrentHintOrIdiom()" title="聽聽提示" class="w-7 h-7 bg-amber-500 hover:bg-amber-600 text-white rounded-full flex items-center justify-center text-sm cursor-pointer transition transform hover:scale-110">
+                            🔊
+                        </button>
+                    </div>
+
+                    <!-- 四字成語大字方塊組 -->
+                    <div id="idiom-tiles-container" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 my-1">
+                        <!-- 動態插入四字方塊與空格方塊 -->
+                    </div>
+
+                    <div class="mt-3 text-white/95 text-xs sm:text-sm font-bold tracking-widest flex items-center gap-1.5">
+                        <span>🌿</span>
+                        <span>成語動物園・智慧木牌</span>
+                        <span>🌿</span>
+                    </div>
+                </div>
+
+                <!-- 四個動物單字選項按鈕 -->
+                <div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-3 text-center">
+                        👇 點選下面正確的動物單字卡片（馬上知道分數和答案喔！）
+                    </div>
+                    <div id="options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+                        <!-- 動態生成 4 個超大動物單字按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 即時回饋與成語故事解釋面板 (點選後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">答對了！成語小博士真棒！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3.5 bg-emerald-950 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確完整成語與淺白解釋、例句 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-emerald-600 text-white px-3 py-1 rounded-xl">正確成語</span>
+                            <span id="correct-idiom-display" class="text-2xl sm:text-3xl font-black text-emerald-700 tracking-widest">🐰 守株待兔</span>
+                            <button onclick="speakFullIdiom()" class="px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer flex items-center gap-1">
+                                <span>🔊 聽聽成語</span>
+                            </button>
+                        </div>
+                        <div class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-emerald-700">📖 成語小故事：</span>
+                            <span id="idiom-meaning-display">比喻不想努力做事，只想靠運氣白白得到好處。</span>
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-600 leading-relaxed">
+                            <span class="font-black text-amber-700">✏️ 造句示範：</span>
+                            <span id="idiom-example-display">我們要認真溫習功課，不能抱著守株待兔的想法。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-emerald-600 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 個動物成語全部挑戰完成啦！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-animal-bounce">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封成語動物園榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 mb-3">
+                超級成語動物王
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太厲害啦！20 個動物成語你全都認得清清楚楚，你是班上最博學的成語小達人！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">總得分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對成語</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-sky-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-sky-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊（成語木牌對照，方便家長或老師陪讀） -->
+            <div id="wrong-answers-section" class="w-full max-w-xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>🐾 再認識一次這些動物成語</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入成語錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 個動物成語全部配對成功，你是最厲害的成語動物王！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 hover:from-emerald-700 hover:to-amber-600 text-white font-black text-xl rounded-3xl shadow-lg shadow-emerald-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新出題）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學一、二年級繁體中文「成語中的動物名稱單字配對」題庫 (共 20 題)
+         * 精選 20 個適合初小學生認識的動物成語：
+         * 1.守株待兔 2.畫蛇添足 3.狐假虎威 4.井底之蛙 5.亡羊補牢
+         * 6.畫龍點睛 7.對牛彈琴 8.杯弓蛇影 9.盲人摸象 10.指鹿為馬
+         * 11.馬到功成 12.如魚得水 13.一石二鳥 14.鶴立雞群 15.雞飛狗跳
+         * 16.鼠目寸光 17.龍飛鳳舞 18.呆若木雞 19.膽小如鼠 20.狼吞虎嚥
+         */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                category: "🐰 寓言故事成語",
+                color: "#059669",
+                emoji: "🐰",
+                tagLabel: "寓言故事成語",
+                chars: ["守", "株", "待", "兔"],
+                blankIndex: 3,
+                options: ["兔", "貓", "狗", "鼠"],
+                hint: "長著兩隻長耳朵、紅眼睛，愛吃紅蘿蔔的小白「兔」！",
+                meaning: "農夫守在樹樁旁等著撞死的兔子，比喻不肯努力、只想靠運氣白得收穫。",
+                example: "學習要靠每天努力，千萬不能抱著守株待兔的心態。"
+            },
+            {
+                id: 2,
+                category: "🐍 寓言故事成語",
+                color: "#0D9488",
+                emoji: "🐍",
+                tagLabel: "寓言故事成語",
+                chars: ["畫", "蛇", "添", "足"],
+                blankIndex: 1,
+                options: ["蛇", "龍", "蟲", "魚"],
+                hint: "左邊是「虫」字旁，身體長長、沒有腳、在地上爬行的「蛇」！",
+                meaning: "畫好了蛇卻多此一舉幫牠畫上腳，比喻做了多餘的事反而弄巧成拙。",
+                example: "這幅畫已經很漂亮了，再加幾筆反而變成畫蛇添足。"
+            },
+            {
+                id: 3,
+                category: "🦊 寓言故事成語",
+                color: "#D97706",
+                emoji: "🦊",
+                tagLabel: "寓言故事成語",
+                chars: ["狐", "假", "虎", "威"],
+                blankIndex: 0,
+                options: ["狐", "狼", "狗", "獅"],
+                hint: "左邊是反犬旁（犭），尾巴蓬鬆、聰明狡猾的「狐」狸！",
+                meaning: "狐狸假借老虎的威風嚇跑百獸，比喻倚仗別人的勢力來欺壓人。",
+                example: "他總是仗著哥哥的名氣欺負同學，真是狐假虎威。"
+            },
+            {
+                id: 4,
+                category: "🐸 寓言故事成語",
+                color: "#16A34A",
+                emoji: "🐸",
+                tagLabel: "寓言故事成語",
+                chars: ["井", "底", "之", "蛙"],
+                blankIndex: 3,
+                options: ["蛙", "魚", "蝦", "龜"],
+                hint: "住在水井底下的小青「蛙」，只能看到井口那麼大的一小片天空！",
+                meaning: "比喻見識短淺、眼界狹小，卻自以為知道全部的人。",
+                example: "我們要多看書增廣見聞，才不會變成一隻井底之蛙。"
+            },
+            {
+                id: 5,
+                category: "🐑 寓言故事成語",
+                color: "#0284C7",
+                emoji: "🐑",
+                tagLabel: "寓言故事成語",
+                chars: ["亡", "羊", "補", "牢"],
+                blankIndex: 1,
+                options: ["羊", "牛", "馬", "豬"],
+                hint: "身上長著捲捲白毛、咩咩叫的小綿「羊」！",
+                meaning: "丟失了羊才去修補羊圈，比喻發現錯誤後及時改正還來得及。",
+                example: "這次測驗考得不理想沒關係，只要現在努力溫習，亡羊補牢還來得及。"
+            },
+            {
+                id: 6,
+                category: "🐉 藝術神話成語",
+                color: "#B45309",
+                emoji: "🐉",
+                tagLabel: "神話藝術成語",
+                chars: ["畫", "龍", "點", "睛"],
+                blankIndex: 1,
+                options: ["龍", "鳳", "虎", "鶴"],
+                hint: "畫家在牆壁上畫了兩條神氣的飛「龍」，點上眼睛後就飛上天啦！",
+                meaning: "比喻寫文章或說話時，在關鍵地方加上一兩句精采的話，使內容更生動。",
+                example: "作文最後這句名言真是畫龍點睛，讓整篇文章變得更精彩。"
+            },
+            {
+                id: 7,
+                category: "🐮 趣味生活成語",
+                color: "#CA8A04",
+                emoji: "🐮",
+                tagLabel: "趣味生活成語",
+                chars: ["對", "牛", "彈", "琴"],
+                blankIndex: 1,
+                options: ["牛", "馬", "羊", "鹿"],
+                hint: "頭上長著一對彎角、在草地上吃草哞哞叫的大水「牛」！",
+                meaning: "對著牛彈奏美妙的琴聲，比喻對不懂道理的人講深奧的道理，白費力氣。",
+                example: "跟不講道理的人解釋再多也是對牛彈琴。"
+            },
+            {
+                id: 8,
+                category: "🐍 寓言故事成語",
+                color: "#0F766E",
+                emoji: "🐍",
+                tagLabel: "寓言故事成語",
+                chars: ["杯", "弓", "蛇", "影"],
+                blankIndex: 2,
+                options: ["蛇", "龍", "蟲", "蛙"],
+                hint: "牆上掛著弓的影子倒映在酒杯裡，看起來像一條彎彎的小「蛇」！",
+                meaning: "比喻自己嚇自己，因為誤會或疑心而產生不必要的恐懼。",
+                example: "黑夜裡風吹樹葉沙沙響，他卻以為有怪物，真是杯弓蛇影。"
+            },
+            {
+                id: 9,
+                category: "🐘 寓言故事成語",
+                color: "#4F46E5",
+                emoji: "🐘",
+                tagLabel: "寓言故事成語",
+                chars: ["盲", "人", "摸", "象"],
+                blankIndex: 3,
+                options: ["象", "馬", "牛", "熊"],
+                hint: "身體像一堵牆、鼻子長長、耳朵像大扇子的大「象」！",
+                meaning: "比喻只看到事物的一小部分，就以為了解全部，以偏概全。",
+                example: "了解事情要看全面，不能像盲人摸象一樣只看表面。"
+            },
+            {
+                id: 10,
+                category: "🦌 歷史故事成語",
+                color: "#B91C1C",
+                emoji: "🦌",
+                tagLabel: "歷史故事成語",
+                chars: ["指", "鹿", "為", "馬"],
+                blankIndex: 1,
+                options: ["鹿", "虎", "獅", "豹"],
+                hint: "頭上長著像樹枝一樣漂亮的角、跑得很快的梅花「鹿」！",
+                meaning: "指著鹿硬說成是馬，比喻故意顛倒是非、混淆黑白。",
+                example: "做人要誠實，千萬不能指鹿為馬、說假話。"
+            },
+            {
+                id: 11,
+                category: "🐴 祝福吉祥成語",
+                color: "#C2410C",
+                emoji: "🐴",
+                tagLabel: "祝福吉祥成語",
+                chars: ["馬", "到", "功", "成"],
+                blankIndex: 0,
+                options: ["馬", "牛", "羊", "龍"],
+                hint: "戰場上奔跑得飛快的駿「馬」，一到達就立刻取得勝利！",
+                meaning: "形容事情一開始就非常順利，很快獲得成功。",
+                example: "明天就是朗誦比賽了，祝你馬到功成、拿到冠軍！"
+            },
+            {
+                id: 12,
+                category: "🐟 快樂生活成語",
+                color: "#0369A1",
+                emoji: "🐟",
+                tagLabel: "快樂生活成語",
+                chars: ["如", "魚", "得", "水"],
+                blankIndex: 1,
+                options: ["魚", "蝦", "蟹", "龜"],
+                hint: "在水裡擺動尾巴自由自在游來游去的小「魚」！",
+                meaning: "好像魚兒得到了水一樣，比喻人到了最適合自己的環境或遇到知己。",
+                example: "哥哥非常喜歡畫畫，進了美術班後簡直如魚得水。"
+            },
+            {
+                id: 13,
+                category: "🐦 智慧生活成語",
+                color: "#2563EB",
+                emoji: "🐦",
+                tagLabel: "智慧生活成語",
+                chars: ["一", "石", "二", "鳥"],
+                blankIndex: 3,
+                options: ["鳥", "雞", "鴨", "鵝"],
+                hint: "長著一對翅膀、在天空中飛翔的小「鳥」！",
+                meaning: "扔一顆石頭打中兩隻鳥，比喻做一件事同時獲得兩種好處。",
+                example: "走路去公園既能運動又能欣賞風景，真是一石二鳥。"
+            },
+            {
+                id: 14,
+                category: "🦩 讚美形容成語",
+                color: "#0D9488",
+                emoji: "🦩",
+                tagLabel: "讚美形容成語",
+                chars: ["鶴", "立", "雞", "群"],
+                blankIndex: 0,
+                options: ["鶴", "鴨", "鵝", "鴿"],
+                hint: "脖子長長、雙腳細長、雪白優雅的仙「鶴」站在一群小雞中間！",
+                meaning: "像仙鶴站在雞群中一樣高出許多，比喻人的才能或儀表非常出眾。",
+                example: "他在繪畫比賽中的作品創意十足，顯得鶴立雞群。"
+            },
+            {
+                id: 15,
+                category: "🐶 趣味生活成語",
+                color: "#EA580C",
+                emoji: "🐶",
+                tagLabel: "趣味生活成語",
+                chars: ["雞", "飛", "狗", "跳"],
+                blankIndex: 2,
+                options: ["狗", "貓", "豬", "鼠"],
+                hint: "左邊是反犬旁（犭），汪汪叫、會看門的忠實小「狗」！",
+                meaning: "形容場面非常混亂、吵鬧得不得了。",
+                example: "一隻老鼠跑進廚房，嚇得大家把家裡鬧得雞飛狗跳。"
+            },
+            {
+                id: 16,
+                category: "🐭 寓言智慧成語",
+                color: "#7C3AED",
+                emoji: "🐭",
+                tagLabel: "寓言智慧成語",
+                chars: ["鼠", "目", "寸", "光"],
+                blankIndex: 0,
+                options: ["鼠", "貓", "兔", "牛"],
+                hint: "尖尖嘴巴、長長尾巴、愛吃起司的小老「鼠」，眼睛只能看到一寸遠！",
+                meaning: "形容人目光短淺，只顧眼前的小利益，看不到長遠的未來。",
+                example: "我們要為長遠的將來打算，不要鼠目寸光。"
+            },
+            {
+                id: 17,
+                category: "🦚 讚美書法成語",
+                color: "#BE185D",
+                emoji: "🦚",
+                tagLabel: "讚美書法成語",
+                chars: ["龍", "飛", "鳳", "舞"],
+                blankIndex: 2,
+                options: ["鳳", "鶴", "鷹", "燕"],
+                hint: "傳說中百鳥之王、羽毛非常美麗的「鳳」凰！",
+                meaning: "像龍在飛騰、鳳在起舞一樣，形容書法筆勢生動活潑、氣勢非凡。",
+                example: "爺爺寫起毛筆字來龍飛鳳舞，大家都讚不絕口。"
+            },
+            {
+                id: 18,
+                category: "🐔 趣味表情成語",
+                color: "#D97706",
+                emoji: "🐔",
+                tagLabel: "趣味表情成語",
+                chars: ["呆", "若", "木", "雞"],
+                blankIndex: 3,
+                options: ["雞", "鴨", "鳥", "鵝"],
+                hint: "早上喔喔啼、會生蛋的公「雞」，站在原地一動也不動像木頭做的！",
+                meaning: "形容人因為驚訝或害怕而愣住，像木頭做的小雞一樣呆呆不動。",
+                example: "聽到自己得了全校第一名，他驚喜得呆若木雞。"
+            },
+            {
+                id: 19,
+                category: "🐭 性格形容成語",
+                color: "#6D28D9",
+                emoji: "🐭",
+                tagLabel: "性格形容成語",
+                chars: ["膽", "小", "如", "鼠"],
+                blankIndex: 3,
+                options: ["鼠", "虎", "獅", "龍"],
+                hint: "一聽到一點點聲音就嚇得躲進洞裡的小老「鼠」！",
+                meaning: "膽子像老鼠一樣小，形容人非常害怕、沒有勇氣。",
+                example: "弟弟平時很勇敢，但一看到小蟲子就變得膽小如鼠。"
+            },
+            {
+                id: 20,
+                category: "🐺 動作形容成語",
+                color: "#B45309",
+                emoji: "🐺",
+                tagLabel: "動作形容成語",
+                chars: ["狼", "吞", "虎", "嚥"],
+                blankIndex: 0,
+                options: ["狼", "狐", "狗", "熊"],
+                hint: "左邊是反犬旁（犭），在森林裡大口吃東西的大野「狼」和老虎！",
+                meaning: "像狼和老虎一樣大口大口地吞食，形容吃東西又猛又急。",
+                example: "吃飯時要細嚼慢嚥，如果狼吞虎嚥很容易肚子痛喔！"
+            }
+        ];
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效與語音開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 使用瀏覽器內建語音朗讀繁體中文成語（適合一、二年級聽讀）
+        function speakText(text) {
+            if (!soundEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'zh-HK';
+                    utter.rate = 0.85;
+                    utter.pitch = 1.08;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {
+                console.warn("語音朗讀略過:", e);
+            }
+        }
+
+        function speakCurrentHintOrIdiom() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            if (isAnswered) {
+                speakFullIdiom();
+            } else {
+                speakText(`猜猜看係邊種動物？${q.hint}`);
+            }
+        }
+
+        function speakFullIdiom() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            const fullIdiom = q.chars.join('');
+            speakText(fullIdiom);
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 渲染四字成語木牌方塊
+        function renderIdiomTiles(q, filledChar = null, isCorrect = null) {
+            const container = document.getElementById('idiom-tiles-container');
+            container.innerHTML = '';
+
+            q.chars.forEach((char, idx) => {
+                const isBlank = idx === q.blankIndex;
+                const box = document.createElement('div');
+
+                if (!isBlank) {
+                    // 已知成語單字（白底深字智慧木牌方格）
+                    box.textContent = char;
+                    box.className = "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-white rounded-2xl shadow-md flex items-center justify-center text-4xl sm:text-5xl font-black text-slate-900 border-2 border-emerald-100";
+                } else {
+                    // 挖空等待配對的動物單字格
+                    if (filledChar === null) {
+                        box.textContent = "？";
+                        box.className = "slot-pulse w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-amber-200 border-4 border-dashed border-white rounded-2xl shadow-inner flex items-center justify-center text-4xl sm:text-5xl font-black text-amber-950";
+                    } else if (isCorrect) {
+                        box.textContent = filledChar;
+                        box.className = "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-emerald-400 border-4 border-white rounded-2xl shadow-lg flex items-center justify-center text-4xl sm:text-5xl font-black text-white transform scale-105 transition-all";
+                    } else {
+                        box.textContent = filledChar;
+                        box.className = "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-rose-500 border-4 border-white rounded-2xl shadow-lg flex items-center justify-center text-4xl sm:text-5xl font-black text-white animate-shake";
+                    }
+                }
+                container.appendChild(box);
+            });
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 個動物成語題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前動物成語題目
+        function loadQuestion() {
+            isAnswered = false;
+            const q = gameQuestions[currentIndex];
+
+            // 更新成語分類標籤、卡片背景色、動物圖示與副標
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('idiom-banner').style.backgroundColor = q.color;
+            document.getElementById('question-emoji').textContent = q.emoji;
+            document.getElementById('idiom-tag-label').textContent = q.tagLabel;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // 渲染四字成語木牌單字格
+            renderIdiomTiles(q, null);
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個動物單字選項並渲染大按鈕
+            const shuffledOptions = shuffleArray(q.options);
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            shuffledOptions.forEach(char => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = char;
+                btn.dataset.char = char;
+                btn.className = "char-choice-btn py-5 sm:py-6 px-3 bg-white hover:bg-emerald-50 text-slate-800 border-3 border-slate-200 font-black text-4xl sm:text-5xl rounded-3xl cursor-pointer flex items-center justify-center";
+                btn.onclick = () => selectCharOption(char, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        // 顯示動物線索
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 小朋友點選其中一個動物單字卡片（即時判定分數與答案）
+        function selectCharOption(chosenChar, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = gameQuestions[currentIndex];
+            const correctChar = q.chars[q.blankIndex];
+            const isCorrect = chosenChar === correctChar;
+
+            // 組合完整成語與學生選出的成語
+            const fullIdiom = q.chars.join('');
+            const userChars = [...q.chars];
+            userChars[q.blankIndex] = chosenChar;
+            const userIdiom = userChars.join('');
+
+            // 更新上方成語木牌單字格
+            renderIdiomTiles(q, chosenChar, isCorrect);
+
+            // 鎖定所有選項按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#options-grid button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-emerald-50');
+                if (btn.dataset.char === correctChar) {
+                    btn.classList.add('btn-correct');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('btn-wrong');
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctIdiomDisplay = document.getElementById('correct-idiom-display');
+            const idiomMeaningDisplay = document.getElementById('idiom-meaning-display');
+            const idiomExampleDisplay = document.getElementById('idiom-example-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "配對成功！成語小博士真聰明！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    emoji: q.emoji,
+                    category: q.category,
+                    color: q.color,
+                    userIdiom: userIdiom,
+                    correctIdiom: fullIdiom,
+                    correctChar: correctChar,
+                    meaning: q.meaning
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `沒關係！這個成語是「${fullIdiom}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 語音朗讀完整成語
+            setTimeout(() => speakText(fullIdiom), 350);
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示正確完整成語、解釋與造句示範
+            correctIdiomDisplay.textContent = `${q.emoji} ${fullIdiom}`;
+            idiomMeaningDisplay.textContent = q.meaning;
+            idiomExampleDisplay.textContent = q.example;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取成語動物王稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學一、二年級的成語動物園榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "超級成語動物王";
+                rankComment.textContent = "太厲害啦！20 個動物成語你全都認得清清楚楚，你是班上最博學的成語小博士！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🌟";
+                rankTitle.textContent = "聰明成語小博士";
+                rankComment.textContent = "表現一級棒！你認識好多有趣的動物成語喔，再玩一次就能拿 100 分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "🎈";
+                rankTitle.textContent = "快樂成語小達人";
+                rankComment.textContent = "闖關成功！你已經學會不少動物成語了，看看下面的成語小故事複習一下會更厲害！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "努力學習小新星";
+                rankComment.textContent = "拍拍手！你已經完成 20 個動物成語挑戰囉！多讀幾遍下面的成語故事，下次一定會拿高分！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 flex items-center gap-4";
+                    card.innerHTML = `
+                        <div class="w-16 h-16 rounded-2xl border-2 border-white shadow flex items-center justify-center text-3xl shrink-0" style="background-color: ${item.color};">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                <span class="text-emerald-700 font-black text-lg">✅ ${item.correctIdiom}（動物：${item.correctChar}）</span>
+                                <span class="text-rose-500 line-through text-xs sm:text-sm">你選成：${item.userIdiom}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-600">
+                                📖 ${item.meaning}
+                            </div>
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#10B981', '#F59E0B', '#3B82F6', '#0D9488', '#8B5CF6', '#EC4899'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
