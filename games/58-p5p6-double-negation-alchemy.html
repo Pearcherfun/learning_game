@@ -1,0 +1,1106 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>句式煉金術・改寫雙重否定句大挑戰 - 小學五、六年級語文進階</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與書卷學院質感視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 45%, #FEF3C7 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 改寫選項大按鈕立體觸感 */
+        .rewrite-option-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #CBD5E1;
+        }
+        .rewrite-option-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 9px 0 #94A3B8;
+        }
+        .rewrite-option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 答對狀態 */
+        .btn-correct {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #065F46 !important;
+            transform: scale(1.015);
+        }
+
+        /* 答錯狀態 */
+        .btn-wrong {
+            background-color: #E11D48 !important;
+            border-color: #BE123C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #9F1239 !important;
+        }
+
+        /* 徽章緩慢浮動動畫 */
+        @keyframes scholarFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.04); }
+        }
+        .animate-scholar-float {
+            animation: scholarFloat 2.4s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.max-h-80{max-height:20rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-700{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-700{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-600{--tw-gradient-to:rgb(37 99 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2563eb var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-500{--tw-gradient-to:rgb(14 165 233 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0ea5e9 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-sky-50{--tw-gradient-to:#f0f9ff var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\/30{--tw-shadow-color:rgb(99 102 241 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-indigo-700:hover{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-indigo-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-10 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-indigo-700 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-4 shadow">
+                <span>🎓 小學五、六年級語文進階</span>
+                <span>•</span>
+                <span>共 20 題雙重否定句改寫挑戰</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-3 animate-scholar-float">⚗️📜</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                句式煉金術・<span class="text-indigo-600">雙重否定句</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-6 leading-relaxed">
+                歡迎各位高年級的句式小大師！在語文考試與寫作中，「雙重否定句」（負負得正）能讓語氣變得更加肯定、強烈或表達無奈！請細讀原句與改寫要求，選出意思不變、語氣最準確的改寫句子！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，完成 20 題即可獲封專屬榮譽稱號！
+            </p>
+
+            <!-- 雙重否定句改寫秘笈卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-3xl mb-8 text-left">
+                <div class="bg-indigo-50 p-4 rounded-2xl border-2 border-indigo-200">
+                    <div class="font-black text-indigo-950 text-base mb-1.5">🔄 秘笈一：肯定句 ➔ 雙重否定句</div>
+                    <ul class="text-xs sm:text-sm text-indigo-900 space-y-1 leading-relaxed">
+                        <li>• 「必須／只好」➔ <span class="font-black text-indigo-700">不得不、不能不、非……不可</span></li>
+                        <li>• 「都／全部」➔ <span class="font-black text-indigo-700">無不、沒有一個不、莫不</span></li>
+                        <li>• 「一定／肯定」➔ <span class="font-black text-indigo-700">不會不、不可能不、無可否認</span></li>
+                    </ul>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="font-black text-amber-950 text-base mb-1.5">✨ 秘笈二：雙重否定句 ➔ 肯定句</div>
+                    <ul class="text-xs sm:text-sm text-amber-900 space-y-1 leading-relaxed">
+                        <li>• 刪去兩個否定詞（負負得正），換成相應的肯定詞（如「必須」、「全都」、「一定」）。</li>
+                        <li>• <span class="font-black text-rose-700">切記避坑：</span>不要只刪一個否定詞（否則意思會完全相反），也不要漏掉關鍵主語！</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500 hover:from-indigo-700 hover:to-amber-600 text-white font-black text-xl sm:text-2xl rounded-3xl shadow-xl shadow-indigo-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🚀 開始句式挑戰（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-slate-900 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-indigo-600 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-mode-badge" class="bg-slate-800 text-amber-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-slate-700">
+                        🔄 改寫為雙重否定句
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-slate-800 px-4 py-1.5 rounded-2xl border border-slate-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">分</span>
+                    </div>
+
+                    <!-- 音效開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換音效" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500 h-3 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="instruction-text" class="text-sm sm:text-lg font-black text-slate-700">
+                        ✍️ 請根據要求，選出最準確的改寫句子！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 改寫錦囊提示</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">🔍</span>
+                    <div>
+                        <span class="font-black">改寫關鍵：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 原句與改寫目標大看板 -->
+                <div class="bg-gradient-to-br from-indigo-50 via-white to-sky-50 border-4 border-indigo-200 rounded-[2rem] p-5 sm:p-7 shadow-inner space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-black bg-indigo-600 text-white px-3 py-1 rounded-xl">原句</span>
+                        <span id="target-pattern-badge" class="text-xs sm:text-sm font-black bg-amber-100 text-amber-900 px-3 py-1 rounded-xl border border-amber-300">
+                            目標：改寫為雙重否定句
+                        </span>
+                    </div>
+                    <p id="original-sentence" class="text-lg sm:text-2xl font-black text-slate-900 leading-relaxed tracking-wide">
+                        載入中...
+                    </p>
+                </div>
+
+                <!-- 四個改寫句子選項區 -->
+                <div class="space-y-3">
+                    <div class="text-xs sm:text-sm font-bold text-slate-500">
+                        👇 點選下面意思不變、語氣最貼切的改寫句子（選好後立刻知道分數和答案喔！）：
+                    </div>
+                    <div id="options-list" class="flex flex-col gap-3">
+                        <!-- 動態生成 4 個改寫句子選項按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 即時回饋與語法語氣解析面板 (點選後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">改寫精準！語感一級棒！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3 bg-slate-900 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-base sm:text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 標準答案與語法解析 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs sm:text-sm font-black bg-emerald-600 text-white px-3 py-1 rounded-xl">標準改寫答案</span>
+                            <span id="key-words-tag" class="text-xs font-black bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-lg">雙重否定詞：不得不</span>
+                        </div>
+                        <p id="correct-sentence-display" class="text-lg sm:text-xl font-black text-emerald-700 leading-relaxed pt-1">
+                            載入中...
+                        </p>
+                        <div class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed pt-1 border-t border-slate-100">
+                            <span class="font-black text-indigo-700">📖 句式與語氣解析：</span>
+                            <span id="explanation-display">解析載入中...</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-indigo-700 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 道雙重否定句改寫挑戰全部完成！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-scholar-float">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封高年級語文榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-blue-600 to-amber-600 mb-3">
+                出神入化・句式煉金宗師
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太出色了！你對雙重否定句與肯定句的轉換瞭如指掌，寫作表達與句式變換能力超群！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">最終總分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對題數</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-indigo-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-indigo-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊 -->
+            <div id="wrong-answers-section" class="w-full max-w-2xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>📝 錯題回顧與句式改寫複習</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 道雙重否定句改寫全部精準過關，你就是班上的句式煉金小狀元！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500 hover:from-indigo-700 hover:to-amber-600 text-white font-black text-lg sm:text-xl rounded-3xl shadow-lg shadow-indigo-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新洗牌題目）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學五、六年級繁體中文「改寫雙重否定句」題庫 (共 20 題)
+         * 涵蓋兩大題型，全面訓練高年級句式轉換與語氣辨析能力：
+         * - 第一部分（第 1～14 題）：將一般肯定句改寫為「雙重否定句」（練習「不得不、無不、非……不可、沒有……不……、不能不、不會不、無可否認、難道……不……否」等）
+         * - 第二部分（第 15～20 題）：將「雙重否定句」還原改寫為意思不變的「肯定句」
+         */
+        const QUESTION_BANK = [
+            // --- 一、肯定句改寫為雙重否定句 (14題) ---
+            {
+                id: 1,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「不得不」）",
+                original: "外面突然下起傾盆大雨，我們只好留在圖書館裡看書。",
+                answer: "外面突然下起傾盆大雨，我們不得不留在圖書館裡看書。",
+                options: [
+                    "外面突然下起傾盆大雨，我們不得不留在圖書館裡看書。",
+                    "外面突然下起傾盆大雨，我們不能留在圖書館裡看書。",
+                    "外面突然下起傾盆大雨，我們不應該留在圖書館裡看書。",
+                    "外面突然下起傾盆大雨，我們不得不離開圖書館回家。"
+                ],
+                keyWords: "雙重否定詞：不得不",
+                hint: "將原句中的「只好」換成「不得不」，兩個否定詞合起來表示無奈地必須這樣做。",
+                explanation: "「不得不」由「不」和「得不」兩個否定詞構成，表示「只好、必須」，既保留原意，又強調在下大雨的情況下別無選擇。"
+            },
+            {
+                id: 2,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「無不」）",
+                original: "聽了這位抗癌小勇士的演講，在場的師生都被深深感動了。",
+                answer: "聽了這位抗癌小勇士的演講，在場的師生無不被深深感動。",
+                options: [
+                    "聽了這位抗癌小勇士的演講，在場的師生無不被深深感動。",
+                    "聽了這位抗癌小勇士的演講，在場的師生都沒有被感動。",
+                    "聽了這位抗癌小勇士的演講，在場的師生無一被深深感動。",
+                    "聽了這位抗癌小勇士的演講，在場的師生不一定被感動。"
+                ],
+                keyWords: "雙重否定詞：無不",
+                hint: "「無不」的意思是「沒有一個不……」，用來替換原句中的「都」。",
+                explanation: "「無不」表示「沒有一個不（全部都）」，改寫後加強了全場師生都被感動的強烈語氣；「無一」則是否定全部，意思相反。"
+            },
+            {
+                id: 3,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「非……不可」）",
+                original: "為了在明天的朗誦比賽中取得好成績，我今晚必須把講稿背熟。",
+                answer: "為了在明天的朗誦比賽中取得好成績，我今晚非把講稿背熟不可。",
+                options: [
+                    "為了在明天的朗誦比賽中取得好成績，我今晚非把講稿背熟不可。",
+                    "為了在明天的朗誦比賽中取得好成績，我今晚不可以把講稿背熟。",
+                    "為了在明天的朗誦比賽中取得好成績，我今晚不必把講稿背熟。",
+                    "為了在明天的朗誦比賽中取得好成績，我今晚非但不背熟講稿還去玩。"
+                ],
+                keyWords: "雙重否定詞：非……不可",
+                hint: "把「必須」換成「非……不可」，語氣會變得更加堅決。",
+                explanation: "「非……不可」表示「必須、一定要」，語氣比「必須」更加堅定有力，表達了決心。"
+            },
+            {
+                id: 4,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「沒有……不……」）",
+                original: "每個愛護地球的公民，都應該珍惜寶貴的水資源。",
+                answer: "沒有一個愛護地球的公民，不應該珍惜寶貴的水資源。",
+                options: [
+                    "沒有一個愛護地球的公民，不應該珍惜寶貴的水資源。",
+                    "沒有一個愛護地球的公民，應該珍惜寶貴的水資源。",
+                    "每個愛護地球的公民，都不應該珍惜寶貴的水資源。",
+                    "很少有愛護地球的公民，不應該珍惜寶貴的水資源。"
+                ],
+                keyWords: "雙重否定詞：沒有一個……不……",
+                hint: "將「每個……都……」改寫為「沒有一個……不……」，注意前後兩個否定詞要成對出現。",
+                explanation: "「沒有一個……不……」等同於「每一個都……」，兩重否定表達了全部肯定的強烈語氣。"
+            },
+            {
+                id: 5,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「不能不」）",
+                original: "面對如此確鑿的科學證據，我們只能承認這個實驗結論是正確的。",
+                answer: "面對如此確鑿的科學證據，我們不能不承認這個實驗結論是正確的。",
+                options: [
+                    "面對如此確鑿的科學證據，我們不能不承認這個實驗結論是正確的。",
+                    "面對如此確鑿的科學證據，我們不能承認這個實驗結論是正確的。",
+                    "面對如此確鑿的科學證據，我們不能否認這個實驗結論是錯誤的。",
+                    "面對如此確鑿的科學證據，我們不應該承認這個實驗結論是正確的。"
+                ],
+                keyWords: "雙重否定詞：不能不",
+                hint: "將「只能」改為「不能不」，兩個「不」字合起來表示情理上必須承認。",
+                explanation: "「不能不」表示在事實與情理面前「必須、只得」，語氣比單純的「只能」更加客觀有力。"
+            },
+            {
+                id: 6,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「不會不」）",
+                original: "你每天這樣廢寢忘食地練習書法，將來一定會寫出一手好字。",
+                answer: "你每天這樣廢寢忘食地練習書法，將來不會不寫出一手好字的。",
+                options: [
+                    "你每天這樣廢寢忘食地練習書法，將來不會不寫出一手好字的。",
+                    "你每天這樣廢寢忘食地練習書法，將來一定不會寫出一手好字。",
+                    "你每天這樣廢寢忘食地練習書法，將來未必會寫出一手好字。",
+                    "你每天這樣廢寢忘食地練習書法，將來不應該寫出一手好字。"
+                ],
+                keyWords: "雙重否定詞：不會不",
+                hint: "將「一定會」換成「不會不」，表示對結果充滿肯定的推測。",
+                explanation: "「不會不」表示「一定會、必然會」，用雙重否定來表達對努力必有回報的十足信心。"
+            },
+            {
+                id: 7,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「無不」）",
+                original: "凡是讀過《西遊記》的小朋友，全都喜歡機智勇敢的孫悟空。",
+                answer: "凡是讀過《西遊記》的小朋友，無不喜歡機智勇敢的孫悟空。",
+                options: [
+                    "凡是讀過《西遊記》的小朋友，無不喜歡機智勇敢的孫悟空。",
+                    "凡是讀過《西遊記》的小朋友，全都不喜歡機智勇敢的孫悟空。",
+                    "凡是讀過《西遊記》的小朋友，無一喜歡機智勇敢的孫悟空。",
+                    "凡是讀過《西遊記》的小朋友，並非喜歡機智勇敢的孫悟空。"
+                ],
+                keyWords: "雙重否定詞：無不",
+                hint: "把「全都」改為「無不」，保留句子的原本意思。",
+                explanation: "「無不」即「沒有一個不」，替換「全都」後，更能突出孫悟空受到所有小讀者喜愛的程度。"
+            },
+            {
+                id: 8,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「不得不」）",
+                original: "由於交通嚴重擠塞，爸爸只好改乘港鐵去上班。",
+                answer: "由於交通嚴重擠塞，爸爸不得不改乘港鐵去上班。",
+                options: [
+                    "由於交通嚴重擠塞，爸爸不得不改乘港鐵去上班。",
+                    "由於交通嚴重擠塞，爸爸不能改乘港鐵去上班。",
+                    "由於交通嚴重擠塞，爸爸不需要改乘港鐵去上班。",
+                    "由於交通嚴重擠塞，爸爸不得不放棄去上班。"
+                ],
+                keyWords: "雙重否定詞：不得不",
+                hint: "將「只好」換成表示迫於無奈的雙重否定詞「不得不」。",
+                explanation: "「不得不」準確表達了因為塞車而迫使爸爸改搭港鐵的無奈與必然性。"
+            },
+            {
+                id: 9,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「無可否認」）",
+                original: "我們必須承認，閱讀課外書對提升寫作能力有很大幫助。",
+                answer: "無可否認，閱讀課外書對提升寫作能力有很大幫助。",
+                options: [
+                    "無可否認，閱讀課外書對提升寫作能力有很大幫助。",
+                    "不可承認，閱讀課外書對提升寫作能力有很大幫助。",
+                    "無可否認，閱讀課外書對提升寫作能力沒有幫助。",
+                    "很難說，閱讀課外書對提升寫作能力有很大幫助。"
+                ],
+                keyWords: "雙重否定詞：無可否認",
+                hint: "「無（沒有）＋ 否認（不承認）」合起來就是「必須承認」的意思。",
+                explanation: "「無可否認」含有「無（沒有）」和「否認（不承認）」兩層否定，意思是「事實擺在眼前，必須承認」。"
+            },
+            {
+                id: 10,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「非……不可」）",
+                original: "這個星期天天氣晴朗，弟弟吵著要去海洋公園看大熊貓。",
+                answer: "這個星期天天氣晴朗，弟弟非要去海洋公園看大熊貓不可。",
+                options: [
+                    "這個星期天天氣晴朗，弟弟非要去海洋公園看大熊貓不可。",
+                    "這個星期天天氣晴朗，弟弟不可以去海洋公園看大熊貓。",
+                    "這個星期天天氣晴朗，弟弟非但不去海洋公園還在家哭鬧。",
+                    "這個星期天天氣晴朗，弟弟不必去海洋公園看大熊貓。"
+                ],
+                keyWords: "雙重否定詞：非……不可",
+                hint: "用「非……不可」來表現弟弟想去海洋公園的強烈願望與執著。",
+                explanation: "「非要去……不可」生動地刻畫出弟弟打定主意、一定要去海洋公園看大熊貓的迫切心情。"
+            },
+            {
+                id: 11,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「沒有誰不……」）",
+                original: "看到這幅栩栩如生的山水畫，每個人都會發出由衷的讚歎。",
+                answer: "看到這幅栩栩如生的山水畫，沒有誰不會發出由衷的讚歎。",
+                options: [
+                    "看到這幅栩栩如生的山水畫，沒有誰不會發出由衷的讚歎。",
+                    "看到這幅栩栩如生的山水畫，沒有誰會發出由衷的讚歎。",
+                    "看到這幅栩栩如生的山水畫，每個人都不會發出讚歎。",
+                    "看到這幅栩栩如生的山水畫，沒有誰不覺得畫得很普通。"
+                ],
+                keyWords: "雙重否定詞：沒有誰不……",
+                hint: "將「每個人都會」改寫成「沒有誰不會」，兩個否定詞構成肯定。",
+                explanation: "「沒有誰不會」等同於「每個人都會」，強化了這幅山水畫技藝高超、人人讚賞的效果。"
+            },
+            {
+                id: 12,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「不能不」）",
+                original: "王老師每天工作到深夜才休息，這種敬業精神令人敬佩。",
+                answer: "王老師每天工作到深夜才休息，這種敬業精神令人不能不敬佩。",
+                options: [
+                    "王老師每天工作到深夜才休息，這種敬業精神令人不能不敬佩。",
+                    "王老師每天工作到深夜才休息，這種敬業精神令人不能敬佩。",
+                    "王老師每天工作到深夜才休息，這種敬業精神不令人敬佩。",
+                    "王老師每天工作到深夜才休息，這種敬業精神令人不必敬佩。"
+                ],
+                keyWords: "雙重否定詞：不能不",
+                hint: "在「敬佩」前面加上「不能不」，使讚美之情更加深厚。",
+                explanation: "「令人不能不敬佩」比「令人敬佩」語氣更強，表達出由衷而發、無法不敬佩的感情。"
+            },
+            {
+                id: 13,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「莫不」）",
+                original: "維多利亞港兩岸的璀璨夜景，讓所有中外遊客都流連忘返。",
+                answer: "維多利亞港兩岸的璀璨夜景，讓中外遊客莫不流連忘返。",
+                options: [
+                    "維多利亞港兩岸的璀璨夜景，讓中外遊客莫不流連忘返。",
+                    "維多利亞港兩岸的璀璨夜景，讓中外遊客都不流連忘返。",
+                    "維多利亞港兩岸的璀璨夜景，讓中外遊客莫要流連忘返。",
+                    "維多利亞港兩岸的璀璨夜景，沒有讓中外遊客流連忘返。"
+                ],
+                keyWords: "雙重否定詞：莫不（沒有誰不）",
+                hint: "「莫不」是書面語中常用的雙重否定詞，意思是「沒有誰不（全都）」。",
+                explanation: "「莫（沒有誰）＋ 不」合起來就是「全都」，常用於書面語描寫，使文句更典雅有力。"
+            },
+            {
+                id: 14,
+                mode: "🔄 肯定句 ➔ 雙重否定句",
+                targetLabel: "請改寫為雙重否定句（使用「不會不」）",
+                original: "只要我們團結一致、齊心協力，就一定能克服眼前的困難。",
+                answer: "只要我們團結一致、齊心協力，就不會不克服眼前的困難。",
+                options: [
+                    "只要我們團結一致、齊心協力，就不會不克服眼前的困難。",
+                    "只要我們團結一致、齊心協力，就一定不會克服眼前的困難。",
+                    "只要我們團結一致、齊心協力，就不能克服眼前的困難。",
+                    "只要我們團結一致、齊心協力，就不會面對眼前的困難。"
+                ],
+                keyWords: "雙重否定詞：不會不",
+                hint: "將「一定能」替換成雙重否定詞「不會不」，保持全句積極肯定的語氣。",
+                explanation: "「不會不克服」即「一定能克服」，以雙重否定強調團隊合作必然戰勝困難。"
+            },
+
+            // --- 二、雙重否定句改寫為一般肯定句 (6題) ---
+            {
+                id: 15,
+                mode: "✨ 雙重否定句 ➔ 肯定句",
+                targetLabel: "請改寫為一般肯定句（保持原意不變）",
+                original: "這次全港校際朗誦比賽機會難得，我們非參加不可。",
+                answer: "這次全港校際朗誦比賽機會難得，我們一定要參加。",
+                options: [
+                    "這次全港校際朗誦比賽機會難得，我們一定要參加。",
+                    "這次全港校際朗誦比賽機會難得，我們不要參加。",
+                    "這次全港校際朗誦比賽機會難得，我們可以不參加。",
+                    "這次全港校際朗誦比賽機會難得，我們未必會參加。"
+                ],
+                keyWords: "「非……不可」➔「一定要／必須」",
+                hint: "去掉雙重否定詞「非……不可」，換成意思相等的肯定詞「一定要」或「必須」。",
+                explanation: "「非參加不可」是雙重否定，意思是「一定要參加」或「必須參加」，改寫為肯定句後語氣較平實自然。"
+            },
+            {
+                id: 16,
+                mode: "✨ 雙重否定句 ➔ 肯定句",
+                targetLabel: "請改寫為一般肯定句（保持原意不變）",
+                original: "看到魔術師精彩的表演，台下的觀眾無不拍手叫好。",
+                answer: "看到魔術師精彩的表演，台下的觀眾全都拍手叫好。",
+                options: [
+                    "看到魔術師精彩的表演，台下的觀眾全都拍手叫好。",
+                    "看到魔術師精彩的表演，台下的觀眾都不拍手叫好。",
+                    "看到魔術師精彩的表演，台下的觀眾很少拍手叫好。",
+                    "看到魔術師精彩的表演，台下的觀眾沒有拍手叫好。"
+                ],
+                keyWords: "「無不」➔「全都」",
+                hint: "「無不」表示「沒有一個不」，還原成肯定句就是「全都」。",
+                explanation: "「無不拍手叫好」負負得正，還原為肯定句即「全都拍手叫好」。"
+            },
+            {
+                id: 17,
+                mode: "✨ 雙重否定句 ➔ 肯定句",
+                targetLabel: "請改寫為一般肯定句（保持原意不變）",
+                original: "因為生病發高燒，小美今天不得不向學校請假在家休息。",
+                answer: "因為生病發高燒，小美今天只好向學校請假在家休息。",
+                options: [
+                    "因為生病發高燒，小美今天只好向學校請假在家休息。",
+                    "因為生病發高燒，小美今天不用向學校請假在家休息。",
+                    "因為生病發高燒，小美今天不想向學校請假在家休息。",
+                    "因為生病發高燒，小美今天不能向學校請假在家休息。"
+                ],
+                keyWords: "「不得不」➔「只好／必須」",
+                hint: "「不得不」表達迫於情況而必須這樣做，換成肯定詞「只好」最貼切。",
+                explanation: "「不得不請假」改寫為肯定句是「只好請假」或「必須請假」，準確保留了原句意思。"
+            },
+            {
+                id: 18,
+                mode: "✨ 雙重否定句 ➔ 肯定句",
+                targetLabel: "請改寫為一般肯定句（保持原意不變）",
+                original: "沒有一個同學不敬佩班長那種捨己為人的高尚品德。",
+                answer: "每個同學都敬佩班長那種捨己為人的高尚品德。",
+                options: [
+                    "每個同學都敬佩班長那種捨己為人的高尚品德。",
+                    "沒有同學敬佩班長那種捨己為人的高尚品德。",
+                    "每個同學都不敬佩班長那種捨己為人的高尚品德。",
+                    "只有少數同學敬佩班長那種捨己為人的高尚品德。"
+                ],
+                keyWords: "「沒有一個……不……」➔「每個……都……」",
+                hint: "把雙重否定結構「沒有一個……不……」還原為「每個……都……」。",
+                explanation: "去掉「沒有」和「不」兩個否定詞，改為「每個同學都敬佩……」，句子意思完全一致。"
+            },
+            {
+                id: 19,
+                mode: "✨ 雙重否定句 ➔ 肯定句",
+                targetLabel: "請改寫為一般肯定句（保持原意不變）",
+                original: "這本《成語故事大全》內容生動有趣，讓人不能不愛不釋手。",
+                answer: "這本《成語故事大全》內容生動有趣，讓人十分愛不釋手。",
+                options: [
+                    "這本《成語故事大全》內容生動有趣，讓人十分愛不釋手。",
+                    "這本《成語故事大全》內容生動有趣，讓人不能愛不釋手。",
+                    "這本《成語故事大全》內容生動有趣，讓人一點也不喜歡。",
+                    "這本《成語故事大全》內容生動有趣，讓人不願拿起來看。"
+                ],
+                keyWords: "「不能不」➔「十分／自然會」",
+                hint: "删去雙重否定詞「不能不」，換成適當的肯定副詞（如「十分」、「自然會」）。",
+                explanation: "「不能不愛不釋手」去掉「不能不」後改為「十分愛不釋手」，句子通順且原意不變。"
+            },
+            {
+                id: 20,
+                mode: "✨ 雙重否定句 ➔ 肯定句",
+                targetLabel: "請改寫為一般肯定句（保持原意不變）",
+                original: "無可否認，香港是一座中西文化薈萃的國際大都會。",
+                answer: "大家必須承認，香港是一座中西文化薈萃的國際大都會。",
+                options: [
+                    "大家必須承認，香港是一座中西文化薈萃的國際大都會。",
+                    "大家不應該承認，香港是一座中西文化薈萃的國際大都會。",
+                    "沒有人承認，香港是一座中西文化薈萃的國際大都會。",
+                    "很難證明，香港是一座中西文化薈萃的國際大都會。"
+                ],
+                keyWords: "「無可否認」➔「大家必須承認／事實證明」",
+                hint: "「無可否認」的意思是「沒有人可以不承認」，還原為肯定句即「大家必須承認」。",
+                explanation: "將雙重否定詞「無可否認」還原為肯定表達「大家必須承認」，語意清晰準確。"
+            }
+        ];
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 道題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            const q = gameQuestions[currentIndex];
+
+            // 更新頂部模式標籤、原句與改寫目標
+            document.getElementById('question-mode-badge').textContent = q.mode;
+            document.getElementById('target-pattern-badge').textContent = q.targetLabel;
+            document.getElementById('original-sentence').textContent = q.original;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個改寫句子選項並渲染
+            const shuffledOptions = shuffleArray(q.options);
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            shuffledOptions.forEach((sentenceText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.sentence = sentenceText;
+                btn.className = "rewrite-option-btn w-full p-4 sm:p-5 bg-white hover:bg-indigo-50 text-slate-800 border-3 border-slate-200 rounded-2xl cursor-pointer flex items-start gap-3.5 text-left";
+                btn.innerHTML = `
+                    <span class="letter-badge w-8 h-8 rounded-xl bg-indigo-100 text-indigo-800 font-black text-base flex items-center justify-center shrink-0 mt-0.5 pointer-events-none">${letters[idx]}</span>
+                    <span class="text-base sm:text-lg font-bold leading-relaxed pointer-events-none">${sentenceText}</span>
+                `;
+                btn.onclick = () => selectRewriteOption(sentenceText, btn);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        // 顯示改寫錦囊提示
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 學生點選改寫選項並即時判定分數與答案
+        function selectRewriteOption(chosenSentence, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = gameQuestions[currentIndex];
+            const isCorrect = chosenSentence === q.answer;
+
+            // 鎖定所有選項按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#options-list button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-indigo-50');
+                const badge = btn.querySelector('.letter-badge');
+
+                if (btn.dataset.sentence === q.answer) {
+                    btn.classList.add('btn-correct');
+                    if (badge) badge.className = "letter-badge w-8 h-8 rounded-xl bg-white/25 text-white font-black text-base flex items-center justify-center shrink-0 mt-0.5 pointer-events-none";
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('btn-wrong', 'animate-shake');
+                    if (badge) badge.className = "letter-badge w-8 h-8 rounded-xl bg-white/25 text-white font-black text-base flex items-center justify-center shrink-0 mt-0.5 pointer-events-none";
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const keyWordsTag = document.getElementById('key-words-tag');
+            const correctSentenceDisplay = document.getElementById('correct-sentence-display');
+            const explanationDisplay = document.getElementById('explanation-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "改寫正確！句式轉換非常精準！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    mode: q.mode,
+                    original: q.original,
+                    userAnswer: chosenSentence,
+                    correctAnswer: q.answer,
+                    explanation: q.explanation
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = "差一點點！再細看雙重否定詞的語氣變化喔！";
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示標準改寫答案與解析
+            keyWordsTag.textContent = q.keyWords;
+            correctSentenceDisplay.textContent = q.answer;
+            explanationDisplay.textContent = q.explanation;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取句式煉金宗師稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學五、六年級的榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "出神入化・句式煉金宗師";
+                rankComment.textContent = "太出色了！你對雙重否定句與肯定句的轉換瞭如指掌，寫作表達與句式變換能力超群！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🎓";
+                rankTitle.textContent = "妙筆生花・修辭小博士";
+                rankComment.textContent = "表現非常優秀！你已經能準確運用「不得不、無不、非……不可」等句式，再複習錯題就能衝擊滿分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "⚔️";
+                rankTitle.textContent = "語感敏銳・句式小達人";
+                rankComment.textContent = "順利過關！你已經掌握了不少雙重否定句的改寫技巧，細讀下面的錯題解析會讓你更上一層樓！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "勤學善思・語文潛力股";
+                rankComment.textContent = "完成 20 題挑戰值得鼓勵！記住「雙重否定＝負負得正（語氣更強）」，複習一下錯題再來挑戰吧！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-1.5";
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-lg">第 ${item.questionNum} 題 • ${item.mode}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-500">原句：${item.original}</p>
+                        <p class="text-rose-500 line-through text-xs sm:text-sm font-bold">❌ 你的選擇：${item.userAnswer}</p>
+                        <div class="text-emerald-700 font-black text-sm sm:text-base">✅ 正確改寫：${item.correctAnswer}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
+                            💡 <span class="font-bold">解析：</span>${item.explanation}
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#4F46E5', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
