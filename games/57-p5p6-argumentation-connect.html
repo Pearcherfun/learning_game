@@ -1,0 +1,1218 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>議論文大師・議論方法連線配對挑戰 - 小學五、六年級語文進階</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與書卷學院質感視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 45%, #FEF3C7 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 連線卡片立體觸感（支援滑鼠/手指拖曳畫線與點擊） */
+        .connect-node {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #CBD5E1;
+            touch-action: none;
+        }
+        .connect-node:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 0 9px 0 #94A3B8;
+        }
+        .connect-node:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 左側待連線例句卡發光狀態 */
+        .node-active {
+            background-color: #EEF2FF !important;
+            border-color: #4F46E5 !important;
+            box-shadow: 0 6px 0 #3730A3 !important;
+        }
+
+        /* 答對狀態 */
+        .node-correct {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #065F46 !important;
+            transform: scale(1.02);
+        }
+
+        /* 答錯狀態 */
+        .node-wrong {
+            background-color: #E11D48 !important;
+            border-color: #BE123C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #9F1239 !important;
+        }
+
+        /* 徽章緩慢浮動動畫 */
+        @keyframes scholarFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.04); }
+        }
+        .animate-scholar-float {
+            animation: scholarFloat 2.4s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-right-3\.5{right:-0.875rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-80{max-height:20rem}.w-7{width:1.75rem}.w-\[37\%\]{width:37%}.w-\[56\%\]{width:56%}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-700{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-50\/70{--tw-gradient-from:rgb(238 242 255 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-700{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-600{--tw-gradient-to:rgb(37 99 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2563eb var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-500{--tw-gradient-to:rgb(14 165 233 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0ea5e9 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-50\/60{--tw-gradient-to:rgb(255 251 235 / 0.6) var(--tw-gradient-to-position)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-pink-800{--tw-text-opacity:1;color:rgb(157 23 77 / var(--tw-text-opacity, 1))}.text-pink-900{--tw-text-opacity:1;color:rgb(131 24 67 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\/30{--tw-shadow-color:rgb(99 102 241 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-indigo-700:hover{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-\[36\%\]{width:36%}.sm\:w-\[54\%\]{width:54%}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-10{gap:2.5rem}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-indigo-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-10 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-indigo-700 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-4 shadow">
+                <span>🎓 小學五、六年級語文進階</span>
+                <span>•</span>
+                <span>共 20 題議論方法連線配對</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-3 animate-scholar-float">📜🔗</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                議論文大師・<span class="text-indigo-600">議論方法連線</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-6 leading-relaxed">
+                歡迎各位高年級的語文小思辨家！在議論文中，作者會運用不同的「議論方法」來支持論點。請用滑鼠或手指<span class="font-black text-indigo-600">畫線連連看</span>（亦可直接點選右側方法卡），將左側的議論文例句連到正確的議論方法上！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，完成 20 題即可獲封專屬榮譽稱號！
+            </p>
+
+            <!-- 六大議論方法速查秘笈卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full max-w-3xl mb-8 text-left">
+                <div class="bg-sky-50 p-3.5 rounded-2xl border-2 border-sky-200">
+                    <div class="font-black text-sky-900 text-sm sm:text-base mb-1">📌 舉例論證</div>
+                    <p class="text-xs text-sky-800 leading-relaxed">列舉古今中外的真實人物、歷史事件或生活實例來證明論點（如：愛迪生、司馬光）。</p>
+                </div>
+                <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-200">
+                    <div class="font-black text-amber-900 text-sm sm:text-base mb-1">💬 引用論證</div>
+                    <p class="text-xs text-amber-800 leading-relaxed">引用名人名言、古詩文、諺語或權威數據增強說服力（如：「學而不思則罔」）。</p>
+                </div>
+                <div class="bg-pink-50 p-3.5 rounded-2xl border-2 border-pink-200">
+                    <div class="font-black text-pink-900 text-sm sm:text-base mb-1">🎨 比喻論證</div>
+                    <p class="text-xs text-pink-800 leading-relaxed">用具體形象的事物作比方，把抽象道理講得淺顯生動（如：把時間比作海綿裡的水）。</p>
+                </div>
+                <div class="bg-rose-50 p-3.5 rounded-2xl border-2 border-rose-200">
+                    <div class="font-black text-rose-900 text-sm sm:text-base mb-1">⚖️ 對比論證</div>
+                    <p class="text-xs text-rose-800 leading-relaxed">把正反兩種情況、好壞結果放在一起比較，突出正確觀點（如：勤奮與懶惰）。</p>
+                </div>
+                <div class="bg-emerald-50 p-3.5 rounded-2xl border-2 border-emerald-200">
+                    <div class="font-black text-emerald-900 text-sm sm:text-base mb-1">🔄 因果論證</div>
+                    <p class="text-xs text-emerald-800 leading-relaxed">分析事情發生的原因與必然結果，揭示內在邏輯關係（常用「因為……所以……」）。</p>
+                </div>
+                <div class="bg-purple-50 p-3.5 rounded-2xl border-2 border-purple-200">
+                    <div class="font-black text-purple-900 text-sm sm:text-base mb-1">🪞 類比論證</div>
+                    <p class="text-xs text-purple-800 leading-relaxed">將兩種性質相似的事物作推論比較，由已知事物推導出抽象道理（如：磨刀與學習）。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500 hover:from-indigo-700 hover:to-amber-600 text-white font-black text-xl sm:text-2xl rounded-3xl shadow-xl shadow-indigo-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🚀 開始思辨挑戰（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-slate-900 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-indigo-600 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-topic" class="bg-slate-800 text-amber-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-slate-700">
+                        📚 治學與讀書
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-slate-800 px-4 py-1.5 rounded-2xl border border-slate-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">分</span>
+                    </div>
+
+                    <!-- 音效開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換音效" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500 h-3 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm sm:text-lg font-black text-slate-700">
+                        🔗 請細讀左側例句，連線配對至右側正確的「議論方法」！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 審題線索提示</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">🔍</span>
+                    <div>
+                        <span class="font-black">審題關鍵：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 互動連線畫板區域 -->
+                <div id="connect-board" class="relative bg-gradient-to-r from-indigo-50/70 via-white to-amber-50/60 border-4 border-indigo-200 rounded-[2rem] p-4 sm:p-7 select-none shadow-inner">
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-4 text-center">
+                        👆 從左側例句卡拖曳畫線連到右側方法卡，或直接點選右側方法卡完成連線！
+                    </div>
+
+                    <!-- SVG 連線層 -->
+                    <svg id="line-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+                    <!-- 左右兩欄配對布局 -->
+                    <div class="relative z-20 flex items-center justify-between gap-3 sm:gap-10 px-1 sm:px-3">
+                        
+                        <!-- 左欄：議論文例句卡片 -->
+                        <div class="flex flex-col items-center justify-center w-[56%] sm:w-[54%]">
+                            <span class="text-xs font-black text-indigo-800 bg-indigo-100 px-3 py-1 rounded-full mb-3 border border-indigo-200">議論文例句卡</span>
+                            
+                            <div id="left-node" class="connect-node node-active w-full bg-indigo-50 border-4 border-indigo-500 rounded-3xl p-4 sm:p-6 flex flex-col justify-center cursor-pointer relative text-left">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span id="question-thesis" class="text-xs font-black px-2.5 py-1 rounded-lg bg-indigo-600 text-white">論點：勤奮學習</span>
+                                    <span class="text-xs font-bold text-indigo-500 hidden sm:inline">拖曳右側圓點連線 ➔</span>
+                                </div>
+
+                                <!-- 議論文例句內文 -->
+                                <p id="sentence-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed tracking-wide">
+                                    載入中...
+                                </p>
+
+                                <!-- 右側連接圓點 -->
+                                <span id="left-anchor" class="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-indigo-600 border-4 border-white rounded-full shadow-md"></span>
+                            </div>
+                        </div>
+
+                        <!-- 中間連線提示箭頭 -->
+                        <div class="flex flex-col items-center justify-center text-indigo-400 font-black text-lg sm:text-2xl pointer-events-none shrink-0">
+                            <span>➡️</span>
+                            <span class="text-[11px] sm:text-xs text-slate-400 mt-1">配對</span>
+                        </div>
+
+                        <!-- 右欄：四個候選議論方法卡片 -->
+                        <div class="flex flex-col items-center justify-center w-[37%] sm:w-[36%] gap-2.5 sm:gap-3">
+                            <span class="text-xs font-black text-amber-800 bg-amber-100 px-3 py-1 rounded-full border border-amber-200">議論方法</span>
+                            <div id="right-nodes-list" class="flex flex-col gap-2.5 sm:gap-3 w-full items-center">
+                                <!-- 動態生成 4 個議論方法按鈕 -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 即時回饋與論證分析面板 (連線後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">判斷精準！思辨能力一級棒！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3 bg-slate-900 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-base sm:text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確議論方法與深入解析 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-indigo-600 text-white px-3 py-1 rounded-xl">正確議論方法</span>
+                            <span id="correct-method-display" class="text-xl sm:text-2xl font-black text-emerald-700 tracking-wide">📌 舉例論證</span>
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-indigo-700">📖 論證手法解析：</span>
+                            <span id="analysis-display">作者列舉了具體的人物事例作為論據，使論點更具說服力。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-indigo-700 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 道議論方法連線配對全部完成！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-scholar-float">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封高年級語文榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 via-blue-600 to-amber-600 mb-3">
+                博學雄辯・議論文宗師
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太出色了！你對舉例、引用、比喻、對比、因果及類比六大議論方法瞭如指掌，寫作與閱讀理解一定無往而不利！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">最終總分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對題數</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-indigo-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-indigo-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊 -->
+            <div id="wrong-answers-section" class="w-full max-w-2xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>📝 錯題回顧與論證手法複習</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 道議論文例句全部精準配對，你就是班上的雄辯小狀元！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500 hover:from-indigo-700 hover:to-amber-600 text-white font-black text-lg sm:text-xl rounded-3xl shadow-lg shadow-indigo-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新洗牌題目）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學五、六年級繁體中文「分辨議論方法的連線配對」題庫 (共 20 題)
+         * 涵蓋高年級核心六大議論方法：
+         * 1. 舉例論證（4題）
+         * 2. 引用論證（4題）
+         * 3. 比喻論證（3題）
+         * 4. 對比論證（3題）
+         * 5. 因果論證（3題）
+         * 6. 類比論證（3題）
+         */
+        const QUESTION_BANK = [
+            // --- 一、舉例論證 (4題) ---
+            {
+                id: 1,
+                topic: "💡 堅持與成功",
+                thesis: "論點：失敗乃成功之母",
+                sentence: "發明家愛迪生為了尋找合適的燈絲材料，經歷了上千次失敗仍不放棄，最終成功發明了電燈，照亮了人類的世界。",
+                answer: "舉例論證",
+                options: ["舉例論證", "引用論證", "比喻論證", "對比論證"],
+                hint: "句中列舉了具體的科學家「愛迪生」克服上千次失敗的真實事例。",
+                analysis: "作者列舉發明家愛迪生經歷上千次失敗最終發明電燈的典型事例，具體有力地證明了「堅持不懈才能取得成功」的論點，這正是「舉例論證」。"
+            },
+            {
+                id: 2,
+                topic: "📚 勤奮與成才",
+                thesis: "論點：勤能補拙",
+                sentence: "北宋文學家司馬光小時候記性不如別人，但他每天堅持早起背書，睡覺時還用圓木當作警枕督促自己，最終寫出了名垂青史的《資治通鑑》。",
+                answer: "舉例論證",
+                options: ["舉例論證", "比喻論證", "類比論證", "因果論證"],
+                hint: "句中講述了歷史人物「司馬光」警枕苦讀的具體故事。",
+                analysis: "透過列舉司馬光以圓木為警枕、勤奮讀書終成大器的歷史事例，讓「勤能補拙」的道理變得真實可信，屬於「舉例論證」。"
+            },
+            {
+                id: 3,
+                topic: "🧠 機智與冷靜",
+                thesis: "論點：遇事要冷靜沉著",
+                sentence: "小時候的曹沖面對龐大的大象，沒有盲目去稱重，而是巧妙地利用船隻吃水深淺的原理，成功稱出了大象的重量。",
+                answer: "舉例論證",
+                options: ["舉例論證", "引用論證", "對比論證", "因果論證"],
+                hint: "句中舉出了「曹沖稱象」這一具體歷史典故作為論據。",
+                analysis: "作者舉出曹沖巧妙稱象的具體事例來支持「遇事冷靜思考便能想出妙計」的觀點，屬於「舉例論證」。"
+            },
+            {
+                id: 4,
+                topic: "🤝 誠信做人",
+                thesis: "論點：誠信是立身之本",
+                sentence: "戰國時期的商鞅為了取信於民，在城門立下一根木頭，承諾誰能把木頭搬到北門就賞賜五十兩黃金，並信守諾言兌現賞金，從此百姓對他的法令深信不疑。",
+                answer: "舉例論證",
+                options: ["舉例論證", "類比論證", "比喻論證", "引用論證"],
+                hint: "句中列舉了「商鞅立木為信」的歷史事件。",
+                analysis: "用商鞅兌現賞金承諾的真實歷史事件作為證據，證明「守信用才能贏得他人信任」，屬於「舉例論證」。"
+            },
+
+            // --- 二、引用論證 (4題) ---
+            {
+                id: 5,
+                topic: "📖 學習與思考",
+                thesis: "論點：學思並重",
+                sentence: "孔子曾說：「學而不思則罔，思而不學則殆。」這句話告訴我們，讀書學習必須把吸收知識與獨立思考結合起來，才能真正有所收穫。",
+                answer: "引用論證",
+                options: ["引用論證", "舉例論證", "比喻論證", "對比論證"],
+                hint: "句中直接引用了孔子的名言「學而不思則罔，思而不學則殆」。",
+                analysis: "作者直接引用聖賢孔子的經典名言來闡明「學習與思考必須結合」的道理，增強文章權威性與說服力，屬於「引用論證」。"
+            },
+            {
+                id: 6,
+                topic: "⏳ 珍惜光陰",
+                thesis: "論點：要珍惜時間",
+                sentence: "俗語說：「一寸光陰一寸金，寸金難買寸光陰。」時間一旦流逝便永不復返，因此我們應該把握每一分每一秒去充實自己。",
+                answer: "引用論證",
+                options: ["引用論證", "類比論證", "因果論證", "舉例論證"],
+                hint: "句中引用了廣為流傳的俗語來證明時間的寶貴。",
+                analysis: "引用民間俗語「一寸光陰一寸金，寸金難買寸光陰」作為道理論據，強調時間比黃金更珍貴，屬於「引用論證」。"
+            },
+            {
+                id: 7,
+                topic: "🌱 積少成多",
+                thesis: "論點：成功源於平時積累",
+                sentence: "荀子在《勸學》中寫道：「不積跬步，無以至千里；不積小流，無以成江海。」任何偉大的成就，都是從點點滴滴的努力累積而成的。",
+                answer: "引用論證",
+                options: ["引用論證", "舉例論證", "對比論證", "因果論證"],
+                hint: "句中引用了古代思想家荀子《勸學》中的名句。",
+                analysis: "直接引用經典著作《勸學》的名言來支撐「積少成多」的中心論點，屬於「引用論證」。"
+            },
+            {
+                id: 8,
+                topic: "💪 面對逆境",
+                thesis: "論點：逆境能磨練意志",
+                sentence: "唐代詩人劉禹錫在詩中寫道：「千淘萬漉雖辛苦，吹盡狂沙始到金。」這正說明只有經歷過艱苦的考驗，才能展現出真正的價值。",
+                answer: "引用論證",
+                options: ["引用論證", "比喻論證", "舉例論證", "類比論證"],
+                hint: "句中引用了詩人劉禹錫的詩句來說明道理。",
+                analysis: "引用古詩名句來印證「經歷艱難考驗才能成才」的論點，使論說文采斐然且具說服力，屬於「引用論證」。"
+            },
+
+            // --- 三、比喻論證 (3題) ---
+            {
+                id: 9,
+                topic: "📚 閱讀的價值",
+                thesis: "論點：好書使人進步",
+                sentence: "一本好書就像一盞明亮的航燈，當我們在人生的迷霧中徘徊時，它總能為我們指引前進的方向。",
+                answer: "比喻論證",
+                options: ["比喻論證", "引用論證", "舉例論證", "對比論證"],
+                hint: "句中用「就像……」把「一本好書」比方成「明亮的航燈」。",
+                analysis: "作者把抽象的「好書的啟發作用」比喻成具體的「航燈」，形象生動地說明閱讀能指引方向，這就是「比喻論證」。"
+            },
+            {
+                id: 10,
+                topic: "⏰ 時間管理",
+                thesis: "論點：善用零碎時間",
+                sentence: "時間好比海綿裡的水，只要我們願意擠，總還是有的；若是不去把握，它便會悄悄蒸發得無影無蹤。",
+                answer: "比喻論證",
+                options: ["比喻論證", "因果論證", "舉例論證", "引用論證"],
+                hint: "句中用「好比……」把看不見的時間比喻成「海綿裡的水」。",
+                analysis: "將無形的「時間」比喻成「海綿裡的水」，把「善用時間」講得通俗易懂又生動形象，屬於「比喻論證」。"
+            },
+            {
+                id: 11,
+                topic: "🌈 挫折與成長",
+                thesis: "論點：挫折使人堅強",
+                sentence: "成長路上的挫折，宛如磨刀石上的粗砂，雖然磨擦時會帶來陣陣疼痛，卻能把我們打磨得更加鋒利耀眼。",
+                answer: "比喻論證",
+                options: ["比喻論證", "對比論證", "舉例論證", "引用論證"],
+                hint: "句中運用「宛如……」將「挫折」比作「磨刀石上的粗砂」。",
+                analysis: "把「挫折」比喻成打磨刀刃的「粗砂」，生動揭示了逆境令人成長的深刻道理，屬於「比喻論證」。"
+            },
+
+            // --- 四、對比論證 (3題) ---
+            {
+                id: 12,
+                topic: "⚖️ 勤奮與懶惰",
+                thesis: "論點：一分耕耘，一分收穫",
+                sentence: "勤奮的人懂得把握分秒、腳踏實地，最終能登上知識的高峰；相反，懶惰的人總是拖延敷衍、虛度光陰，最後只能一事無成。",
+                answer: "對比論證",
+                options: ["對比論證", "比喻論證", "引用論證", "舉例論證"],
+                hint: "句中用「相反」把「勤奮的人」與「懶惰的人」的兩種結果放在一起比較。",
+                analysis: "作者將「勤奮」與「懶惰」兩種截然不同的態度及其結果進行鮮明比較，是非曲直一目了然，屬於「對比論證」。"
+            },
+            {
+                id: 13,
+                topic: "🤝 謙虛與驕傲",
+                thesis: "論點：謙受益，滿招損",
+                sentence: "謙虛使人不斷發現自己的不足，從而虛心求教、日益進步；而驕傲卻讓人盲目自滿、停滯不前，最終被別人超越。",
+                answer: "對比論證",
+                options: ["對比論證", "舉例論證", "引用論證", "類比論證"],
+                hint: "句中把「謙虛」的好處和「驕傲」的壞處正反兩面作比較。",
+                analysis: "透過「謙虛令人進步」與「驕傲令人落後」的正反對照，有力地突出了保持謙虛的重要性，屬於「對比論證」。"
+            },
+            {
+                id: 14,
+                topic: "🌍 環保與破壞",
+                thesis: "論點：保護環境刻不容緩",
+                sentence: "如果我們愛護森林、節約能源，地球就會綠意盎然、生機勃勃；反之，若肆意砍伐、過度浪費，人類終將面臨資源枯竭與生態災難。",
+                answer: "對比論證",
+                options: ["對比論證", "引用論證", "舉例論證", "比喻論證"],
+                hint: "句中用「反之」將「愛護環境」與「破壞環境」的兩種後果作強烈對照。",
+                analysis: "將保護環境與破壞環境帶來的兩種截然相反的結果並列比較，增強了警示作用，屬於「對比論證」。"
+            },
+
+            // --- 五、因果論證 (3題) ---
+            {
+                id: 15,
+                topic: "📱 視力健康",
+                thesis: "論點：應節制使用電子產品",
+                sentence: "因為許多同學長時間低頭盯著手機和平板電腦，眼睛得不到充分休息，所以近視的人數才會逐年上升。",
+                answer: "因果論證",
+                options: ["因果論證", "比喻論證", "引用論證", "舉例論證"],
+                hint: "句中使用了「因為……，所以……」來分析近視率上升的原因與結果。",
+                analysis: "作者明確指出「長時間使用電子產品（原因）」導致「近視人數上升（結果）」，透過剖析因果關係證明論點，屬於「因果論證」。"
+            },
+            {
+                id: 16,
+                topic: "🏃‍♂️ 運動與健康",
+                thesis: "論點：運動有助提高學習效率",
+                sentence: "經常參加體育鍛鍊能促進血液循環，讓大腦獲得充足的氧氣，因此愛運動的同學在課堂上往往精力更充沛、思維更敏捷。",
+                answer: "因果論證",
+                options: ["因果論證", "對比論證", "引用論證", "舉例論證"],
+                hint: "句中運用「因此」揭示了運動帶來大腦供氧充足，進而提升學習精力的邏輯關係。",
+                analysis: "從生理原因（「促進血液循環、大腦獲得充足氧氣」）推導出必然結果（「精力充沛、思維敏捷」），邏輯嚴密，屬於「因果論證」。"
+            },
+            {
+                id: 17,
+                topic: "🤝 團隊合作",
+                thesis: "論點：團結就是力量",
+                sentence: "正是由於隊員們在比賽中互相配合、彼此信任，充分發揮每個人的長處，這支隊伍才能在決賽中反敗為勝、奪得冠軍。",
+                answer: "因果論證",
+                options: ["因果論證", "比喻論證", "類比論證", "引用論證"],
+                hint: "句中用「正是由於……，……才能……」點明了奪得冠軍的根本原因。",
+                analysis: "透過分析「隊員團結配合」這一原因如何促成「反敗為勝奪冠」的結果，有力證明了團結的重要性，屬於「因果論證」。"
+            },
+
+            // --- 六、類比論證 (3題) ---
+            {
+                id: 18,
+                topic: "🔧 學習方法",
+                thesis: "論點：掌握正確學習方法",
+                sentence: "木匠砍樹前先花時間磨利斧頭，砍起樹來便能事半功倍；同樣地，我們在學習時若能先掌握科學的溫習方法，做起功課來也會更加輕鬆高效。",
+                answer: "類比論證",
+                options: ["類比論證", "引用論證", "舉例論證", "因果論證"],
+                hint: "句中用「同樣地」把「木匠磨斧頭」與「學生掌握學習方法」兩件相似的事情作推論比較。",
+                analysis: "作者把「木匠磨斧砍樹」與「學生掌握方法學習」這兩種性質相似的行為進行類比推論，使抽象的學習方法論更易理解，屬於「類比論證」。"
+            },
+            {
+                id: 19,
+                topic: "🌱 品德培養",
+                thesis: "論點：從小培養良好習慣",
+                sentence: "園丁培育幼苗時，只有及時修剪歪斜的枝葉，小樹才能長成參天大樹；青少年成長也是如此，唯有從小改正不良習慣，將來才能成為國家的棟樑。",
+                answer: "類比論證",
+                options: ["類比論證", "對比論證", "引用論證", "舉例論證"],
+                hint: "句中用「青少年成長也是如此」將「園丁修剪幼苗」與「培養青少年品德」作類比。",
+                analysis: "由「園丁修剪幼苗助其成材」的自然規律，類比推導出「青少年從小改正缺點才能成才」的道理，屬於「類比論證」。"
+            },
+            {
+                id: 20,
+                topic: "🌊 胸懷與格局",
+                thesis: "論點：要學會包容他人",
+                sentence: "大海之所以浩瀚無邊，是因為它不拒絕任何一條細小的溪流；一個人也是如此，只有學會包容不同的意見，才能不斷完善自我、成就大業。",
+                answer: "類比論證",
+                options: ["類比論證", "舉例論證", "對比論證", "因果論證"],
+                hint: "句中用「一個人也是如此」把「大海匯納百川」與「人包容不同意見」進行類比推論。",
+                analysis: "將「大海納百川而成其大」與「人包容他人而成其業」這兩種具有相同內在邏輯的事物作類比，說理深刻透徹，屬於「類比論證」。"
+            }
+        ];
+
+        // 議論方法對應小圖示與色彩標記
+        const METHOD_META = {
+            "舉例論證": { icon: "📌", dotColor: "bg-sky-500", sub: "列舉真實事例" },
+            "引用論證": { icon: "💬", dotColor: "bg-amber-500", sub: "引用名言詩句" },
+            "比喻論證": { icon: "🎨", dotColor: "bg-pink-500", sub: "用事物打比方" },
+            "對比論證": { icon: "⚖️", dotColor: "bg-rose-500", sub: "正反兩面比較" },
+            "因果論證": { icon: "🔄", dotColor: "bg-emerald-500", sub: "剖析原因結果" },
+            "類比論證": { icon: "🪞", dotColor: "bg-purple-500", sub: "相似事物推論" }
+        };
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 連線互動狀態變數
+        let isDraggingLine = false;
+        let connectedRightBtn = null;
+        let connectedIsCorrect = null;
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 繪製平滑貝茲曲線連線（在 SVG 層上）
+        function drawSvgLine(x1, y1, x2, y2, color = '#4F46E5', isDashed = false) {
+            const svg = document.getElementById('line-svg');
+            svg.innerHTML = '';
+
+            const dx = Math.abs(x2 - x1) * 0.5;
+            const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+            // 白色外框底線，確保線條清晰亮眼
+            const bgPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            bgPath.setAttribute('d', pathData);
+            bgPath.setAttribute('fill', 'none');
+            bgPath.setAttribute('stroke', '#FFFFFF');
+            bgPath.setAttribute('stroke-width', '13');
+            bgPath.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(bgPath);
+
+            // 主彩色連線
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '7');
+            path.setAttribute('stroke-linecap', 'round');
+            if (isDashed) {
+                path.setAttribute('stroke-dasharray', '12 10');
+            }
+            svg.appendChild(path);
+
+            // 端點圓圈裝飾
+            const endCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            endCircle.setAttribute('cx', x2);
+            endCircle.setAttribute('cy', y2);
+            endCircle.setAttribute('r', '8');
+            endCircle.setAttribute('fill', color);
+            endCircle.setAttribute('stroke', '#FFFFFF');
+            endCircle.setAttribute('stroke-width', '3');
+            svg.appendChild(endCircle);
+        }
+
+        // 取得左側卡片右側錨點相對於 connect-board 的座標
+        function getLeftAnchorPos() {
+            const board = document.getElementById('connect-board').getBoundingClientRect();
+            const anchor = document.getElementById('left-anchor').getBoundingClientRect();
+            return {
+                x: anchor.left + anchor.width / 2 - board.left,
+                y: anchor.top + anchor.height / 2 - board.top
+            };
+        }
+
+        // 取得右側按鈕左側連線點相對於 connect-board 的座標
+        function getRightAnchorPos(rightBtn) {
+            const board = document.getElementById('connect-board').getBoundingClientRect();
+            const rect = rightBtn.getBoundingClientRect();
+            return {
+                x: rect.left - board.left,
+                y: rect.top + rect.height / 2 - board.top
+            };
+        }
+
+        // 重繪已確認的連線（視窗縮放或面板展開時保持精準對齊）
+        function redrawConfirmedLine() {
+            if (!isAnswered || !connectedRightBtn) return;
+            const start = getLeftAnchorPos();
+            const end = getRightAnchorPos(connectedRightBtn);
+            const lineColor = connectedIsCorrect ? '#059669' : '#E11D48';
+            drawSvgLine(start.x, start.y, end.x, end.y, lineColor, false);
+        }
+        window.addEventListener('resize', redrawConfirmedLine);
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 道題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            isDraggingLine = false;
+            connectedRightBtn = null;
+            connectedIsCorrect = null;
+
+            const q = gameQuestions[currentIndex];
+
+            // 清空 SVG 連線
+            document.getElementById('line-svg').innerHTML = '';
+
+            // 更新頂部主題標籤、論點與例句內文
+            document.getElementById('question-topic').textContent = q.topic;
+            document.getElementById('question-thesis').textContent = q.thesis;
+            document.getElementById('question-thesis').className = "text-xs font-black px-2.5 py-1 rounded-lg bg-indigo-600 text-white";
+            document.getElementById('sentence-text').textContent = q.sentence;
+            document.getElementById('sentence-text').className = "text-base sm:text-xl font-bold text-slate-900 leading-relaxed tracking-wide";
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // 重置左側例句卡片外觀
+            const leftNode = document.getElementById('left-node');
+            leftNode.className = "connect-node node-active w-full bg-indigo-50 border-4 border-indigo-500 rounded-3xl p-4 sm:p-6 flex flex-col justify-center cursor-pointer relative text-left";
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個議論方法選項並渲染在右側
+            const shuffledOptions = shuffleArray(q.options);
+            const rightList = document.getElementById('right-nodes-list');
+            rightList.innerHTML = '';
+
+            shuffledOptions.forEach(methodName => {
+                const meta = METHOD_META[methodName] || { icon: "📌", dotColor: "bg-indigo-500", sub: "議論手法" };
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.method = methodName;
+                btn.className = "connect-node w-full py-3 sm:py-3.5 px-3 bg-white hover:bg-indigo-50 text-slate-800 border-3 border-slate-200 rounded-2xl cursor-pointer flex flex-col items-center justify-center relative";
+                btn.innerHTML = `
+                    <span class="absolute -left-3 top-1/2 -translate-y-1/2 w-5 h-5 ${meta.dotColor} border-3 border-white rounded-full shadow pointer-events-none"></span>
+                    <span class="text-base sm:text-lg font-black leading-tight pointer-events-none">${meta.icon} ${methodName}</span>
+                    <span class="text-[11px] font-bold text-slate-500 sub-label mt-0.5 pointer-events-none">${meta.sub}</span>
+                `;
+                // 點擊右側方法卡可直接畫出連線並判定結果
+                btn.onclick = () => completeConnection(methodName, btn);
+                rightList.appendChild(btn);
+            });
+        }
+
+        // 初始化手指/滑鼠拖曳畫線事件（支援從左邊例句卡滑動畫線連到右邊方法卡，亦支援直接點擊右邊）
+        function setupPointerDrag() {
+            const leftNode = document.getElementById('left-node');
+            const board = document.getElementById('connect-board');
+
+            leftNode.addEventListener('pointerdown', (e) => {
+                if (isAnswered) return;
+                isDraggingLine = true;
+                playSound('click');
+                const start = getLeftAnchorPos();
+                const boardRect = board.getBoundingClientRect();
+                drawSvgLine(start.x, start.y, e.clientX - boardRect.left, e.clientY - boardRect.top, '#4F46E5', true);
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDraggingLine || isAnswered) return;
+                const start = getLeftAnchorPos();
+                const boardRect = board.getBoundingClientRect();
+                const curX = e.clientX - boardRect.left;
+                const curY = e.clientY - boardRect.top;
+                drawSvgLine(start.x, start.y, curX, curY, '#4F46E5', true);
+
+                // 偵測指標是否經過右側某個方法按鈕，給予高光放大提示
+                const rightBtns = document.querySelectorAll('#right-nodes-list button');
+                rightBtns.forEach(btn => {
+                    const rect = btn.getBoundingClientRect();
+                    const isOver = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+                    if (isOver) {
+                        btn.classList.add('ring-4', 'ring-indigo-400', 'scale-105');
+                    } else {
+                        btn.classList.remove('ring-4', 'ring-indigo-400', 'scale-105');
+                    }
+                });
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDraggingLine) return;
+                isDraggingLine = false;
+
+                if (isAnswered) return;
+
+                // 檢查放開位置是否在某個右側卡片上
+                const rightBtns = document.querySelectorAll('#right-nodes-list button');
+                let matchedBtn = null;
+                rightBtns.forEach(btn => {
+                    btn.classList.remove('ring-4', 'ring-indigo-400', 'scale-105');
+                    const rect = btn.getBoundingClientRect();
+                    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                        matchedBtn = btn;
+                    }
+                });
+
+                if (matchedBtn) {
+                    completeConnection(matchedBtn.dataset.method, matchedBtn);
+                } else {
+                    // 未拖到右側卡片上則清除暫時虛線
+                    document.getElementById('line-svg').innerHTML = '';
+                }
+            });
+        }
+        setupPointerDrag();
+
+        // 顯示審題線索提示
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 完成左右連線配對並即時判定分數與答案
+        function completeConnection(chosenMethod, rightBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            isDraggingLine = false;
+
+            const q = gameQuestions[currentIndex];
+            const isCorrect = chosenMethod === q.answer;
+            connectedRightBtn = rightBtn;
+            connectedIsCorrect = isCorrect;
+
+            // 繪製最終確認連線（答對綠色、答錯紅色）
+            const start = getLeftAnchorPos();
+            const end = getRightAnchorPos(rightBtn);
+            drawSvgLine(start.x, start.y, end.x, end.y, isCorrect ? '#059669' : '#E11D48', false);
+
+            // 更新左側例句卡片外觀
+            const leftNode = document.getElementById('left-node');
+            leftNode.classList.remove('node-active', 'cursor-pointer');
+            leftNode.classList.add(isCorrect ? 'node-correct' : 'node-wrong');
+            if (!isCorrect) {
+                leftNode.classList.add('animate-shake');
+            }
+            document.getElementById('question-thesis').className = "text-xs font-black px-2.5 py-1 rounded-lg bg-white/20 text-white";
+            document.getElementById('sentence-text').className = "text-base sm:text-xl font-bold text-white leading-relaxed tracking-wide";
+
+            // 鎖定右側所有連線按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#right-nodes-list button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-indigo-50');
+                const subLabel = btn.querySelector('.sub-label');
+                if (btn.dataset.method === q.answer) {
+                    btn.classList.add('node-correct');
+                    if (subLabel) subLabel.className = "text-[11px] font-bold text-white/90 sub-label mt-0.5 pointer-events-none";
+                } else if (btn === rightBtn && !isCorrect) {
+                    btn.classList.add('node-wrong');
+                    if (subLabel) subLabel.className = "text-[11px] font-bold text-white/90 sub-label mt-0.5 pointer-events-none";
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctMethodDisplay = document.getElementById('correct-method-display');
+            const analysisDisplay = document.getElementById('analysis-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            const meta = METHOD_META[q.answer] || { icon: "📌" };
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "連線正確！議論手法判斷非常精準！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    topic: q.topic,
+                    sentence: q.sentence,
+                    userMethod: chosenMethod,
+                    correctMethod: q.answer,
+                    analysis: q.analysis
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `再仔細看看！這段話運用的是「${q.answer}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示正確議論方法與解析
+            correctMethodDisplay.textContent = `${meta.icon} ${q.answer}`;
+            analysisDisplay.textContent = q.analysis;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取議論文大師稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            requestAnimationFrame(() => redrawConfirmedLine());
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學五、六年級的榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "博學雄辯・議論文宗師";
+                rankComment.textContent = "太出色了！你對舉例、引用、比喻、對比、因果及類比六大議論方法瞭如指掌，閱讀與寫作實力超群！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🎓";
+                rankTitle.textContent = "明辨篤行・思辨小博士";
+                rankComment.textContent = "表現非常優秀！你已經能準確辨析絕大部分的議論手法，再複習一下錯題就能衝擊滿分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "⚔️";
+                rankTitle.textContent = "條理分明・說理小達人";
+                rankComment.textContent = "順利過關！你已經掌握了不少議論文的論證技巧，細讀下面的錯題解析會讓你更上一層樓！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "勤學善思・語文潛力股";
+                rankComment.textContent = "完成 20 題挑戰值得鼓勵！建議先分清「比喻（打比方）」與「類比（相似事物推論）」，再來挑戰一次吧！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-1.5";
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-lg">第 ${item.questionNum} 題 • ${item.topic}</span>
+                            <span class="text-rose-500 line-through text-xs sm:text-sm font-bold">你的連線：${item.userMethod}</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">「${item.sentence}」</p>
+                        <div class="text-emerald-700 font-black text-base">✅ 正確議論方法：${item.correctMethod}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
+                            💡 <span class="font-bold">解析：</span>${item.analysis}
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#4F46E5', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
