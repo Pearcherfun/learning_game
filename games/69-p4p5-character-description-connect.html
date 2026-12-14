@@ -1,0 +1,1210 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人物描寫小偵探・人物描寫方法連線配對挑戰 - 小學四、五年級語文進階</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與故事學院質感視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FFF1F2 0%, #EFF6FF 48%, #FEF3C7 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 連線卡片立體觸感（支援滑鼠/手指拖曳畫線與點擊） */
+        .connect-node {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #CBD5E1;
+            touch-action: none;
+        }
+        .connect-node:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 0 9px 0 #94A3B8;
+        }
+        .connect-node:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 左側待連線段落卡發光狀態 */
+        .node-active {
+            background-color: #FFF1F2 !important;
+            border-color: #E11D48 !important;
+            box-shadow: 0 6px 0 #9F1239 !important;
+        }
+
+        /* 答對狀態 */
+        .node-correct {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #065F46 !important;
+            transform: scale(1.02);
+        }
+
+        /* 答錯狀態 */
+        .node-wrong {
+            background-color: #E11D48 !important;
+            border-color: #BE123C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #9F1239 !important;
+        }
+
+        /* 徽章緩慢浮動動畫 */
+        @keyframes scholarFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.04); }
+        }
+        .animate-scholar-float {
+            animation: scholarFloat 2.4s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-right-3\.5{right:-0.875rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-80{max-height:20rem}.w-7{width:1.75rem}.w-\[37\%\]{width:37%}.w-\[56\%\]{width:56%}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-400{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-50\/75{--tw-gradient-from:rgb(255 241 242 / 0.75) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 241 242 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-600{--tw-gradient-from:#e11d48 var(--tw-gradient-from-position);--tw-gradient-to:rgb(225 29 72 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-pink-500{--tw-gradient-to:rgb(236 72 153 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #ec4899 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-pink-600{--tw-gradient-to:rgb(219 39 119 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #db2777 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-50\/60{--tw-gradient-to:rgb(255 251 235 / 0.6) var(--tw-gradient-to-position)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-rose-500\/30{--tw-shadow-color:rgb(244 63 94 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-rose-700:hover{--tw-gradient-from:#be123c var(--tw-gradient-from-position);--tw-gradient-to:rgb(190 18 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:inline{display:inline}.sm\:w-\[36\%\]{width:36%}.sm\:w-\[54\%\]{width:54%}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-10{gap:2.5rem}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-rose-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-10 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-rose-600 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-4 shadow">
+                <span>🎭 小學四、五年級語文進階</span>
+                <span>•</span>
+                <span>共 20 題人物描寫方法連線配對</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-3 animate-scholar-float">🕵️‍♂️🔗✍️</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                人物描寫小偵探・<span class="text-rose-600">描寫方法連線</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-6 leading-relaxed">
+                歡迎各位四、五年級的文學小偵探！在記敘文中，作者會透過描寫人物的外貌、說話、動作、表情與內心想法，讓角色變得栩栩如生！請用滑鼠或手指<span class="font-black text-rose-600">畫線連連看</span>（亦可直接點選右側方法卡），將左側的人物描寫段落連到右側正確的描寫方法上！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，完成 20 題即可獲封專屬榮譽稱號！
+            </p>
+
+            <!-- 五大人物描寫方法速查秘笈卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full max-w-3xl mb-8 text-left">
+                <div class="bg-sky-50 p-3.5 rounded-2xl border-2 border-sky-200">
+                    <div class="font-black text-sky-900 text-sm sm:text-base mb-1">👤 肖像描寫（外貌）</div>
+                    <p class="text-xs text-sky-800 leading-relaxed">描寫人物的容貌、體型、衣著打扮、髮型與長相特徵（如：圓圓的臉蛋、穿著整齊的校服）。</p>
+                </div>
+                <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-200">
+                    <div class="font-black text-amber-900 text-sm sm:text-base mb-1">💬 語言描寫（對話）</div>
+                    <p class="text-xs text-amber-800 leading-relaxed">直接寫出人物說的話、語氣或對話內容（通常帶有引號「……」），展現人物性格。</p>
+                </div>
+                <div class="bg-emerald-50 p-3.5 rounded-2xl border-2 border-emerald-200">
+                    <div class="font-black text-emerald-900 text-sm sm:text-base mb-1">🏃 行動描寫（動作）</div>
+                    <p class="text-xs text-emerald-800 leading-relaxed">刻畫人物的舉止與連串動作細節（如：彎腰撿起、飛快奔跑、輕輕撫摸）。</p>
+                </div>
+                <div class="bg-purple-50 p-3.5 rounded-2xl border-2 border-purple-200">
+                    <div class="font-black text-purple-900 text-sm sm:text-base mb-1">💭 心理描寫（內心）</div>
+                    <p class="text-xs text-purple-800 leading-relaxed">描寫人物內心的想法、感受、猶豫或願望（如：心想、暗暗下定決心、忐忑不安）。</p>
+                </div>
+                <div class="bg-rose-50 p-3.5 rounded-2xl border-2 border-rose-200 sm:col-span-2 lg:col-span-2">
+                    <div class="font-black text-rose-900 text-sm sm:text-base mb-1">😊 神態描寫（面部表情）</div>
+                    <p class="text-xs text-rose-800 leading-relaxed">專注描寫人物面部神情與眼神的細微變化（如：眉開眼笑、皺起眉頭、瞪大眼睛、面紅耳赤）。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 hover:from-rose-700 hover:to-amber-600 text-white font-black text-xl sm:text-2xl rounded-3xl shadow-xl shadow-rose-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🚀 開始偵探挑戰（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-slate-900 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-rose-600 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-topic" class="bg-slate-800 text-amber-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-slate-700">
+                        📖 校園人物寫真
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-slate-800 px-4 py-1.5 rounded-2xl border border-slate-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">分</span>
+                    </div>
+
+                    <!-- 音效開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換音效" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-rose-600 via-pink-500 to-emerald-500 h-3 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm sm:text-lg font-black text-slate-700">
+                        🔗 請細讀左側人物描寫段落，連線配對至右側正確的「描寫方法」！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 審題線索提示</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">🔍</span>
+                    <div>
+                        <span class="font-black">描寫關鍵：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 互動連線畫板區域 -->
+                <div id="connect-board" class="relative bg-gradient-to-r from-rose-50/75 via-white to-amber-50/60 border-4 border-rose-200 rounded-[2rem] p-4 sm:p-7 select-none shadow-inner">
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-4 text-center">
+                        👆 從左側人物例句卡拖曳畫線連到右側方法卡，或直接點選右側方法卡完成連線！
+                    </div>
+
+                    <!-- SVG 連線層 -->
+                    <svg id="line-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+                    <!-- 左右兩欄配對布局 -->
+                    <div class="relative z-20 flex items-center justify-between gap-3 sm:gap-10 px-1 sm:px-3">
+                        
+                        <!-- 左欄：人物描寫例句卡片 -->
+                        <div class="flex flex-col items-center justify-center w-[56%] sm:w-[54%]">
+                            <span class="text-xs font-black text-rose-800 bg-rose-100 px-3 py-1 rounded-full mb-3 border border-rose-200">人物描寫例句卡</span>
+                            
+                            <div id="left-node" class="connect-node node-active w-full bg-rose-50 border-4 border-rose-500 rounded-3xl p-4 sm:p-6 flex flex-col justify-center cursor-pointer relative text-left">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span id="question-character" class="text-xs font-black px-2.5 py-1 rounded-lg bg-rose-600 text-white">描寫對象：新同學小宇</span>
+                                    <span class="text-xs font-bold text-rose-600 hidden sm:inline">拖曳右側圓點連線 ➔</span>
+                                </div>
+
+                                <!-- 人物描寫例句內文 -->
+                                <p id="sentence-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed tracking-wide">
+                                    載入中...
+                                </p>
+
+                                <!-- 右側連接圓點 -->
+                                <span id="left-anchor" class="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-rose-600 border-4 border-white rounded-full shadow-md"></span>
+                            </div>
+                        </div>
+
+                        <!-- 中間連線提示箭頭 -->
+                        <div class="flex flex-col items-center justify-center text-rose-500 font-black text-lg sm:text-2xl pointer-events-none shrink-0">
+                            <span>➡️</span>
+                            <span class="text-[11px] sm:text-xs text-slate-400 mt-1">配對</span>
+                        </div>
+
+                        <!-- 右欄：四個候選人物描寫方法卡片 -->
+                        <div class="flex flex-col items-center justify-center w-[37%] sm:w-[36%] gap-2.5 sm:gap-3">
+                            <span class="text-xs font-black text-amber-800 bg-amber-100 px-3 py-1 rounded-full border border-amber-200">人物描寫方法</span>
+                            <div id="right-nodes-list" class="flex flex-col gap-2.5 sm:gap-3 w-full items-center">
+                                <!-- 動態生成 4 個描寫方法按鈕 -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 即時回饋與描寫手法解析面板 (連線後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">觀察入微！人物描寫小偵探真厲害！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3 bg-slate-900 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-base sm:text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確描寫方法與深入解析 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-rose-600 text-white px-3 py-1 rounded-xl">正確描寫方法</span>
+                            <span id="correct-method-display" class="text-xl sm:text-2xl font-black text-emerald-700 tracking-wide">👤 肖像描寫</span>
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-rose-700">📖 描寫手法解析：</span>
+                            <span id="analysis-display">作者細膩刻畫了人物的外貌與衣著特徵，讓讀者彷彿親眼看見這個人物。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-rose-600 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 道人物描寫方法連線配對全部完成！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-scholar-float">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封中高年級語文榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 mb-3">
+                傳神妙筆・人物描寫大師
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太出色了！你對肖像描寫、語言描寫、行動描寫、心理描寫及神態描寫瞭如指掌，寫作記敘文一定栩栩如生！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">最終總分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對題數</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-rose-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-rose-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊 -->
+            <div id="wrong-answers-section" class="w-full max-w-2xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>📝 錯題回顧與人物描寫手法複習</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 道人物描寫例句全部精準配對，你就是班上的故事寫作小狀元！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 hover:from-rose-700 hover:to-amber-600 text-white font-black text-lg sm:text-xl rounded-3xl shadow-lg shadow-rose-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新洗牌題目）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學四、五年級繁體中文「分辨人物描寫方法的連線配對」題庫 (共 20 題)
+         * 均衡涵蓋小學語文五大人物描寫方法（每種各 4 題，特徵鮮明清晰）：
+         * 1. 肖像描寫（外貌、體型、衣著）（4題）
+         * 2. 語言描寫（對話、說話語氣）（4題）
+         * 3. 行動描寫（動作、舉止細節）（4題）
+         * 4. 心理描寫（內心想法、感受）（4題）
+         * 5. 神態描寫（面部表情、眼神變化）（4題）
+         */
+        const QUESTION_BANK = [
+            // --- 一、肖像描寫 (4題) ---
+            {
+                id: 1,
+                topic: "👤 校園新面孔",
+                character: "描寫對象：轉校生小宇",
+                sentence: "新來的轉校生小宇留著一頭烏黑整齊的短髮，圓圓的臉蛋上架著一副藍色細框眼鏡，穿著筆挺的白色校服，顯得特別精神。",
+                answer: "肖像描寫",
+                options: ["肖像描寫", "語言描寫", "行動描寫", "心理描寫"],
+                hint: "文段重點描寫小宇的「短髮、圓圓臉蛋、藍色眼鏡、白色校服」等外貌與衣著。",
+                analysis: "作者細緻描繪了人物的髮型、臉型、眼鏡和校服打扮，勾勒出人物的外在模樣，屬於「肖像描寫」。"
+            },
+            {
+                id: 2,
+                topic: "👵 親愛家人寫真",
+                character: "描寫對象：慈祥的外婆",
+                sentence: "外婆今年七十多歲了，滿頭銀白色的頭髮梳得一絲不苟，額頭上刻著幾道深深的皺紋，身上總是穿著一件樸素的深藍色布衫。",
+                answer: "肖像描寫",
+                options: ["肖像描寫", "神態描寫", "行動描寫", "心理描寫"],
+                hint: "文段描寫外婆的「銀白色頭髮、額頭皺紋、深藍色布衫」等容貌與服飾。",
+                analysis: "透過描寫外婆的銀髮、皺紋和衣著特徵，展現出外婆年邁慈祥的外貌形象，屬於「肖像描寫」。"
+            },
+            {
+                id: 3,
+                topic: "🏀 運動場健兒",
+                character: "描寫對象：籃球隊長阿豪",
+                sentence: "籃球隊長阿豪身材高大魁梧，皮膚曬得黝黑發亮，寬闊的肩膀加上結實的手臂，一看就是個運動健將。",
+                answer: "肖像描寫",
+                options: ["肖像描寫", "行動描寫", "語言描寫", "神態描寫"],
+                hint: "文段刻畫阿豪「身材高大魁梧、皮膚黝黑、寬闊肩膀、結實手臂」的體型外貌。",
+                analysis: "作者集中描寫人物的身高體格與膚色特徵，突顯運動員健壯的外形，屬於「肖像描寫」。"
+            },
+            {
+                id: 4,
+                topic: "👧 可愛小妹妹",
+                character: "描寫對象：幼稚園妹妹",
+                sentence: "妹妹紮著兩條俏皮的羊角辮，紅撲撲的小臉像熟透了的蘋果，穿著一條印有小熊圖案的粉紅色連身裙。",
+                answer: "肖像描寫",
+                options: ["肖像描寫", "心理描寫", "語言描寫", "行動描寫"],
+                hint: "文段描寫妹妹的「羊角辮、紅撲撲小臉、粉紅色連身裙」等外貌與衣著。",
+                analysis: "運用比喻描寫妹妹的髮型、臉蛋和服裝，生動展現小女孩天真可愛的外貌，屬於「肖像描寫」。"
+            },
+
+            // --- 二、語言描寫 (4題) ---
+            {
+                id: 5,
+                topic: "🤝 友愛與鼓勵",
+                character: "描寫對象：班長小晴",
+                sentence: "班長小晴拍拍我的肩膀，堅定地對我說：「別灰心，這次比賽失利只是暫時的，只要我們一起總結經驗，下次一定能贏回來！」",
+                answer: "語言描寫",
+                options: ["語言描寫", "心理描寫", "肖像描寫", "神態描寫"],
+                hint: "文段直接引用了班長小晴說的話（「別灰心……下次一定能贏回來！」）。",
+                analysis: "透過直接寫出人物鼓勵同學的對話內容，展現出班長熱心助人、樂觀積極的性格，屬於「語言描寫」。"
+            },
+            {
+                id: 6,
+                topic: "🚦 誠實好榜樣",
+                character: "描寫對象：誠實的小明",
+                sentence: "小明走到老師面前，低著頭誠懇地說：「對不起，老師，課室窗台上的花盆是我剛才不小心碰破的，我願意承擔責任。」",
+                answer: "語言描寫",
+                options: ["語言描寫", "行動描寫", "肖像描寫", "心理描寫"],
+                hint: "文段重點呈現小明向老師認錯時所說的話語（「對不起，老師……」）。",
+                analysis: "直接記錄人物坦誠認錯的話語，生動體現出小明誠實勇敢的美好品格，屬於「語言描寫」。"
+            },
+            {
+                id: 7,
+                topic: "🚌 禮貌小乘客",
+                character: "描寫對象：有禮貌的弟弟",
+                sentence: "弟弟連忙站起來，有禮貌地對剛上車的老爺爺說：「老爺爺，請您坐這裡吧，我快要下車了，站一會兒沒關係的！」",
+                answer: "語言描寫",
+                options: ["語言描寫", "神態描寫", "心理描寫", "肖像描寫"],
+                hint: "文段直接寫出弟弟讓座時對老爺爺說的話（「老爺爺，請您坐這裡吧……」）。",
+                analysis: "透過親切有禮的對話描寫，把弟弟尊敬長輩的善良性格表現得淋漓盡致，屬於「語言描寫」。"
+            },
+            {
+                id: 8,
+                topic: "👩‍🏫 課堂啟發",
+                character: "描寫對象：陳老師",
+                sentence: "陳老師笑著問全班同學：「如果把十根筷子捆在一起，大家覺得還能輕易折斷嗎？這就是團結的力量啊！」",
+                answer: "語言描寫",
+                options: ["語言描寫", "行動描寫", "心理描寫", "肖像描寫"],
+                hint: "文段引用了陳老師在課堂上提問和講解的話語。",
+                analysis: "作者直接寫出老師啟發學生的提問與話語，突顯老師循循善誘的教學風格，屬於「語言描寫」。"
+            },
+
+            // --- 三、行動描寫 (4題) ---
+            {
+                id: 9,
+                topic: "🧹 熱心服務",
+                character: "描寫對象：值日生阿軒",
+                sentence: "放學後，阿軒拿起掃把仔細地清掃課室的每一個角落，接著又彎下腰把散落在地上的紙屑一一撿進垃圾桶，最後還把桌椅排得整整齊齊。",
+                answer: "行動描寫",
+                options: ["行動描寫", "肖像描寫", "心理描寫", "語言描寫"],
+                hint: "文段連續使用了「拿起、清掃、彎下腰、撿進、排得」等一系列動作詞語。",
+                analysis: "作者透過一連串準確生動的動詞（拿起、清掃、彎腰、撿進、排齊），具體刻畫人物認真負責的行為，屬於「行動描寫」。"
+            },
+            {
+                id: 10,
+                topic: "🏃‍♂️ 賽場衝刺",
+                character: "描寫對象：短跑選手志偉",
+                sentence: "發令槍一響，志偉像離弦的箭一樣衝出起跑線，他雙臂前後快速擺動，大步流星地向前飛奔，轉眼間便把對手甩在了身後。",
+                answer: "行動描寫",
+                options: ["行動描寫", "神態描寫", "語言描寫", "肖像描寫"],
+                hint: "文段重點描寫志偉「衝出、擺動雙臂、大步飛奔」的跑步動作。",
+                analysis: "細膩描繪選手起跑、擺臂、飛奔的動作過程，生動展現他速度驚人的運動風采，屬於「行動描寫」。"
+            },
+            {
+                id: 11,
+                topic: "🍳 孝順小幫手",
+                character: "描寫對象：懂事的姐姐",
+                sentence: "姐姐熟練地打開放有雞蛋的碗，拿起筷子快速攪拌均勻，然後把蛋液輕輕倒入熱鍋裡，小心翼翼地翻炒起來。",
+                answer: "行動描寫",
+                options: ["行動描寫", "心理描寫", "肖像描寫", "語言描寫"],
+                hint: "文段刻畫姐姐炒蛋時「拿起筷子、攪拌、倒入、翻炒」的連串動作細節。",
+                analysis: "透過一系列細膩的烹飪動作描寫，表現出姐姐手腳麻利、懂事能幹的特點，屬於「行動描寫」。"
+            },
+            {
+                id: 12,
+                topic: "🐦 愛護小生命",
+                character: "描寫對象：善良的小美",
+                sentence: "小美蹲下身子，伸出雙手輕輕捧起那隻受傷的小麻雀，從書包裡取出手帕小心地替牠包紮翅膀，再把牠放進鋪滿乾草的小紙盒裡。",
+                answer: "行動描寫",
+                options: ["行動描寫", "語言描寫", "神態描寫", "心理描寫"],
+                hint: "文段描寫小美「蹲下、伸出雙手、捧起、取出、包紮、放進」的愛心舉動。",
+                analysis: "運用一連串輕柔細心的動作動詞，深刻反映小美善良、愛護小動物的品質，屬於「行動描寫」。"
+            },
+
+            // --- 四、心理描寫 (4題) ---
+            {
+                id: 13,
+                topic: "🎤 舞台前的緊張",
+                character: "描寫對象：準備演講的我",
+                sentence: "快要輪到我上台演講了，我的心像揣著一隻小兔子似的怦怦直跳，暗暗想著：萬一等會兒忘記講稿怎麼辦？我一定要深呼吸冷靜下來！",
+                answer: "心理描寫",
+                options: ["心理描寫", "語言描寫", "肖像描寫", "行動描寫"],
+                hint: "文段描寫「心怦怦直跳、暗暗想著……」等人物內心的緊張與自我鼓勵。",
+                analysis: "直接揭示人物在登台前內心的緊張焦慮與自我打氣的想法，沒有說出口，屬於「心理描寫」。"
+            },
+            {
+                id: 14,
+                topic: "💰 拾金不昧的抉擇",
+                character: "描寫對象：撿到錢包的浩然",
+                sentence: "浩然看著地上的銀包，心裡想：失主丟了這麼多錢一定非常著急，我絕對不能貪心，必須立刻把銀包交給警衛叔叔！",
+                answer: "心理描寫",
+                options: ["心理描寫", "行動描寫", "神態描寫", "肖像描寫"],
+                hint: "文段用「心裡想：……」直接寫出浩然內心的思考與決定。",
+                analysis: "透過描寫人物內心的想法，展現出浩然替他人著想、拾金不昧的高尚品德，屬於「心理描寫」。"
+            },
+            {
+                id: 15,
+                topic: "📝 考前反思",
+                character: "描寫對象：悔悟的小傑",
+                sentence: "望著滿是紅叉的默書簿，小傑心裡既後悔又難過，他暗下決心：從今天起，我再也不貪玩看電視了，每天都要認真溫習生字！",
+                answer: "心理描寫",
+                options: ["心理描寫", "語言描寫", "肖像描寫", "神態描寫"],
+                hint: "文段寫出小傑心裡「既後悔又難過」的感受以及「暗下決心」的念頭。",
+                analysis: "細膩刻畫人物考差後的悔恨情緒與內心立下的決心，屬於「心理描寫」。"
+            },
+            {
+                id: 16,
+                topic: "🎁 驚喜與期待",
+                character: "描寫對象：等待禮物的曉琳",
+                sentence: "曉琳捧著爸爸寄來的神祕包裹，心裡充滿了好奇與期待：盒子裡面究竟裝著什麼呢？會不會是我夢寐以求的繪畫套裝呢？",
+                answer: "心理描寫",
+                options: ["心理描寫", "神態描寫", "行動描寫", "語言描寫"],
+                hint: "文段描寫曉琳「心裡充滿好奇與期待」的內心猜想。",
+                analysis: "直接寫出人物內心的猜測與期盼心情，讓讀者感受到她的喜悅，屬於「心理描寫」。"
+            },
+
+            // --- 五、神態描寫 (4題) ---
+            {
+                id: 17,
+                topic: "🏆 獲獎的喜悅",
+                character: "描寫對象：得獎的文迪",
+                sentence: "聽到自己獲得全港繪畫比賽冠軍的消息，文迪頓時眉開眼笑，一雙大眼睛亮晶晶的，嘴角翹得高高的，連眉毛都彷彿在跳舞。",
+                answer: "神態描寫",
+                options: ["神態描寫", "肖像描寫", "語言描寫", "行動描寫"],
+                hint: "文段集中刻畫「眉開眼笑、眼睛亮晶晶、嘴角翹得高高」的面部表情變化。",
+                analysis: "作者專注描寫人物得知喜訊瞬間的面部表情與眼神光彩（眉開眼笑、眼睛發亮），屬於「神態描寫」。"
+            },
+            {
+                id: 18,
+                topic: "🧩 思考難題的神情",
+                character: "描寫對象：解題的嘉俊",
+                sentence: "面對這道高難度的奧數題，嘉俊緊緊皺起眉頭，眼睛一眨不眨地盯著題目，嘴唇抿成一條直線，露出一副若有所思的神情。",
+                answer: "神態描寫",
+                options: ["神態描寫", "心理描寫", "肖像描寫", "語言描寫"],
+                hint: "文段刻畫「緊皺眉頭、眼睛一眨不眨、嘴唇抿成直線」的臉部神情。",
+                analysis: "透過描寫皺眉、凝視、抿嘴等面部神情細節，生動展現人物專心致志思考的樣子，屬於「神態描寫」。"
+            },
+            {
+                id: 19,
+                topic: "😳 害羞的表情",
+                character: "描寫對象：受表揚的思思",
+                sentence: "受到校長在早會上的公開表揚，平時文靜的思思頓時羞得面紅耳赤，眼睛害羞地望著地面，嘴角露出一絲腼腆的微笑。",
+                answer: "神態描寫",
+                options: ["神態描寫", "行動描寫", "心理描寫", "肖像描寫"],
+                hint: "文段描寫思思「面紅耳赤、眼神害羞、腼腆微笑」的臉部神態變化。",
+                analysis: "細膩捕捉人物受讚賞時臉紅、腼腆微笑的表情神態，把內向害羞的性格寫活了，屬於「神態描寫」。"
+            },
+            {
+                id: 20,
+                topic: "😲 驚訝的瞬間",
+                character: "描寫對象：看魔術的弟弟",
+                sentence: "看到魔術師從空帽子裡變出一隻白鴿，弟弟驚訝得瞪大了雙眼，嘴巴張得圓圓的，臉上寫滿了不可思議的神情。",
+                answer: "神態描寫",
+                options: ["神態描寫", "語言描寫", "行動描寫", "肖像描寫"],
+                hint: "文段描寫弟弟「瞪大雙眼、嘴巴張得圓圓、寫滿不可思議神情」的表情。",
+                analysis: "精準描繪人物看到精彩魔術時瞪眼、張嘴的驚奇表情，畫面感十足，屬於「神態描寫」。"
+            }
+        ];
+
+        // 人物描寫方法對應小圖示與色彩標記
+        const METHOD_META = {
+            "肖像描寫": { icon: "👤", dotColor: "bg-sky-500", sub: "外貌體型與衣著" },
+            "語言描寫": { icon: "💬", dotColor: "bg-amber-500", sub: "人物對話與語氣" },
+            "行動描寫": { icon: "🏃", dotColor: "bg-emerald-500", sub: "舉止與動作細節" },
+            "心理描寫": { icon: "💭", dotColor: "bg-purple-500", sub: "內心想法與感受" },
+            "神態描寫": { icon: "😊", dotColor: "bg-rose-500", sub: "面部表情與眼神" }
+        };
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 連線互動狀態變數
+        let isDraggingLine = false;
+        let connectedRightBtn = null;
+        let connectedIsCorrect = null;
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 繪製平滑貝茲曲線連線（在 SVG 層上）
+        function drawSvgLine(x1, y1, x2, y2, color = '#E11D48', isDashed = false) {
+            const svg = document.getElementById('line-svg');
+            svg.innerHTML = '';
+
+            const dx = Math.abs(x2 - x1) * 0.5;
+            const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+            // 白色外框底線，確保線條清晰亮眼
+            const bgPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            bgPath.setAttribute('d', pathData);
+            bgPath.setAttribute('fill', 'none');
+            bgPath.setAttribute('stroke', '#FFFFFF');
+            bgPath.setAttribute('stroke-width', '13');
+            bgPath.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(bgPath);
+
+            // 主彩色連線
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '7');
+            path.setAttribute('stroke-linecap', 'round');
+            if (isDashed) {
+                path.setAttribute('stroke-dasharray', '12 10');
+            }
+            svg.appendChild(path);
+
+            // 端點圓圈裝飾
+            const endCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            endCircle.setAttribute('cx', x2);
+            endCircle.setAttribute('cy', y2);
+            endCircle.setAttribute('r', '8');
+            endCircle.setAttribute('fill', color);
+            endCircle.setAttribute('stroke', '#FFFFFF');
+            endCircle.setAttribute('stroke-width', '3');
+            svg.appendChild(endCircle);
+        }
+
+        // 取得左側卡片右側錨點相對於 connect-board 的座標
+        function getLeftAnchorPos() {
+            const board = document.getElementById('connect-board').getBoundingClientRect();
+            const anchor = document.getElementById('left-anchor').getBoundingClientRect();
+            return {
+                x: anchor.left + anchor.width / 2 - board.left,
+                y: anchor.top + anchor.height / 2 - board.top
+            };
+        }
+
+        // 取得右側按鈕左側連線點相對於 connect-board 的座標
+        function getRightAnchorPos(rightBtn) {
+            const board = document.getElementById('connect-board').getBoundingClientRect();
+            const rect = rightBtn.getBoundingClientRect();
+            return {
+                x: rect.left - board.left,
+                y: rect.top + rect.height / 2 - board.top
+            };
+        }
+
+        // 重繪已確認的連線（視窗縮放或面板展開時保持精準對齊）
+        function redrawConfirmedLine() {
+            if (!isAnswered || !connectedRightBtn) return;
+            const start = getLeftAnchorPos();
+            const end = getRightAnchorPos(connectedRightBtn);
+            const lineColor = connectedIsCorrect ? '#059669' : '#E11D48';
+            drawSvgLine(start.x, start.y, end.x, end.y, lineColor, false);
+        }
+        window.addEventListener('resize', redrawConfirmedLine);
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 道題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            isDraggingLine = false;
+            connectedRightBtn = null;
+            connectedIsCorrect = null;
+
+            const q = gameQuestions[currentIndex];
+
+            // 清空 SVG 連線
+            document.getElementById('line-svg').innerHTML = '';
+
+            // 更新頂部主題標籤、描寫對象與例句內文
+            document.getElementById('question-topic').textContent = q.topic;
+            document.getElementById('question-character').textContent = q.character;
+            document.getElementById('question-character').className = "text-xs font-black px-2.5 py-1 rounded-lg bg-rose-600 text-white";
+            document.getElementById('sentence-text').textContent = q.sentence;
+            document.getElementById('sentence-text').className = "text-base sm:text-xl font-bold text-slate-900 leading-relaxed tracking-wide";
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // 重置左側人物描寫卡片外觀
+            const leftNode = document.getElementById('left-node');
+            leftNode.className = "connect-node node-active w-full bg-rose-50 border-4 border-rose-500 rounded-3xl p-4 sm:p-6 flex flex-col justify-center cursor-pointer relative text-left";
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個描寫方法選項並渲染在右側
+            const shuffledOptions = shuffleArray(q.options);
+            const rightList = document.getElementById('right-nodes-list');
+            rightList.innerHTML = '';
+
+            shuffledOptions.forEach(methodName => {
+                const meta = METHOD_META[methodName] || { icon: "📌", dotColor: "bg-rose-500", sub: "人物描寫" };
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.method = methodName;
+                btn.className = "connect-node w-full py-3 sm:py-3.5 px-3 bg-white hover:bg-rose-50 text-slate-800 border-3 border-slate-200 rounded-2xl cursor-pointer flex flex-col items-center justify-center relative";
+                btn.innerHTML = `
+                    <span class="absolute -left-3 top-1/2 -translate-y-1/2 w-5 h-5 ${meta.dotColor} border-3 border-white rounded-full shadow pointer-events-none"></span>
+                    <span class="text-base sm:text-lg font-black leading-tight pointer-events-none">${meta.icon} ${methodName}</span>
+                    <span class="text-[11px] font-bold text-slate-500 sub-label mt-0.5 pointer-events-none">${meta.sub}</span>
+                `;
+                // 點擊右側方法卡可直接畫出連線並判定結果
+                btn.onclick = () => completeConnection(methodName, btn);
+                rightList.appendChild(btn);
+            });
+        }
+
+        // 初始化手指/滑鼠拖曳畫線事件（支援從左邊例句卡滑動畫線連到右邊方法卡，亦支援直接點擊右邊）
+        function setupPointerDrag() {
+            const leftNode = document.getElementById('left-node');
+            const board = document.getElementById('connect-board');
+
+            leftNode.addEventListener('pointerdown', (e) => {
+                if (isAnswered) return;
+                isDraggingLine = true;
+                playSound('click');
+                const start = getLeftAnchorPos();
+                const boardRect = board.getBoundingClientRect();
+                drawSvgLine(start.x, start.y, e.clientX - boardRect.left, e.clientY - boardRect.top, '#E11D48', true);
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDraggingLine || isAnswered) return;
+                const start = getLeftAnchorPos();
+                const boardRect = board.getBoundingClientRect();
+                const curX = e.clientX - boardRect.left;
+                const curY = e.clientY - boardRect.top;
+                drawSvgLine(start.x, start.y, curX, curY, '#E11D48', true);
+
+                // 偵測指標是否經過右側某個方法按鈕，給予高光放大提示
+                const rightBtns = document.querySelectorAll('#right-nodes-list button');
+                rightBtns.forEach(btn => {
+                    const rect = btn.getBoundingClientRect();
+                    const isOver = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+                    if (isOver) {
+                        btn.classList.add('ring-4', 'ring-rose-400', 'scale-105');
+                    } else {
+                        btn.classList.remove('ring-4', 'ring-rose-400', 'scale-105');
+                    }
+                });
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDraggingLine) return;
+                isDraggingLine = false;
+
+                if (isAnswered) return;
+
+                // 檢查放開位置是否在某個右側卡片上
+                const rightBtns = document.querySelectorAll('#right-nodes-list button');
+                let matchedBtn = null;
+                rightBtns.forEach(btn => {
+                    btn.classList.remove('ring-4', 'ring-rose-400', 'scale-105');
+                    const rect = btn.getBoundingClientRect();
+                    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                        matchedBtn = btn;
+                    }
+                });
+
+                if (matchedBtn) {
+                    completeConnection(matchedBtn.dataset.method, matchedBtn);
+                } else {
+                    // 未拖到右側卡片上則清除暫時虛線
+                    document.getElementById('line-svg').innerHTML = '';
+                }
+            });
+        }
+        setupPointerDrag();
+
+        // 顯示審題線索提示
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 完成左右連線配對並即時判定分數與答案
+        function completeConnection(chosenMethod, rightBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            isDraggingLine = false;
+
+            const q = gameQuestions[currentIndex];
+            const isCorrect = chosenMethod === q.answer;
+            connectedRightBtn = rightBtn;
+            connectedIsCorrect = isCorrect;
+
+            // 繪製最終確認連線（答對綠色、答錯紅色）
+            const start = getLeftAnchorPos();
+            const end = getRightAnchorPos(rightBtn);
+            drawSvgLine(start.x, start.y, end.x, end.y, isCorrect ? '#059669' : '#E11D48', false);
+
+            // 更新左側人物描寫卡片外觀
+            const leftNode = document.getElementById('left-node');
+            leftNode.classList.remove('node-active', 'cursor-pointer');
+            leftNode.classList.add(isCorrect ? 'node-correct' : 'node-wrong');
+            if (!isCorrect) {
+                leftNode.classList.add('animate-shake');
+            }
+            document.getElementById('question-character').className = "text-xs font-black px-2.5 py-1 rounded-lg bg-white/20 text-white";
+            document.getElementById('sentence-text').className = "text-base sm:text-xl font-bold text-white leading-relaxed tracking-wide";
+
+            // 鎖定右側所有連線按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#right-nodes-list button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-rose-50');
+                const subLabel = btn.querySelector('.sub-label');
+                if (btn.dataset.method === q.answer) {
+                    btn.classList.add('node-correct');
+                    if (subLabel) subLabel.className = "text-[11px] font-bold text-white/90 sub-label mt-0.5 pointer-events-none";
+                } else if (btn === rightBtn && !isCorrect) {
+                    btn.classList.add('node-wrong');
+                    if (subLabel) subLabel.className = "text-[11px] font-bold text-white/90 sub-label mt-0.5 pointer-events-none";
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctMethodDisplay = document.getElementById('correct-method-display');
+            const analysisDisplay = document.getElementById('analysis-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            const meta = METHOD_META[q.answer] || { icon: "📌" };
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "連線正確！人物描寫判斷非常精準！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    topic: q.topic,
+                    sentence: q.sentence,
+                    userMethod: chosenMethod,
+                    correctMethod: q.answer,
+                    analysis: q.analysis
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `再仔細看看！這段話運用的是「${q.answer}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示正確人物描寫方法與解析
+            correctMethodDisplay.textContent = `${meta.icon} ${q.answer}`;
+            analysisDisplay.textContent = q.analysis;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取人物描寫大師稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            requestAnimationFrame(() => redrawConfirmedLine());
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學四、五年級的榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "傳神妙筆・人物描寫大師";
+                rankComment.textContent = "太出色了！你對肖像描寫、語言描寫、行動描寫、心理描寫及神態描寫瞭如指掌，記敘文寫作一定栩栩如生！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🎓";
+                rankTitle.textContent = "觀察入微・故事小博士";
+                rankComment.textContent = "表現非常優秀！你已經能準確辨析絕大部分人物描寫手法，再複習一下錯題就能衝擊滿分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "⚔️";
+                rankTitle.textContent = "活靈活現・寫作小達人";
+                rankComment.textContent = "順利過關！你已經掌握了不少刻畫人物的技巧，細讀下面的錯題解析會讓你更上一層樓！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "勤學善思・語文潛力股";
+                rankComment.textContent = "完成 20 題挑戰值得鼓勵！建議先分清「肖像（外貌衣著）」與「神態（面部表情）」，再來挑戰一次吧！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-1.5";
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-lg">第 ${item.questionNum} 題 • ${item.topic}</span>
+                            <span class="text-rose-500 line-through text-xs sm:text-sm font-bold">你的連線：${item.userMethod}</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">「${item.sentence}」</p>
+                        <div class="text-emerald-700 font-black text-base">✅ 正確人物描寫方法：${item.correctMethod}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
+                            💡 <span class="font-bold">解析：</span>${item.analysis}
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#E11D48', '#EC4899', '#10B981', '#F59E0B', '#0284C7', '#8B5CF6'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
