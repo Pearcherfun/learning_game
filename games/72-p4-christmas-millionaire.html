@@ -1,0 +1,1884 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《語文百萬富翁（小四聖誕版）》互動網頁遊戲</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 經典電視節目深藍夜空、璀璨金屬金與溫馨聖誕節慶主題 */
+    body {
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      background: radial-gradient(circle at 50% 12%, #132563 0%, #081136 55%, #03071c 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 聖誕冬夜舞台光暈背景 */
+    .christmas-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(220, 38, 38, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(22, 163, 74, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 78%, rgba(251, 191, 36, 0.14) 0%, transparent 50%);
+      animation: auroraPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraPulse {
+      0% { opacity: 0.78; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* 飄落雪花粒子容器 */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: snowFall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* 金屬璀璨金標題字 */
+    .gold-text {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffd700 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 183, 0, 0.5));
+    }
+
+    /* 聖誕金邊舞台面板 */
+    .tv-panel {
+      background: linear-gradient(180deg, rgba(15, 31, 86, 0.93) 0%, rgba(5, 11, 34, 0.97) 100%);
+      border: 2px solid rgba(255, 183, 0, 0.55);
+      box-shadow: 0 0 32px rgba(29, 78, 216, 0.28), inset 0 0 18px rgba(255, 215, 0, 0.09);
+    }
+
+    /* 聖誕紅綠金裝飾邊框條 */
+    .festive-ribbon {
+      height: 5px;
+      background: repeating-linear-gradient(
+        45deg,
+        #dc2626 0px,
+        #dc2626 14px,
+        #ffd700 14px,
+        #ffd700 22px,
+        #16a34a 22px,
+        #16a34a 36px,
+        #ffd700 36px,
+        #ffd700 44px
+      );
+    }
+
+    /* 六角形（clip-path polygon）立體發光選項按鈕 */
+    .hex-option-wrap {
+      position: relative;
+      padding: 2.5px;
+      background: linear-gradient(90deg, #dc2626, #ffd700, #16a34a, #ffd700, #dc2626);
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      transition: all 0.2s ease;
+    }
+
+    .hex-option-wrap:hover:not(.disabled-wrap) {
+      background: linear-gradient(90deg, #ffd700, #fef08a, #ffb700);
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.65));
+    }
+
+    .option-btn {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #102463 0%, #060f30 100%);
+      clip-path: polygon(17px 0%, calc(100% - 17px) 0%, 100% 50%, calc(100% - 17px) 100%, 17px 100%, 0% 50%);
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1a3791 0%, #0b194f 100%);
+    }
+
+    /* 菱形 A/B/C/D 徽章 */
+    .diamond-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+      color: #03071c;
+      font-weight: 900;
+      font-size: 0.95rem;
+      transform: rotate(45deg);
+      border-radius: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    .diamond-badge > span {
+      transform: rotate(-45deg);
+      display: block;
+    }
+
+    /* 待確認（黃光閃爍狀態） */
+    .hex-option-wrap.selected-wrap {
+      background: linear-gradient(90deg, #fef08a, #ffb700, #fef08a) !important;
+      animation: pulsePending 1s infinite ease-in-out;
+    }
+    .option-btn.selected {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%) !important;
+      color: #03071c !important;
+    }
+    .option-btn.selected .diamond-badge {
+      background: #03071c !important;
+      color: #ffd700 !important;
+    }
+
+    @keyframes pulsePending {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.65)); }
+      50% { filter: drop-shadow(0 0 26px rgba(254, 240, 138, 1)); }
+    }
+
+    /* 正確答案（翡翠松綠光） */
+    .hex-option-wrap.correct-wrap {
+      background: linear-gradient(90deg, #bbf7d0, #22c55e, #bbf7d0) !important;
+      filter: drop-shadow(0 0 22px rgba(34, 197, 94, 0.92));
+      animation: pulseWin 0.55s ease-in-out 2;
+    }
+    .option-btn.correct {
+      background: linear-gradient(180deg, #16a34a 0%, #14532d 100%) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.correct .diamond-badge {
+      background: #fef08a !important;
+      color: #14532d !important;
+    }
+
+    /* 錯誤答案（聖誕紅警示光） */
+    .hex-option-wrap.wrong-wrap {
+      background: linear-gradient(90deg, #fecaca, #ef4444, #fecaca) !important;
+      filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.85));
+    }
+    .option-btn.wrong {
+      background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.wrong .diamond-badge {
+      background: #fee2e2 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* 50:50 隱藏選項 */
+    .hex-option-wrap.eliminated-wrap {
+      opacity: 0.18;
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+
+    @keyframes pulseWin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    /* 聖誕錦囊按鈕 */
+    .lifeline-btn {
+      background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #070e29 100%);
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+      transition: all 0.2s ease;
+    }
+    .lifeline-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.65);
+      background: radial-gradient(circle at 50% 30%, #2563eb 0%, #172554 100%);
+    }
+    .lifeline-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: #64748b;
+      box-shadow: none;
+    }
+
+    /* 獎金階梯 */
+    .ladder-row {
+      transition: all 0.25s ease;
+    }
+    .ladder-active {
+      background: linear-gradient(90deg, #ffd700 0%, #ffb700 100%);
+      color: #03071c !important;
+      font-weight: 900;
+      box-shadow: 0 0 15px rgba(255, 183, 0, 0.65);
+      transform: scale(1.02);
+    }
+
+    /* 百萬滿分通關全螢幕金紅聖誕彩紙飄落動畫 */
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 11px;
+      height: 17px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.15; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(3, 7, 28, 0.75); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 183, 0, 0.55); border-radius: 999px; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.z-10{z-index:10}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-1\.5{margin-left:0.375rem;margin-right:0.375rem}.mx-2{margin-left:0.5rem;margin-right:0.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-full{height:100%}.max-h-72{max-height:18rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-full{width:100%}.min-w-\[78px\]{min-width:78px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-rotate-90{--tw-rotate:-90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-300\/70{border-color:rgb(252 211 77 / 0.7)}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-400\/30{border-color:rgb(251 191 36 / 0.3)}.border-amber-400\/35{border-color:rgb(251 191 36 / 0.35)}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-amber-400\/60{border-color:rgb(251 191 36 / 0.6)}.border-blue-400\/40{border-color:rgb(96 165 250 / 0.4)}.border-blue-400\/50{border-color:rgb(96 165 250 / 0.5)}.border-blue-400\/60{border-color:rgb(96 165 250 / 0.6)}.border-blue-500\/35{border-color:rgb(59 130 246 / 0.35)}.border-emerald-400\/35{border-color:rgb(52 211 153 / 0.35)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-400\/50{border-color:rgb(52 211 153 / 0.5)}.border-indigo-400\/50{border-color:rgb(129 140 248 / 0.5)}.border-purple-400\/40{border-color:rgb(192 132 252 / 0.4)}.border-red-400\/35{border-color:rgb(248 113 113 / 0.35)}.border-red-400\/40{border-color:rgb(248 113 113 / 0.4)}.border-red-400\/50{border-color:rgb(248 113 113 / 0.5)}.border-rose-400\/40{border-color:rgb(251 113 133 / 0.4)}.border-rose-500\/60{border-color:rgb(244 63 94 / 0.6)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-400\/15{background-color:rgb(251 191 36 / 0.15)}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-amber-950\/45{background-color:rgb(69 26 3 / 0.45)}.bg-amber-950\/80{background-color:rgb(69 26 3 / 0.8)}.bg-blue-950{--tw-bg-opacity:1;background-color:rgb(23 37 84 / var(--tw-bg-opacity, 1))}.bg-blue-950\/80{background-color:rgb(23 37 84 / 0.8)}.bg-blue-950\/90{background-color:rgb(23 37 84 / 0.9)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-950\/80{background-color:rgb(2 44 34 / 0.8)}.bg-indigo-950\/90{background-color:rgb(30 27 75 / 0.9)}.bg-purple-950\/80{background-color:rgb(59 7 100 / 0.8)}.bg-red-600\/25{background-color:rgb(220 38 38 / 0.25)}.bg-red-900\/80{background-color:rgb(127 29 29 / 0.8)}.bg-red-950\/80{background-color:rgb(69 10 10 / 0.8)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-950\/80{background-color:rgb(76 5 25 / 0.8)}.bg-rose-950\/85{background-color:rgb(76 5 25 / 0.85)}.bg-rose-950\/90{background-color:rgb(76 5 25 / 0.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-600{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 38 38 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-800{--tw-gradient-from:#991b1b var(--tw-gradient-from-position);--tw-gradient-to:rgb(153 27 27 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-950\/70{--tw-gradient-from:rgb(69 10 10 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(69 10 10 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-500{--tw-gradient-to:rgb(245 158 11 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f59e0b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-700{--tw-gradient-to:rgb(180 83 9 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #b45309 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-950\/70{--tw-gradient-to:rgb(69 26 3 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(69 26 3 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-emerald-800{--tw-gradient-to:#065f46 var(--tw-gradient-to-position)}.to-emerald-950\/70{--tw-gradient-to:rgb(2 44 34 / 0.7) var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-yellow-500{--tw-gradient-to:#eab308 var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.pt-2\.5{padding-top:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(255\2c 215\2c 0\2c 0\.45\)\]{--tw-shadow:0 0 20px rgba(255,215,0,0.45);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_24px_rgba\(255\2c 215\2c 0\2c 0\.45\)\]{--tw-shadow:0 0 24px rgba(255,215,0,0.45);--tw-shadow-colored:0 0 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-amber-400 *::selection{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950 *::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.selection\:bg-amber-400::selection{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.hover\:border-rose-400:hover{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.hover\:bg-blue-900:hover{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-amber-300:hover{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-red-500:hover{--tw-gradient-from:#ef4444 var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 68 68 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:via-amber-400:hover{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.hover\:to-emerald-500:hover{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.hover\:to-orange-400:hover{--tw-gradient-to:#fb923c var(--tw-gradient-to-position)}.hover\:to-yellow-400:hover{--tw-gradient-to:#facc15 var(--tw-gradient-to-position)}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-amber-300:focus{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:flex-1{flex:1 1 0%}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:block{display:block}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+  <!-- 聖誕冬夜舞台光暈與飄落雪花粒子 -->
+  <div class="christmas-aurora"></div>
+  <div id="snow-container" aria-hidden="true"><span class="snowflake" style="left: 12.8172vw; font-size: 16.3478px; animation-duration: 7.39383s; animation-delay: 3.66676s;">❄</span><span class="snowflake" style="left: 11.2747vw; font-size: 17.8262px; animation-duration: 12.557s; animation-delay: 2.7549s;">❅</span><span class="snowflake" style="left: 5.78186vw; font-size: 16.9372px; animation-duration: 12.4511s; animation-delay: 2.28911s;">❆</span><span class="snowflake" style="left: 37.0777vw; font-size: 11.73px; animation-duration: 7.92488s; animation-delay: 1.91792s;">•</span><span class="snowflake" style="left: 44.6652vw; font-size: 14.0285px; animation-duration: 8.28867s; animation-delay: 5.34074s;">❄</span><span class="snowflake" style="left: 29.6357vw; font-size: 11.0331px; animation-duration: 12.2791s; animation-delay: 3.12634s;">❅</span><span class="snowflake" style="left: 19.5002vw; font-size: 18.3402px; animation-duration: 14.668s; animation-delay: 0.479116s;">❆</span><span class="snowflake" style="left: 92.2361vw; font-size: 19.4315px; animation-duration: 9.36951s; animation-delay: 1.55678s;">•</span><span class="snowflake" style="left: 4.33151vw; font-size: 12.9895px; animation-duration: 8.21487s; animation-delay: 1.9266s;">❄</span><span class="snowflake" style="left: 46.5759vw; font-size: 20.7863px; animation-duration: 9.20338s; animation-delay: 2.05468s;">❅</span><span class="snowflake" style="left: 55.2705vw; font-size: 13.1354px; animation-duration: 8.28392s; animation-delay: 4.81796s;">❆</span><span class="snowflake" style="left: 52.2196vw; font-size: 16.2135px; animation-duration: 10.6521s; animation-delay: 3.28453s;">•</span><span class="snowflake" style="left: 78.6922vw; font-size: 10.0018px; animation-duration: 8.23867s; animation-delay: 5.68478s;">❄</span><span class="snowflake" style="left: 0.814159vw; font-size: 10.8025px; animation-duration: 13.2882s; animation-delay: 2.34148s;">❅</span><span class="snowflake" style="left: 76.3548vw; font-size: 10.79px; animation-duration: 11.5008s; animation-delay: 1.57775s;">❆</span><span class="snowflake" style="left: 59.5595vw; font-size: 11.496px; animation-duration: 10.9957s; animation-delay: 0.195532s;">•</span><span class="snowflake" style="left: 98.1419vw; font-size: 19.7729px; animation-duration: 10.1427s; animation-delay: 4.25725s;">❄</span><span class="snowflake" style="left: 40.2739vw; font-size: 17.852px; animation-duration: 13.1931s; animation-delay: 0.319201s;">❅</span><span class="snowflake" style="left: 62.4241vw; font-size: 13.9413px; animation-duration: 13.8216s; animation-delay: 4.47301s;">❆</span><span class="snowflake" style="left: 18.2635vw; font-size: 11.3108px; animation-duration: 7.10404s; animation-delay: 5.42524s;">•</span><span class="snowflake" style="left: 34.0285vw; font-size: 12.7904px; animation-duration: 11.1576s; animation-delay: 0.825297s;">❄</span><span class="snowflake" style="left: 37.0411vw; font-size: 19.395px; animation-duration: 8.17335s; animation-delay: 5.04831s;">❅</span><span class="snowflake" style="left: 36.6547vw; font-size: 18.5146px; animation-duration: 14.4995s; animation-delay: 5.6424s;">❆</span><span class="snowflake" style="left: 14.033vw; font-size: 18.0874px; animation-duration: 9.72413s; animation-delay: 0.0109234s;">•</span><span class="snowflake" style="left: 84.8487vw; font-size: 20.1033px; animation-duration: 12.1915s; animation-delay: 4.2431s;">❄</span><span class="snowflake" style="left: 70.1845vw; font-size: 17.0252px; animation-duration: 14.3662s; animation-delay: 1.47794s;">❅</span><span class="snowflake" style="left: 98.1881vw; font-size: 20.6264px; animation-duration: 13.3414s; animation-delay: 0.747615s;">❆</span><span class="snowflake" style="left: 11.0711vw; font-size: 12.6516px; animation-duration: 14.0792s; animation-delay: 1.94592s;">•</span></div>
+
+  <div id="app" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- ==================== 1. 聖誕主題歡迎畫面 ==================== -->
+    <section id="welcome-screen" class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+      <div class="tv-panel rounded-3xl overflow-hidden shadow-2xl">
+        <div class="festive-ribbon"></div>
+
+        <div class="p-6 sm:p-10 text-center">
+          <!-- 頂部標籤與音效按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span class="px-3.5 py-1 rounded-full bg-red-600/25 border border-red-400/50 text-amber-200 text-xs sm:text-sm font-bold">
+              🎄 香港小學四年級（P4）聖誕語文特備節目 🎅
+            </span>
+            <button id="welcome-sound-btn" class="px-3.5 py-1.5 rounded-xl bg-slate-950/85 border border-amber-400/50 hover:border-amber-300 text-xs sm:text-sm font-bold text-amber-200 flex items-center gap-1.5 transition cursor-pointer">
+              <span class="sound-icon-el">🔊</span>
+              <span class="sound-label-el">聖誕音效開啟</span>
+            </button>
+          </div>
+
+          <!-- 節慶主標題 -->
+          <div class="text-4xl sm:text-5xl mb-2 select-none">🎅✨🎄✨🎁</div>
+          <h1 class="text-3xl sm:text-5xl font-black gold-text tracking-wide mb-3">
+            《語文百萬富翁（小四聖誕版）》
+          </h1>
+          <p class="text-blue-100 text-base sm:text-lg font-medium max-w-2xl mx-auto mb-6">
+            在璀璨的維港聖誕燈海與飄雪夜空下，挑戰 15 道溫馨聖誕語文關卡，衝擊百萬語文大狀元寶座！
+          </p>
+
+          <!-- 六大核心語文範疇標籤 -->
+          <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-950/80 border border-red-400/40 text-red-200">📚 詞義辨析</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/80 border border-emerald-400/40 text-emerald-200">🎯 段落主旨</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-950/80 border border-amber-400/40 text-amber-200">🧩 排句成段</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-950/80 border border-blue-400/40 text-blue-200">🚂 重組句子</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-950/80 border border-purple-400/40 text-purple-200">✨ 修辭辨析</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-950/80 border border-rose-400/40 text-rose-200">🎨 寫作手法辨析</span>
+          </div>
+
+          <!-- 遊戲規則與三大聖誕錦囊介紹 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto mb-6">
+            <div class="bg-slate-950/80 border border-amber-400/40 rounded-2xl p-4 sm:p-5">
+              <h2 class="font-black text-amber-300 text-base sm:text-lg mb-2.5 flex items-center gap-2">
+                <span>📜</span> 聖誕闖關規則
+              </h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <li>• <strong>15 層聖誕獎金階梯：</strong>由 $100 攀升至終極大獎 <strong>$1,000,000</strong>。</li>
+                <li>• <strong>雙重安全保險線：</strong>答對第 5 題鎖定 <strong>$1,000</strong>，答對第 10 題鎖定 <strong>$32,000</strong>，途中隨時可按「見好就收」帶走獎金。</li>
+                <li>• <strong>階梯思辨倒數：</strong>第 1–5 題 25 秒、第 6–10 題 35 秒、第 11–15 題 45 秒（支援教師暫停計時講解）。</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-950/80 border border-emerald-400/40 rounded-2xl p-4 sm:p-5">
+              <h2 class="font-black text-emerald-300 text-base sm:text-lg mb-2.5 flex items-center gap-2">
+                <span>🎁</span> 三大聖誕錦囊（每局各限用一次）
+              </h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <li>• <strong class="text-amber-300">50:50 聖誕精靈刪去法：</strong>隨機移除兩個錯誤選項，縮小思考範圍。</li>
+                <li>• <strong class="text-amber-300">📊 問現場觀眾（聖誕派對投票）：</strong>動態長條圖顯示全班同學投票支持率。</li>
+                <li>• <strong class="text-amber-300">📞 打電話問親友（聖誕老人導師）：</strong>連線提示解題關鍵詞與線索，引導思考。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 最高獎金紀錄顯示卡 -->
+          <div class="max-w-xl mx-auto bg-gradient-to-r from-red-950/70 via-amber-950/70 to-emerald-950/70 border-2 border-amber-400/60 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-left">
+              <div class="text-xs text-amber-200 font-bold">🏆 本機最高聖誕榮譽紀錄</div>
+              <div id="welcome-record-display" class="text-base sm:text-lg font-black text-white mt-0.5">尚未有挑戰紀錄，快來爭取百萬聖誕大獎！</div>
+            </div>
+            <div id="welcome-reset-wrap" class="shrink-0">
+              <button id="welcome-reset-btn" class="px-3.5 py-1.5 rounded-xl bg-rose-950/90 border border-rose-500/60 hover:border-rose-400 text-xs font-bold text-rose-200 transition cursor-pointer">
+                🗑️ 重置紀錄
+              </button>
+              <div id="welcome-reset-confirm" class="hidden flex items-center gap-1.5">
+                <button id="welcome-reset-yes" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-black cursor-pointer">
+                  確定清除
+                </button>
+                <button id="welcome-reset-no" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+                  取消
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 參賽者／組別名稱輸入與開始按鈕 -->
+          <div class="max-w-lg mx-auto flex flex-col sm:flex-row items-center gap-3">
+            <input id="player-name-input" type="text" maxlength="20" placeholder="輸入參賽者或組別（例：4A班 聖誕馴鹿組）" class="w-full sm:flex-1 px-4 py-3.5 rounded-2xl bg-slate-950/90 border-2 border-amber-400/60 focus:border-amber-300 focus:outline-none text-center text-white font-bold placeholder-slate-400 text-sm sm:text-base">
+            <button id="start-game-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:via-amber-400 hover:to-emerald-500 text-white font-black text-lg shadow-[0_0_24px_rgba(255,215,0,0.45)] transition transform hover:scale-105 cursor-pointer shrink-0">
+              🎄 開始聖誕挑戰！
+            </button>
+          </div>
+        </div>
+
+        <div class="festive-ribbon"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 主遊戲舞台畫面 ==================== -->
+    <section id="game-screen" class="hidden flex-1 flex flex-col max-w-7xl w-full mx-auto p-3 sm:p-5 gap-4">
+
+      <!-- 頂部狀態與控制欄 -->
+      <header class="tv-panel rounded-2xl overflow-hidden">
+        <div class="festive-ribbon"></div>
+        <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="back-to-welcome-btn" class="px-3 py-2 rounded-xl bg-blue-950/90 border border-blue-400/50 hover:border-amber-400 text-xs sm:text-sm font-bold text-blue-200 hover:text-amber-300 transition cursor-pointer">
+              🏠 歡迎頁
+            </button>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-black text-amber-300 text-sm sm:text-lg">🎄 語文百萬富翁（小四聖誕版）</span>
+                <span id="display-player-name" class="text-xs px-2.5 py-0.5 rounded-full bg-red-900/80 border border-amber-400/40 text-amber-200 font-bold">
+                  🎅 小四聖誕挑戰者
+                </span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">
+                目前累積獎金：<span id="current-banked-display" class="text-amber-400 font-bold">$0</span>
+                <span class="mx-1.5 text-slate-500">|</span>
+                安全保險線：<span id="safe-haven-display" class="text-emerald-400 font-bold">$0</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+            <!-- 教師暫停／繼續計時按鈕 -->
+            <button id="pause-timer-btn" class="px-3 py-2 rounded-xl bg-indigo-950/90 border border-indigo-400/50 hover:border-amber-400 text-xs sm:text-sm font-bold text-indigo-200 flex items-center gap-1 transition cursor-pointer" title="課堂電子白板講解時可暫停倒數計時">
+              <span id="pause-icon">⏸️</span>
+              <span id="pause-label" class="hidden sm:inline">暫停計時</span>
+            </button>
+
+            <!-- 靜音切換按鈕 -->
+            <button id="game-sound-btn" class="px-3 py-2 rounded-xl bg-slate-950/90 border border-blue-400/50 hover:border-amber-400 text-xs sm:text-sm font-bold text-blue-100 flex items-center gap-1.5 transition cursor-pointer" title="切換聖誕音效">
+              <span class="sound-icon-el">🔊</span>
+              <span class="hidden sm:inline sound-label-el">音效開</span>
+            </button>
+
+            <!-- 見好就收退出按鈕 -->
+            <button id="walk-away-btn" class="px-3.5 py-2 rounded-xl bg-rose-950/85 border border-rose-500/60 hover:bg-rose-900 text-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+              🎁 見好就收
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 手機／平板端可收合獎金階梯簡報條 -->
+      <div class="lg:hidden tv-panel rounded-2xl px-4 py-2.5">
+        <button id="mobile-ladder-toggle" class="w-full flex items-center justify-between text-xs sm:text-sm font-bold text-amber-300 cursor-pointer">
+          <span>🎄 查看 15 層聖誕獎金階梯（目前第 <span id="mobile-q-num">1</span> 題：<span id="mobile-q-prize">$100</span>）</span>
+          <span id="mobile-ladder-arrow">▼ 展開</span>
+        </button>
+        <div id="mobile-ladder-drawer" class="hidden mt-3 pt-2.5 border-t border-amber-400/30 grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+          <!-- 由 JS 動態生成精簡階梯徽章 -->
+        </div>
+      </div>
+
+      <!-- 主體雙欄：左側答題區 (8欄) + 右側 15 層獎金階梯 (4欄) -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- 左側答題舞台 -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+
+          <!-- 題號進度、範疇徽章、倒數計時器與三大聖誕錦囊 -->
+          <div class="tv-panel rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- 題號進度與六大語文範疇徽章 -->
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+              <div>
+                <div class="text-xs text-blue-300 font-bold tracking-wider">🎅 聖誕闖關進度</div>
+                <div class="text-xl sm:text-2xl font-black text-white">
+                  第 <span id="q-number" class="text-amber-400">1</span> <span class="text-sm font-normal text-slate-400">/ 15 題</span>
+                </div>
+              </div>
+              <span id="q-category" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-red-800 via-amber-700 to-emerald-800 border border-amber-300/70 text-amber-100 font-black text-sm shadow">
+                修辭辨析
+              </span>
+            </div>
+
+            <!-- 倒數計時器（含圓環與進度條） -->
+            <div class="flex items-center gap-3 bg-slate-950/85 px-4 py-2 rounded-2xl border border-amber-400/40">
+              <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+                <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                  <circle cx="24" cy="24" r="20" stroke="#1e293b" stroke-width="4" fill="none"></circle>
+                  <circle id="timer-ring" cx="24" cy="24" r="20" stroke="#ffd700" stroke-width="4" fill="none" stroke-dasharray="125.6" stroke-dashoffset="0" stroke-linecap="round"></circle>
+                </svg>
+                <span id="timer-text" class="absolute text-base font-black text-amber-300">25</span>
+              </div>
+              <div class="text-xs min-w-[78px]">
+                <div class="text-slate-400">思辨倒數</div>
+                <div id="timer-status" class="font-bold text-emerald-400 mb-1">計時中</div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="timer-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 三大聖誕錦囊 -->
+            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+              <button id="lifeline-5050" class="lifeline-btn flex-1 sm:flex-initial px-3 py-2 rounded-xl flex flex-col items-center justify-center min-w-[78px] cursor-pointer" title="50:50 聖誕精靈刪去法：隨機移除兩個錯誤選項">
+                <span class="text-base sm:text-lg font-black text-amber-300">50:50</span>
+                <span class="text-[11px] text-blue-200 font-medium">🎄 精靈刪去</span>
+              </button>
+
+              <button id="lifeline-audience" class="lifeline-btn flex-1 sm:flex-initial px-3 py-2 rounded-xl flex flex-col items-center justify-center min-w-[78px] cursor-pointer" title="問現場觀眾（聖誕派對全班投票）">
+                <span class="text-base sm:text-lg">📊</span>
+                <span class="text-[11px] text-blue-200 font-medium">問現場觀眾</span>
+              </button>
+
+              <button id="lifeline-phone" class="lifeline-btn flex-1 sm:flex-initial px-3 py-2 rounded-xl flex flex-col items-center justify-center min-w-[78px] cursor-pointer" title="打電話問親友（聖誕老人／小四語文導師連線）">
+                <span class="text-base sm:text-lg">📞</span>
+                <span class="text-[11px] text-blue-200 font-medium">問親友導師</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 題目顯示框 -->
+          <div class="tv-panel rounded-3xl p-5 sm:p-7 relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-3 py-1 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/35">
+                🎁 本題獎金：<span id="q-prize-badge" class="font-black">$100</span>
+              </span>
+              <span id="safety-badge" class="hidden text-xs font-bold px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">
+                🛡️ 安全保險線關卡
+              </span>
+            </div>
+
+            <div id="question-text" class="text-lg sm:text-xl font-bold leading-relaxed text-white whitespace-pre-line">
+              題目載入中...
+            </div>
+          </div>
+
+          <!-- 六角形立體發光選項按鈕網格（菱形 A/B/C/D 前綴） -->
+          <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="hex-option-wrap" data-wrap="0">
+              <button data-index="0" class="option-btn px-7 py-4 sm:py-5 text-left flex items-center gap-3.5 cursor-pointer">
+                <span class="diamond-badge"><span>A</span></span>
+                <span class="option-text text-base sm:text-lg font-bold leading-snug">選項 A</span>
+              </button>
+            </div>
+            <div class="hex-option-wrap" data-wrap="1">
+              <button data-index="1" class="option-btn px-7 py-4 sm:py-5 text-left flex items-center gap-3.5 cursor-pointer">
+                <span class="diamond-badge"><span>B</span></span>
+                <span class="option-text text-base sm:text-lg font-bold leading-snug">選項 B</span>
+              </button>
+            </div>
+            <div class="hex-option-wrap" data-wrap="2">
+              <button data-index="2" class="option-btn px-7 py-4 sm:py-5 text-left flex items-center gap-3.5 cursor-pointer">
+                <span class="diamond-badge"><span>C</span></span>
+                <span class="option-text text-base sm:text-lg font-bold leading-snug">選項 C</span>
+              </button>
+            </div>
+            <div class="hex-option-wrap" data-wrap="3">
+              <button data-index="3" class="option-btn px-7 py-4 sm:py-5 text-left flex items-center gap-3.5 cursor-pointer">
+                <span class="diamond-badge"><span>D</span></span>
+                <span class="option-text text-base sm:text-lg font-bold leading-snug">選項 D</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 雙重確認鎖定機制列 -->
+          <div id="confirm-bar" class="hidden tv-panel rounded-2xl p-4 border-amber-400 bg-amber-950/45 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-amber-200 font-bold text-base sm:text-lg">
+              <span class="text-2xl">🎅</span>
+              <span>你選擇了 <strong id="selected-letter-label" class="text-amber-400 text-xl mx-1">A</strong>，鎖定最終答案？（再次點擊同一選項或按右側按鈕鎖定）</span>
+            </div>
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <button id="cancel-select-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer">
+                重新考慮
+              </button>
+              <button id="lock-answer-btn" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-base shadow-lg transition cursor-pointer">
+                🔒 鎖定最終答案？
+              </button>
+            </div>
+          </div>
+
+          <!-- 作答後即時「聖誕語文解題錦囊」解析卡片 -->
+          <div id="explanation-box" class="hidden tv-panel rounded-3xl p-5 sm:p-6 border-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-700/80">
+              <div class="flex items-center gap-2.5">
+                <span id="result-emoji" class="text-3xl">🎉</span>
+                <div>
+                  <h3 id="result-title" class="text-xl font-black text-emerald-400">回答正確！</h3>
+                  <p id="result-subtitle" class="text-sm text-slate-300">太棒了，成功晉級下一關！</p>
+                </div>
+              </div>
+              <button id="next-step-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-base shadow-md transition cursor-pointer">
+                下一題 ➡️
+              </button>
+            </div>
+
+            <div class="bg-slate-950/85 rounded-2xl p-4 border border-blue-500/35">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-black text-amber-400 tracking-wider">💡 小四聖誕語文解析</span>
+                <span id="key-point-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-900/80 border border-amber-400/50 text-amber-200">
+                  核心考點：修辭辨析
+                </span>
+              </div>
+              <p id="explanation-text" class="text-slate-100 text-base leading-relaxed">
+                解析內容...
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 右側 15 層獎金階梯榜 (桌面版 4欄) -->
+        <aside class="hidden lg:block lg:col-span-4 tv-panel rounded-3xl p-4">
+          <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-amber-400/30">
+            <h2 class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
+              <span>🎄</span> 聖誕獎金階梯榜
+            </h2>
+            <span class="text-xs text-slate-300">🛡️ 為安全保險線</span>
+          </div>
+          <div id="money-ladder" class="space-y-1">
+            <!-- 由 JS 動態生成 15 層獎金階梯 -->
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. 聖誕結算慶祝畫面 ==================== -->
+    <section id="end-screen" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+      <div class="tv-panel max-w-3xl w-full rounded-3xl overflow-hidden">
+        <div class="festive-ribbon"></div>
+        <div class="p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <div id="end-badge-icon" class="text-5xl sm:text-6xl mb-3">🎄</div>
+            <div id="end-rank-title" class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-black text-sm mb-2">
+              聖誕閱讀小達人
+            </div>
+            <h2 id="end-headline" class="text-2xl sm:text-4xl font-black text-white mb-2">
+              聖誕語文挑戰完成！
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              參賽者：<span id="end-player-name" class="text-amber-300 font-bold">小四聖誕挑戰者</span>
+              <span class="mx-2 text-slate-500">|</span>
+              《語文百萬富翁（小四聖誕版）》
+            </p>
+          </div>
+
+          <!-- 成績數據統計卡 -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div class="bg-slate-950/80 border border-amber-400/40 rounded-2xl p-3 sm:p-4 text-center">
+              <div class="text-xs text-slate-400 mb-1">最終獲得獎金</div>
+              <div id="end-final-prize" class="text-xl sm:text-3xl font-black gold-text">$0</div>
+            </div>
+            <div class="bg-slate-950/80 border border-emerald-400/35 rounded-2xl p-3 sm:p-4 text-center">
+              <div class="text-xs text-slate-400 mb-1">答對題數</div>
+              <div id="end-correct-count" class="text-xl sm:text-3xl font-black text-emerald-400">0 / 15</div>
+            </div>
+            <div class="bg-slate-950/80 border border-red-400/35 rounded-2xl p-3 sm:p-4 text-center">
+              <div class="text-xs text-slate-400 mb-1">已用錦囊</div>
+              <div id="end-lifelines-used" class="text-xl sm:text-3xl font-black text-amber-300">0 / 3</div>
+            </div>
+          </div>
+
+          <!-- 本局答題回顧 -->
+          <div class="mb-6">
+            <h3 class="text-base font-black text-amber-300 mb-3 flex items-center gap-2">
+              <span>📋</span> 本局聖誕語文答題回顧與解析
+            </h3>
+            <div id="review-list" class="max-h-72 overflow-y-auto space-y-2.5 pr-1">
+              <!-- 動態填入作答紀錄 -->
+            </div>
+          </div>
+
+          <!-- 結算操作按鈕 -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="restart-game-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:via-amber-400 hover:to-emerald-500 text-white font-black text-base sm:text-lg shadow-[0_0_20px_rgba(255,215,0,0.45)] transition cursor-pointer">
+              🎄 再玩一次聖誕挑戰
+            </button>
+            <button id="end-welcome-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-blue-950 hover:bg-blue-900 border-2 border-blue-400/60 hover:border-amber-400 text-white font-black text-base sm:text-lg transition cursor-pointer">
+              🏠 返回聖誕歡迎頁
+            </button>
+          </div>
+        </div>
+        <div class="festive-ribbon"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== 互動彈窗（聖誕錦囊提示 / 見好就收確認） ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tv-panel max-w-md w-full rounded-3xl overflow-hidden">
+      <div class="festive-ribbon"></div>
+      <div class="p-6">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-700">
+          <h3 id="modal-title" class="text-xl font-black text-amber-300 flex items-center gap-2">
+            聖誕錦囊提示
+          </h3>
+          <button id="modal-close-x" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+        </div>
+
+        <div id="modal-body" class="text-slate-100 text-base leading-relaxed mb-6">
+          <!-- 動態內容 -->
+        </div>
+
+        <div id="modal-footer" class="flex justify-end gap-3">
+          <!-- 動態按鈕 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 15 層標準獎金階梯設定
+     */
+    const PRIZE_LADDER = [
+      100, 200, 300, 500, 1000,
+      2000, 4000, 8000, 16000, 32000,
+      64000, 125000, 250000, 500000, 1000000
+    ];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    /**
+     * 15 題原創香港小學四年級聖誕主題語文題庫
+     * 難度由淺入深（第 1 題至第 15 題），平均覆蓋六大核心範疇：
+     * 詞義辨析、段落主旨、排句成段、重組句子、修辭辨析、寫作手法辨析
+     */
+    const CHRISTMAS_QUESTIONS = [
+      // 第 1 題（$100｜修辭辨析）
+      {
+        category: "修辭辨析",
+        keyPoint: "擬人修辭（賦予聖誕樹彩燈人的情態）",
+        question: "「平安夜裡，課室角落的聖誕樹掛滿了小彩燈，它們眨著調皮的眼睛，熱情地向每一位同學問好。」\n這句話運用了哪種修辭手法？",
+        options: [
+          "擬人",
+          "誇張",
+          "設問",
+          "反問"
+        ],
+        answer: 0,
+        hint: "小彩燈本來只會發光，句子裡卻說它們「眨著調皮的眼睛」和「熱情地向大家問好」，把彩燈當作活潑的小朋友來寫啦！",
+        explanation: "「眨著調皮的眼睛」、「熱情地問好」賦予聖誕彩燈人的神態與禮貌動作，屬於「擬人」修辭。"
+      },
+      // 第 2 題（$200｜詞義辨析）
+      {
+        category: "詞義辨析",
+        keyPoint: "褒義與貶義詞語在聖誕派對籌備情境中的運用",
+        question: "「班長和風紀隊員把聖誕聯歡會的遊戲攤位和禮物區安排得______，讓全班同學玩得十分盡興。」\n橫線上最適合填入哪個詞語？",
+        options: [
+          "井井有條",
+          "雜亂無章",
+          "手忙腳亂",
+          "敷衍了事"
+        ],
+        answer: 0,
+        hint: "後半句說「讓全班同學玩得十分盡興」，表示場地安排得非常有秩序、有條理，找一個褒義四字詞語喔！",
+        explanation: "「井井有條」形容辦事有條理、有秩序（褒義詞），與大家玩得盡興的快樂氛圍相符；其餘三項皆為貶義詞。"
+      },
+      // 第 3 題（$300｜寫作手法辨析）
+      {
+        category: "寫作手法辨析",
+        keyPoint: "人物神態與動作描寫（拆聖誕禮物時的反應）",
+        question: "「抽中神秘聖誕禮物後，小朗瞪大了雙眼，嘴角掩不住地往上揚，雙手迫不及待地撕開金色的包裝紙。」\n這句話主要運用了哪兩種人物描寫手法？",
+        options: [
+          "神態描寫與動作描寫",
+          "語言描寫與環境描寫",
+          "外貌描寫與聽覺描寫",
+          "味覺描寫與嗅覺描寫"
+        ],
+        answer: 0,
+        hint: "「瞪大了雙眼、嘴角往上揚」是臉部表情變化（神態），「雙手迫不及待地撕開包裝紙」則是手部舉動（動作）喔！",
+        explanation: "「瞪大雙眼、嘴角上揚」刻畫臉部表情，屬「神態描寫」；「撕開包裝紙」屬「動作描寫」，生動表現拆禮物時的期待與喜悅。"
+      },
+      // 第 4 題（$500｜重組句子）
+      {
+        category: "重組句子",
+        keyPoint: "聖誕主題基本主謂賓與修飾語重組",
+        question: "請將下列詞語重組成通順的句子：\n① 掛滿了   ② 維多利亞港兩岸的大廈   ③ 聖誕節期間   ④ 五彩繽紛的聖誕燈飾",
+        options: [
+          "③ ② ① ④",
+          "② ③ ④ ①",
+          "③ ① ④ ②",
+          "② ① ③ ④"
+        ],
+        answer: 0,
+        hint: "先交代時間「聖誕節期間」，再找主語「維多利亞港兩岸的大廈」，接著放謂語「掛滿了」和賓語！",
+        explanation: "完整句子為：「聖誕節期間，維多利亞港兩岸的大廈掛滿了五彩繽紛的聖誕燈飾。」"
+      },
+      // 第 5 題（$1,000｜修辭辨析｜安全保險線）
+      {
+        category: "修辭辨析",
+        keyPoint: "明喻（「彷彿／像」比喻句）描繪聖誕燈海",
+        question: "「夜幕降臨，尖沙咀海濱長廊的聖誕燈飾同時亮起，整片燈海彷彿一條璀璨的銀河落到了人間。」\n這句話運用了哪種修辭手法？",
+        options: [
+          "比喻（明喻）",
+          "設問",
+          "反問",
+          "排比"
+        ],
+        answer: 0,
+        hint: "留意句子裡的比喻詞「彷彿」，把閃耀的「整片聖誕燈海」比作「璀璨的銀河」喔！",
+        explanation: "句中用「彷彿」把「整片燈海」（本體）比作「璀璨的銀河」（喻體），突出聖誕燈飾的壯麗耀眼，屬於明喻（比喻）。"
+      },
+      // 第 6 題（$2,000｜詞義辨析）
+      {
+        category: "詞義辨析",
+        keyPoint: "多義詞「溫暖」在不同句子中的含義辨別",
+        question: "下列哪一句中「溫暖」一詞的意思與其他三句**不同**？",
+        options: [
+          "冬至和聖誕節前後氣溫下降，穿上厚厚的羽絨外套讓人感到十分溫暖。",
+          "在寒冷的聖誕夜裡，收到遠方好朋友寄來的祝福卡，讓我心裡感到無比溫暖。",
+          "午後的冬日陽光灑在陽台上，暖洋洋的，真溫暖啊！",
+          "媽媽端來一杯熱騰騰的朱古力奶，喝下去全身立刻變得溫暖起來。"
+        ],
+        answer: 1,
+        hint: "「溫暖」本義指天氣或衣物帶來的暖和感覺（物理溫度）；引申義則指親友關懷讓人內心感動（心理感受）。哪一句在說心裡的感動呢？",
+        explanation: "B 中的「溫暖」為引申義，形容收到朋友祝福時內心的親切與感動；A、C、D 均指身體感受到的實際溫度暖和。"
+      },
+      // 第 7 題（$4,000｜排句成段）
+      {
+        category: "排句成段",
+        keyPoint: "布置班房聖誕樹的時間與動作先後順序",
+        question: "請將下列布置班房聖誕樹的句子排列成通順的一段話：\n① 接著，大家把紅色的蝴蝶結、小鈴鐺和彩球掛在茂密的樹枝上。\n② 聖誕節前夕，老師帶領全班同學一起布置課室裡的聖誕樹。\n③ 最後，班長在樹頂放上一顆閃閃發光的金色大星星，並打開彩燈開關。\n④ 同學們先合力把綠油油的聖誕樹幹穩穩地架設在講台旁。",
+        options: [
+          "② ④ ① ③",
+          "② ① ④ ③",
+          "④ ② ① ③",
+          "① ② ④ ③"
+        ],
+        answer: 0,
+        hint: "跟著時間與動作連接詞排一排：先交代準備布置（②）→ 同學們「先」架設樹幹（④）→ 「接著」掛上裝飾品（①）→ 「最後」放樹頂星星並開燈（③）！",
+        explanation: "按事情發展的先後順序：準備布置（②）→ 先架樹幹（④）→ 接著掛飾物（①）→ 最後放星星開燈（③）。"
+      },
+      // 第 8 題（$8,000｜段落主旨）
+      {
+        category: "段落主旨",
+        keyPoint: "概括香港冬日聖誕燈飾「總—分」段落中心句",
+        question: "閱讀以下段落，選出最能概括段落主旨的一項：\n「十二月的香港處處洋溢著濃厚的聖誕節日氣氛。中環皇后像廣場矗立著數層樓高的巨型聖誕樹；尖沙咀海旁的大廈外牆掛滿了會閃爍變色的聖誕老人與馴鹿燈飾；各大商場裡也傳來陣陣歡快的聖誕頌歌，吸引許多市民和遊客駐足拍照。」",
+        options: [
+          "介紹中環皇后像廣場巨型聖誕樹的高度。",
+          "說明十二月的香港各處都布置了璀璨燈飾並播放聖誕頌歌，充滿濃厚的節日氣氛。",
+          "讚美尖沙咀海旁的大廈建築設計非常現代化。",
+          "提醒市民在商場拍照時要注意安全。"
+        ],
+        answer: 1,
+        hint: "第一句「十二月的香港處處洋溢著濃厚的聖誕節日氣氛」就是整段的中心句，後面分別從中環、尖沙咀和商場三個地方來說明喔！",
+        explanation: "本段採用「總—分」結構，第一句點明中心主旨，後文從廣場聖誕樹、海旁燈飾與商場頌歌三方面具體展現香港的聖誕氣氛。"
+      },
+      // 第 9 題（$16,000｜重組句子）
+      {
+        category: "重組句子",
+        keyPoint: "聖誕慈善義賣主題因果複句重組",
+        question: "請將下列詞組重組成邏輯通順的因果複句：\n① 所以全校師生都踴躍捐出心愛的書籍和玩具   ② 因為學校舉辦的聖誕慈善義賣\n③ 希望把愛心與溫暖送到有需要的人手中   ④ 旨在為山區兒童籌募助學善款",
+        options: [
+          "② ④ ① ③",
+          "① ③ ② ④",
+          "② ① ④ ③",
+          "④ ② ① ③"
+        ],
+        answer: 0,
+        hint: "先用「因為……」說明原因（學校舉辦聖誕慈善義賣、旨在籌募助學善款），再用「所以……」連接師生的踴躍行動與美好願望！",
+        explanation: "完整句子為：「因為學校舉辦的聖誕慈善義賣，旨在為山區兒童籌募助學善款，所以全校師生都踴躍捐出心愛的書籍和玩具，希望把愛心與溫暖送到有需要的人手中。」"
+      },
+      // 第 10 題（$32,000｜寫作手法辨析｜安全保險線）
+      {
+        category: "寫作手法辨析",
+        keyPoint: "多感官描寫（視覺、聽覺、嗅覺結合）描寫聖誕市集",
+        question: "「走進熱鬧的冬日聖誕市集，五彩繽紛的彩燈把夜空照得通明；耳邊傳來清脆悅耳的聖誕鈴鐺聲與歡笑聲；空氣中還瀰漫著薑餅人和熱朱古力的香甜氣息。」\n這段文字主要運用了哪三種感官描寫來展現聖誕市集的魅力？",
+        options: [
+          "視覺、聽覺與嗅覺描寫",
+          "味覺、觸覺與心理描寫",
+          "人物外貌與語言描寫",
+          "列數字與作比較說明"
+        ],
+        answer: 0,
+        hint: "圈出三組描寫詞：「五彩繽紛的彩燈」（眼睛看＝視覺）、「清脆悅耳的聖誕鈴鐺聲」（耳朵聽＝聽覺）、「薑餅人和熱朱古力的香甜氣息」（鼻子聞＝嗅覺）！",
+        explanation: "作者調動視覺（五彩繽紛）、聽覺（清脆悅耳的鈴鐺聲）與嗅覺（香甜氣息）多感官描寫，把聖誕市集刻畫得栩栩如生。"
+      },
+      // 第 11 題（$64,000｜修辭辨析）
+      {
+        category: "修辭辨析",
+        keyPoint: "設問（自問自答）與反問辨析",
+        question: "「聖誕節最珍貴的禮物究竟是什麼？不是昂貴的玩具，也不是華麗的衣裳，而是我們對家人和朋友真摯的關愛與陪伴。」\n這段話開頭運用了哪種修辭手法來引出主題？",
+        options: [
+          "設問（自問自答）",
+          "反問（無疑而問）",
+          "誇張（極度放大）",
+          "借代（借部分代整體）"
+        ],
+        answer: 0,
+        hint: "作者先提出一個問題「聖誕節最珍貴的禮物究竟是什麼？」，緊接著自己回答「不是……而是……」，自問自答以引發思考！",
+        explanation: "先提出問題再自己回答，引導讀者思考節日的真正意義，屬於「設問」修辭。"
+      },
+      // 第 12 題（$125,000｜詞義辨析）
+      {
+        category: "詞義辨析",
+        keyPoint: "近義詞微細差別辨析（「觀賞」與「欣賞」的對象搭配）",
+        question: "下列各組聖誕主題句子中，括號內的詞語替換後，句意或搭配改變**最大**的是哪一項？",
+        options: [
+          "平安夜晚上，我們一家人到音樂廳（欣賞）了一場精彩的聖誕交響樂演奏。〔替換為：觀賞〕",
+          "這張親手繪製的聖誕卡對我來說十分（珍貴）。〔替換為：寶貴〕",
+          "聖誕派對開始前，司儀（叮囑）大家注意遊戲安全。〔替換為：囑咐〕",
+          "看到聖誕樹下堆滿了愛心捐贈的禮物，老師（讚歎）不已。〔替換為：讚美〕"
+        ],
+        answer: 0,
+        hint: "「觀賞」主要指用眼睛看風景、展覽或表演；而交響樂演奏主要是用耳朵聆聽音樂美感，只能用「欣賞」不能用「觀賞」喔！",
+        explanation: "「觀賞」側重用視覺觀看景物或視覺表演；「欣賞」既可用於視覺藝術，也可用於聆聽音樂（交響樂演奏），替換後詞語搭配不當。"
+      },
+      // 第 13 題（$250,000｜段落主旨）
+      {
+        category: "段落主旨",
+        keyPoint: "提煉「手工聖誕卡勝過昂貴禮物」小故事的深層寓意",
+        question: "閱讀以下聖誕小故事，選出最符合文意的深層主旨：\n「聖誕交換禮物派對上，同學們紛紛拿出包裝精美的名牌文具和玩具。輪到小晴時，她略顯害羞地拿出一張自己親手剪貼並畫滿全班同學笑臉的立體聖誕卡，背面還工整地寫著對每位同學的祝福語。結果，全班同學都一致認為這張手工卡片是全場最棒的禮物。」",
+        options: [
+          "說明名牌文具和玩具的包裝不夠精美。",
+          "教導同學如何在聖誕節製作立體剪貼卡片。",
+          "闡明真摯的心意與用心付出的關懷，遠比禮物的物質價格更珍貴動人。",
+          "建議學校以後禁止學生購買商店裡的禮物。"
+        ],
+        answer: 2,
+        hint: "為什麼沒有花大錢買名牌禮物的小晴，反而贏得了全班同學的喜愛？想想禮物背後最重要的是什麼！",
+        explanation: "故事透過手工祝福卡與名牌禮物的對比，揭示「禮輕情意重」的道理：真摯用心傳遞的祝福比昂貴的物質更有價值。"
+      },
+      // 第 14 題（$500,000｜排句成段）
+      {
+        category: "排句成段",
+        keyPoint: "聖誕環保與減少浪費包裝紙段落邏輯排列",
+        question: "請將下列關於「綠色聖誕」的句子排列成邏輯嚴密的段落：\n① 然而，節日過後，大量用完即棄的彩色包裝紙和塑膠裝飾被隨手丟進垃圾桶，造成了嚴重的資源浪費。\n② 聖誕節是人們互相贈送禮物、分享喜悅的美好節日。\n③ 因此，我們不妨嘗試用舊報紙、環保布袋或可重複使用的禮盒來包裝禮物，過一個既溫馨又環保的『綠色聖誕』。\n④ 為了讓禮物看起來更美觀，許多人都習慣購買層層疊疊的閃亮包裝紙來包裹禮盒。",
+        options: [
+          "② ④ ① ③",
+          "② ① ④ ③",
+          "④ ② ① ③",
+          "② ④ ③ ①"
+        ],
+        answer: 0,
+        hint: "先說明聖誕送禮的背景（②）→ 接著寫人們習慣用大量包裝紙（④）→ 用「然而」轉折指出節後丟棄造成浪費（①）→ 最後用「因此」提出環保建議（③）！",
+        explanation: "邏輯順序為：節日送禮背景（②）→ 過度包裝習慣（④）→ 轉折指出浪費危害（①）→ 總結提出綠色聖誕建議（③）。"
+      },
+      // 第 15 題（$1,000,000｜寫作手法辨析）
+      {
+        category: "寫作手法辨析",
+        keyPoint: "「欲揚先抑（先抑後揚）」寫作手法終極辨析",
+        question: "小宇在聖誕日記中寫道：「聖誕聯歡會當天早上，我發現自己忘記帶準備好的交換禮物，只能空著手回學校，心裡既懊惱又失落，覺得這一定是個糟糕的聖誕節。沒想到，派對結束前，班長卻代表全班送給我一張寫滿三十多位同學親筆祝福的大聖誕卡，大家還齊聲祝我聖誕快樂！那一刻，我的眼眶濕潤了，心裡湧起前所未有的感動。」\n這篇日記最核心的寫作手法是：",
+        options: [
+          "欲揚先抑（先抑後揚）",
+          "列數字與作比較",
+          "設問開篇與對偶結尾",
+          "空間方位順序寫景"
+        ],
+        answer: 0,
+        hint: "開頭先寫忘記帶禮物的「懊惱失落」（抑），後面轉為收到全班聯名祝福卡的「無比感動」（揚），情感前後形成強烈反差與昇華！",
+        explanation: "先寫主角因忘帶禮物而失落沮喪（抑），後寫意外收到全班祝福而倍感溫暖（揚），使情感轉折跌宕有致、更富感染力，正是「欲揚先抑（先抑後揚）」。"
+      }
+    ];
+
+    /**
+     * Web Audio API 純程式碼合成聖誕風格節目音效引擎（零外部音檔依賴）
+     * 支援：聖誕鈴鐺迎賓和弦、選項點擊音、鎖定答案懸疑音、答對歡呼和弦、答錯低音、錦囊提示音、最後 8 秒心跳滴答聲、百萬通關聖誕鐘聲勝利號角
+     */
+    class ChristmasSoundFX {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type = 'sine', duration = 0.25, gainVal = 0.15, delay = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      // 聖誕鈴鐺輕快旋律（開始遊戲時播放 Jingle Bells 開頭亮音）
+      jingleStart() {
+        const notes = [
+          { f: 659.25, d: 0.16, t: 0.00 }, // E5
+          { f: 659.25, d: 0.16, t: 0.18 }, // E5
+          { f: 659.25, d: 0.30, t: 0.36 }, // E5
+          { f: 659.25, d: 0.16, t: 0.70 }, // E5
+          { f: 659.25, d: 0.16, t: 0.88 }, // E5
+          { f: 659.25, d: 0.30, t: 1.06 }, // E5
+          { f: 659.25, d: 0.16, t: 1.40 }, // E5
+          { f: 783.99, d: 0.16, t: 1.58 }, // G5
+          { f: 523.25, d: 0.22, t: 1.76 }, // C5
+          { f: 587.33, d: 0.16, t: 2.00 }, // D5
+          { f: 659.25, d: 0.45, t: 2.18 }  // E5
+        ];
+        notes.forEach((n) => {
+          this.playTone(n.f, 'sine', n.d, 0.14, n.t);
+          this.playTone(n.f * 2, 'triangle', n.d * 0.7, 0.05, n.t); // 清脆鈴鐺泛音
+        });
+      }
+
+      // 選項點擊音
+      selectOption() {
+        this.playTone(659.25, 'triangle', 0.14, 0.14, 0);
+        this.playTone(1318.51, 'sine', 0.12, 0.05, 0.02);
+      }
+
+      // 鎖定最終答案懸疑音效
+      lockAnswer() {
+        this.playTone(220, 'sawtooth', 0.35, 0.12, 0);
+        this.playTone(277.18, 'sawtooth', 0.45, 0.12, 0.12);
+      }
+
+      // 答對和弦（附聖誕鈴鐺清脆高音）
+      correct() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 'triangle', 0.38, 0.18, idx * 0.09);
+          this.playTone(n * 2, 'sine', 0.3, 0.06, idx * 0.09);
+        });
+      }
+
+      // 答錯低音
+      wrong() {
+        this.playTone(196.00, 'sawtooth', 0.4, 0.18, 0);
+        this.playTone(146.83, 'sawtooth', 0.65, 0.2, 0.22);
+      }
+
+      // 使用聖誕錦囊提示音
+      lifeline() {
+        this.playTone(783.99, 'sine', 0.18, 0.15, 0);
+        this.playTone(1046.50, 'sine', 0.22, 0.15, 0.11);
+        this.playTone(1318.51, 'sine', 0.35, 0.12, 0.22);
+      }
+
+      // 計時倒數最後 8 秒心跳滴答聲
+      heartbeatTick() {
+        this.playTone(75, 'sine', 0.13, 0.22, 0);
+        this.playTone(62, 'sine', 0.16, 0.18, 0.15);
+        this.playTone(987.77, 'sine', 0.05, 0.06, 0.35);
+      }
+
+      // 百萬滿分通關聖誕鐘聲勝利號角
+      victoryFanfare() {
+        const melody = [
+          { f: 523.25, d: 0.18, t: 0.00 },
+          { f: 659.25, d: 0.18, t: 0.16 },
+          { f: 783.99, d: 0.18, t: 0.32 },
+          { f: 1046.50, d: 0.45, t: 0.48 },
+          { f: 783.99, d: 0.20, t: 0.96 },
+          { f: 1046.50, d: 0.90, t: 1.18 }
+        ];
+        melody.forEach((m) => {
+          this.playTone(m.f, 'triangle', m.d, 0.22, m.t);
+          this.playTone(m.f * 2, 'sine', m.d, 0.09, m.t);
+          this.playTone(m.f * 0.5, 'sine', m.d, 0.14, m.t);
+        });
+      }
+    }
+
+    const sfx = new ChristmasSoundFX();
+
+    /**
+     * 生成飄落雪花粒子特效
+     */
+    function initSnowfall() {
+      const container = document.getElementById('snow-container');
+      const flakes = ['❄', '❅', '❆', '•'];
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'snowflake';
+        el.textContent = flakes[i % flakes.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        el.style.animationDuration = (Math.random() * 8 + 7) + 's';
+        el.style.animationDelay = (Math.random() * 6) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    /**
+     * 本地最高紀錄儲存管理（小四聖誕版獨立儲存鍵名：p4_christmas_millionaire_v1）
+     */
+    const STORAGE_KEY = 'p4_christmas_millionaire_v1';
+    function loadRecord() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveRecord(prize, rankTitle, playerName) {
+      const prev = loadRecord();
+      if (!prev || prize >= prev.prize) {
+        const data = {
+          prize: prev ? Math.max(prize, prev.prize) : prize,
+          rankTitle: prize >= (prev ? prev.prize : 0) ? rankTitle : prev.rankTitle,
+          playerName: playerName || '小四聖誕挑戰者'
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+    }
+
+    function clearRecord() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      updateWelcomeRecordUI();
+    }
+
+    /**
+     * 遊戲運行狀態
+     */
+    const state = {
+      playerName: "小四聖誕挑戰者",
+      currentIndex: 0,
+      selectedIndex: null,
+      isAnswered: false,
+      bankedPrize: 0,
+      safeHavenPrize: 0,
+      lifelines: {
+        fiftyFifty: true,
+        audience: true,
+        phone: true
+      },
+      eliminatedIndices: [],
+      timerInterval: null,
+      timeLeft: 25,
+      maxTime: 25,
+      isTimerPaused: false,
+      isManualPaused: false,
+      isMobileLadderOpen: false,
+      history: []
+    };
+
+    // DOM 元素參考
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const endScreen = document.getElementById('end-screen');
+    const playerNameInput = document.getElementById('player-name-input');
+    const welcomeRecordDisplay = document.getElementById('welcome-record-display');
+
+    const welcomeResetBtn = document.getElementById('welcome-reset-btn');
+    const welcomeResetConfirm = document.getElementById('welcome-reset-confirm');
+    const welcomeResetYes = document.getElementById('welcome-reset-yes');
+    const welcomeResetNo = document.getElementById('welcome-reset-no');
+
+    const displayPlayerName = document.getElementById('display-player-name');
+    const currentBankedDisplay = document.getElementById('current-banked-display');
+    const safeHavenDisplay = document.getElementById('safe-haven-display');
+
+    const qNumberEl = document.getElementById('q-number');
+    const qCategoryEl = document.getElementById('q-category');
+    const qPrizeBadgeEl = document.getElementById('q-prize-badge');
+    const safetyBadgeEl = document.getElementById('safety-badge');
+    const questionTextEl = document.getElementById('question-text');
+
+    const optionWraps = document.querySelectorAll('.hex-option-wrap');
+    const optionButtons = document.querySelectorAll('.option-btn');
+
+    const confirmBar = document.getElementById('confirm-bar');
+    const selectedLetterLabel = document.getElementById('selected-letter-label');
+    const explanationBox = document.getElementById('explanation-box');
+    const resultEmoji = document.getElementById('result-emoji');
+    const resultTitle = document.getElementById('result-title');
+    const resultSubtitle = document.getElementById('result-subtitle');
+    const keyPointBadge = document.getElementById('key-point-badge');
+    const explanationText = document.getElementById('explanation-text');
+    const nextStepBtn = document.getElementById('next-step-btn');
+
+    const timerText = document.getElementById('timer-text');
+    const timerRing = document.getElementById('timer-ring');
+    const timerBar = document.getElementById('timer-bar');
+    const timerStatus = document.getElementById('timer-status');
+    const moneyLadderEl = document.getElementById('money-ladder');
+    const mobileLadderDrawer = document.getElementById('mobile-ladder-drawer');
+    const mobileQNumEl = document.getElementById('mobile-q-num');
+    const mobileQPrizeEl = document.getElementById('mobile-q-prize');
+
+    const pauseTimerBtn = document.getElementById('pause-timer-btn');
+    const pauseIcon = document.getElementById('pause-icon');
+    const pauseLabel = document.getElementById('pause-label');
+
+    const btn5050 = document.getElementById('lifeline-5050');
+    const btnAudience = document.getElementById('lifeline-audience');
+    const btnPhone = document.getElementById('lifeline-phone');
+
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalFooter = document.getElementById('modal-footer');
+
+    /**
+     * 格式化獎金數字
+     */
+    function formatMoney(amount) {
+      return '$' + amount.toLocaleString('en-US');
+    }
+
+    /**
+     * 更新歡迎畫面最高紀錄顯示
+     */
+    function updateWelcomeRecordUI() {
+      const rec = loadRecord();
+      if (rec) {
+        welcomeRecordDisplay.innerHTML = `
+          <span class="text-amber-300">👑 ${rec.rankTitle}</span>
+          <span class="mx-1.5 text-slate-400">｜</span>
+          <span class="gold-text text-xl font-black">${formatMoney(rec.prize)}</span>
+          <span class="text-xs text-blue-200 ml-1">（${rec.playerName}）</span>
+        `;
+      } else {
+        welcomeRecordDisplay.textContent = '尚未有挑戰紀錄，快來爭取百萬聖誕大獎！';
+      }
+    }
+
+    // 歡迎畫面二次確認重置紀錄邏輯（不使用瀏覽器原生 confirm()）
+    welcomeResetBtn.addEventListener('click', () => {
+      welcomeResetBtn.classList.add('hidden');
+      welcomeResetConfirm.classList.remove('hidden');
+    });
+
+    welcomeResetNo.addEventListener('click', () => {
+      welcomeResetConfirm.classList.add('hidden');
+      welcomeResetBtn.classList.remove('hidden');
+    });
+
+    welcomeResetYes.addEventListener('click', () => {
+      clearRecord();
+      welcomeResetConfirm.classList.add('hidden');
+      welcomeResetBtn.classList.remove('hidden');
+    });
+
+    /**
+     * 百萬滿分通關全螢幕金紅聖誕彩紙飄落慶祝動畫
+     */
+    function launchChristmasConfetti() {
+      const colors = ['#ffd700', '#dc2626', '#16a34a', '#fde047', '#ffffff', '#f59e0b'];
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 2.2 + 2.0) + 's';
+        piece.style.animationDelay = (Math.random() * 0.7) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => {
+          piece.remove();
+        }, 5200);
+      }
+    }
+
+    /**
+     * 返回聖誕歡迎頁
+     */
+    function goToWelcome() {
+      clearInterval(state.timerInterval);
+      modalOverlay.classList.add('hidden');
+      gameScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      welcomeScreen.classList.remove('hidden');
+      updateWelcomeRecordUI();
+    }
+
+    /**
+     * 渲染右側 15 層聖誕獎金階梯（第 5 題 $1,000 與第 10 題 $32,000 設為白色高亮安全保險線）
+     */
+    function renderMoneyLadder() {
+      moneyLadderEl.innerHTML = '';
+      mobileLadderDrawer.innerHTML = '';
+
+      mobileQNumEl.textContent = state.currentIndex + 1;
+      mobileQPrizeEl.textContent = formatMoney(PRIZE_LADDER[state.currentIndex]);
+
+      for (let i = PRIZE_LADDER.length - 1; i >= 0; i--) {
+        const level = i + 1;
+        const prize = PRIZE_LADDER[i];
+        const isSafety = level === 5 || level === 10;
+        const isCurrent = i === state.currentIndex;
+        const isPassed = i < state.currentIndex;
+        const qCat = CHRISTMAS_QUESTIONS[i].category;
+
+        const row = document.createElement('div');
+        row.className = `ladder-row flex items-center justify-between px-3 py-1.5 rounded-xl text-xs sm:text-sm ${
+          isCurrent
+            ? 'ladder-active'
+            : isPassed
+            ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/35'
+            : isSafety
+            ? 'bg-white/15 text-white font-black border-2 border-white/85 shadow-[0_0_12px_rgba(255,255,255,0.28)]'
+            : 'text-amber-200/85'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2 truncate pr-2">
+            <span class="w-5 text-right font-mono opacity-85 shrink-0">${level}</span>
+            <span class="truncate">${isSafety ? '🛡️ ' + qCat : qCat}</span>
+          </div>
+          <div class="font-black tracking-wide shrink-0">
+            ${isPassed ? '🎄 ' : ''}${formatMoney(prize)}
+          </div>
+        `;
+        moneyLadderEl.appendChild(row);
+
+        // 手機端精簡階梯徽章
+        const chip = document.createElement('div');
+        chip.className = `px-2 py-1 rounded-lg text-[11px] text-center font-bold ${
+          isCurrent
+            ? 'bg-amber-400 text-slate-950 font-black'
+            : isPassed
+            ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
+            : isSafety
+            ? 'bg-white/15 text-white border border-white'
+            : 'bg-slate-950/75 text-slate-300'
+        }`;
+        chip.textContent = `${level}. ${formatMoney(prize)}`;
+        mobileLadderDrawer.appendChild(chip);
+      }
+    }
+
+    // 手機端獎金階梯收合按鈕
+    document.getElementById('mobile-ladder-toggle').addEventListener('click', () => {
+      state.isMobileLadderOpen = !state.isMobileLadderOpen;
+      const arrow = document.getElementById('mobile-ladder-arrow');
+      if (state.isMobileLadderOpen) {
+        mobileLadderDrawer.classList.remove('hidden');
+        arrow.textContent = '▲ 收合';
+      } else {
+        mobileLadderDrawer.classList.add('hidden');
+        arrow.textContent = '▼ 展開';
+      }
+    });
+
+    /**
+     * 啟動單題階梯倒數計時器（第 1–5 題 25 秒、第 6–10 題 35 秒、第 11–15 題 45 秒）
+     */
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      const qNum = state.currentIndex + 1;
+      state.maxTime = qNum <= 5 ? 25 : qNum <= 10 ? 35 : 45;
+      state.timeLeft = state.maxTime;
+      state.isTimerPaused = false;
+      state.isManualPaused = false;
+      updatePauseBtnUI();
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        if (state.isTimerPaused || state.isManualPaused || state.isAnswered) return;
+
+        state.timeLeft--;
+        updateTimerUI();
+
+        if (state.timeLeft <= 8 && state.timeLeft > 0) {
+          sfx.heartbeatTick();
+        }
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 1000);
+    }
+
+    function updatePauseBtnUI() {
+      if (state.isManualPaused) {
+        pauseIcon.textContent = '▶️';
+        pauseLabel.textContent = '繼續計時';
+        pauseTimerBtn.classList.add('border-amber-400', 'text-amber-300');
+      } else {
+        pauseIcon.textContent = '⏸️';
+        pauseLabel.textContent = '暫停計時';
+        pauseTimerBtn.classList.remove('border-amber-400', 'text-amber-300');
+      }
+    }
+
+    pauseTimerBtn.addEventListener('click', () => {
+      if (state.isAnswered) return;
+      state.isManualPaused = !state.isManualPaused;
+      updatePauseBtnUI();
+      updateTimerUI();
+    });
+
+    function updateTimerUI() {
+      timerText.textContent = state.timeLeft;
+      const circumference = 125.6;
+      const pct = Math.max(0, state.timeLeft / state.maxTime);
+      const offset = circumference - pct * circumference;
+      timerRing.style.strokeDashoffset = offset;
+      timerBar.style.width = `${pct * 100}%`;
+
+      if (state.isManualPaused) {
+        timerStatus.textContent = '課堂暫停';
+        timerStatus.className = 'font-bold text-amber-300 mb-1';
+        timerBar.className = 'h-full bg-amber-300 transition-all duration-300';
+      } else if (state.isTimerPaused) {
+        timerStatus.textContent = '錦囊暫停';
+        timerStatus.className = 'font-bold text-amber-300 mb-1';
+        timerBar.className = 'h-full bg-amber-300 transition-all duration-300';
+      } else if (state.timeLeft <= 8) {
+        timerRing.setAttribute('stroke', '#ef4444');
+        timerText.className = 'absolute text-base font-black text-rose-400 animate-pulse';
+        timerStatus.textContent = '時間緊迫！';
+        timerStatus.className = 'font-bold text-rose-400 mb-1';
+        timerBar.className = 'h-full bg-rose-500 transition-all duration-300';
+      } else {
+        timerRing.setAttribute('stroke', '#ffd700');
+        timerText.className = 'absolute text-base font-black text-amber-300';
+        timerStatus.textContent = '計時中';
+        timerStatus.className = 'font-bold text-emerald-400 mb-1';
+        timerBar.className = 'h-full bg-amber-400 transition-all duration-300';
+      }
+    }
+
+    /**
+     * 載入目前題目
+     */
+    function loadQuestion() {
+      const q = CHRISTMAS_QUESTIONS[state.currentIndex];
+      const level = state.currentIndex + 1;
+      const prize = PRIZE_LADDER[state.currentIndex];
+      const isSafety = level === 5 || level === 10;
+
+      state.selectedIndex = null;
+      state.isAnswered = false;
+      state.eliminatedIndices = [];
+
+      currentBankedDisplay.textContent = formatMoney(state.bankedPrize);
+      safeHavenDisplay.textContent = formatMoney(state.safeHavenPrize);
+      qNumberEl.textContent = level;
+      qCategoryEl.textContent = q.category;
+      qPrizeBadgeEl.textContent = formatMoney(prize);
+      questionTextEl.textContent = q.question;
+
+      if (isSafety) {
+        safetyBadgeEl.classList.remove('hidden');
+      } else {
+        safetyBadgeEl.classList.add('hidden');
+      }
+
+      optionWraps.forEach((wrap, idx) => {
+        wrap.classList.remove('selected-wrap', 'correct-wrap', 'wrong-wrap', 'eliminated-wrap', 'disabled-wrap');
+        const btn = optionButtons[idx];
+        btn.disabled = false;
+        btn.classList.remove('selected', 'correct', 'wrong');
+        btn.querySelector('.option-text').textContent = q.options[idx];
+      });
+
+      confirmBar.classList.add('hidden');
+      explanationBox.classList.add('hidden');
+      renderMoneyLadder();
+      startTimer();
+    }
+
+    /**
+     * 雙重確認鎖定機制：
+     * 首次點擊進入「黃光閃爍待確認狀態」，再次點擊同一選項或按「🔒 鎖定最終答案？」才揭曉對錯
+     */
+    optionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.isAnswered) return;
+        const idx = parseInt(btn.dataset.index, 10);
+        if (state.eliminatedIndices.includes(idx)) return;
+
+        if (state.selectedIndex === idx) {
+          sfx.lockAnswer();
+          evaluateAnswer(idx, false);
+          return;
+        }
+
+        sfx.selectOption();
+        state.selectedIndex = idx;
+
+        optionWraps.forEach((w) => w.classList.remove('selected-wrap'));
+        optionButtons.forEach((b) => b.classList.remove('selected'));
+
+        optionWraps[idx].classList.add('selected-wrap');
+        btn.classList.add('selected');
+
+        selectedLetterLabel.textContent = LETTERS[idx];
+        confirmBar.classList.remove('hidden');
+      });
+    });
+
+    // 重新考慮
+    document.getElementById('cancel-select-btn').addEventListener('click', () => {
+      if (state.isAnswered) return;
+      state.selectedIndex = null;
+      optionWraps.forEach((w) => w.classList.remove('selected-wrap'));
+      optionButtons.forEach((b) => b.classList.remove('selected'));
+      confirmBar.classList.add('hidden');
+    });
+
+    // 鎖定最終答案按鈕
+    document.getElementById('lock-answer-btn').addEventListener('click', () => {
+      if (state.selectedIndex === null || state.isAnswered) return;
+      sfx.lockAnswer();
+      evaluateAnswer(state.selectedIndex, false);
+    });
+
+    /**
+     * 核對答案並顯示即時「小四聖誕語文解析」卡片
+     */
+    function evaluateAnswer(chosenIdx, isTimeout) {
+      state.isAnswered = true;
+      clearInterval(state.timerInterval);
+      confirmBar.classList.add('hidden');
+
+      const q = CHRISTMAS_QUESTIONS[state.currentIndex];
+      const level = state.currentIndex + 1;
+      const prize = PRIZE_LADDER[state.currentIndex];
+      const isSafety = level === 5 || level === 10;
+      const isCorrect = !isTimeout && chosenIdx === q.answer;
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        optionWraps[idx].classList.remove('selected-wrap');
+        optionWraps[idx].classList.add('disabled-wrap');
+
+        if (idx === q.answer) {
+          btn.classList.add('correct');
+          optionWraps[idx].classList.add('correct-wrap');
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add('wrong');
+          optionWraps[idx].classList.add('wrong-wrap');
+        }
+      });
+
+      state.history.push({
+        level,
+        category: q.category,
+        keyPoint: q.keyPoint,
+        question: q.question,
+        chosen: isTimeout ? '超時未答' : `${LETTERS[chosenIdx]}. ${q.options[chosenIdx]}`,
+        correctAnswer: `${LETTERS[q.answer]}. ${q.options[q.answer]}`,
+        isCorrect,
+        explanation: q.explanation
+      });
+
+      explanationBox.classList.remove('hidden');
+      keyPointBadge.textContent = `核心考點：${q.keyPoint}`;
+      explanationText.textContent = q.explanation;
+
+      if (isCorrect) {
+        if (level === 15) {
+          sfx.victoryFanfare();
+        } else {
+          sfx.correct();
+        }
+        state.bankedPrize = prize;
+        if (isSafety) {
+          state.safeHavenPrize = prize;
+        }
+        currentBankedDisplay.textContent = formatMoney(state.bankedPrize);
+        safeHavenDisplay.textContent = formatMoney(state.safeHavenPrize);
+
+        explanationBox.className = 'tv-panel rounded-3xl p-5 sm:p-6 border-2 border-emerald-400';
+        resultEmoji.textContent = level === 15 ? '👑' : '🎄';
+        resultTitle.textContent = level === 15
+          ? '聖誕快樂！你榮膺「百萬聖誕語文小狀元」！'
+          : `回答正確！累積獎金升至 ${formatMoney(prize)}`;
+        resultTitle.className = 'text-xl font-black text-emerald-400';
+        resultSubtitle.textContent = isSafety
+          ? `太棒了！你已成功鎖定 ${formatMoney(prize)} 安全保險線！`
+          : level === 15
+          ? '你完美攻克了全部 15 道聖誕語文關卡！'
+          : '準備好迎接下一份聖誕語文挑戰了嗎？';
+
+        nextStepBtn.textContent = level === 15 ? '🏆 查看聖誕結算' : '下一題 ➡️';
+        nextStepBtn.onclick = () => {
+          if (level === 15) {
+            finishGame('win', state.bankedPrize);
+          } else {
+            state.currentIndex++;
+            loadQuestion();
+          }
+        };
+      } else {
+        sfx.wrong();
+        const finalWon = state.safeHavenPrize;
+        explanationBox.className = 'tv-panel rounded-3xl p-5 sm:p-6 border-2 border-rose-500';
+        resultEmoji.textContent = isTimeout ? '⏰' : '💡';
+        resultTitle.textContent = isTimeout
+          ? `時間到！正確答案是 ${LETTERS[q.answer]}`
+          : `可惜答錯了！正確答案是 ${LETTERS[q.answer]}`;
+        resultTitle.className = 'text-xl font-black text-rose-400';
+        resultSubtitle.textContent = `根據安全保險線規則，你將獲得保障獎金 ${formatMoney(finalWon)}。`;
+
+        nextStepBtn.textContent = '📊 查看聖誕結算';
+        nextStepBtn.onclick = () => {
+          finishGame('lose', finalWon);
+        };
+      }
+
+      renderMoneyLadder();
+    }
+
+    /**
+     * ==================== 三大聖誕錦囊與確認彈窗功能 ====================
+     */
+    function openModal(titleHtml, bodyHtml, customFooterHtml = null) {
+      state.isTimerPaused = true;
+      updateTimerUI();
+      modalTitle.innerHTML = titleHtml;
+      modalBody.innerHTML = bodyHtml;
+
+      if (customFooterHtml) {
+        modalFooter.innerHTML = customFooterHtml;
+      } else {
+        modalFooter.innerHTML = `
+          <button id="modal-close-action" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base transition cursor-pointer">
+            明白，繼續作答
+          </button>
+        `;
+        document.getElementById('modal-close-action').onclick = closeModal;
+      }
+
+      modalOverlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.add('hidden');
+      state.isTimerPaused = false;
+      updateTimerUI();
+    }
+
+    document.getElementById('modal-close-x').addEventListener('click', closeModal);
+
+    // 1. 錦囊一：50:50 聖誕精靈刪去法
+    btn5050.addEventListener('click', () => {
+      if (!state.lifelines.fiftyFifty || state.isAnswered) return;
+      sfx.lifeline();
+      state.lifelines.fiftyFifty = false;
+      btn5050.disabled = true;
+
+      const q = CHRISTMAS_QUESTIONS[state.currentIndex];
+      const wrongIndices = [0, 1, 2, 3].filter((idx) => idx !== q.answer);
+      wrongIndices.sort(() => Math.random() - 0.5);
+      const toRemove = wrongIndices.slice(0, 2);
+      state.eliminatedIndices = toRemove;
+
+      if (toRemove.includes(state.selectedIndex)) {
+        state.selectedIndex = null;
+        confirmBar.classList.add('hidden');
+      }
+
+      toRemove.forEach((idx) => {
+        optionWraps[idx].classList.remove('selected-wrap');
+        optionWraps[idx].classList.add('eliminated-wrap');
+        optionButtons[idx].classList.remove('selected');
+        optionButtons[idx].disabled = true;
+      });
+    });
+
+    // 2. 錦囊二：問現場觀眾（聖誕派對全班投票）
+    btnAudience.addEventListener('click', () => {
+      if (!state.lifelines.audience || state.isAnswered) return;
+      sfx.lifeline();
+      state.lifelines.audience = false;
+      btnAudience.disabled = true;
+
+      const q = CHRISTMAS_QUESTIONS[state.currentIndex];
+      const level = state.currentIndex + 1;
+      const activeIndices = [0, 1, 2, 3].filter((i) => !state.eliminatedIndices.includes(i));
+
+      let correctWeight;
+      if (level <= 5) {
+        correctWeight = 72 + Math.floor(Math.random() * 10); // 72% - 81%
+      } else if (level <= 10) {
+        correctWeight = 58 + Math.floor(Math.random() * 11); // 58% - 68%
+      } else {
+        correctWeight = 46 + Math.floor(Math.random() * 10); // 46% - 55%
+      }
+
+      let remaining = 100 - correctWeight;
+      const votes = [0, 0, 0, 0];
+      votes[q.answer] = correctWeight;
+
+      const otherActive = activeIndices.filter((i) => i !== q.answer);
+      otherActive.forEach((idx, pos) => {
+        if (pos === otherActive.length - 1) {
+          votes[idx] = remaining;
+        } else {
+          const share = Math.floor(Math.random() * (remaining + 1));
+          votes[idx] = share;
+          remaining -= share;
+        }
+      });
+
+      const barsHtml = [0, 1, 2, 3]
+        .map((idx) => {
+          const pct = votes[idx];
+          const isElim = state.eliminatedIndices.includes(idx);
+          return `
+            <div class="mb-3 ${isElim ? 'opacity-30' : ''}">
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span class="text-amber-300">選項 ${LETTERS[idx]} ${isElim ? '(已被精靈施法刪去)' : ''}</span>
+                <span class="text-white">${pct}%</span>
+              </div>
+              <div class="w-full h-4 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+                <div class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      openModal(
+        '<span>📊</span> 聖誕派對全班投票結果',
+        `<p class="text-sm text-blue-200 mb-4">聖誕派對上的同學們已完成舉手投票，各選項支持率如下：</p>${barsHtml}`
+      );
+    });
+
+    // 3. 錦囊三：打電話問親友（聖誕老人／小四語文導師連線）
+    btnPhone.addEventListener('click', () => {
+      if (!state.lifelines.phone || state.isAnswered) return;
+      sfx.lifeline();
+      state.lifelines.phone = false;
+      btnPhone.disabled = true;
+
+      const q = CHRISTMAS_QUESTIONS[state.currentIndex];
+      openModal(
+        '<span>📞</span> 連線聖誕老人＆小四語文導師',
+        `
+          <div class="bg-gradient-to-br from-red-950/75 to-blue-950/75 border border-amber-400/50 rounded-2xl p-4 mb-3">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="text-3xl">🎅</span>
+              <div>
+                <div class="font-black text-amber-300 text-sm">聖誕老人（北極語文智囊團）</div>
+                <div class="text-xs text-emerald-400">● 馴鹿雪橇衛星連線中...</div>
+              </div>
+            </div>
+            <p class="text-white text-base leading-relaxed font-medium">
+              「Ho Ho Ho！${q.hint}」
+            </p>
+          </div>
+          <p class="text-xs text-slate-400">💡 聖誕小秘訣：抓住聖誕老人提示的關鍵詞與語文線索，再仔細核對選項！</p>
+        `
+      );
+    });
+
+    /**
+     * 見好就收（主動領獎退出）
+     */
+    document.getElementById('walk-away-btn').addEventListener('click', () => {
+      if (state.isAnswered) return;
+      openModal(
+        '<span>🎁</span> 確定要「見好就收」嗎？',
+        `
+          <p class="mb-3">你目前累積的聖誕獎金為 <strong class="text-amber-400 text-xl">${formatMoney(state.bankedPrize)}</strong>。</p>
+          <p class="text-sm text-slate-300">現在退出可以安全帶走這筆獎金並結束挑戰；你也可以繼續闖關爭取百萬聖誕大獎！</p>
+        `,
+        `
+          <button id="continue-play-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer">
+            繼續挑戰
+          </button>
+          <button id="confirm-walk-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition cursor-pointer">
+            確定退出並領獎
+          </button>
+        `
+      );
+
+      document.getElementById('continue-play-btn').onclick = closeModal;
+      document.getElementById('confirm-walk-btn').onclick = () => {
+        closeModal();
+        clearInterval(state.timerInterval);
+        finishGame('walkaway', state.bankedPrize);
+      };
+    });
+
+    /**
+     * 聖誕結算慶祝畫面與專屬榮譽稱號評定
+     */
+    function finishGame(reason, finalPrize) {
+      clearInterval(state.timerInterval);
+      gameScreen.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+
+      const correctCount = state.history.filter((h) => h.isCorrect).length;
+      const usedLifelinesCount =
+        (!state.lifelines.fiftyFifty ? 1 : 0) +
+        (!state.lifelines.audience ? 1 : 0) +
+        (!state.lifelines.phone ? 1 : 0);
+
+      let rankTitle = '溫暖語文小新星';
+      let badgeIcon = '🌟';
+      let headline = '聖誕快樂！繼續加油，下次一定闖過更高關卡！';
+
+      if (finalPrize === 1000000) {
+        rankTitle = '百萬聖誕語文小狀元';
+        badgeIcon = '👑';
+        headline = '無懈可擊！你成功摘下「百萬聖誕語文小狀元」桂冠！';
+        launchChristmasConfetti();
+      } else if (finalPrize >= 32000) {
+        rankTitle = '冬日智慧小精靈';
+        badgeIcon = '🧝';
+        headline = '表現卓越！成功衝破第二條聖誕安全保險線！';
+      } else if (finalPrize >= 1000) {
+        rankTitle = '聖誕閱讀小達人';
+        badgeIcon = '🎅';
+        headline = '表現穩健！成功守住基礎聖誕安全保險線！';
+      }
+
+      if (reason === 'walkaway') {
+        headline = `見好就收！穩健帶走 ${formatMoney(finalPrize)} 聖誕獎金！`;
+      }
+
+      saveRecord(finalPrize, rankTitle, state.playerName);
+
+      document.getElementById('end-badge-icon').textContent = badgeIcon;
+      document.getElementById('end-rank-title').textContent = rankTitle;
+      document.getElementById('end-headline').textContent = headline;
+      document.getElementById('end-player-name').textContent = state.playerName;
+      document.getElementById('end-final-prize').textContent = formatMoney(finalPrize);
+      document.getElementById('end-correct-count').textContent = `${correctCount} / 15`;
+      document.getElementById('end-lifelines-used').textContent = `${usedLifelinesCount} / 3`;
+
+      const reviewList = document.getElementById('review-list');
+      if (state.history.length === 0) {
+        reviewList.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">本局尚未完成任何題目。</p>`;
+      } else {
+        reviewList.innerHTML = state.history
+          .map(
+            (item) => `
+            <div class="bg-slate-950/80 border ${
+              item.isCorrect ? 'border-emerald-500/40' : 'border-rose-500/40'
+            } rounded-2xl p-3.5 text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-black text-amber-300">第 ${item.level} 題｜${item.category}（${item.keyPoint}）</span>
+                <span class="px-2 py-0.5 rounded text-xs font-bold ${
+                  item.isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                }">
+                  ${item.isCorrect ? '✓ 答對' : '✕ 答錯'}
+                </span>
+              </div>
+              <p class="text-slate-200 font-medium mb-1.5 whitespace-pre-line">${item.question}</p>
+              <div class="text-xs text-slate-300 space-y-0.5">
+                <div>你的選擇：<span class="${item.isCorrect ? 'text-emerald-400' : 'text-rose-400'} font-bold">${item.chosen}</span></div>
+                ${!item.isCorrect ? `<div>正確答案：<span class="text-emerald-400 font-bold">${item.correctAnswer}</span></div>` : ''}
+                <div class="text-slate-400 pt-1 border-t border-slate-800 mt-1">聖誕語文解析：${item.explanation}</div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    /**
+     * 啟動聖誕挑戰遊戲
+     */
+    function startChristmasChallenge() {
+      sfx.init();
+      sfx.jingleStart();
+      const rawName = playerNameInput.value.trim();
+      state.playerName = rawName || '小四聖誕挑戰者';
+      state.currentIndex = 0;
+      state.selectedIndex = null;
+      state.isAnswered = false;
+      state.bankedPrize = 0;
+      state.safeHavenPrize = 0;
+      state.lifelines = { fiftyFifty: true, audience: true, phone: true };
+      state.history = [];
+
+      btn5050.disabled = false;
+      btnAudience.disabled = false;
+      btnPhone.disabled = false;
+
+      displayPlayerName.textContent = '🎅 ' + state.playerName;
+
+      welcomeScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+
+      loadQuestion();
+    }
+
+    // 開始挑戰按鈕
+    document.getElementById('start-game-btn').addEventListener('click', startChristmasChallenge);
+
+    // 返回歡迎頁按鈕
+    document.getElementById('back-to-welcome-btn').addEventListener('click', goToWelcome);
+    document.getElementById('end-welcome-btn').addEventListener('click', goToWelcome);
+
+    // 再玩一次按鈕
+    document.getElementById('restart-game-btn').addEventListener('click', startChristmasChallenge);
+
+    // 同步歡迎畫面與遊戲內的音效開關按鈕
+    function toggleSound() {
+      sfx.enabled = !sfx.enabled;
+      document.querySelectorAll('.sound-icon-el').forEach((el) => {
+        el.textContent = sfx.enabled ? '🔊' : '🔇';
+      });
+      document.querySelectorAll('.sound-label-el').forEach((el) => {
+        el.textContent = sfx.enabled ? '音效開' : '靜音模式';
+      });
+    }
+
+    document.getElementById('welcome-sound-btn').addEventListener('click', toggleSound);
+    document.getElementById('game-sound-btn').addEventListener('click', toggleSound);
+
+    // 初始化雪花特效與最高紀錄
+    initSnowfall();
+    updateWelcomeRecordUI();
+  </script>
+
+</body></html>
