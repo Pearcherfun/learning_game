@@ -1,0 +1,1118 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修辭神射手・修辭技巧射氣球配對樂園 - 小學二、三年級語文樂園</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 圓潤清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與小學二、三年級嘉年華射氣球樂園視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FEF9C3 0%, #BAE6FD 48%, #FCE7F3 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 氣球上下飄浮與輕微擺動動畫 */
+        @keyframes balloonFloatA {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-13px) rotate(2deg); }
+        }
+        @keyframes balloonFloatB {
+            0%, 100% { transform: translateY(-8px) rotate(2deg); }
+            50% { transform: translateY(6px) rotate(-2deg); }
+        }
+        .float-a { animation: balloonFloatA 2.8s ease-in-out infinite; }
+        .float-b { animation: balloonFloatB 3.1s ease-in-out infinite; }
+
+        /* 射擊場準星游標 */
+        .shooting-range {
+            cursor: crosshair;
+        }
+
+        /* 氣球按鈕互動觸感（適合二、三年級小手點擊） */
+        .balloon-btn {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+            cursor: crosshair;
+        }
+        .balloon-btn:hover:not(:disabled) {
+            transform: scale(1.08) translateY(-4px);
+            filter: brightness(1.06);
+        }
+        .balloon-btn:active:not(:disabled) {
+            transform: scale(0.92);
+        }
+
+        /* 氣球射破爆開動畫 */
+        @keyframes balloonPop {
+            0% { transform: scale(1); opacity: 1; }
+            45% { transform: scale(1.38); opacity: 0.85; }
+            100% { transform: scale(0.2); opacity: 0; }
+        }
+        .balloon-popped {
+            animation: balloonPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+        }
+
+        /* 飛鏢/箭矢射出視覺效果 */
+        @keyframes dartFly {
+            0% { transform: translate(-50%, 60px) scale(0.6); opacity: 1; }
+            70% { transform: translate(-50%, -10px) scale(1.1); opacity: 1; }
+            100% { transform: translate(-50%, -25px) scale(1.3); opacity: 0; }
+        }
+        .dart-effect {
+            animation: dartFly 0.35s ease-out forwards;
+        }
+
+        /* 徽章緩慢跳躍動畫 */
+        @keyframes trophyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        .animate-trophy-bounce {
+            animation: trophyBounce 2.3s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.left-5{left:1.25rem}.right-6{right:1.5rem}.top-3{top:0.75rem}.top-5{top:1.25rem}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3\.5{height:0.875rem}.h-5{height:1.25rem}.h-8{height:2rem}.max-h-80{max-height:20rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-400\/75{background-color:rgb(52 211 153 / 0.75)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-600{--tw-gradient-from:#0284c7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-blue-500{--tw-gradient-to:rgb(59 130 246 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #3b82f6 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-blue-600{--tw-gradient-to:rgb(37 99 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2563eb var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-200{--tw-gradient-to:rgb(186 230 253 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #bae6fd var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-100{--tw-gradient-to:#d1fae5 var(--tw-gradient-to-position)}.to-rose-500{--tw-gradient-to:#f43f5e var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93 / var(--tw-text-opacity, 1))}.text-pink-800{--tw-text-opacity:1;color:rgb(157 23 77 / var(--tw-text-opacity, 1))}.text-pink-950{--tw-text-opacity:1;color:rgb(80 7 36 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-purple-950{--tw-text-opacity:1;color:rgb(59 7 100 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.opacity-75{opacity:0.75}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sky-500\/30{--tw-shadow-color:rgb(14 165 233 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-sky-700:hover{--tw-gradient-from:#0369a1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(3 105 161 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-rose-600:hover{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-sky-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-10 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-sky-600 text-white px-4 py-1.5 rounded-full text-sm sm:text-base font-bold mb-4 shadow">
+                <span>🎯 小學二、三年級語文樂園</span>
+                <span>•</span>
+                <span>共 20 題修辭技巧射氣球配對</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-3 animate-trophy-bounce">🎈🏹✨</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                修辭神射手・<span class="text-sky-600">射氣球配對樂園</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-6 leading-relaxed">
+                歡迎各位二、三年級的語文小神射手！句子魔法師用了四種好玩的「修辭技巧」讓句子變得更生動可愛！請讀一讀藍天標靶牌上的句子，瞄準並<span class="font-black text-rose-600">點擊射破寫著正確修辭技巧的彩色氣球</span>吧！每射中一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，完成 20 題就能獲封閃亮神射手稱號！
+            </p>
+
+            <!-- 二、三年級四大修辭技巧秘笈卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-3xl mb-8 text-left">
+                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="font-black text-sky-950 text-base mb-1">🎨 比喻（打比方）</div>
+                    <p class="text-xs sm:text-sm text-sky-800 leading-relaxed">把一樣東西比作另一樣相似的東西，常用「<span class="font-black text-sky-700">像、好像、彷彿、宛如</span>」。<br>例：彎彎的月亮<span class="font-black text-sky-700 underline">像</span>一艘小船。</p>
+                </div>
+                <div class="bg-pink-50 p-4 rounded-2xl border-2 border-pink-200">
+                    <div class="font-black text-pink-950 text-base mb-1">🌻 擬人（當作人來寫）</div>
+                    <p class="text-xs sm:text-sm text-pink-800 leading-relaxed">把動物、植物或事物寫得像人一樣會唱歌、跳舞、微笑或說話。<br>例：花兒在風中<span class="font-black text-pink-700 underline">點頭微笑</span>。</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="font-black text-amber-950 text-base mb-1">🚂 排比（三個以上整齊句子）</div>
+                    <p class="text-xs sm:text-sm text-amber-800 leading-relaxed">把三個或以上結構相似、字數差不多的短句排在一起，增強氣勢。<br>例：<span class="font-black text-amber-700 underline">有的……有的……還有的……</span></p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200">
+                    <div class="font-black text-purple-950 text-base mb-1">📢 誇張（故意放大或縮小）</div>
+                    <p class="text-xs sm:text-sm text-purple-800 leading-relaxed">為了突出特點，故意把事物說得特別大、特別小、特別快或特別響。<br>例：教室裡靜得<span class="font-black text-purple-700 underline">連一根針掉在地上都聽得見</span>。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-sky-600 via-blue-500 to-rose-500 hover:from-sky-700 hover:to-rose-600 text-white font-black text-xl sm:text-2xl rounded-3xl shadow-xl shadow-sky-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🎯 舉弓瞄準！開始射氣球（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-slate-900 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-sky-500 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-topic-badge" class="bg-slate-800 text-amber-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-slate-700">
+                        🌙 自然美景句
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連中</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-slate-800 px-4 py-1.5 rounded-2xl border border-slate-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">分</span>
+                    </div>
+
+                    <!-- 音效與語音開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換聲音" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3.5">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 via-amber-400 to-rose-500 h-3.5 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm sm:text-lg font-black text-slate-700">
+                        🏹 讀一讀例句，點擊射破寫有正確「修辭技巧」的彩色氣球！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 瞄準線索提示</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-start gap-2.5">
+                    <span class="text-2xl mt-0.5">🔍</span>
+                    <div>
+                        <span class="font-black">神射手秘笈：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 嘉年華藍天射氣球舞台 -->
+                <div class="shooting-range relative rounded-[2rem] p-5 sm:p-8 bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-100 border-4 border-sky-300 shadow-inner overflow-hidden">
+                    
+                    <!-- 背景白雲與草地裝飾 -->
+                    <div class="absolute top-3 left-5 text-4xl sm:text-5xl opacity-75 pointer-events-none">☁️</div>
+                    <div class="absolute top-5 right-6 text-4xl sm:text-5xl opacity-75 pointer-events-none">☁️</div>
+                    <div class="absolute bottom-0 inset-x-0 h-5 bg-emerald-400/75 pointer-events-none"></div>
+
+                    <!-- 頂部句子標靶看板 -->
+                    <div class="relative z-10 bg-white/95 backdrop-blur-sm rounded-3xl p-4 sm:p-6 shadow-lg border-3 border-amber-300 max-w-2xl mx-auto mb-6 flex flex-col items-center text-center">
+                        <div class="flex items-center gap-2.5 mb-2.5">
+                            <span id="question-emoji" class="text-3xl sm:text-4xl">🌙</span>
+                            <span class="text-xs sm:text-sm font-black bg-sky-100 text-sky-900 px-3 py-0.5 rounded-full">請判斷這句話運用了哪種修辭？</span>
+                            <button type="button" onclick="speakCurrentSentence()" title="聽聽例句" class="w-8 h-8 bg-sky-600 hover:bg-sky-700 text-white rounded-full flex items-center justify-center text-sm shadow cursor-pointer transition transform hover:scale-110">
+                                🔊
+                            </button>
+                        </div>
+
+                        <!-- 例句內文 -->
+                        <p id="sentence-text" class="text-lg sm:text-2xl font-black text-slate-900 leading-relaxed tracking-wide">
+                            彎彎的月亮像一艘金色的小船，高高地掛在夜空中。
+                        </p>
+                    </div>
+
+                    <!-- 四個飄浮彩色氣球射擊區（分別代表：比喻、擬人、排比、誇張） -->
+                    <div id="balloons-grid" class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 pt-1 pb-4 place-items-center">
+                        <!-- 動態生成 4 個彩色 SVG 氣球按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 即時回饋與修辭解析面板 (射擊氣球後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎯</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">正中紅心！修辭神射手真厲害！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3 bg-slate-900 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-base sm:text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確修辭技巧與深入解析 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-emerald-600 text-white px-3 py-1 rounded-xl">正確修辭技巧</span>
+                            <span id="correct-rhetoric-display" class="text-xl sm:text-2xl font-black text-emerald-700 tracking-wide">🎨 比喻</span>
+                            <button onclick="speakCurrentSentence()" class="px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm rounded-xl transition cursor-pointer flex items-center gap-1">
+                                <span>🔊 聽聽例句</span>
+                            </button>
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-sky-700">📖 老師小解析：</span>
+                            <span id="analysis-display">這句話把「彎彎的月亮」比作「金色的小船」，還用了比喻詞「像」，所以是「比喻」。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-sky-600 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 道修辭技巧射氣球配對全部完成啦！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-trophy-bounce">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封小學語文榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-blue-600 to-rose-600 mb-3">
+                百步穿楊・修辭神射手
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太神準啦！比喻、擬人、排比、誇張四種修辭氣球你全都一箭射中，你是班上最厲害的修辭神射手！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">最終總分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">射中氣球</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-sky-800 font-bold mb-1">最高連中</div>
+                    <div class="text-2xl sm:text-4xl font-black text-sky-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊 -->
+            <div id="wrong-answers-section" class="w-full max-w-2xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>📝 脫靶回顧與修辭技巧複習</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 個修辭氣球百發百中，你就是班上的百步穿楊修辭神射手！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-sky-600 via-blue-500 to-rose-500 hover:from-sky-700 hover:to-rose-600 text-white font-black text-lg sm:text-xl rounded-3xl shadow-lg shadow-sky-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新洗牌氣球）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學二、三年級繁體中文「分辨修辭技巧的射氣球配對」題庫 (共 20 題)
+         * 均衡涵蓋小學二、三年級最常學的四大基礎修辭技巧（每種各 5 題，特徵鮮明易辨）：
+         * 1. 比喻（5題）
+         * 2. 擬人（5題）
+         * 3. 排比（5題）
+         * 4. 誇張（5題）
+         */
+        const QUESTION_BANK = [
+            // --- 一、比喻 (5題) ---
+            {
+                id: 1,
+                emoji: "🌙",
+                topic: "🌙 自然美景句",
+                sentence: "彎彎的月亮像一艘金色的小船，高高地掛在深藍色的夜空中。",
+                answer: "比喻",
+                options: ["比喻", "擬人", "排比", "誇張"],
+                hint: "句中有比喻詞「像」，把「彎彎的月亮」比方成「金色的小船」。",
+                analysis: "這句話把「彎彎的月亮」比作「金色的小船」，還用了比喻詞「像」，讓畫面更生動，屬於「比喻」。"
+            },
+            {
+                id: 2,
+                emoji: "☁️",
+                topic: "☁️ 天空想像句",
+                sentence: "藍藍的天空中飄著幾朵白雲，好像一團團軟綿綿的棉花糖。",
+                answer: "比喻",
+                options: ["比喻", "擬人", "排比", "誇張"],
+                hint: "句中有比喻詞「好像」，把「白雲」比方成好吃的「棉花糖」。",
+                analysis: "作者把天上的「白雲」比喻成「軟綿綿的棉花糖」，使用了比喻詞「好像」，屬於「比喻」。"
+            },
+            {
+                id: 3,
+                emoji: "🍁",
+                topic: "🍁 四季景色句",
+                sentence: "秋風吹過，紅紅的楓葉一片片飄落下來，彷彿一隻隻飛舞的紅蝴蝶。",
+                answer: "比喻",
+                options: ["比喻", "擬人", "排比", "誇張"],
+                hint: "句中有比喻詞「彷彿」，把飄落的「楓葉」比作飛舞的「紅蝴蝶」。",
+                analysis: "把飄落的「楓葉」比作「飛舞的紅蝴蝶」，用「彷彿」連接，形象地寫出了楓葉飄落的姿態，屬於「比喻」。"
+            },
+            {
+                id: 4,
+                emoji: "🍎",
+                topic: "👧 可愛人物句",
+                sentence: "妹妹跑得滿頭大汗，紅撲撲的小臉蛋宛如兩個熟透了的大蘋果。",
+                answer: "比喻",
+                options: ["比喻", "擬人", "排比", "誇張"],
+                hint: "句中有比喻詞「宛如」，把妹妹「紅撲撲的小臉蛋」比作「大蘋果」。",
+                analysis: "將「紅撲撲的小臉蛋」比喻成「熟透的大蘋果」，生動寫出妹妹可愛的模樣，屬於「比喻」。"
+            },
+            {
+                id: 5,
+                emoji: "💧",
+                topic: "🌿 清晨自然句",
+                sentence: "清晨，綠油油的草葉上滾動著一顆顆露珠，就像一粒粒晶瑩剔透的珍珠。",
+                answer: "比喻",
+                options: ["比喻", "擬人", "排比", "誇張"],
+                hint: "句中用「就像……」把草葉上的「露珠」比方成閃亮的「珍珠」。",
+                analysis: "把圓潤亮晶晶的「露珠」比喻為「珍珠」，寫出了露珠晶瑩剔透的特點，屬於「比喻」。"
+            },
+
+            // --- 二、擬人 (5題) ---
+            {
+                id: 6,
+                emoji: "🌸",
+                topic: "🌸 春天花園句",
+                sentence: "春風輕輕吹過花園，五顏六色的花朵都開心地點頭微笑，向我們問好。",
+                answer: "擬人",
+                options: ["擬人", "比喻", "排比", "誇張"],
+                hint: "花朵本來不會點頭微笑和問好，作者把「花朵」當作小朋友一樣來寫！",
+                analysis: "賦予花朵「點頭微笑」、「問好」等人的動作與表情，把花寫得像人一樣可愛，屬於「擬人」。"
+            },
+            {
+                id: 7,
+                emoji: "🐦",
+                topic: "🐦 森林清晨句",
+                sentence: "太陽公公剛露出笑臉，樹枝上的小鳥就迫不及待地唱起了歡快的歌謠。",
+                answer: "擬人",
+                options: ["擬人", "比喻", "排比", "誇張"],
+                hint: "句中說太陽「露出笑臉」、小鳥「唱起歌謠」，把太陽和小鳥當作人來寫！",
+                analysis: "把太陽和小鳥寫得像人一樣會「露笑臉」、「唱歌謠」，充滿童趣，屬於「擬人」。"
+            },
+            {
+                id: 8,
+                emoji: "🌿",
+                topic: "🌿 河畔風景句",
+                sentence: "河岸邊的柳樹姑娘垂下長長的綠辮子，正對著清澈的河水照鏡子呢！",
+                answer: "擬人",
+                options: ["擬人", "比喻", "排比", "誇張"],
+                hint: "句中把柳樹稱作「柳樹姑娘」，還說她「對著河水照鏡子」！",
+                analysis: "將柳樹稱作「姑娘」並描寫她「照鏡子」，賦予植物人的行為，屬於「擬人」。"
+            },
+            {
+                id: 9,
+                emoji: "⭐",
+                topic: "⭐ 夜晚星空句",
+                sentence: "夏天的夜晚，天上的小星星調皮地眨著明亮的眼睛，互相說著悄悄話。",
+                answer: "擬人",
+                options: ["擬人", "比喻", "排比", "誇張"],
+                hint: "星星不會眨眼睛和說悄悄話，作者把「小星星」當作調皮的小朋友來寫！",
+                analysis: "用「眨眼睛」、「說悄悄話」這些人的動作描寫星星，使星空變得生動活潑，屬於「擬人」。"
+            },
+            {
+                id: 10,
+                emoji: "🌊",
+                topic: "🌊 海邊遊玩句",
+                sentence: "調皮的海浪跑上金黃色的沙灘，輕輕地親吻著小朋友的光腳丫，然後又笑著跑回大海。",
+                answer: "擬人",
+                options: ["擬人", "比喻", "排比", "誇張"],
+                hint: "句中寫海浪「跑上沙灘、親吻腳丫、笑著跑回大海」，把海浪寫得像活潑的孩子！",
+                analysis: "賦予海浪「跑」、「親吻」、「笑」等人的動作和神態，生動傳神，屬於「擬人」。"
+            },
+
+            // --- 三、排比 (5題) ---
+            {
+                id: 11,
+                emoji: "🏃‍♂️",
+                topic: "🏃‍♂️ 快樂課間句",
+                sentence: "下課了，操場上真熱鬧！同學們有的在跳繩，有的在踢足球，還有的在玩捉迷藏。",
+                answer: "排比",
+                options: ["排比", "比喻", "擬人", "誇張"],
+                hint: "句中連續用了三個「有的在……」結構相同的短句排列在一起！",
+                analysis: "連續使用三個「有的在……」句式，結構整齊、節奏感強，寫出操場熱鬧的場面，屬於「排比」。"
+            },
+            {
+                id: 12,
+                emoji: "☁️",
+                topic: "☁️ 變化萬千句",
+                sentence: "天上的雲變化多端，時而像奔騰的駿馬，時而像溫順的綿羊，時而像威武的雄獅。",
+                answer: "排比",
+                options: ["排比", "擬人", "誇張", "比喻"],
+                hint: "注意看！這句話連續用了三個「時而像……」整齊排列成一組！",
+                analysis: "這句話以三個「時而像……」構成整齊排疊的句式，突出白雲變化多端（雖有比喻詞，但整體三句並列構成「排比」）。"
+            },
+            {
+                id: 13,
+                emoji: "🌺",
+                topic: "🌺 校園美景句",
+                sentence: "我們的校園真美麗：有綠油油的草地，有五顏六色的花壇，還有高大挺拔的大樹。",
+                answer: "排比",
+                options: ["排比", "比喻", "擬人", "誇張"],
+                hint: "句中連續出現三個「有……的……」短句，整齊地列出校園裡的三種景物！",
+                analysis: "連續使用三個「有……的……」結構相似的短句，整齊有力地讚美校園美麗，屬於「排比」。"
+            },
+            {
+                id: 14,
+                emoji: "❤️",
+                topic: "❤️ 感恩父母句",
+                sentence: "媽媽的愛是清晨一杯溫熱的牛奶，媽媽的愛是雨天一把傾斜的雨傘，媽媽的愛是睡前一個溫暖的擁抱。",
+                answer: "排比",
+                options: ["排比", "擬人", "誇張", "比喻"],
+                hint: "三個長句都以「媽媽的愛是……」開頭，整齊排列成一組，感情非常深厚！",
+                analysis: "連續三個結構完全一致的「媽媽的愛是……」句式排在一起，層層遞進表達母愛，屬於「排比」。"
+            },
+            {
+                id: 15,
+                emoji: "📖",
+                topic: "📖 閱讀樂趣句",
+                sentence: "讀書能讓我們增長知識，讀書能讓我們開闊眼界，讀書能讓我們變得更加聰明。",
+                answer: "排比",
+                options: ["排比", "比喻", "擬人", "誇張"],
+                hint: "句中連續用了三個「讀書能讓我們……」整齊的句子！",
+                analysis: "運用三個「讀書能讓我們……」句式並列，語氣流暢有力，強調讀書的好處，屬於「排比」。"
+            },
+
+            // --- 四、誇張 (5題) ---
+            {
+                id: 16,
+                emoji: "🤫",
+                topic: "🤫 安靜課室句",
+                sentence: "考試開始了，課室裡安靜得連一根針掉在地上的聲音都聽得清清楚楚。",
+                answer: "誇張",
+                options: ["誇張", "比喻", "擬人", "排比"],
+                hint: "針掉在地上其實很難聽見，作者故意把「安靜」的程度放大說得特別極致！",
+                analysis: "用「連一根針掉在地上都聽得見」來極度強調課室非常安靜，故意放大效果，屬於「誇張」。"
+            },
+            {
+                id: 17,
+                emoji: "📢",
+                topic: "📢 響亮加油句",
+                sentence: "運動會接力賽時，同學們的加油聲響徹雲霄，震得整個操場都搖晃起來了！",
+                answer: "誇張",
+                options: ["誇張", "比喻", "擬人", "排比"],
+                hint: "加油聲不可能真的把操場震得搖晃，這是為了形容聲音特別響亮！",
+                analysis: "說加油聲「震得操場都搖晃起來」，故意放大聲音的威力，突顯比賽氣氛熱烈，屬於「誇張」。"
+            },
+            {
+                id: 18,
+                emoji: "🐢",
+                topic: "🐢 焦急等待句",
+                sentence: "等爸爸下班回家的時間過得真慢，每一分鐘都好像一年那麼漫長！",
+                answer: "誇張",
+                options: ["誇張", "擬人", "排比", "比喻"],
+                hint: "「一分鐘」怎麼可能跟「一年」一樣長呢？這是故意把等待的時間說得特別長！",
+                analysis: "把焦急等待的「一分鐘」說成「一年那麼漫長」，故意放大時間感覺，屬於「誇張」。"
+            },
+            {
+                id: 19,
+                emoji: "🐜",
+                topic: "🐜 渺小事物句",
+                sentence: "這塊餅乾屑小得只有芝麻那麼一丁點兒，連小螞蟻都要拿放大鏡才能找到。",
+                answer: "誇張",
+                options: ["誇張", "比喻", "擬人", "排比"],
+                hint: "故意把餅乾屑說得特別小，「連小螞蟻都要拿放大鏡才能找到」！",
+                analysis: "為了突出餅乾屑極其微小，故意縮小並加上「螞蟻拿放大鏡」的想像，屬於「誇張」。"
+            },
+            {
+                id: 20,
+                emoji: "😄",
+                topic: "😄 開心興奮句",
+                sentence: "得知自己獲得全港繪畫比賽冠軍的消息，我高興得一蹦三尺高，差點飛上天了！",
+                answer: "誇張",
+                options: ["誇張", "比喻", "擬人", "排比"],
+                hint: "人不可能跳三尺高還飛上天，作者故意放大動作來表現「非常高興」的心情！",
+                analysis: "用「一蹦三尺高、差點飛上天」故意放大跳躍高度，生動表現出得獎後極度興奮的心情，屬於「誇張」。"
+            }
+        ];
+
+        // 氣球繽紛色彩配置（四個固定位置色彩鮮明，對應打亂後的四大修辭技巧）
+        const BALLOON_STYLES = [
+            { fill: "#0284C7", dark: "#0369A1", light: "#7DD3FC", icon: "🎨", floatClass: "float-a" }, // 天空藍
+            { fill: "#EC4899", dark: "#BE185D", light: "#FBCFE8", icon: "🌻", floatClass: "float-b" }, // 亮桃粉
+            { fill: "#F59E0B", dark: "#B45309", light: "#FDE68A", icon: "🚂", floatClass: "float-a" }, // 琥珀金
+            { fill: "#8B5CF6", dark: "#6D28D9", light: "#DDD6FE", icon: "📢", floatClass: "float-b" }  // 葡萄紫
+        ];
+
+        // 修辭技巧對應小圖示
+        const RHETORIC_ICONS = {
+            "比喻": "🎨",
+            "擬人": "🌻",
+            "排比": "🚂",
+            "誇張": "📢"
+        };
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連中數
+        let maxCombo = 0;            // 最高連中數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效與語音開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 使用瀏覽器內建語音朗讀繁體中文例句（適合二、三年級聽讀）
+        function speakText(text) {
+            if (!soundEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'zh-HK';
+                    utter.rate = 0.88;
+                    utter.pitch = 1.06;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {
+                console.warn("語音朗讀略過:", e);
+            }
+        }
+
+        function speakCurrentSentence() {
+            if (!gameQuestions[currentIndex]) return;
+            const q = gameQuestions[currentIndex];
+            speakText(q.sentence);
+        }
+
+        // 播放合成音效（含氣球爆破「砰！」聲與歡快勝利和弦）
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'pop') {
+                    // 氣球射破「砰！」清脆爆破音效
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(65, now + 0.11);
+                    gain.gain.setValueAtTime(0.32, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.11);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + 0.08 + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + 0.08 + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08 + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + 0.08 + idx * 0.07);
+                        osc.stop(now + 0.08 + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + 0.08 + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + 0.08 + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08 + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + 0.08 + idx * 0.14);
+                        osc.stop(now + 0.08 + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 建立彩色 SVG 氣球 HTML（顯示修辭技巧名稱，如「比喻」、「擬人」、「排比」、「誇張」）
+        function createBalloonHTML(rhetoricName, styleObj) {
+            const icon = RHETORIC_ICONS[rhetoricName] || "✨";
+            return `
+                <div class="relative w-32 h-40 sm:w-36 sm:h-44 flex flex-col items-center justify-center pointer-events-none">
+                    <svg viewBox="0 0 130 165" class="w-full h-full drop-shadow-lg overflow-visible">
+                        <!-- 氣球細線 -->
+                        <path d="M65 124 Q58 140 67 152 Q71 158 63 164" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- 氣球底部綁結 -->
+                        <polygon points="58,124 72,124 65,116" fill="${styleObj.dark}"/>
+                        <!-- 氣球主體橢圓 -->
+                        <ellipse cx="65" cy="64" rx="54" ry="58" fill="${styleObj.fill}" stroke="#FFFFFF" stroke-width="3.5"/>
+                        <!-- 氣球左上角高光反光 -->
+                        <ellipse cx="42" cy="38" rx="11" ry="19" transform="rotate(-24 42 38)" fill="${styleObj.light}" opacity="0.65"/>
+                        <!-- 氣球上方小圖示 -->
+                        <text x="65" y="48" text-anchor="middle" font-size="22">${icon}</text>
+                        <!-- 氣球正中央大字修辭名稱 -->
+                        <text x="65" y="84" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="900" font-family="'Noto Sans TC', sans-serif" style="text-shadow: 0 3px 6px rgba(0,0,0,0.3);">${rhetoricName}</text>
+                    </svg>
+                    <!-- 射擊準星小提示 -->
+                    <span class="shoot-badge absolute -top-1 -right-1 bg-white/95 text-slate-800 text-xs font-black px-2 py-0.5 rounded-full shadow border border-slate-200">🎯 射擊</span>
+                </div>
+            `;
+        }
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 道題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連中數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            const q = gameQuestions[currentIndex];
+
+            // 更新頂部主題標籤、圖示、句子內容與線索
+            document.getElementById('question-topic-badge').textContent = q.topic;
+            document.getElementById('question-emoji').textContent = q.emoji;
+            document.getElementById('sentence-text').textContent = q.sentence;
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個修辭氣球並渲染在藍天射擊區
+            const shuffledOptions = shuffleArray(q.options);
+            const balloonsGrid = document.getElementById('balloons-grid');
+            balloonsGrid.innerHTML = '';
+
+            shuffledOptions.forEach((rhetoricName, idx) => {
+                const styleObj = BALLOON_STYLES[idx % BALLOON_STYLES.length];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.rhetoric = rhetoricName;
+                btn.className = `balloon-btn ${styleObj.floatClass} relative flex items-center justify-center focus:outline-none p-1`;
+                btn.innerHTML = createBalloonHTML(rhetoricName, styleObj);
+                btn.onclick = () => shootBalloon(rhetoricName, btn);
+                balloonsGrid.appendChild(btn);
+            });
+        }
+
+        // 顯示瞄準線索提示
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 射擊氣球並即時判定分數與答案
+        function shootBalloon(chosenRhetoric, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = gameQuestions[currentIndex];
+            const isCorrect = chosenRhetoric === q.answer;
+
+            // 播放氣球爆破音效與飛鏢動畫
+            playSound('pop');
+            const dart = document.createElement('div');
+            dart.textContent = '🏹';
+            dart.className = 'dart-effect absolute left-1/2 top-1/2 text-4xl pointer-events-none z-30';
+            clickedBtn.appendChild(dart);
+
+            // 讓被射中的氣球執行爆開動畫，並顯示爆破火花符號
+            const visualWrapper = clickedBtn.querySelector('div');
+            if (visualWrapper) {
+                visualWrapper.classList.add('balloon-popped');
+            }
+            const burstBadge = document.createElement('div');
+            burstBadge.className = `absolute inset-0 flex flex-col items-center justify-center font-black z-20 ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}`;
+            burstBadge.innerHTML = `
+                <span class="text-4xl sm:text-5xl mb-1">${isCorrect ? '💥🎯' : '💥❌'}</span>
+                <span class="bg-white/95 px-3 py-1 rounded-full text-sm sm:text-base shadow border-2 ${isCorrect ? 'border-emerald-400' : 'border-rose-400'}">
+                    ${isCorrect ? `射中「${chosenRhetoric}」！` : `射錯「${chosenRhetoric}」`}
+                </span>
+            `;
+            clickedBtn.appendChild(burstBadge);
+
+            // 鎖定所有氣球並標示出正確答案氣球
+            const allBtns = document.querySelectorAll('#balloons-grid button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('float-a', 'float-b');
+                const badge = btn.querySelector('.shoot-badge');
+                if (btn.dataset.rhetoric === q.answer && btn !== clickedBtn) {
+                    if (badge) {
+                        badge.textContent = '✅ 正確氣球';
+                        badge.className = 'shoot-badge absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-emerald-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow';
+                    }
+                    btn.classList.add('scale-105');
+                } else if (btn !== clickedBtn) {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctRhetoricDisplay = document.getElementById('correct-rhetoric-display');
+            const analysisDisplay = document.getElementById('analysis-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            const icon = RHETORIC_ICONS[q.answer] || "✨";
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎯";
+                feedbackTitle.textContent = currentCombo >= 3 ? `百步穿楊！連續射中 ${currentCombo} 個氣球！` : "正中紅心！修辭神射手真厲害！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    emoji: q.emoji,
+                    topic: q.topic,
+                    sentence: q.sentence,
+                    userRhetoric: chosenRhetoric,
+                    correctRhetoric: q.answer,
+                    analysis: q.analysis
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `差一點點！這句話運用的是「${q.answer}」氣球喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 朗讀修辭名稱
+            setTimeout(() => speakText(`${q.answer}`), 350);
+
+            // 更新頂部即時分數與連中數
+            updateHeaderStats();
+
+            // 顯示正確修辭技巧與老師小解析
+            correctRhetoricDisplay.textContent = `${icon} ${q.answer}`;
+            analysisDisplay.textContent = q.analysis;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取修辭神射手稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學二、三年級的榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "百步穿楊・修辭神射手";
+                rankComment.textContent = "太神準啦！比喻、擬人、排比、誇張四種修辭氣球你全都一箭射中，你是班上最厲害的語文神射手！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🎯";
+                rankTitle.textContent = "眼明手快・文采小箭手";
+                rankComment.textContent = "表現非常優秀！你已經能準確分辨絕大部分修辭技巧，再玩一次就能衝擊 100 分滿分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "🎈";
+                rankTitle.textContent = "快樂闖關・修辭小達人";
+                rankComment.textContent = "順利過關！你已經學會了不少讓句子變生動的魔法，看看下面的脫靶回顧複習一下會更厲害！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "勤學苦練・見習小射手";
+                rankComment.textContent = "完成 20 題挑戰值得鼓勵！記住「像字是比喻、當人寫是擬人、三句排整齊是排比、故意放大縮小是誇張」，再來挑戰吧！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-1.5";
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-sky-100 text-sky-900 px-2.5 py-0.5 rounded-lg">${item.emoji} 第 ${item.questionNum} 題 • ${item.topic}</span>
+                            <span class="text-rose-500 line-through text-xs sm:text-sm font-bold">❌ 你的射擊：${item.userRhetoric}</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">「${item.sentence}」</p>
+                        <div class="text-emerald-700 font-black text-base">✅ 正確修辭技巧：${item.correctRhetoric}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
+                            📖 <span class="font-bold">解析：</span>${item.analysis}
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#0284C7', '#EC4899', '#F59E0B', '#10B981', '#8B5CF6', '#EF4444'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
