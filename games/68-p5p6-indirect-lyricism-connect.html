@@ -1,0 +1,1202 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抒情鑑賞家・間接抒情方法連線配對挑戰 - 小學五、六年級語文進階</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 清晰粗體字型) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂字體與文雅書香學院質感視覺樣式 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FDF2F8 0%, #F5F3FF 48%, #FEF3C7 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 連線卡片立體觸感（支援滑鼠/手指拖曳畫線與點擊） */
+        .connect-node {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #CBD5E1;
+            touch-action: none;
+        }
+        .connect-node:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 0 9px 0 #94A3B8;
+        }
+        .connect-node:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #94A3B8;
+        }
+
+        /* 左側待連線段落卡發光狀態 */
+        .node-active {
+            background-color: #F5F3FF !important;
+            border-color: #7C3AED !important;
+            box-shadow: 0 6px 0 #5B21B6 !important;
+        }
+
+        /* 答對狀態 */
+        .node-correct {
+            background-color: #059669 !important;
+            border-color: #047857 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #065F46 !important;
+            transform: scale(1.02);
+        }
+
+        /* 答錯狀態 */
+        .node-wrong {
+            background-color: #E11D48 !important;
+            border-color: #BE123C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 0 #9F1239 !important;
+        }
+
+        /* 徽章緩慢浮動動畫 */
+        @keyframes scholarFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.04); }
+        }
+        .animate-scholar-float {
+            animation: scholarFloat 2.4s ease-in-out infinite;
+        }
+
+        /* 答錯晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* 彩帶 Canvas 覆蓋層 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-right-3\.5{right:-0.875rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-0\.5{margin-left:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3{height:0.75rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-80{max-height:20rem}.w-7{width:1.75rem}.w-\[37\%\]{width:37%}.w-\[56\%\]{width:56%}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-2xl{border-top-right-radius:1rem;border-bottom-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-orange-400\/60{border-color:rgb(251 146 60 / 0.6)}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-purple-400{--tw-border-opacity:1;border-color:rgb(192 132 252 / var(--tw-border-opacity, 1))}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-orange-500\/25{background-color:rgb(249 115 22 / 0.25)}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-purple-700{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-50\/75{--tw-gradient-from:rgb(250 245 255 / 0.75) var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 245 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-600{--tw-gradient-from:#9333ea var(--tw-gradient-from-position);--tw-gradient-to:rgb(147 51 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-700{--tw-gradient-from:#7e22ce var(--tw-gradient-from-position);--tw-gradient-to:rgb(126 34 206 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-pink-500{--tw-gradient-to:rgb(236 72 153 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #ec4899 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-pink-600{--tw-gradient-to:rgb(219 39 119 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #db2777 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-50\/60{--tw-gradient-to:rgb(255 251 235 / 0.6) var(--tw-gradient-to-position)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:0.75rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-orange-300{--tw-text-opacity:1;color:rgb(253 186 116 / var(--tw-text-opacity, 1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-purple-500\/30{--tw-shadow-color:rgb(168 85 247 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-purple-700:hover{--tw-gradient-from:#7e22ce var(--tw-gradient-from-position);--tw-gradient-to:rgb(126 34 206 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-600:hover{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.active\:translate-y-0\.5:active{--tw-translate-y:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-\[36\%\]{width:36%}.sm\:w-\[54\%\]{width:54%}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-10{gap:2.5rem}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}</style></head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- 慶祝彩帶畫布 -->
+    <canvas id="confetti-canvas" width="730" height="359"></canvas>
+
+    <!-- 主遊戲容器 -->
+    <div id="app-container" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-purple-400 overflow-hidden transition-all duration-300">
+        
+        <!-- 1. 歡迎開始畫面 -->
+        <div id="start-screen" class="p-6 sm:p-10 text-center flex flex-col items-center">
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 bg-purple-700 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-4 shadow">
+                <span>✒️ 小學五、六年級語文進階</span>
+                <span>•</span>
+                <span>共 20 題間接抒情方法連線配對</span>
+            </div>
+            
+            <div class="text-6xl sm:text-7xl mb-3 animate-scholar-float">🌸🔗🖋️</div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3">
+                抒情鑑賞家・<span class="text-purple-600">間接抒情連線</span>
+            </h1>
+            
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-6 leading-relaxed">
+                歡迎各位五、六年級的文學小鑑賞家！作者表達感情時，除了直接喊出「我真開心」、「我好難過」（直接抒情），更常把真摯的情感含蓄地寄託在景物、物品或事件之中，這就是「間接抒情」！請用滑鼠或手指<span class="font-black text-purple-700">畫線連連看</span>（亦可直接點選右側方法卡），將左側的散文段落連到右側正確的間接抒情方法上！每答對一題得 <span class="font-black text-emerald-600">5 分</span>，滿分 <span class="font-black text-emerald-600">100 分</span>，完成 20 題即可獲封專屬榮譽稱號！
+            </p>
+
+            <!-- 四大間接抒情方法速查秘笈卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-3xl mb-8 text-left">
+                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <div class="font-black text-sky-900 text-base mb-1">🏞️ 借景抒情（融情於景）</div>
+                    <p class="text-xs sm:text-sm text-sky-800 leading-relaxed">透過描寫自然景物（如春花、秋葉、朝陽、細雨）的色彩與氣氛，把內心的喜悅、思念或感傷寄託在景物之中。</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                    <div class="font-black text-amber-900 text-base mb-1">🎁 借物抒情（託物言志）</div>
+                    <p class="text-xs sm:text-sm text-amber-800 leading-relaxed">透過描寫一件具體物品（如舊鋼筆、蠟燭、青松、風箏）的特點或來歷，寄託對某人的懷念或讚美高尚品格。</p>
+                </div>
+                <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200">
+                    <div class="font-black text-rose-900 text-base mb-1">📖 借事抒情（融情於事）</div>
+                    <p class="text-xs sm:text-sm text-rose-800 leading-relaxed">透過敘述一件具體的生活事件或人物的動作細節（如雨夜送傘、深夜縫衣），在字裡行間流露真摯感情。</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200">
+                    <div class="font-black text-purple-900 text-base mb-1">💡 寓情於理（議論抒情）</div>
+                    <p class="text-xs sm:text-sm text-purple-800 leading-relaxed">在闡述人生哲理或深思感悟的同時，自然融入讚歎、敬佩或感慨的情感（如從落葉歸根感悟感恩之情）。</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-700 hover:to-amber-600 text-white font-black text-xl sm:text-2xl rounded-3xl shadow-xl shadow-purple-500/30 transform transition hover:-translate-y-1 active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-3">
+                <span>🚀 開始鑑賞挑戰（共 20 題）</span>
+            </button>
+        </div>
+
+        <!-- 2. 遊戲進行畫面 (預設隱藏) -->
+        <div id="game-screen" class="hidden flex flex-col">
+            <!-- 頂部狀態列 -->
+            <header class="bg-slate-900 text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="bg-purple-600 text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base shadow">
+                        第 <span id="current-q-num">1</span> / 20 題
+                    </span>
+                    <span id="question-topic" class="bg-slate-800 text-amber-300 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-slate-700">
+                        🌸 寫景散文鑑賞
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <!-- 連擊數顯示 -->
+                    <div id="combo-badge" class="hidden items-center gap-1 bg-orange-500/25 border border-orange-400/60 px-3 py-1.5 rounded-2xl">
+                        <span class="text-sm sm:text-base">🔥</span>
+                        <span class="text-xs sm:text-sm font-black text-orange-300"><span id="current-combo">0</span> 連對</span>
+                    </div>
+
+                    <!-- 即時分數顯示 -->
+                    <div class="flex items-center gap-1.5 bg-slate-800 px-4 py-1.5 rounded-2xl border border-slate-700">
+                        <span class="text-amber-400 text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm text-slate-300 hidden sm:inline">分數：</span>
+                        <span id="current-score" class="font-black text-xl text-amber-400">0</span>
+                        <span class="text-xs text-slate-400">分</span>
+                    </div>
+
+                    <!-- 音效開關按鈕 -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="切換音效" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-2xl text-lg transition cursor-pointer">
+                        🔊
+                    </button>
+                </div>
+            </header>
+
+            <!-- 進度條 -->
+            <div class="w-full bg-slate-200 h-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-purple-600 via-pink-500 to-emerald-500 h-3 transition-all duration-500" style="width: 5%"></div>
+            </div>
+
+            <!-- 題目作答區 -->
+            <main class="p-4 sm:p-8 flex-1 flex flex-col gap-5">
+                
+                <!-- 指導語與小提示按鈕 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm sm:text-lg font-black text-slate-700">
+                        🔗 請品味左側文段情感，連線配對至右側正確的「間接抒情方法」！
+                    </span>
+                    <button id="hint-btn" onclick="showHint()" class="px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm rounded-2xl border-2 border-amber-300 transition cursor-pointer flex items-center gap-1.5">
+                        <span>💡 賞析線索提示</span>
+                    </button>
+                </div>
+
+                <!-- 線索提示框 -->
+                <div id="hint-box" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl text-sm sm:text-base text-amber-950 flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">🔍</span>
+                    <div>
+                        <span class="font-black">賞析關鍵：</span>
+                        <span id="hint-text">提示文字載入中...</span>
+                    </div>
+                </div>
+
+                <!-- 互動連線畫板區域 -->
+                <div id="connect-board" class="relative bg-gradient-to-r from-purple-50/75 via-white to-amber-50/60 border-4 border-purple-200 rounded-[2rem] p-4 sm:p-7 select-none shadow-inner">
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-4 text-center">
+                        👆 從左側文段卡拖曳畫線連到右側方法卡，或直接點選右側方法卡完成連線！
+                    </div>
+
+                    <!-- SVG 連線層 -->
+                    <svg id="line-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+                    <!-- 左右兩欄配對布局 -->
+                    <div class="relative z-20 flex items-center justify-between gap-3 sm:gap-10 px-1 sm:px-3">
+                        
+                        <!-- 左欄：抒情文段卡片 -->
+                        <div class="flex flex-col items-center justify-center w-[56%] sm:w-[54%]">
+                            <span class="text-xs font-black text-purple-800 bg-purple-100 px-3 py-1 rounded-full mb-3 border border-purple-200">美文鑑賞卡</span>
+                            
+                            <div id="left-node" class="connect-node node-active w-full bg-purple-50 border-4 border-purple-500 rounded-3xl p-4 sm:p-6 flex flex-col justify-center cursor-pointer relative text-left">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span id="question-emotion" class="text-xs font-black px-2.5 py-1 rounded-lg bg-purple-600 text-white">蘊含情感：離別不捨</span>
+                                    <span class="text-xs font-bold text-purple-600 hidden sm:inline">拖曳右側圓點連線 ➔</span>
+                                </div>
+
+                                <!-- 抒情文段內文 -->
+                                <p id="sentence-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed tracking-wide">
+                                    載入中...
+                                </p>
+
+                                <!-- 右側連接圓點 -->
+                                <span id="left-anchor" class="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-purple-600 border-4 border-white rounded-full shadow-md"></span>
+                            </div>
+                        </div>
+
+                        <!-- 中間連線提示箭頭 -->
+                        <div class="flex flex-col items-center justify-center text-purple-500 font-black text-lg sm:text-2xl pointer-events-none shrink-0">
+                            <span>➡️</span>
+                            <span class="text-[11px] sm:text-xs text-slate-400 mt-1">配對</span>
+                        </div>
+
+                        <!-- 右欄：四個間接抒情方法卡片 -->
+                        <div class="flex flex-col items-center justify-center w-[37%] sm:w-[36%] gap-2.5 sm:gap-3">
+                            <span class="text-xs font-black text-amber-800 bg-amber-100 px-3 py-1 rounded-full border border-amber-200">間接抒情方法</span>
+                            <div id="right-nodes-list" class="flex flex-col gap-2.5 sm:gap-3 w-full items-center">
+                                <!-- 動態生成 4 個間接抒情方法按鈕 -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 即時回饋與抒情手法解析面板 (連線後顯示) -->
+                <div id="feedback-panel" class="hidden rounded-3xl p-5 border-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-black/10">
+                        <div class="flex items-center gap-3">
+                            <span id="feedback-icon" class="text-4xl sm:text-5xl">🎉</span>
+                            <div>
+                                <h3 id="feedback-title" class="font-black text-xl sm:text-2xl">品味精準！文學鑑賞家真厲害！</h3>
+                                <p id="feedback-points" class="text-sm font-black">+5 分</p>
+                            </div>
+                        </div>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-7 py-3 bg-slate-900 hover:bg-black text-white font-black rounded-2xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2 text-base sm:text-lg">
+                            <span id="next-btn-text">下一題 ➡️</span>
+                        </button>
+                    </div>
+
+                    <!-- 正確抒情方法與深入解析 -->
+                    <div class="bg-white/90 p-4 rounded-2xl border border-black/5 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs sm:text-sm font-black bg-purple-600 text-white px-3 py-1 rounded-xl">正確抒情方法</span>
+                            <span id="correct-method-display" class="text-xl sm:text-2xl font-black text-emerald-700 tracking-wide">🏞️ 借景抒情</span>
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed pt-1">
+                            <span class="font-black text-purple-700">📖 抒情手法賞析：</span>
+                            <span id="analysis-display">作者透過描寫自然景物的變化，含蓄地寄託內心的感情。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- 3. 結算與稱號畫面 (預設隱藏) -->
+        <div id="result-screen" class="hidden p-6 sm:p-10 flex flex-col items-center text-center">
+            <div class="inline-block bg-purple-700 text-white font-bold px-4 py-1.5 rounded-full text-sm mb-3 shadow">
+                🎊 20 道間接抒情方法連線配對全部完成！
+            </div>
+
+            <!-- 專屬徽章與稱號 -->
+            <div id="rank-badge" class="text-7xl sm:text-8xl my-3 animate-scholar-float">👑</div>
+            <h2 class="text-sm font-bold text-slate-500 tracking-widest mb-1">恭喜獲封高年級語文榮譽稱號</h2>
+            <h1 id="rank-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-pink-600 to-amber-600 mb-3">
+                妙筆生花・抒情大宗師
+            </h1>
+            <p id="rank-comment" class="text-slate-600 max-w-lg text-sm sm:text-base mb-6">
+                太出色了！你對借景抒情、借物抒情、借事抒情及寓情於理四大間接抒情手法瞭如指掌，閱讀理解與寫作抒情一定文采斐然！
+            </p>
+
+            <!-- 成績統計數據卡 -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-xl mb-8">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-amber-800 font-bold mb-1">最終總分</div>
+                    <div class="text-2xl sm:text-4xl font-black text-amber-600"><span id="final-score">100</span><span class="text-sm font-bold ml-0.5">分</span></div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-emerald-800 font-bold mb-1">答對題數</div>
+                    <div class="text-2xl sm:text-4xl font-black text-emerald-600"><span id="final-correct">20</span><span class="text-sm font-bold ml-0.5">/ 20</span></div>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+                    <div class="text-xs sm:text-sm text-purple-800 font-bold mb-1">最高連對</div>
+                    <div class="text-2xl sm:text-4xl font-black text-purple-600"><span id="final-max-combo">0</span><span class="text-sm font-bold ml-0.5">題</span></div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區塊 -->
+            <div id="wrong-answers-section" class="w-full max-w-2xl text-left mb-8 hidden">
+                <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>📝 錯題回顧與抒情手法賞析</span>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-700 text-xs px-2.5 py-0.5 rounded-full">0 題</span>
+                </h3>
+                <div id="wrong-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- 動態插入錯題項目 -->
+                </div>
+            </div>
+
+            <!-- 全對祝賀區塊 -->
+            <div id="perfect-score-section" class="w-full max-w-xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 mb-8 hidden">
+                <p class="text-emerald-800 font-black text-base">🌟 滿分 100 分！20 道間接抒情美文全部精準配對，你就是班上的文學小鑑賞家！</p>
+            </div>
+
+            <!-- 重新挑戰按鈕 -->
+            <button onclick="restartGame()" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-700 hover:to-amber-600 text-white font-black text-lg sm:text-xl rounded-3xl shadow-lg shadow-purple-500/30 transform transition hover:-translate-y-1 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔁 再挑戰一次（重新洗牌題目）</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * 小學五、六年級繁體中文「分辨間接抒情方法的連線配對」題庫 (共 20 題)
+         * 涵蓋高年級語文四大核心間接抒情方法（每題側重鮮明特徵，便於高年級學生清晰分辨）：
+         * 1. 借景抒情（6題）
+         * 2. 借物抒情（5題）
+         * 3. 借事抒情（5題）
+         * 4. 寓情於理（4題）
+         */
+        const QUESTION_BANK = [
+            // --- 一、借景抒情 (6題) ---
+            {
+                id: 1,
+                topic: "🍂 離別與思念",
+                emotion: "蘊含情感：離別的感傷與不捨",
+                sentence: "火車站月台上，秋風陣陣吹過，枯黃的梧桐葉一片片打著旋兒飄落，連天空也顯得灰濛濛的，彷彿在為遠行的好朋友送別。",
+                answer: "借景抒情",
+                options: ["借景抒情", "借物抒情", "借事抒情", "寓情於理"],
+                hint: "文段重點描寫「秋風、枯黃的梧桐葉、灰濛濛的天空」等自然景物，把離別的感傷寄託在秋景之中。",
+                analysis: "作者沒有直接寫「我很難過」，而是細膩描繪秋風落葉、天色灰暗的蕭瑟景物，以景襯情，含蓄流露出送別好友時的依依不捨，屬於「借景抒情」。"
+            },
+            {
+                id: 2,
+                topic: "🌸 喜悅與希望",
+                emotion: "蘊含情感：獲獎後的歡欣鼓舞",
+                sentence: "走出比賽禮堂，春風輕拂著臉龐，路旁的紫荊花開得格外燦爛，枝頭上的小鳥也在嘰嘰喳喳地歡唱，連陽光都變得金燦燦的。",
+                answer: "借景抒情",
+                options: ["借景抒情", "借事抒情", "寓情於理", "借物抒情"],
+                hint: "文段描寫了「春風、燦爛的紫荊花、歡唱的小鳥、金燦燦的陽光」等明媚春景。",
+                analysis: "透過描寫春光明媚、百花盛開、鳥語花香的歡快景色，烘托出作者獲得比賽佳績後內心的喜悅之情，屬於「借景抒情」。"
+            },
+            {
+                id: 3,
+                topic: "🌙 思鄉之情",
+                emotion: "蘊含情感：對故鄉的深深眷戀",
+                sentence: "中秋夜裡，一輪皎潔的明月高掛在夜空中，清冷的月光灑滿了陽台，遠處維多利亞港的燈火在夜霧中微微閃爍。",
+                answer: "借景抒情",
+                options: ["借景抒情", "借物抒情", "寓情於理", "借事抒情"],
+                hint: "文段描寫中秋夜晚的「明月、清冷的月光、遠處燈火」等夜景。",
+                analysis: "作者藉描寫中秋夜空中的明月與清輝，寄託對遠方親人與故鄉的思念之情，屬於「借景抒情」。"
+            },
+            {
+                id: 4,
+                topic: "⛈️ 失落與沮喪",
+                emotion: "蘊含情感：測驗失利後的低落心情",
+                sentence: "烏雲密布的天空突然下起了滂沱大雨，冰冷的雨點噼里啪啦地打在玻璃窗上，模糊了窗外原本清晰的街道。",
+                answer: "借景抒情",
+                options: ["借景抒情", "借事抒情", "借物抒情", "寓情於理"],
+                hint: "文段描寫「烏雲密布、滂沱大雨、雨點打在窗上」的自然天氣景象。",
+                analysis: "作者借寫烏雲壓頂、大雨傾盆的陰鬱天氣，襯托出人物內心的失落與煩悶，情景交融，屬於「借景抒情」。"
+            },
+            {
+                id: 5,
+                topic: "🌅 讚美家鄉風光",
+                emotion: "蘊含情感：對大自然的熱愛與讚歎",
+                sentence: "清晨的太平山頂雲霧繚繞，當第一道金色的朝霞劃破天際，整座城市彷彿披上了一層璀璨的錦緞，美得令人屏息。",
+                answer: "借景抒情",
+                options: ["借景抒情", "寓情於理", "借物抒情", "借事抒情"],
+                hint: "文段描寫太平山頂清晨「雲霧繚繞、金色朝霞」的壯麗景色。",
+                analysis: "透過描繪太平山日出雲海與朝霞的壯麗畫面，自然流露出對香港山河美景的熱愛與讚美，屬於「借景抒情」。"
+            },
+            {
+                id: 6,
+                topic: "🏖️ 寧靜與舒暢",
+                emotion: "蘊含情感：考完試後的輕鬆愜意",
+                sentence: "傍晚的海灘上，金黃色的夕陽緩緩沉入海平線，溫柔的海浪輕輕拍打著細沙，帶來陣陣清涼的海風。",
+                answer: "借景抒情",
+                options: ["借景抒情", "借物抒情", "借事抒情", "寓情於理"],
+                hint: "文段描寫了「金黃色夕陽、溫柔海浪、清涼海風」等海濱景色。",
+                analysis: "借描寫夕陽西下、海浪輕拍的寧靜海濱風光，抒發內心輕鬆舒暢、無憂無慮的愉悅感受，屬於「借景抒情」。"
+            },
+
+            // --- 二、借物抒情 (5題) ---
+            {
+                id: 7,
+                topic: "🖋️ 懷念師恩",
+                emotion: "蘊含情感：對畢業班老師的感激與懷念",
+                sentence: "書桌抽屜裡珍藏著一支略顯陳舊的鋼筆，筆尖雖然已經磨損，但每當看見它，我便想起六年來悉心教導我的陳老師。",
+                answer: "借物抒情",
+                options: ["借物抒情", "借景抒情", "借事抒情", "寓情於理"],
+                hint: "文段聚焦於一件具體物品——「略顯陳舊的鋼筆」，藉此寄託對老師的懷念。",
+                analysis: "作者透過描寫珍藏在抽屜裡的舊鋼筆，把對老師多年培育的感激與懷念寄託在這件紀念物品上，屬於「借物抒情」。"
+            },
+            {
+                id: 8,
+                topic: "🌲 讚美堅毅品格",
+                emotion: "蘊含情感：對堅強不屈精神的讚美",
+                sentence: "岩石縫隙裡長出了一株翠綠的小松樹，任憑山風吹刮、冰雪覆蓋，它依然挺直腰桿，把根深深扎進石縫之中。",
+                answer: "借物抒情",
+                options: ["借物抒情", "借事抒情", "寓情於理", "借景抒情"],
+                hint: "文段刻畫「岩石縫裡挺直腰桿的小松樹」這一具體事物，讚美它頑強的生命力。",
+                analysis: "作者借描寫懸崖石縫中迎風傲雪、頑強生長的小松樹，寄託對堅毅不屈品格的敬佩與讚美（託物言志），屬於「借物抒情」。"
+            },
+            {
+                id: 9,
+                topic: "🕯️ 歌頌無私奉獻",
+                emotion: "蘊含情感：對默默奉獻者的敬佩",
+                sentence: "書桌上的紅蠟燭靜靜地燃燒著，它一滴一滴流下滾燙的燭淚，燃盡了自己，卻為黑暗中的人們帶來了溫暖與光明。",
+                answer: "借物抒情",
+                options: ["借物抒情", "借景抒情", "寓情於理", "借事抒情"],
+                hint: "文段描寫「燃盡自己、照亮別人」的紅蠟燭這一物品。",
+                analysis: "透過描寫紅蠟燭燃燒自己、照亮他人的特點，讚頌無私奉獻、捨己為人的高尚精神，屬於「借物抒情」。"
+            },
+            {
+                id: 10,
+                topic: "🧸 珍惜童年友誼",
+                emotion: "蘊含情感：對轉校好友的思念",
+                sentence: "書架上擺著一個手工縫製的小布熊，雖然它的紐扣眼睛有些鬆動了，但這是我和好朋友小敏友誼的見證。",
+                answer: "借物抒情",
+                options: ["借物抒情", "借事抒情", "借景抒情", "寓情於理"],
+                hint: "文段圍繞「手工縫製的小布熊」這件禮物來表達與好友的深厚情誼。",
+                analysis: "作者借描寫好朋友送的手工小布熊，含蓄表達對友誼的珍視與對遠方好友的思念，屬於「借物抒情」。"
+            },
+            {
+                id: 11,
+                topic: "🪁 放飛理想",
+                emotion: "蘊含情感：對未來的憧憬與嚮往",
+                sentence: "那隻彩色的紙風箏迎著春風越飛越高，雖然細線在風中繃得緊緊的，但它依然張開翅膀，勇敢地向著藍天白雲翱翔。",
+                answer: "借物抒情",
+                options: ["借物抒情", "寓情於理", "借景抒情", "借事抒情"],
+                hint: "文段描寫「迎風飛向藍天的彩色紙風箏」這一具體物品。",
+                analysis: "借描寫逆風飛翔、越飛越高的紙風箏，寄託少年兒童追逐夢想、勇敢向上的理想情懷，屬於「借物抒情」。"
+            },
+
+            // --- 三、借事抒情 (5題) ---
+            {
+                id: 12,
+                topic: "☂️ 父母的關愛",
+                emotion: "蘊含情感：對母親無微不至關愛的感動",
+                sentence: "暴雨中，媽媽把大半把雨傘都傾斜到了我這邊，當我們走到家門口時，我的書包和校服乾乾爽爽，她的左半邊肩膀卻早已濕透。",
+                answer: "借事抒情",
+                options: ["借事抒情", "借景抒情", "借物抒情", "寓情於理"],
+                hint: "文段敘述了「媽媽在雨中把雨傘傾斜給孩子、自己濕透肩膀」這件具體事情。",
+                analysis: "作者沒有直接喊出「媽媽真愛我」，而是透過敘述雨中讓傘、自己淋濕肩膀的具體細節，讓母愛自然流露，屬於「借事抒情」。"
+            },
+            {
+                id: 13,
+                topic: "🧵 祖輩的深情",
+                emotion: "蘊含情感：對奶奶疼愛自己的感激",
+                sentence: "深夜十一點了，客廳的燈還亮著。奶奶戴著老花眼鏡，正坐在沙發上一針一線地幫我縫補明天校慶表演要穿的演出服。",
+                answer: "借事抒情",
+                options: ["借事抒情", "借物抒情", "寓情於理", "借景抒情"],
+                hint: "文段敘述了「奶奶深夜戴著老花眼鏡一針一線縫補衣服」這件事。",
+                analysis: "透過具體敘述奶奶深夜熬夜縫補演出服的感人事蹟，深刻表達對奶奶的感激與愛戴，屬於「借事抒情」。"
+            },
+            {
+                id: 14,
+                topic: "🤝 同窗的情誼",
+                emotion: "蘊含情感：對同學熱心相助的感謝",
+                sentence: "我因為生病請假三天，剛回到課室，同桌的小華便立刻遞上一本工整抄滿筆記的練習簿，還利用小息時間逐題為我講解。",
+                answer: "借事抒情",
+                options: ["借事抒情", "借景抒情", "寓情於理", "借物抒情"],
+                hint: "文段記敘了「同桌小華遞上抄好的筆記並犧牲小息講解功課」這件具體事例。",
+                analysis: "作者藉著敘述同學幫忙抄筆記、講解功課的實際行動，真切表現出同窗之間的深厚友誼，屬於「借事抒情」。"
+            },
+            {
+                id: 15,
+                topic: "🥣 父親的體貼",
+                emotion: "蘊含情感：感受到父愛的溫暖",
+                sentence: "冬天的早晨寒風刺骨，爸爸比平時早起半小時，在廚房裡為我煮了一碗熱騰騰的雞蛋麵，還不停催促我趁熱快吃。",
+                answer: "借事抒情",
+                options: ["借事抒情", "借物抒情", "借景抒情", "寓情於理"],
+                hint: "文段敘述「爸爸冬天早起煮熱騰騰雞蛋麵」這件生活小事。",
+                analysis: "透過記敘爸爸寒冬早起煮麵的日常小事，於平實的敘事中蘊含深沉的父愛，屬於「借事抒情」。"
+            },
+            {
+                id: 16,
+                topic: "🏥 敬佩醫護人員",
+                emotion: "蘊含情感：對社區義工的由衷敬佩",
+                sentence: "烈日當空下，穿著厚重背心的義工哥哥汗流浹背，雙手不停地把一箱箱飲用水搬上貨車，顧不上擦一下額頭的汗珠。",
+                answer: "借事抒情",
+                options: ["借事抒情", "寓情於理", "借景抒情", "借物抒情"],
+                hint: "文段描寫了「義工哥哥在烈日下汗流浹背搬運飲用水」的具體行動。",
+                analysis: "透過具體刻畫義工哥哥烈日下辛勤搬運物資的感人場景，表達對義工奉獻精神的敬佩，屬於「借事抒情」。"
+            },
+
+            // --- 四、寓情於理 (4題) ---
+            {
+                id: 17,
+                topic: "🌱 感恩與回饋",
+                emotion: "蘊含情感：對父母養育之恩的深切感恩",
+                sentence: "樹葉飄落歸根，是為了滋養生養它的大地；人也一樣，無論將來走得多遠，都不應該忘記父母師長的養育與栽培之恩。",
+                answer: "寓情於理",
+                options: ["寓情於理", "借事抒情", "借景抒情", "借物抒情"],
+                hint: "文段從自然現象引申出做人要懂得感恩的人生道理，在講道理中抒發感恩之情。",
+                analysis: "作者在闡述「人應懂得感恩回饋」這一深刻哲理的過程中，自然融入對父母師長的感恩情懷，屬於「寓情於理」。"
+            },
+            {
+                id: 18,
+                topic: "⏳ 珍惜光陰",
+                emotion: "蘊含情感：對時間流逝的感慨與奮發之情",
+                sentence: "流水一去不復返，人的青春年華亦是如此。唯有把握當下每一分每一秒去勤奮學習，才不會在白髮蒼蒼時留下遺憾。",
+                answer: "寓情於理",
+                options: ["寓情於理", "借物抒情", "借事抒情", "借景抒情"],
+                hint: "文段透過議論「把握當下、珍惜青春」的道理，抒發珍惜時光的感慨。",
+                analysis: "在闡明「珍惜時間、把握青春」的人生道理時，蘊含著對光陰易逝的感慨與積極奮發的情感，屬於「寓情於理」。"
+            },
+            {
+                id: 19,
+                topic: "⛰️ 逆境與成長",
+                emotion: "蘊含情感：面對困難時的樂觀與自信",
+                sentence: "沒有經歷過風雨洗禮的幼苗，永遠長不成參天大樹；生活中的每一次挫折，其實都是上天賜予我們變得更堅強的禮物。",
+                answer: "寓情於理",
+                options: ["寓情於理", "借景抒情", "借事抒情", "借物抒情"],
+                hint: "文段講述「經歷挫折才能成長」的人生感悟，字裡行間充滿樂觀激勵之情。",
+                analysis: "透過闡述「逆境使人堅強」的哲理，抒發作者面對困難時積極樂觀、勇往直前的豪情，屬於「寓情於理」。"
+            },
+            {
+                id: 20,
+                topic: "🤝 寬容與友愛",
+                emotion: "蘊含情感：對和諧人際關係的讚美",
+                sentence: "寬容就像一縷春風，能融化人與人之間的堅冰；懂得原諒別人的過失，不僅能收穫珍貴的友誼，更能讓自己的心靈變得寬廣快樂。",
+                answer: "寓情於理",
+                options: ["寓情於理", "借事抒情", "借物抒情", "借景抒情"],
+                hint: "文段闡述「寬容帶來友誼與快樂」的做人道理，並抒發對寬容美德的讚美。",
+                analysis: "作者在議論「寬容待人」這一做人道理的同時，流露出對真誠友誼與寬廣胸懷的讚美之情，屬於「寓情於理」。"
+            }
+        ];
+
+        // 間接抒情方法對應小圖示與色彩標記
+        const METHOD_META = {
+            "借景抒情": { icon: "🏞️", dotColor: "bg-sky-500", sub: "描寫景物寄託感情" },
+            "借物抒情": { icon: "🎁", dotColor: "bg-amber-500", sub: "藉具體物品託情言志" },
+            "借事抒情": { icon: "📖", dotColor: "bg-rose-500", sub: "敘述事件流露真情" },
+            "寓情於理": { icon: "💡", dotColor: "bg-purple-500", sub: "闡述哲理融入情感" }
+        };
+
+        // 遊戲狀態變數
+        let gameQuestions = [];      // 洗牌後的題目列表
+        let currentIndex = 0;        // 目前題號索引 (0 ~ 19)
+        let score = 0;               // 目前總分
+        let correctCount = 0;        // 答對題數
+        let currentCombo = 0;        // 目前連對數
+        let maxCombo = 0;            // 最高連對數
+        let wrongRecords = [];       // 錯題紀錄陣列
+        let isAnswered = false;      // 本題是否已作答
+        let soundEnabled = true;     // 音效開關
+        let audioCtx = null;         // Web Audio API 上下文
+
+        // 連線互動狀態變數
+        let isDraggingLine = false;
+        let connectedRightBtn = null;
+        let connectedIsCorrect = null;
+
+        // 初始化 Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // 播放合成音效
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    // 歡快上揚和弦 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    // 溫和鼓勵提示音
+                    const notes = [329.63, 293.66];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.14);
+                        osc.stop(now + idx * 0.14 + 0.25);
+                    });
+                } else if (type === 'finish') {
+                    // 結算頒獎號角
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.1, 0.2, 0.3, 0.48, 0.62];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[idx]);
+                        gain.gain.setValueAtTime(0.22, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[idx] + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.warn("音效播放略過:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // Fisher-Yates 洗牌演算法
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // 繪製平滑貝茲曲線連線（在 SVG 層上）
+        function drawSvgLine(x1, y1, x2, y2, color = '#7C3AED', isDashed = false) {
+            const svg = document.getElementById('line-svg');
+            svg.innerHTML = '';
+
+            const dx = Math.abs(x2 - x1) * 0.5;
+            const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+            // 白色外框底線，確保線條清晰亮眼
+            const bgPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            bgPath.setAttribute('d', pathData);
+            bgPath.setAttribute('fill', 'none');
+            bgPath.setAttribute('stroke', '#FFFFFF');
+            bgPath.setAttribute('stroke-width', '13');
+            bgPath.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(bgPath);
+
+            // 主彩色連線
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', '7');
+            path.setAttribute('stroke-linecap', 'round');
+            if (isDashed) {
+                path.setAttribute('stroke-dasharray', '12 10');
+            }
+            svg.appendChild(path);
+
+            // 端點圓圈裝飾
+            const endCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            endCircle.setAttribute('cx', x2);
+            endCircle.setAttribute('cy', y2);
+            endCircle.setAttribute('r', '8');
+            endCircle.setAttribute('fill', color);
+            endCircle.setAttribute('stroke', '#FFFFFF');
+            endCircle.setAttribute('stroke-width', '3');
+            svg.appendChild(endCircle);
+        }
+
+        // 取得左側卡片右側錨點相對於 connect-board 的座標
+        function getLeftAnchorPos() {
+            const board = document.getElementById('connect-board').getBoundingClientRect();
+            const anchor = document.getElementById('left-anchor').getBoundingClientRect();
+            return {
+                x: anchor.left + anchor.width / 2 - board.left,
+                y: anchor.top + anchor.height / 2 - board.top
+            };
+        }
+
+        // 取得右側按鈕左側連線點相對於 connect-board 的座標
+        function getRightAnchorPos(rightBtn) {
+            const board = document.getElementById('connect-board').getBoundingClientRect();
+            const rect = rightBtn.getBoundingClientRect();
+            return {
+                x: rect.left - board.left,
+                y: rect.top + rect.height / 2 - board.top
+            };
+        }
+
+        // 重繪已確認的連線（視窗縮放或面板展開時保持精準對齊）
+        function redrawConfirmedLine() {
+            if (!isAnswered || !connectedRightBtn) return;
+            const start = getLeftAnchorPos();
+            const end = getRightAnchorPos(connectedRightBtn);
+            const lineColor = connectedIsCorrect ? '#059669' : '#E11D48';
+            drawSvgLine(start.x, start.y, end.x, end.y, lineColor, false);
+        }
+        window.addEventListener('resize', redrawConfirmedLine);
+
+        // 開始遊戲
+        function startGame() {
+            initAudio();
+            playSound('click');
+
+            // 隨機打亂 20 道題目順序
+            gameQuestions = shuffleArray(QUESTION_BANK);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            currentCombo = 0;
+            maxCombo = 0;
+            wrongRecords = [];
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            updateHeaderStats();
+            loadQuestion();
+        }
+
+        // 重新挑戰
+        function restartGame() {
+            stopConfetti();
+            startGame();
+        }
+
+        // 更新頂部題號、分數、連對數與進度條
+        function updateHeaderStats() {
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            const progressPercent = ((currentIndex + 1) / gameQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            const comboBadge = document.getElementById('combo-badge');
+            const comboText = document.getElementById('current-combo');
+            if (currentCombo >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                comboText.textContent = currentCombo;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+        }
+
+        // 載入當前題目
+        function loadQuestion() {
+            isAnswered = false;
+            isDraggingLine = false;
+            connectedRightBtn = null;
+            connectedIsCorrect = null;
+
+            const q = gameQuestions[currentIndex];
+
+            // 清空 SVG 連線
+            document.getElementById('line-svg').innerHTML = '';
+
+            // 更新頂部主題標籤、蘊含情感與美文內文
+            document.getElementById('question-topic').textContent = q.topic;
+            document.getElementById('question-emotion').textContent = q.emotion;
+            document.getElementById('question-emotion').className = "text-xs font-black px-2.5 py-1 rounded-lg bg-purple-600 text-white";
+            document.getElementById('sentence-text').textContent = q.sentence;
+            document.getElementById('sentence-text').className = "text-base sm:text-xl font-bold text-slate-900 leading-relaxed tracking-wide";
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // 重置左側美文卡片外觀
+            const leftNode = document.getElementById('left-node');
+            leftNode.className = "connect-node node-active w-full bg-purple-50 border-4 border-purple-500 rounded-3xl p-4 sm:p-6 flex flex-col justify-center cursor-pointer relative text-left";
+
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = false;
+            hintBtn.classList.remove('opacity-50');
+
+            // 隱藏回饋面板
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 隨機打亂 4 個間接抒情方法選項並渲染在右側
+            const shuffledOptions = shuffleArray(q.options);
+            const rightList = document.getElementById('right-nodes-list');
+            rightList.innerHTML = '';
+
+            shuffledOptions.forEach(methodName => {
+                const meta = METHOD_META[methodName] || { icon: "📌", dotColor: "bg-purple-500", sub: "間接抒情" };
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.method = methodName;
+                btn.className = "connect-node w-full py-3 sm:py-3.5 px-3 bg-white hover:bg-purple-50 text-slate-800 border-3 border-slate-200 rounded-2xl cursor-pointer flex flex-col items-center justify-center relative";
+                btn.innerHTML = `
+                    <span class="absolute -left-3 top-1/2 -translate-y-1/2 w-5 h-5 ${meta.dotColor} border-3 border-white rounded-full shadow pointer-events-none"></span>
+                    <span class="text-base sm:text-lg font-black leading-tight pointer-events-none">${meta.icon} ${methodName}</span>
+                    <span class="text-[11px] font-bold text-slate-500 sub-label mt-0.5 pointer-events-none">${meta.sub}</span>
+                `;
+                // 點擊右側方法卡可直接畫出連線並判定結果
+                btn.onclick = () => completeConnection(methodName, btn);
+                rightList.appendChild(btn);
+            });
+        }
+
+        // 初始化手指/滑鼠拖曳畫線事件（支援從左邊美文卡滑動畫線連到右邊方法卡，亦支援直接點擊右邊）
+        function setupPointerDrag() {
+            const leftNode = document.getElementById('left-node');
+            const board = document.getElementById('connect-board');
+
+            leftNode.addEventListener('pointerdown', (e) => {
+                if (isAnswered) return;
+                isDraggingLine = true;
+                playSound('click');
+                const start = getLeftAnchorPos();
+                const boardRect = board.getBoundingClientRect();
+                drawSvgLine(start.x, start.y, e.clientX - boardRect.left, e.clientY - boardRect.top, '#7C3AED', true);
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDraggingLine || isAnswered) return;
+                const start = getLeftAnchorPos();
+                const boardRect = board.getBoundingClientRect();
+                const curX = e.clientX - boardRect.left;
+                const curY = e.clientY - boardRect.top;
+                drawSvgLine(start.x, start.y, curX, curY, '#7C3AED', true);
+
+                // 偵測指標是否經過右側某個方法按鈕，給予高光放大提示
+                const rightBtns = document.querySelectorAll('#right-nodes-list button');
+                rightBtns.forEach(btn => {
+                    const rect = btn.getBoundingClientRect();
+                    const isOver = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+                    if (isOver) {
+                        btn.classList.add('ring-4', 'ring-purple-400', 'scale-105');
+                    } else {
+                        btn.classList.remove('ring-4', 'ring-purple-400', 'scale-105');
+                    }
+                });
+            });
+
+            window.addEventListener('pointerup', (e) => {
+                if (!isDraggingLine) return;
+                isDraggingLine = false;
+
+                if (isAnswered) return;
+
+                // 檢查放開位置是否在某個右側卡片上
+                const rightBtns = document.querySelectorAll('#right-nodes-list button');
+                let matchedBtn = null;
+                rightBtns.forEach(btn => {
+                    btn.classList.remove('ring-4', 'ring-purple-400', 'scale-105');
+                    const rect = btn.getBoundingClientRect();
+                    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                        matchedBtn = btn;
+                    }
+                });
+
+                if (matchedBtn) {
+                    completeConnection(matchedBtn.dataset.method, matchedBtn);
+                } else {
+                    // 未拖到右側卡片上則清除暫時虛線
+                    document.getElementById('line-svg').innerHTML = '';
+                }
+            });
+        }
+        setupPointerDrag();
+
+        // 顯示賞析線索提示
+        function showHint() {
+            playSound('click');
+            document.getElementById('hint-box').classList.remove('hidden');
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+        }
+
+        // 完成左右連線配對並即時判定分數與答案
+        function completeConnection(chosenMethod, rightBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            isDraggingLine = false;
+
+            const q = gameQuestions[currentIndex];
+            const isCorrect = chosenMethod === q.answer;
+            connectedRightBtn = rightBtn;
+            connectedIsCorrect = isCorrect;
+
+            // 繪製最終確認連線（答對綠色、答錯紅色）
+            const start = getLeftAnchorPos();
+            const end = getRightAnchorPos(rightBtn);
+            drawSvgLine(start.x, start.y, end.x, end.y, isCorrect ? '#059669' : '#E11D48', false);
+
+            // 更新左側美文卡片外觀
+            const leftNode = document.getElementById('left-node');
+            leftNode.classList.remove('node-active', 'cursor-pointer');
+            leftNode.classList.add(isCorrect ? 'node-correct' : 'node-wrong');
+            if (!isCorrect) {
+                leftNode.classList.add('animate-shake');
+            }
+            document.getElementById('question-emotion').className = "text-xs font-black px-2.5 py-1 rounded-lg bg-white/20 text-white";
+            document.getElementById('sentence-text').className = "text-base sm:text-xl font-bold text-white leading-relaxed tracking-wide";
+
+            // 鎖定右側所有連線按鈕並標示對錯顏色
+            const allBtns = document.querySelectorAll('#right-nodes-list button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:bg-purple-50');
+                const subLabel = btn.querySelector('.sub-label');
+                if (btn.dataset.method === q.answer) {
+                    btn.classList.add('node-correct');
+                    if (subLabel) subLabel.className = "text-[11px] font-bold text-white/90 sub-label mt-0.5 pointer-events-none";
+                } else if (btn === rightBtn && !isCorrect) {
+                    btn.classList.add('node-wrong');
+                    if (subLabel) subLabel.className = "text-[11px] font-bold text-white/90 sub-label mt-0.5 pointer-events-none";
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            // 關閉小線索按鈕
+            const hintBtn = document.getElementById('hint-btn');
+            hintBtn.disabled = true;
+            hintBtn.classList.add('opacity-50');
+
+            // 設定即時回饋面板
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const correctMethodDisplay = document.getElementById('correct-method-display');
+            const analysisDisplay = document.getElementById('analysis-display');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+            const meta = METHOD_META[q.answer] || { icon: "📌" };
+
+            if (isCorrect) {
+                score += 5;
+                correctCount += 1;
+                currentCombo += 1;
+                if (currentCombo > maxCombo) maxCombo = currentCombo;
+                playSound('correct');
+                triggerMiniConfetti();
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = currentCombo >= 3 ? `太厲害啦！連續答對 ${currentCombo} 題！` : "連線正確！抒情手法品味非常精準！";
+                feedbackPoints.textContent = "獲得 +5 分";
+                feedbackPoints.className = "text-sm font-black text-emerald-600";
+            } else {
+                currentCombo = 0;
+                playSound('wrong');
+                wrongRecords.push({
+                    questionNum: currentIndex + 1,
+                    topic: q.topic,
+                    sentence: q.sentence,
+                    userMethod: chosenMethod,
+                    correctMethod: q.answer,
+                    analysis: q.analysis
+                });
+
+                feedbackPanel.className = "rounded-3xl p-5 border-3 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+                feedbackIcon.textContent = "💡";
+                feedbackTitle.textContent = `再細細品味！這段話運用的是「${q.answer}」喔！`;
+                feedbackPoints.textContent = "本題未得分 (+0 分)";
+                feedbackPoints.className = "text-sm font-black text-rose-600";
+            }
+
+            // 更新頂部即時分數與連對數
+            updateHeaderStats();
+
+            // 顯示正確間接抒情方法與賞析
+            correctMethodDisplay.textContent = `${meta.icon} ${q.answer}`;
+            analysisDisplay.textContent = q.analysis;
+
+            if (currentIndex === gameQuestions.length - 1) {
+                nextBtnText.textContent = "🏆 領取抒情鑑賞家稱號";
+            } else {
+                nextBtnText.textContent = "下一題 ➡️";
+            }
+
+            feedbackPanel.classList.remove('hidden');
+            requestAnimationFrame(() => redrawConfirmedLine());
+            feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 前往下一題或結算畫面
+        function nextQuestion() {
+            playSound('click');
+            if (currentIndex < gameQuestions.length - 1) {
+                currentIndex++;
+                updateHeaderStats();
+                loadQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // 顯示結算與頒發稱號畫面
+        function showResultScreen() {
+            playSound('finish');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-max-combo').textContent = maxCombo;
+
+            // 依據分數頒發適合小學五、六年級的榮譽稱號
+            const rankBadge = document.getElementById('rank-badge');
+            const rankTitle = document.getElementById('rank-title');
+            const rankComment = document.getElementById('rank-comment');
+
+            if (score >= 90) {
+                rankBadge.textContent = "👑";
+                rankTitle.textContent = "妙筆生花・抒情大宗師";
+                rankComment.textContent = "太出色了！你對借景抒情、借物抒情、借事抒情及寓情於理四大間接抒情手法瞭如指掌，閱讀與寫作實力超群！";
+                startFullConfetti();
+            } else if (score >= 75) {
+                rankBadge.textContent = "🎓";
+                rankTitle.textContent = "含蓄隽永・文學小博士";
+                rankComment.textContent = "表現非常優秀！你已經能準確賞析絕大部分間接抒情段落，再複習一下錯題就能衝擊滿分啦！";
+                startFullConfetti();
+            } else if (score >= 60) {
+                rankBadge.textContent = "⚔️";
+                rankTitle.textContent = "真情流露・鑑賞小達人";
+                rankComment.textContent = "順利過關！你已經掌握了不少間接抒情的表現技巧，細讀下面的錯題賞析會讓你更上一層樓！";
+            } else {
+                rankBadge.textContent = "🌱";
+                rankTitle.textContent = "勤學善思・語文潛力股";
+                rankComment.textContent = "完成 20 題鑑賞挑戰值得鼓勵！建議先分清「寫景（借景）、寫物（借物）、寫事（借事）與講道理（寓情於理）」，再來挑戰吧！";
+            }
+
+            // 處理錯題回顧清單
+            const wrongSection = document.getElementById('wrong-answers-section');
+            const perfectSection = document.getElementById('perfect-score-section');
+            const wrongList = document.getElementById('wrong-list');
+            const wrongCountBadge = document.getElementById('wrong-count-badge');
+
+            if (wrongRecords.length === 0) {
+                wrongSection.classList.add('hidden');
+                perfectSection.classList.remove('hidden');
+            } else {
+                perfectSection.classList.add('hidden');
+                wrongSection.classList.remove('hidden');
+                wrongCountBadge.textContent = `${wrongRecords.length} 題`;
+                wrongList.innerHTML = '';
+
+                wrongRecords.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-1.5";
+                    card.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-lg">第 ${item.questionNum} 題 • ${item.topic}</span>
+                            <span class="text-rose-500 line-through text-xs sm:text-sm font-bold">你的連線：${item.userMethod}</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">「${item.sentence}」</p>
+                        <div class="text-emerald-700 font-black text-base">✅ 正確抒情方法：${item.correctMethod}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
+                            💡 <span class="font-bold">賞析：</span>${item.analysis}
+                        </div>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        // ================= 慶祝彩帶粒子特效 (Canvas) =================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#7C3AED', '#DB2777', '#10B981', '#F59E0B', '#0284C7', '#EC4899'];
+
+        function createParticles(count, originY = 0.5) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height * originY - Math.random() * 100,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 1) * 10 - 2,
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationId = requestAnimationFrame(updateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        function triggerMiniConfetti() {
+            createParticles(32, 0.4);
+            if (!animationId) updateConfetti();
+        }
+
+        function startFullConfetti() {
+            createParticles(120, 0.3);
+            setTimeout(() => createParticles(80, 0.2), 400);
+            if (!animationId) updateConfetti();
+        }
+
+        function stopConfetti() {
+            particles = [];
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body></html>
