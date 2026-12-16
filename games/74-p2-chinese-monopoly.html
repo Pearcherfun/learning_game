@@ -1,0 +1,2387 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小二語文大富翁｜Primary 2 Chinese Language Monopoly</title>
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 15%, #e0f2fe 0%, #bae6fd 45%, #fef9c3 100%);
+      --board-bg: #1e293b;
+      --tile-bg: #fffdf7;
+      --gold: #f59e0b;
+      --gold-light: #fde047;
+      --ink: #0f172a;
+      --muted: #475569;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.12);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.18);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 10px;
+      overflow-x: hidden;
+    }
+
+    /* 頂部老師控場列 */
+    .top-bar {
+      width: 100%;
+      max-width: 1380px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 3px solid #facc15;
+      border-radius: 16px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .brand h1 {
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #dbeafe;
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .team-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 3px 6px;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .btn-tool {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-tool:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-tool.active-pill {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #fef08a;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #0f172a;
+      border-color: #fef08a;
+    }
+
+    /* 主舞台雙欄排版 */
+    .workspace {
+      width: 100%;
+      max-width: 1380px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 12px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    /* 左側隊伍資產面板 */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 10px 12px;
+      border: 3px solid #cbd5e1;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .team-card.is-active {
+      transform: scale(1.025);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      z-index: 4;
+    }
+
+    .turn-flag {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: #facc15;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 2px solid #0f172a;
+      animation: bounceFlag 1.2s infinite ease-in-out;
+    }
+
+    @keyframes bounceFlag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .team-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .team-badges {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1.5px solid #0f172a;
+    }
+
+    .cash-bar {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .cash-label {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .cash-val {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .quick-score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 0.75rem;
+      color: #475569;
+      font-weight: 800;
+    }
+
+    .mini-adj-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .btn-mini-adj {
+      border: 1.5px solid #94a3b8;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-mini-adj:hover {
+      background: #e2e8f0;
+    }
+
+    .props-list {
+      min-height: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .prop-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: #1e293b;
+    }
+
+    /* 6x6 環形桌遊棋盤 */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(6, minmax(96px, 1fr));
+      gap: 5px;
+      background: var(--board-bg);
+      padding: 7px;
+      border-radius: 20px;
+      border: 4px solid #f59e0b;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+    }
+
+    .tile {
+      background: var(--tile-bg);
+      border-radius: 12px;
+      border: 2px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 3px 4px 5px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tile.landed-glow {
+      box-shadow: 0 0 0 4px #fde047, 0 0 22px rgba(253, 224, 71, 0.95);
+      transform: scale(1.03);
+      z-index: 12;
+    }
+
+    .cat-banner {
+      width: 100%;
+      height: 19px;
+      border-radius: 8px 8px 2px 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.3px;
+    }
+
+    .c-sentence { background: linear-gradient(90deg, #0284c7, #38bdf8); } /* 重組句子 */
+    .c-char     { background: linear-gradient(90deg, #d97706, #fbbf24); } /* 形近字 */
+    .c-rhetoric { background: linear-gradient(90deg, #7c3aed, #a855f7); } /* 修辭 */
+    .c-punct    { background: linear-gradient(90deg, #059669, #10b981); } /* 標點符號運用 */
+    .c-para     { background: linear-gradient(90deg, #e11d48, #fb7185); } /* 排句成段 */
+    .c-writing  { background: linear-gradient(90deg, #ea580c, #fb923c); } /* 寫作手法 */
+    .c-genre    { background: linear-gradient(90deg, #4338ca, #6366f1); } /* 文章體裁辨析 */
+
+    .owner-tag {
+      position: absolute;
+      top: 21px;
+      right: 3px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      z-index: 5;
+    }
+
+    .tile-name {
+      font-size: clamp(0.8rem, 1.15vw, 0.96rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .tile-sub {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .tile-start   { background: linear-gradient(135deg, #fef08a 0%, #facc15 100%); }
+    .tile-chance  { background: linear-gradient(135deg, #ffedd5 0%, #fdba74 100%); }
+    .tile-fate    { background: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 100%); }
+    .tile-library { background: linear-gradient(135deg, #dcfce7 0%, #86efac 100%); }
+    .tile-clinic  { background: linear-gradient(135deg, #ffe4e6 0%, #fda4af 100%); }
+
+    .pawns-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      min-height: 25px;
+      width: 100%;
+      z-index: 8;
+    }
+
+    .pawn {
+      width: 25px;
+      height: 25px;
+      border-radius: 999px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pawn.hop {
+      transform: translateY(-10px) scale(1.26);
+    }
+
+    /* 中央 4x4 控制台 */
+    .board-center {
+      grid-column: 2 / 6;
+      grid-row: 2 / 6;
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #fef9c3 100%);
+      border-radius: 16px;
+      border: 3px solid #f59e0b;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.2);
+    }
+
+    .turn-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 2.5px solid #0f172a;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .round-info {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #475569;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .dice-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin: 6px 0;
+    }
+
+    .dice-3d {
+      width: 78px;
+      height: 78px;
+      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+      border: 4px solid #0f172a;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      color: #dc2626;
+      box-shadow: 0 7px 0 #334155, 0 12px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .dice-3d.shaking {
+      animation: shakeDice 0.12s infinite alternate ease-in-out;
+    }
+
+    @keyframes shakeDice {
+      0%   { transform: rotate(-16deg) scale(1.08); }
+      50%  { transform: rotate(16deg) scale(1.14); }
+      100% { transform: rotate(-10deg) scale(1.08); }
+    }
+
+    .dice-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .btn-roll-main {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: 3px solid #0f172a;
+      padding: 10px 22px;
+      border-radius: 14px;
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #78350f, 0 8px 18px rgba(217, 119, 6, 0.35);
+      transition: all 0.14s ease;
+    }
+
+    .btn-roll-main:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+
+    .btn-roll-main:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #78350f;
+    }
+
+    .btn-roll-main:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(60%);
+    }
+
+    .manual-dice-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .btn-num-die {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid #64748b;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-num-die:hover:not(:disabled) {
+      background: #fef08a;
+      border-color: #0f172a;
+    }
+
+    .btn-num-die:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .log-box {
+      width: 100%;
+      height: 105px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 10px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .log-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin-bottom: 3px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    /* 彈出視窗系統 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 4px solid #0f172a;
+      border-radius: 22px;
+      max-width: 780px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.86); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 2px solid #0f172a;
+    }
+
+    .q-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-meta {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #fde047;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+
+    .opt-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+
+    .exp-box {
+      display: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      border: 2px solid;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .exp-box.show {
+      display: block;
+    }
+
+    .exp-ok {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .exp-err {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-action {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: 2px solid #0f172a;
+      transition: transform 0.12s;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-1px);
+    }
+
+    /* 題庫瀏覽器樣式 */
+    .bank-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    .bank-list {
+      max-height: 55vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .bank-item {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    /* 響應式適配 */
+    @media (max-width: 1050px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .board {
+        grid-template-rows: repeat(6, minmax(76px, 1fr));
+        gap: 3px;
+        padding: 4px;
+      }
+      .opts-grid {
+        grid-template-columns: 1fr;
+      }
+      .dice-3d {
+        width: 56px;
+        height: 56px;
+        font-size: 2.2rem;
+      }
+      .log-box {
+        height: 75px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部老師控場列 -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-icon">🏰</span>
+      <div>
+        <h1>小二語文大富翁｜Primary 2 Chinese Monopoly</h1>
+        <p>內建 100 道香港小二語文題庫（重組句子・形近字・修辭・標點運用・排句成段・寫作手法・文章體裁辨析）</p>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="team-switcher">
+        <span>組數：</span>
+        <button class="btn-tool" id="tCount2" onclick="changeTeamCount(2)">2組</button>
+        <button class="btn-tool" id="tCount3" onclick="changeTeamCount(3)">3組</button>
+        <button class="btn-tool active-pill" id="tCount4" onclick="changeTeamCount(4)">4組</button>
+      </div>
+
+      <button class="btn-tool" onclick="openBankModal()">📚 100題庫預覽</button>
+      <button class="btn-tool" onclick="openEditTeamsModal()">✏️ 自訂隊名</button>
+      <button class="btn-tool" id="soundToggleBtn" onclick="toggleSound()">🔊 音效：開</button>
+      <button class="btn-tool btn-gold" onclick="openPodiumModal()">🏆 結算頒獎台</button>
+      <button class="btn-tool" onclick="openConfirmResetModal()">🔄 新局</button>
+    </div>
+  </header>
+
+  <!-- 主遊戲舞台 -->
+  <main class="workspace">
+    <!-- 左側隊伍資產面板 -->
+    <aside class="sidebar" id="teamsSidebar"><div class="team-card is-active" style="border-color: rgb(220, 38, 38); background: linear-gradient(rgb(255, 255, 255) 0%, rgb(254, 226, 226) 100%);">
+          <div class="turn-flag">▶ 輪到行動</div>
+          <div class="team-header">
+            <div class="team-title" style="color:#dc2626">
+              <span>🚀</span>
+              <span>紅隊火箭</span>
+            </div>
+            <div class="team-badges">
+              
+              
+            </div>
+          </div>
+
+          <div class="cash-bar">
+            <span class="cash-label">語文幣現金</span>
+            <span class="cash-val">$1500</span>
+          </div>
+
+          <div class="quick-score-row">
+            <span>總資產：$1500</span>
+            <div class="mini-adj-btns">
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(0, -100)">-100</button>
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(0, 100)">+100</button>
+            </div>
+          </div>
+
+          <div class="props-list"><span style="font-size:0.72rem; color:#94a3b8;">尚未購買地產</span></div>
+        </div><div class="team-card " style="border-color: rgb(203, 213, 225);">
+          
+          <div class="team-header">
+            <div class="team-title" style="color:#2563eb">
+              <span>🐬</span>
+              <span>藍隊海豚</span>
+            </div>
+            <div class="team-badges">
+              
+              
+            </div>
+          </div>
+
+          <div class="cash-bar">
+            <span class="cash-label">語文幣現金</span>
+            <span class="cash-val">$1500</span>
+          </div>
+
+          <div class="quick-score-row">
+            <span>總資產：$1500</span>
+            <div class="mini-adj-btns">
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(1, -100)">-100</button>
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(1, 100)">+100</button>
+            </div>
+          </div>
+
+          <div class="props-list"><span style="font-size:0.72rem; color:#94a3b8;">尚未購買地產</span></div>
+        </div><div class="team-card " style="border-color: rgb(203, 213, 225);">
+          
+          <div class="team-header">
+            <div class="team-title" style="color:#16a34a">
+              <span>🦖</span>
+              <span>綠隊恐龍</span>
+            </div>
+            <div class="team-badges">
+              
+              
+            </div>
+          </div>
+
+          <div class="cash-bar">
+            <span class="cash-label">語文幣現金</span>
+            <span class="cash-val">$1500</span>
+          </div>
+
+          <div class="quick-score-row">
+            <span>總資產：$1500</span>
+            <div class="mini-adj-btns">
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(2, -100)">-100</button>
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(2, 100)">+100</button>
+            </div>
+          </div>
+
+          <div class="props-list"><span style="font-size:0.72rem; color:#94a3b8;">尚未購買地產</span></div>
+        </div><div class="team-card " style="border-color: rgb(203, 213, 225);">
+          
+          <div class="team-header">
+            <div class="team-title" style="color:#d97706">
+              <span>🦁</span>
+              <span>黃隊獅子</span>
+            </div>
+            <div class="team-badges">
+              
+              
+            </div>
+          </div>
+
+          <div class="cash-bar">
+            <span class="cash-label">語文幣現金</span>
+            <span class="cash-val">$1500</span>
+          </div>
+
+          <div class="quick-score-row">
+            <span>總資產：$1500</span>
+            <div class="mini-adj-btns">
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(3, -100)">-100</button>
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(3, 100)">+100</button>
+            </div>
+          </div>
+
+          <div class="props-list"><span style="font-size:0.72rem; color:#94a3b8;">尚未購買地產</span></div>
+        </div></aside>
+
+    <!-- 右側 6x6 環形桌遊棋盤 -->
+    <section class="board" id="monopolyBoard">
+      <!-- 中央 4x4 控制台 -->
+      <div class="board-center">
+        <div style="text-align:center;">
+          <div class="turn-banner" id="turnBanner" style="background: rgb(254, 226, 226); border-color: rgb(220, 38, 38);">🚀 輪到：紅隊火箭</div>
+          <div class="round-info" id="roundStatus">第 1 輪行動 ｜ 目前位置：起點 START</div>
+        </div>
+
+        <div class="dice-stage">
+          <div class="dice-3d" id="diceVisual">🎲</div>
+          <div class="dice-controls">
+            <button class="btn-roll-main" id="rollDiceBtn" onclick="handleRollDice()">
+              🎲 擲骰子前進！
+            </button>
+            <div class="manual-dice-bar">
+              <span>實體骰子手動輸入：</span>
+              <button class="btn-num-die" onclick="manualDiceMove(1)">1</button>
+              <button class="btn-num-die" onclick="manualDiceMove(2)">2</button>
+              <button class="btn-num-die" onclick="manualDiceMove(3)">3</button>
+              <button class="btn-num-die" onclick="manualDiceMove(4)">4</button>
+              <button class="btn-num-die" onclick="manualDiceMove(5)">5</button>
+              <button class="btn-num-die" onclick="manualDiceMove(6)">6</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-box" id="gameLog"><div class="log-item">🎉 <strong>《小二語文大富翁》開始！</strong>共 4 組出戰，每組起始語文幣 <strong>$1,500</strong>！</div></div>
+      </div>
+    <div class="tile tile-start" id="tile_0" style="grid-area: 1 / 1;">
+            <div style="font-size:1.25rem; line-height:1;">🏁</div>
+            <div class="tile-name">起點 START</div>
+            <div class="pawns-area" id="pawns_0"><div class="pawn" id="pawn_0" title="紅隊火箭" style="background: rgb(220, 38, 38);">🚀</div><div class="pawn" id="pawn_1" title="藍隊海豚" style="background: rgb(37, 99, 235);">🐬</div><div class="pawn" id="pawn_2" title="綠隊恐龍" style="background: rgb(22, 163, 74);">🦖</div><div class="pawn" id="pawn_3" title="黃隊獅子" style="background: rgb(217, 119, 6);">🦁</div></div>
+            <div class="tile-sub">經過/停留 +$200</div>
+          </div><div class="tile" id="tile_1" style="grid-area: 1 / 2;">
+            <div class="cat-banner c-sentence">重組句子</div>
+            
+            <div class="tile-name">句子小火車</div>
+            <div class="pawns-area" id="pawns_1"></div>
+            <div class="tile-sub">地價 $200</div>
+          </div><div class="tile tile-chance" id="tile_2" style="grid-area: 1 / 3;">
+            <div style="font-size:1.25rem; line-height:1;">❓</div>
+            <div class="tile-name">機會卡</div>
+            <div class="pawns-area" id="pawns_2"></div>
+            <div class="tile-sub">抽取機會卡</div>
+          </div><div class="tile" id="tile_3" style="grid-area: 1 / 4;">
+            <div class="cat-banner c-sentence">重組句子</div>
+            
+            <div class="tile-name">詞語遊樂場</div>
+            <div class="pawns-area" id="pawns_3"></div>
+            <div class="tile-sub">地價 $220</div>
+          </div><div class="tile" id="tile_4" style="grid-area: 1 / 5;">
+            <div class="cat-banner c-char">形近字</div>
+            
+            <div class="tile-name">雙胞胎字屋</div>
+            <div class="pawns-area" id="pawns_4"></div>
+            <div class="tile-sub">地價 $240</div>
+          </div><div class="tile tile-chance" id="tile_5" style="grid-area: 1 / 6;">
+            <div style="font-size:1.25rem; line-height:1;">❓</div>
+            <div class="tile-name">機會卡</div>
+            <div class="pawns-area" id="pawns_5"></div>
+            <div class="tile-sub">抽取機會卡</div>
+          </div><div class="tile" id="tile_6" style="grid-area: 2 / 6;">
+            <div class="cat-banner c-char">形近字</div>
+            
+            <div class="tile-name">偏旁魔法屋</div>
+            <div class="pawns-area" id="pawns_6"></div>
+            <div class="tile-sub">地價 $260</div>
+          </div><div class="tile" id="tile_7" style="grid-area: 3 / 6;">
+            <div class="cat-banner c-rhetoric">修辭</div>
+            
+            <div class="tile-name">比喻彩虹橋</div>
+            <div class="pawns-area" id="pawns_7"></div>
+            <div class="tile-sub">地價 $280</div>
+          </div><div class="tile tile-fate" id="tile_8" style="grid-area: 4 / 6;">
+            <div style="font-size:1.25rem; line-height:1;">⚡</div>
+            <div class="tile-name">命運卡</div>
+            <div class="pawns-area" id="pawns_8"></div>
+            <div class="tile-sub">抽取命運卡</div>
+          </div><div class="tile" id="tile_9" style="grid-area: 5 / 6;">
+            <div class="cat-banner c-rhetoric">修辭</div>
+            
+            <div class="tile-name">擬人童話鎮</div>
+            <div class="pawns-area" id="pawns_9"></div>
+            <div class="tile-sub">地價 $300</div>
+          </div><div class="tile tile-library" id="tile_10" style="grid-area: 6 / 6;">
+            <div style="font-size:1.25rem; line-height:1;">📚</div>
+            <div class="tile-name">語文圖書館</div>
+            <div class="pawns-area" id="pawns_10"></div>
+            <div class="tile-sub">休息1輪 +$50</div>
+          </div><div class="tile" id="tile_11" style="grid-area: 6 / 5;">
+            <div class="cat-banner c-punct">標點符號運用</div>
+            
+            <div class="tile-name">逗號花園</div>
+            <div class="pawns-area" id="pawns_11"></div>
+            <div class="tile-sub">地價 $300</div>
+          </div><div class="tile" id="tile_12" style="grid-area: 6 / 4;">
+            <div class="cat-banner c-punct">標點符號運用</div>
+            
+            <div class="tile-name">感歎號城堡</div>
+            <div class="pawns-area" id="pawns_12"></div>
+            <div class="tile-sub">地價 $320</div>
+          </div><div class="tile tile-chance" id="tile_13" style="grid-area: 6 / 3;">
+            <div style="font-size:1.25rem; line-height:1;">❓</div>
+            <div class="tile-name">機會卡</div>
+            <div class="pawns-area" id="pawns_13"></div>
+            <div class="tile-sub">抽取機會卡</div>
+          </div><div class="tile" id="tile_14" style="grid-area: 6 / 2;">
+            <div class="cat-banner c-para">排句成段</div>
+            
+            <div class="tile-name">順序小階梯</div>
+            <div class="pawns-area" id="pawns_14"></div>
+            <div class="tile-sub">地價 $340</div>
+          </div><div class="tile tile-clinic" id="tile_15" style="grid-area: 6 / 1;">
+            <div style="font-size:1.25rem; line-height:1;">🏥</div>
+            <div class="tile-name">錯別字急診室</div>
+            <div class="pawns-area" id="pawns_15"></div>
+            <div class="tile-sub">暫停或答題畢業</div>
+          </div><div class="tile" id="tile_16" style="grid-area: 5 / 1;">
+            <div class="cat-banner c-para">排句成段</div>
+            
+            <div class="tile-name">故事積木塔</div>
+            <div class="pawns-area" id="pawns_16"></div>
+            <div class="tile-sub">地價 $360</div>
+          </div><div class="tile" id="tile_17" style="grid-area: 4 / 1;">
+            <div class="cat-banner c-writing">寫作手法</div>
+            
+            <div class="tile-name">五感體驗館</div>
+            <div class="pawns-area" id="pawns_17"></div>
+            <div class="tile-sub">地價 $380</div>
+          </div><div class="tile tile-fate" id="tile_18" style="grid-area: 3 / 1;">
+            <div style="font-size:1.25rem; line-height:1;">⚡</div>
+            <div class="tile-name">命運卡</div>
+            <div class="pawns-area" id="pawns_18"></div>
+            <div class="tile-sub">抽取命運卡</div>
+          </div><div class="tile" id="tile_19" style="grid-area: 2 / 1;">
+            <div class="cat-banner c-genre">文章體裁辨析</div>
+            
+            <div class="tile-name">童話日記屋</div>
+            <div class="pawns-area" id="pawns_19"></div>
+            <div class="tile-sub">地價 $420</div>
+          </div></section>
+  </main>
+
+  <!-- 語文答題挑戰彈窗 -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal-box">
+      <div class="modal-header-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="pill-tag" id="quizModePill" style="background:#fde047;">🏡 買地語文挑戰</span>
+          <span class="pill-tag" id="quizCatPill" style="background:#1e293b; color:#fde047;">重組句子</span>
+          <span class="pill-tag" id="quizDiffPill" style="background:#e0f2fe; color:#0369a1;">基礎</span>
+        </div>
+        <span style="font-size:0.85rem; font-weight:900; color:#64748b;" id="quizIdLabel">題號 #1 / 100</span>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta" id="quizLocationMeta">地點：句子小火車（地價 $200）</div>
+        <div class="q-text" id="quizQuestionText">題目載入中...</div>
+      </div>
+
+      <div class="opts-grid" id="quizOptionsGrid"></div>
+
+      <div class="exp-box" id="quizExpBox"></div>
+      <div class="modal-footer" id="quizFooter"></div>
+    </div>
+  </div>
+
+  <!-- 機會 / 命運 / 特殊格子事件彈窗 -->
+  <div class="modal-overlay" id="eventModal">
+    <div class="modal-box" style="max-width:520px; text-align:center;">
+      <div style="font-size:3.6rem; margin-bottom:6px;" id="eventEmoji">❓</div>
+      <span class="pill-tag" id="eventTag" style="background:#fed7aa; display:inline-block; margin-bottom:10px;">機會卡</span>
+      <h2 style="font-size:1.55rem; font-weight:900; margin-bottom:10px;" id="eventTitle">事件標題</h2>
+      <p style="font-size:1.08rem; font-weight:700; background:#fffbeb; border:2px solid #fcd34d; border-radius:14px; padding:14px; margin-bottom:16px; line-height:1.55;" id="eventDesc">事件說明</p>
+      <div class="modal-footer" style="justify-content:center;" id="eventBtns"></div>
+    </div>
+  </div>
+
+  <!-- 100 題庫預覽彈窗 -->
+  <div class="modal-overlay" id="bankModal">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-header-row">
+        <h3 style="font-size:1.35rem; font-weight:900;">📚 小二語文 100 題完整題庫一覽</h3>
+        <button class="btn-action" style="background:#f1f5f9;" onclick="closeModal('bankModal')">✖ 關閉</button>
+      </div>
+      <div class="bank-filters" id="bankFilterChips"></div>
+      <div class="bank-list" id="bankItemsList"></div>
+    </div>
+  </div>
+
+  <!-- 自訂隊名彈窗 -->
+  <div class="modal-overlay" id="editTeamsModal">
+    <div class="modal-box" style="max-width:440px;">
+      <h3 style="font-size:1.35rem; font-weight:900; margin-bottom:6px;">✏️ 自訂小組名稱</h3>
+      <p style="font-size:0.85rem; color:#475569; margin-bottom:14px;">可修改為課堂分組名稱或代表同學名字：</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;" id="teamInputsWrap"></div>
+      <div class="modal-footer">
+        <button class="btn-action" style="background:#f1f5f9;" onclick="closeModal('editTeamsModal')">取消</button>
+        <button class="btn-action" style="background:#2563eb; color:#ffffff;" onclick="saveEditedTeams()">儲存隊名</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結算頒獎台彈窗 -->
+  <div class="modal-overlay" id="podiumModal">
+    <div class="modal-box" style="max-width:620px; text-align:center;">
+      <div style="font-size:3.5rem; margin-bottom:4px;">🏆</div>
+      <h2 style="font-size:1.65rem; font-weight:900; margin-bottom:4px;">小二語文大富翁｜最終結算頒獎台</h2>
+      <p style="font-size:0.85rem; font-weight:800; color:#475569; margin-bottom:14px;">總資產 ＝ 手頭語文幣 ＋ 地皮價值 ＋ 房屋建築價值</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px; text-align:left;" id="podiumRankingWrap"></div>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn-action" style="background:#f1f5f9;" onclick="closeModal('podiumModal')">返回繼續遊戲</button>
+        <button class="btn-action" style="background:#facc15;" onclick="closeModal('podiumModal'); initGame();">🔄 開啟全新一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重置確認彈窗 -->
+  <div class="modal-overlay" id="confirmResetModal">
+    <div class="modal-box" style="max-width:400px; text-align:center;">
+      <div style="font-size:3rem; margin-bottom:6px;">🔄</div>
+      <h3 style="font-size:1.3rem; font-weight:900; margin-bottom:8px;">確定要開啟全新一局嗎？</h3>
+      <p style="font-size:0.9rem; color:#475569; margin-bottom:16px;">所有隊伍的現金、地皮、房屋與位置將會重置。</p>
+      <div class="modal-footer" style="justify-content:center;">
+        <button class="btn-action" style="background:#f1f5f9;" onclick="closeModal('confirmResetModal')">取消</button>
+        <button class="btn-action" style="background:#dc2626; color:#ffffff;" onclick="closeModal('confirmResetModal'); initGame();">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       1. 20 格環形桌遊棋盤定義 (6x6 外圈順時針排列)
+       ============================================================================ */
+    const BOARD_TILES = [
+      // 頂排 (左至右: row 1, col 1..6)
+      { id: 0,  row: 1, col: 1, type: 'start',   name: '起點 START',   sub: '經過/停留 +$200', icon: '🏁' },
+      { id: 1,  row: 1, col: 2, type: 'prop',    name: '句子小火車',   cat: '重組句子',     css: 'c-sentence', price: 200, rent: 80 },
+      { id: 2,  row: 1, col: 3, type: 'chance',  name: '機會卡',       sub: '抽取機會卡',     icon: '❓' },
+      { id: 3,  row: 1, col: 4, type: 'prop',    name: '詞語遊樂場',   cat: '重組句子',     css: 'c-sentence', price: 220, rent: 90 },
+      { id: 4,  row: 1, col: 5, type: 'prop',    name: '雙胞胎字屋',   cat: '形近字',       css: 'c-char',     price: 240, rent: 100 },
+      { id: 5,  row: 1, col: 6, type: 'chance',  name: '機會卡',       sub: '抽取機會卡',     icon: '❓' },
+
+      // 右排 (上至下: row 2..5, col 6)
+      { id: 6,  row: 2, col: 6, type: 'prop',    name: '偏旁魔法屋',   cat: '形近字',       css: 'c-char',     price: 260, rent: 110 },
+      { id: 7,  row: 3, col: 6, type: 'prop',    name: '比喻彩虹橋',   cat: '修辭',         css: 'c-rhetoric', price: 280, rent: 120 },
+      { id: 8,  row: 4, col: 6, type: 'fate',    name: '命運卡',       sub: '抽取命運卡',     icon: '⚡' },
+      { id: 9,  row: 5, col: 6, type: 'prop',    name: '擬人童話鎮',   cat: '修辭',         css: 'c-rhetoric', price: 300, rent: 130 },
+
+      // 底排 (右至左: row 6, col 6..1)
+      { id: 10, row: 6, col: 6, type: 'library', name: '語文圖書館',   sub: '休息1輪 +$50',   icon: '📚' },
+      { id: 11, row: 6, col: 5, type: 'prop',    name: '逗號花園',     cat: '標點符號運用', css: 'c-punct',    price: 300, rent: 130 },
+      { id: 12, row: 6, col: 4, type: 'prop',    name: '感歎號城堡',   cat: '標點符號運用', css: 'c-punct',    price: 320, rent: 140 },
+      { id: 13, row: 6, col: 3, type: 'chance',  name: '機會卡',       sub: '抽取機會卡',     icon: '❓' },
+      { id: 14, row: 6, col: 2, type: 'prop',    name: '順序小階梯',   cat: '排句成段',     css: 'c-para',     price: 340, rent: 150 },
+      { id: 15, row: 6, col: 1, type: 'clinic',  name: '錯別字急診室', sub: '暫停或答題畢業', icon: '🏥' },
+
+      // 左排 (下至上: row 5..2, col 1)
+      { id: 16, row: 5, col: 1, type: 'prop',    name: '故事積木塔',   cat: '排句成段',     css: 'c-para',     price: 360, rent: 160 },
+      { id: 17, row: 4, col: 1, type: 'prop',    name: '五感體驗館',   cat: '寫作手法',     css: 'c-writing',  price: 380, rent: 170 },
+      { id: 18, row: 3, col: 1, type: 'fate',    name: '命運卡',       sub: '抽取命運卡',     icon: '⚡' },
+      { id: 19, row: 2, col: 1, type: 'prop',    name: '童話日記屋',   cat: '文章體裁辨析', css: 'c-genre',    price: 420, rent: 200 }
+    ];
+
+    /* ============================================================================
+       2. 機會卡與命運卡卡庫
+       ============================================================================ */
+    const CHANCE_CARDS = [
+      { title: "朗讀課文獲全班掌聲！", desc: "聲音響亮又有感情，老師獎勵語文幣 +$150！", money: 150 },
+      { title: "獲得「免答金牌」一張！", desc: "下次踩中對手地皮時，可直接免付過路費一次！", shield: true },
+      { title: "幫同學糾正錯別字", desc: "熱心助人又細心，獲得好人好事獎金 +$100！", money: 100 },
+      { title: "乘風破浪・向前飛躍", desc: "語文默書取得滿分，開心向前走 3 步！", move: 3 },
+      { title: "直飛「起點 START」", desc: "獲得老師表揚，立刻飛回起點並領取獎學金 +$200！", gotoStart: true },
+      { title: "好書分享小達人", desc: "推薦的故事書非常精彩，獲得圖書禮金 +$180！", money: 180 }
+    ];
+
+    const FATE_CARDS = [
+      { title: "寫句子忘記加句號「。」", desc: "小句號迷路了，被罰標點修正費 -$100。", money: -100 },
+      { title: "把「已經」寫成「己經」", desc: "字詞小精靈提醒你寫錯字啦，後退 2 步！", move: -2 },
+      { title: "全班成語接龍大成功！", desc: "老師出題，全班接力說出 3 個成語，所有隊伍各獲 +$100！", allBonus: 100 },
+      { title: "獲得「免答金牌」一張！", desc: "幸運小精靈送你護身符，下次踩中對手地皮可免付過路費！", shield: true },
+      { title: "字體端正獲貼堂表揚", desc: "作業簿寫得像印刷字一樣整齊，獲得獎金 +$150！", money: 150 },
+      { title: "直飛「錯別字急診室」", desc: "不小心寫了太多錯別字，立刻前往急診室檢查！", gotoClinic: true }
+    ];
+
+    /* ============================================================================
+       3. 完整 100 道香港小學二年級語文題庫 (涵蓋 7 大範疇，每題附詳細老師解析)
+       ============================================================================ */
+    const QUESTION_BANK_100 = [
+      // ==================== 一、重組句子 (15題: #1 - #15) ====================
+      { id: 1, category: "重組句子", difficulty: "基礎", question: "把下列詞語排成通順的句子：\n① 在樹枝上 ② 小鳥 ③ 快樂地 ④ 唱歌", options: ["②①③④", "①②③④", "②③①④", "④①②③"], answer: 0, explanation: "先寫主角「小鳥(②)」，再寫地點「在樹枝上(①)」，最後寫動作「快樂地(③)唱歌(④)」。" },
+      { id: 2, category: "重組句子", difficulty: "基礎", question: "把下列詞語排成通順的句子：\n① 每天早上 ② 刷牙洗臉 ③ 我 ④ 都會", options: ["①③④②", "③④②①", "①②③④", "③①②④"], answer: 0, explanation: "時間「每天早上(①)」放在最前，接著是主角「我(③)都會(④)刷牙洗臉(②)」。" },
+      { id: 3, category: "重組句子", difficulty: "基礎", question: "把下列詞語排成通順的句子：\n① 買了 ② 媽媽 ③ 紅紅的蘋果 ④ 在超級市場", options: ["②④①③", "④②③①", "②①③④", "①③②④"], answer: 0, explanation: "誰(媽媽②) ＋ 在哪裡(在超級市場④) ＋ 做什麼(買了①紅紅的蘋果③)。" },
+      { id: 4, category: "重組句子", difficulty: "基礎", question: "把下列詞語排成通順的句子：\n① 操場上 ② 同學們 ③ 正在 ④ 踢足球", options: ["②③①④", "①②④③", "②①④③", "③②①④"], answer: 0, explanation: "「同學們(②)正在(③)操場上(①)踢足球(④)。」或「操場上，同學們正在踢足球。」（選項中②③①④最順暢）。" },
+      { id: 5, category: "重組句子", difficulty: "基礎", question: "把下列詞語排成通順的句子：\n① 游泳 ② 喜歡 ③ 小鴨子 ④ 在池塘裏", options: ["③②④①", "④③①②", "③④②①", "②③④①"], answer: 0, explanation: "「小鴨子(③)喜歡(②)在池塘裏(④)游泳(①)。」" },
+      { id: 6, category: "重組句子", difficulty: "進階", question: "把下列詞語排成通順的句子：\n① 講故事 ② 睡覺前 ③ 給我們聽 ④ 爸爸常常", options: ["②④①③", "④②③①", "②①③④", "④①③②"], answer: 0, explanation: "時間「睡覺前(②)」放在開頭，接著是「爸爸常常(④)講故事(①)給我們聽(③)。」" },
+      { id: 7, category: "重組句子", difficulty: "進階", question: "把下列詞語排成通順的句子：\n① 飛來飛去 ② 美麗的蝴蝶 ③ 在花叢中 ④ 自由自在地", options: ["②③④①", "③②①④", "②④①③", "④②③①"], answer: 0, explanation: "主角「美麗的蝴蝶(②)」＋ 地點「在花叢中(③)」＋ 樣子「自由自在地(④)」＋ 動作「飛來飛去(①)」。" },
+      { id: 8, category: "重組句子", difficulty: "進階", question: "把下列詞語排成通順的句子：\n① 太陽公公 ② 早上 ③ 露出了 ④ 笑臉", options: ["②①③④", "①②④③", "②③①④", "①③④②"], answer: 0, explanation: "「早上(②)，太陽公公(①)露出了(③)笑臉(④)。」" },
+      { id: 9, category: "重組句子", difficulty: "進階", question: "把下列詞語排成通順的句子：\n① 認真地 ② 教室裏 ③ 寫字 ④ 學生們在", options: ["④②①③", "②④③①", "④①③②", "①③④②"], answer: 0, explanation: "「學生們在(④)教室裏(②)認真地(①)寫字(③)。」" },
+      { id: 10, category: "重組句子", difficulty: "進階", question: "把下列詞語排成通順的句子：\n① 幫助 ② 我們 ③ 應該 ④ 有需要的人", options: ["②③①④", "②①③④", "③②①④", "④③②①"], answer: 0, explanation: "「我們(②)應該(③)幫助(①)有需要的人(④)。」" },
+      { id: 11, category: "重組句子", difficulty: "高難度", question: "把下列詞語排成通順的句子：\n① 吃完晚飯後 ② 散步 ③ 一家人 ④ 到公園去", options: ["①③④②", "③①②④", "①④③②", "③④②①"], answer: 0, explanation: "時間「吃完晚飯後(①)」＋ 人物「一家人(③)」＋ 地點「到公園去(④)」＋ 動作「散步(②)」。" },
+      { id: 12, category: "重組句子", difficulty: "高難度", question: "把下列詞語排成通順的句子：\n① 吹得 ② 陣陣秋風 ③ 紛紛飄落 ④ 樹葉", options: ["②①④③", "④①②③", "②④①③", "①②④③"], answer: 0, explanation: "「陣陣秋風(②)吹得(①)樹葉(④)紛紛飄落(③)。」" },
+      { id: 13, category: "重組句子", difficulty: "高難度", question: "把下列詞語排成通順的句子：\n① 因為 ② 所以 ③ 他沒有帶雨傘 ④ 被淋濕了", options: ["①③②④", "②④①③", "①④②③", "③①②④"], answer: 0, explanation: "因果關聯詞「因為……所以……」：「因為(①)他沒有帶雨傘(③)，所以(②)被淋濕了(④)。」" },
+      { id: 14, category: "重組句子", difficulty: "高難度", question: "把下列詞語排成通順的句子：\n① 彎彎的月亮 ② 掛在 ③ 像一條小船 ④ 夜空中", options: ["①③②④", "①②④③", "③①②④", "②④①③"], answer: 0, explanation: "「彎彎的月亮(①)像一條小船(③)掛在(②)夜空中(④)。」" },
+      { id: 15, category: "重組句子", difficulty: "高難度", question: "把下列詞語排成通順的句子：\n① 老師 ② 表揚了 ③ 專心上課的 ④ 小明", options: ["①②③④", "④②③①", "①③④②", "③④②①"], answer: 0, explanation: "「老師(①)表揚了(②)專心上課的(③)小明(④)。」" },
+
+      // ==================== 二、形近字 (15題: #16 - #30) ====================
+      { id: 16, category: "形近字", difficulty: "基礎", question: "選出括號內正確的字：\n「我（　）經把今天的功課做完了。」", options: ["已", "己", "巳", "乙"], answer: 0, explanation: "「已經」的「已」左邊要出頭一半；「自己」的「己」完全不出頭。" },
+      { id: 17, category: "形近字", difficulty: "基礎", question: "選出括號內正確的字：\n「今天天氣真（　）朗，天空藍藍的。」", options: ["晴", "睛", "清", "請"], answer: 0, explanation: "有太陽才是「晴天」，所以是日字旁的「晴」；「眼睛」才是目字旁。" },
+      { id: 18, category: "形近字", difficulty: "基礎", question: "選出括號內正確的字：\n「星期天，爸爸帶我去公（　）玩。」", options: ["園", "圓", "元", "員"], answer: 0, explanation: "「公園」是有圍牆的地方，所以外面有個大口字框「園」；「圓形」才是「圓」。" },
+      { id: 19, category: "形近字", difficulty: "基礎", question: "選出括號內正確的字：\n「放學了，我和同學說（　）見。」", options: ["再", "在", "載", "仔"], answer: 0, explanation: "「再見」表示又一次見面，要用「再」；「現在、在家」才用「在」。" },
+      { id: 20, category: "形近字", difficulty: "基礎", question: "選出括號內正確的字：\n「弟弟口（　）了，想（　）一杯溫開水。」", options: ["渴、喝", "喝、渴", "渴、渴", "喝、喝"], answer: 0, explanation: "口「渴」需要水，所以是三點水；「喝」水要用嘴巴，所以是口字旁。" },
+      { id: 21, category: "形近字", difficulty: "進階", question: "選出括號內正確的字：\n「馬路上有很多（　）車在行駛。」", options: ["汽", "氣", "吃", "乞"], answer: 0, explanation: "「汽車、汽油」是三點水的「汽」；「空氣、天氣」才沒有三點水。" },
+      { id: 22, category: "形近字", difficulty: "進階", question: "選出括號內正確的字：\n「媽媽去花店（　）了一束鮮花送給奶奶。」", options: ["買", "賣", "讀", "續"], answer: 0, explanation: "付錢把東西拿回家是「買」；上面多一個「十」字把東西售出才是「賣」。" },
+      { id: 23, category: "形近字", difficulty: "進階", question: "選出括號內正確的字：\n「小（　）塘裏有幾條金魚在游水。」", options: ["池", "地", "他", "她"], answer: 0, explanation: "「池塘」有水，所以是三點水的「池」；「土地」才是提土旁。" },
+      { id: 24, category: "形近字", difficulty: "進階", question: "選出括號內正確的字：\n「上學前，我要（　）好紅領巾和帽子。」", options: ["戴", "帶", "代", "袋"], answer: 0, explanation: "把帽子、眼鏡、領巾穿戴在身上用「戴」；隨身攜帶書包用「帶」。" },
+      { id: 25, category: "形近字", difficulty: "進階", question: "選出括號內正確的字：\n「小猴子最喜歡吃香甜的大（　）子。」", options: ["桃", "跳", "逃", "挑"], answer: 0, explanation: "「桃子」是長在樹上的水果，所以是木字旁的「桃」；「跳高」才是足字旁。" },
+      { id: 26, category: "形近字", difficulty: "高難度", question: "選出括號內正確的字：\n「爺爺（　）在鄉下，我們假期常去探望他。」", options: ["住", "往", "主", "注"], answer: 0, explanation: "人居住在某個地方是單人旁的「住」；雙人旁的「往」是指來往、前往。" },
+      { id: 27, category: "形近字", difficulty: "高難度", question: "選出括號內正確的字：\n「學校離我家很（　），走路只要五分鐘。」", options: ["近", "進", "盡", "勁"], answer: 0, explanation: "距離不遠是「近」（遠近）；走入課室才是「進」（前進）。" },
+      { id: 28, category: "形近字", difficulty: "高難度", question: "選出括號內正確的字：\n「小明每天在家裏認真（　）功課，從不偷懶。」", options: ["做", "作", "坐", "座"], answer: 0, explanation: "具體進行某項動作常用「做」（做功課、做手工）；「作業、作文」才用「作」。" },
+      { id: 29, category: "形近字", difficulty: "高難度", question: "選出括號內正確的字：\n「（　）水很（　）澈，能看見水底的小石頭。」", options: ["清、清", "晴、清", "清、晴", "請、清"], answer: 0, explanation: "「清水」和「清澈」都和水有關，兩個字都是三點水的「清」。" },
+      { id: 30, category: "形近字", difficulty: "高難度", question: "選出括號內正確的字：\n「農夫在田裏辛勤地（　）草。」", options: ["拔", "撥", "發", "潑"], answer: 0, explanation: "用力把草連根拉出來是「拔草」（右邊是「友」加一點）；「撥開」右邊是「發」。" },
+
+      // ==================== 三、修辭 (14題: #31 - #44) ====================
+      { id: 31, category: "修辭", difficulty: "基礎", question: "「彎彎的月亮像一條小船。」這句話運用了什麼修辭手法？", options: ["明喻（比喻）", "擬人", "排比", "反問"], answer: 0, explanation: "用比喻詞「像」把「月亮」比作「小船」，這是明喻（比喻）句。" },
+      { id: 32, category: "修辭", difficulty: "基礎", question: "「春風吹過，小花點頭向我們微笑。」這句話運用了什麼修辭手法？", options: ["擬人", "比喻", "誇張", "設問"], answer: 0, explanation: "把「小花」寫得像人一樣會「點頭」和「微笑」，這是擬人法。" },
+      { id: 33, category: "修辭", difficulty: "基礎", question: "「紅紅的蘋果像小燈籠一樣掛在樹上。」這句話把蘋果比作什麼？", options: ["小燈籠", "太陽", "皮球", "氣球"], answer: 0, explanation: "句子裡寫「紅紅的蘋果像小燈籠」，所以是把蘋果比作「小燈籠」。" },
+      { id: 34, category: "修辭", difficulty: "基礎", question: "「太陽公公伸了個懶腰，從山後慢慢爬上來了。」運用了什麼修辭？", options: ["擬人", "比喻", "排比", "誇張"], answer: 0, explanation: "把太陽稱作「公公」，還會「伸懶腰、爬上來」，賦予人的動作，是擬人法。" },
+      { id: 35, category: "修辭", difficulty: "基礎", question: "「白雲一朵朵飄在天上，好像軟綿綿的棉花糖。」運用了什麼修辭？", options: ["明喻（比喻）", "擬人", "設問", "誇張"], answer: 0, explanation: "用「好像」把「白雲」比作「棉花糖」，是明喻句。" },
+      { id: 36, category: "修辭", difficulty: "進階", question: "「下課了，同學們有的跳繩，有的跑步，有的踢毽子，真開心！」運用了什麼修辭？", options: ["排比", "擬人", "誇張", "比喻"], answer: 0, explanation: "連續用三個「有的……」相似的句式排列在一起，增強語氣，是排比法。" },
+      { id: 37, category: "修辭", difficulty: "進階", question: "「小鳥在樹枝上開心地唱着歌。」這句話運用了什麼修辭手法？", options: ["擬人", "比喻", "排比", "反問"], answer: 0, explanation: "小鳥本來是鳴叫，作者說牠「開心地唱歌」，當作人來寫，是擬人法。" },
+      { id: 38, category: "修辭", difficulty: "進階", question: "「這座樓高得快要摸到白雲了！」這句話運用了什麼修辭手法？", options: ["誇張", "擬人", "排比", "設問"], answer: 0, explanation: "把樓的高度說成「快要摸到白雲」，故意放大特徵，是誇張法。" },
+      { id: 39, category: "修辭", difficulty: "進階", question: "「大象的耳朵大大的，好像兩把大扇子。」這句話運用了什麼修辭？", options: ["明喻（比喻）", "擬人", "排比", "誇張"], answer: 0, explanation: "用「好像」把「大象的耳朵」比作「大扇子」，是明喻句。" },
+      { id: 40, category: "修辭", difficulty: "進階", question: "「春天來了，小草探出了腦袋，好奇地看着這個世界。」運用了什麼修辭？", options: ["擬人", "比喻", "誇張", "排比"], answer: 0, explanation: "小草「探出腦袋、好奇地看」，具有人的神態和動作，是擬人法。" },
+      { id: 41, category: "修辭", difficulty: "高難度", question: "「誰是我們最敬愛的人？當然是辛勤教導我們的老師。」這句運用了什麼修辭？", options: ["設問", "反問", "比喻", "擬人"], answer: 0, explanation: "自己提出問題，再自己回答，引起讀者注意，這叫「設問」（自問自答）。" },
+      { id: 42, category: "修辭", difficulty: "高難度", question: "「這麼簡單的題目，難道你也不會做嗎？」這句話運用了什麼修辭？", options: ["反問", "設問", "誇張", "排比"], answer: 0, explanation: "用問句表達肯定的意思（你應該會做），答案就在問句中，這是「反問」。" },
+      { id: 43, category: "修辭", difficulty: "高難度", question: "「花園裏的花真香啊，十里外都能聞到它的香味！」運用了什麼修辭？", options: ["誇張", "比喻", "擬人", "設問"], answer: 0, explanation: "說花香「十里外都能聞到」，故意誇大花香傳播的距離，是誇張法。" },
+      { id: 44, category: "修辭", difficulty: "高難度", question: "「愛心是一盞明燈，照亮了別人，也溫暖了自己。」這句運用了什麼修辭？", options: ["暗喻（比喻）", "擬人", "排比", "設問"], answer: 0, explanation: "不用「像」，直接用「是」把「愛心」比作「明燈」，這是比喻中的暗喻。" },
+
+      // ==================== 四、標點符號運用 (14題: #45 - #58) ====================
+      { id: 45, category: "標點符號運用", difficulty: "基礎", question: "「今天天氣真好，我們一起去郊遊（　）」括號裏應填什麼標點符號？", options: ["。", "？", "、", "："], answer: 0, explanation: "這是一句完整的陳述句，說完一件事要用句號「。」。" },
+      { id: 46, category: "標點符號運用", difficulty: "基礎", question: "「請問圖書館在哪裏（　）」括號裏應填什麼標點符號？", options: ["？", "。", "！", "、"], answer: 0, explanation: "提出疑問、向別人發問時，句末要用問號「？」。" },
+      { id: 47, category: "標點符號運用", difficulty: "基礎", question: "「今天的彩虹真美麗啊（　）」括號裏應填什麼標點符號？", options: ["！", "？", "、", "，"], answer: 0, explanation: "句子里有語氣詞「啊」，表達讚美和感歎的感情，要用感歎號「！」。" },
+      { id: 48, category: "標點符號運用", difficulty: "基礎", question: "「媽媽買了蘋果（　）香蕉和橙子。」括號裏應填什麼標點符號？", options: ["、", "？", "！", "。"], answer: 0, explanation: "句子中並列的水果名稱之間，要用像小水滴的頓號「、」分開。" },
+      { id: 49, category: "標點符號運用", difficulty: "基礎", question: "「書包裏有課本（　）練習簿（　）鉛筆盒和尺子。」兩個括號都應填什麼？", options: ["、", "，", "。", "？"], answer: 0, explanation: "並列的文具物品之間，都要使用頓號「、」。" },
+      { id: 50, category: "標點符號運用", difficulty: "進階", question: "「老師微笑着說（　）『大家早安！』」括號裏應填什麼標點符號？", options: ["：", "、", "？", "！"], answer: 0, explanation: "在「說」的後面，準備引出別人說的話，要用冒號「：」。" },
+      { id: 51, category: "標點符號運用", difficulty: "進階", question: "「下雨了（　）快把衣服收進屋裏吧（　）」括號裏依次應填什麼標點？", options: ["，　！", "、　？", "。　、", "？　。"], answer: 0, explanation: "句子中間短暫停頓用逗號「，」，後面催促提醒的語氣用感歎號「！」。" },
+      { id: 52, category: "標點符號運用", difficulty: "進階", question: "「小明問：（　）你明天去不去游泳？（　）」括號裏應填什麼符號？", options: ["「　」", "《　》", "（　）", "、　。"], answer: 0, explanation: "直接引用人物說的話，前後要用引號「」框起來。" },
+      { id: 53, category: "標點符號運用", difficulty: "進階", question: "「我最喜歡讀（　）安徒生童話（　）這本書。」括號裏應填什麼符號？", options: ["《　》", "「　」", "、　、", "：　。"], answer: 0, explanation: "書本、文章或電影的名稱，要用雙書名號《》標示。" },
+      { id: 54, category: "標點符號運用", difficulty: "進階", question: "「小貓咪真可愛（　）我每天都陪牠玩耍（　）」括號裏依次應填什麼標點？", options: ["，　。", "、　？", "？　！", "：　、"], answer: 0, explanation: "前半分句停頓用逗號「，」，整句話說完用句號「。」。" },
+      { id: 55, category: "標點符號運用", difficulty: "高難度", question: "下面哪一句的標點符號使用【完全正確】？", options: ["爸爸問：「你的功課做完了嗎？」", "爸爸問，「你的功課做完了嗎。」", "爸爸問：「你的功課做完了嗎」？", "爸爸問：「你的功課做完了嗎、」"], answer: 0, explanation: "「問」後面用冒號「：」，完整問句的問號「？」應放在後引號「」的裡面。" },
+      { id: 56, category: "標點符號運用", difficulty: "高難度", question: "「動物園裏有長頸鹿（　）大象（　）斑馬等動物（　）」括號裏依次應填什麼？", options: ["、　、　。", "，　，　？", "、　，　！", "：　、　。"], answer: 0, explanation: "並列動物之間用頓號「、」，陳述句結尾用句號「。」。" },
+      { id: 57, category: "標點符號運用", difficulty: "高難度", question: "「太棒了（　）我們班贏得了接力賽冠軍（　）」括號裏依次應填什麼？", options: ["！　！", "、　？", "？　。", "：　、"], answer: 0, explanation: "「太棒了！」和「贏得了冠軍！」都表達強烈喜悅與激動，兩處都用感歎號「！」。" },
+      { id: 58, category: "標點符號運用", difficulty: "高難度", question: "下面哪一句的標點符號使用【有錯誤】？", options: ["我不知道明天會不會下雨？", "明天會不會下雨呢？", "明天一定會放晴的。", "明天的天氣真涼爽啊！"], answer: 0, explanation: "「我不知道明天會不會下雨。」是陳述句，不是問句，句末應該用句號「。」。" },
+
+      // ==================== 五、排句成段 (14題: #59 - #72) ====================
+      { id: 59, category: "排句成段", difficulty: "基礎", question: "把下列句子排成一段通順的話：\n① 然後，我背上書包高高興興地上學去。\n② 早上，我起床後先刷牙洗臉。\n③ 接着，我坐下來吃媽媽準備的早餐。", options: ["②③①", "①②③", "②①③", "③②①"], answer: 0, explanation: "按早上起床後的先後順序：先刷牙洗臉(②) → 接着吃早餐(③) → 然後上學去(①)。" },
+      { id: 60, category: "排句成段", difficulty: "基礎", question: "把下列句子排成一段通順的話：\n① 過了幾天，種子發芽了，長出了兩片嫩綠的小葉子。\n② 春天，小明在花盆裏種下了一顆向日葵種子。\n③ 他每天都給種子澆水，盼望它快點長大。", options: ["②③①", "①②③", "③②①", "②①③"], answer: 0, explanation: "先種下種子(②) → 每天澆水(③) → 過幾天發芽長葉(①)。" },
+      { id: 61, category: "排句成段", difficulty: "基礎", question: "把下列句子排成一段通順的話：\n① 最後，我用清水把雙手沖洗乾淨。\n② 洗手時，我先打開水龍頭把手弄濕。\n③ 再塗上肥皂，把掌心、手背和指縫都搓出泡泡。", options: ["②③①", "①②③", "②①③", "③①②"], answer: 0, explanation: "按洗手步驟：先弄濕(②) → 再塗肥皂搓泡泡(③) → 最後沖洗乾淨(①)。" },
+      { id: 62, category: "排句成段", difficulty: "基礎", question: "把下列句子排成一段通順的話：\n① 傍晚，太陽公公下山了，天邊出現了美麗的晚霞。\n② 中午，太陽高高掛在天空，照得大地暖洋洋的。\n③ 早晨，太陽從東方升起，公雞喔喔叫。", options: ["③②①", "①②③", "③①②", "②③①"], answer: 0, explanation: "按一天時間順序：早晨(③) → 中午(②) → 傍晚(①)。" },
+      { id: 63, category: "排句成段", difficulty: "進階", question: "把下列句子排成一段通順的話：\n① 原來是一隻受傷的小鳥掉在了草地上。\n② 放學回家時，小美聽見草叢裏傳來「唧唧」的叫聲。\n③ 她連忙把小鳥抱回家，細心地幫牠包紮傷口。\n④ 她走近一看，撥開草葉。", options: ["②④①③", "②①④③", "④②①③", "①②④③"], answer: 0, explanation: "先聽見叫聲(②) → 走近撥開草葉(④) → 發現受傷小鳥(①) → 抱回家包紮(③)。" },
+      { id: 64, category: "排句成段", difficulty: "進階", question: "把下列句子排成一段通順的話：\n① 大家齊心協力，很快就堆出了一個可愛的大雪人。\n② 冬天來了，天空中飄起了潔白的雪花。\n③ 我們給雪人戴上紅帽子，還用胡蘿蔔做它的鼻子。\n④ 小朋友們紛紛跑到雪地裏堆雪人。", options: ["②④①③", "②①④③", "④②③①", "①③②④"], answer: 0, explanation: "下雪了(②) → 小朋友出來堆雪人(④) → 堆出大雪人(①) → 戴帽子安鼻子裝飾(③)。" },
+      { id: 65, category: "排句成段", difficulty: "進階", question: "把下列句子排成一段通順的話：\n① 奶奶接過茶，笑得合不攏嘴，直誇我是好孩子。\n② 週末，我看見奶奶做家務很辛苦。\n③ 於是，我倒了一杯熱茶，雙手端給奶奶喝。", options: ["②③①", "③②①", "①②③", "②①③"], answer: 0, explanation: "起因看見奶奶辛苦(②) → 倒茶端給奶奶(③) → 奶奶開心誇獎(①)。" },
+      { id: 66, category: "排句成段", difficulty: "進階", question: "把下列句子排成一段通順的話：\n① 有的在追逐嬉戲，像一團團滾動的小毛球。\n② 爺爺家養了一群可愛的小白兔。\n③ 牠們長着長長的耳朵和紅寶石般的眼睛。\n④ 還有的正津津有味地啃着脆甜的胡蘿蔔。", options: ["②③①④", "③②①④", "②①④③", "①④②③"], answer: 0, explanation: "先總寫養了小白兔(②) → 寫外形特徵(③) → 再分寫「有的……還有的……」活動(①④)。" },
+      { id: 67, category: "排句成段", difficulty: "進階", question: "把下列句子排成一段通順的話：\n① 突然，天空中烏雲密布，下起了傾盆大雨。\n② 幸好媽媽及時送來了雨傘，我們才沒有被淋濕。\n③ 放學鐘聲響了，同學們排隊走出校門。", options: ["③①②", "①③②", "③②①", "②①③"], answer: 0, explanation: "先放學走出校門(③) → 突然下大雨(①) → 媽媽送傘沒被淋濕(②)。" },
+      { id: 68, category: "排句成段", difficulty: "高難度", question: "把下列句子排成一段通順的話：\n① 不一會兒，天空放晴了，一道七色彩虹掛在天邊。\n② 夏天的午後，雷聲隆隆，大雨嘩啦啦地下了起來。\n③ 空氣變得格外清新，小鳥又在枝頭歡快地歌唱。", options: ["②①③", "①②③", "②③①", "③①②"], answer: 0, explanation: "先下起雷雨(②) → 雨停放晴出現彩虹(①) → 雨後空氣清新小鳥歌唱(③)。" },
+      { id: 69, category: "排句成段", difficulty: "高難度", question: "把下列句子排成一段通順的話：\n① 我連忙走過去，把老爺爺扶了起來。\n② 正在這時，一位白髮蒼蒼的老爺爺不小心滑倒了。\n③ 老爺爺連聲向我道謝，我心裏甜滋滋的。\n④ 昨天下午，我乘巴士回家。", options: ["④②①③", "②④①③", "④①②③", "①③④②"], answer: 0, explanation: "背景乘巴士回家(④) → 老爺爺滑倒(②) → 我扶起他(①) → 道謝與感受(③)。" },
+      { id: 70, category: "排句成段", difficulty: "高難度", question: "把下列句子排成一段通順的話：\n① 畫好輪廓後，我拿出水彩筆塗上鮮豔的顏色。\n② 美術課上，老師讓我們畫一幅「美麗的春天」。\n③ 最後，我在畫紙右下角工整地寫上自己的名字。\n④ 我先用鉛筆在畫紙上畫出大樹、小花和飛舞的蝴蝶。", options: ["②④①③", "②①④③", "④①③②", "①③②④"], answer: 0, explanation: "老師布置任務(②) → 先用鉛筆畫輪廓(④) → 畫好輪廓後塗顏色(①) → 最後寫名字(③)。" },
+      { id: 71, category: "排句成段", difficulty: "高難度", question: "把下列句子排成一段通順的話：\n① 小明在公園的長椅上撿到了一個黑色的錢包。\n② 失主拿回錢包後，感激地握住小明的手。\n③ 他心想：失主一定很着急，於是在原地耐心等待。", options: ["①③②", "①②③", "③①②", "②①③"], answer: 0, explanation: "撿到錢包(①) → 心理活動並在原地等待(③) → 失主領回感謝(②)。" },
+      { id: 72, category: "排句成段", difficulty: "高難度", question: "把下列句子排成一段通順的話：\n① 秋天到了，果園裏瓜果飄香，一片豐收的景象。\n② 黃澄澄的梨子像一個個小葫蘆掛滿枝頭。\n③ 紅通通的蘋果羞紅了臉，在微風中點頭。\n④ 一串串紫瑩瑩的葡萄像瑪瑙似的，真誘人！", options: ["①③②④", "③②④①", "①④②③", "②③①④"], answer: 0, explanation: "先總起句寫果園豐收(①)，再具體分述蘋果、梨子、葡萄三種水果(③②④)。" },
+
+      // ==================== 六、寫作手法 (14題: #73 - #86) ====================
+      { id: 73, category: "寫作手法", difficulty: "基礎", question: "「妹妹圓圓的臉蛋像紅蘋果，一雙水靈靈的大眼睛一閃一閃的。」這句主要運用了什麼描寫？", options: ["外貌描寫", "語言描寫", "心理描寫", "環境描寫"], answer: 0, explanation: "描寫臉蛋、眼睛等長相特徵，屬於人物的「外貌描寫」。" },
+      { id: 74, category: "寫作手法", difficulty: "基礎", question: "「小明彎下腰，伸出雙手，輕輕地把地上的垃圾撿起來放進垃圾桶。」運用了什麼描寫？", options: ["動作描寫", "外貌描寫", "心理描寫", "聲音描寫"], answer: 0, explanation: "連用「彎下腰、伸出、撿起來、放進」等一連串動詞，屬於「動作描寫」。" },
+      { id: 75, category: "寫作手法", difficulty: "基礎", question: "「走進麵包店，一股香噴噴的奶油味撲鼻而來，讓人忍不住流口水。」這運用了哪種感官描寫？", options: ["嗅覺描寫（五感描寫）", "聽覺描寫", "觸覺描寫", "視覺描寫"], answer: 0, explanation: "用鼻子聞到「香噴噴的奶油味」，屬於五感中的「嗅覺描寫」。" },
+      { id: 76, category: "寫作手法", difficulty: "基礎", question: "「海風吹在臉上涼絲絲的，沙灘上的細沙踩上去軟綿綿的。」這運用了哪種感官描寫？", options: ["觸覺描寫（五感描寫）", "嗅覺描寫", "味覺描寫", "聽覺描寫"], answer: 0, explanation: "皮膚感受到「涼絲絲、軟綿綿」，屬於五感中的「觸覺描寫」。" },
+      { id: 77, category: "寫作手法", difficulty: "進階", question: "「他眉開眼笑，拍着手掌歡呼起來，高興得一蹦三尺高。」這主要寫出了人物的什麼？", options: ["神態與動作描寫", "外貌描寫", "環境描寫", "語言描寫"], answer: 0, explanation: "「眉開眼笑」寫臉部表情（神態描寫），「拍手、一蹦三尺高」是動作描寫。" },
+      { id: 78, category: "寫作手法", difficulty: "進階", question: "「我咬了一口剛摘下來的士多啤梨，酸酸甜甜的汁水在嘴裏散開，真美味！」屬於哪種感官描寫？", options: ["味覺描寫（五感描寫）", "視覺描寫", "聽覺描寫", "嗅覺描寫"], answer: 0, explanation: "嘴巴品嘗到「酸酸甜甜」，屬於五感中的「味覺描寫」。" },
+      { id: 79, category: "寫作手法", difficulty: "進階", question: "「輪到我上台演講了，我的心『怦怦』直跳，心想：萬一忘記台詞怎麼辦呢？」這屬於什麼描寫？", options: ["心理描寫", "外貌描寫", "景物描寫", "動作描寫"], answer: 0, explanation: "寫出人物內心的緊張想法（「心想：萬一忘記台詞怎麼辦」），是「心理描寫」。" },
+      { id: 80, category: "寫作手法", difficulty: "進階", question: "「森林裏傳來『沙沙』的樹葉聲、小鳥清脆的鳴叫聲和『叮咚』的溪水聲。」屬於哪種感官描寫？", options: ["聽覺描寫（五感描寫）", "視覺描寫", "味覺描寫", "嗅覺描寫"], answer: 0, explanation: "用耳朵聽到樹葉聲、鳥叫聲和溪水聲，屬於五感中的「聽覺描寫」。" },
+      { id: 81, category: "寫作手法", difficulty: "進階", question: "寫《難忘的野餐》時，按照「早上出發 → 中午野餐 → 下午遊戲 → 傍晚回家」的順序來寫，這叫什麼？", options: ["順敘法（按時間順序）", "倒敘法", "插敘法", "首尾呼應"], answer: 0, explanation: "按照事情發生的時間先後順序一步步往下寫，稱為「順敘法」。" },
+      { id: 82, category: "寫作手法", difficulty: "高難度", question: "文章開頭寫：「我最喜歡外婆送我的小鬧鐘。」結尾又寫：「這隻小鬧鐘永遠陪伴着我成長。」這叫什麼手法？", options: ["首尾呼應", "開門見山", "動靜結合", "欲揚先抑"], answer: 0, explanation: "開頭和結尾都提到「外婆送的小鬧鐘」，前後互相照應，這叫「首尾呼應」。" },
+      { id: 83, category: "寫作手法", difficulty: "高難度", question: "《難忘的一天》開頭第一句就寫：「今天是我最快樂、最難忘的一天。」這種直接點明主題的開頭叫什麼？", options: ["開門見山", "環境描寫開頭", "設問開頭", "引用名言開頭"], answer: 0, explanation: "文章一開頭就直接點出中心思想或主題，不繞圈子，稱為「開門見山」。" },
+      { id: 84, category: "寫作手法", difficulty: "高難度", question: "「媽媽摸着我的頭，溫柔地說：『只要肯努力，下次一定會進步的！』」這運用了什麼描寫？", options: ["動作與語言描寫", "外貌描寫", "心理描寫", "環境描寫"], answer: 0, explanation: "「摸着我的頭」是動作描寫，引號裏媽媽說的話是「語言描寫」。" },
+      { id: 85, category: "寫作手法", difficulty: "高難度", question: "寫「我打破了花瓶」時，先寫「窗外烏雲密布，冷風吹得樹葉沙沙作響」，這段景物描寫有什麼作用？", options: ["烘托人物害怕、緊張的心情", "說明今天天氣很適合郊遊", "讚美風景非常美麗", "介紹花瓶的價錢"], answer: 0, explanation: "用陰沉的環境氣氛來襯托主角闖禍後害怕緊張的心情，這叫「環境烘托」。" },
+      { id: 86, category: "寫作手法", difficulty: "高難度", question: "「小貓咪先是弓起背，瞪圓眼睛，接着後腿一蹬，像箭一樣撲向毛線球。」這樣寫有什麼好處？", options: ["把小貓的動作寫得生動具體、有畫面感", "說明小貓不喜歡毛線球", "寫出了小貓的年齡", "介紹了毛線球的顏色"], answer: 0, explanation: "把一個動作拆解成「弓起背 → 瞪圓眼 → 後腿一蹬 → 撲向」，能讓畫面更生動逼真。" },
+
+      // ==================== 七、文章體裁辨析 (14題: #87 - #100) ====================
+      { id: 87, category: "文章體裁辨析", difficulty: "基礎", question: "「十月五日 星期六 晴\n今天爸爸帶我去海洋公園看海豚表演，我開心極了！」這段文字屬於哪種文體？", options: ["日記", "便條", "通知", "古詩"], answer: 0, explanation: "開頭寫明「幾月幾日、星期幾、天氣」，記錄當天發生的事和感受，是「日記」。" },
+      { id: 88, category: "文章體裁辨析", difficulty: "基礎", question: "「媽媽：\n我先去小美家借故事書，下午五點前回家。\n小華 上\n五月三日下午三時」這屬於哪種應用文？", options: ["便條（留言條）", "日記", "童話故事", "說明文"], answer: 0, explanation: "簡短留言告訴家人去向，有稱謂、正文、署名和時間，是「便條（留言條）」。" },
+      { id: 89, category: "文章體裁辨析", difficulty: "基礎", question: "《龜兔賽跑》和《狐假虎威》這類透過小動物故事告訴我們一個做人道理的文章，屬於哪種體裁？", options: ["寓言故事", "日記", "說明文", "新聞報道"], answer: 0, explanation: "用簡短有趣的故事寄託深刻道理，讓人得到啟發的文章，稱為「寓言故事」。" },
+      { id: 90, category: "文章體裁辨析", difficulty: "基礎", question: "《白雪公主》和《醜小鴨》充滿豐富想像和神奇色彩，最適合小朋友閱讀，它們屬於哪種體裁？", options: ["童話故事", "便條", "議論文", "說明文"], answer: 0, explanation: "透過豐富想像、幻想和擬人手法寫成的兒童故事，屬於「童話故事」。" },
+      { id: 91, category: "文章體裁辨析", difficulty: "進階", question: "「床前明月光，疑是地上霜。舉頭望明月，低頭思故鄉。」這首作品屬於哪種體裁？", options: ["古詩（五言絕句）", "日記", "便條", "童話"], answer: 0, explanation: "全首四句、每句五個字、講究押韻，是唐代李白寫的「古詩」。" },
+      { id: 92, category: "文章體裁辨析", difficulty: "進階", question: "「熊貓是我國的國寶。牠的身體胖嘟嘟的，有黑眼圈，最愛吃竹葉……」這類客觀介紹動物特徵的文章屬於？", options: ["說明文", "寓言故事", "日記", "書信"], answer: 0, explanation: "客觀介紹事物的外形、習性與知識的文章，屬於「說明文」。" },
+      { id: 93, category: "文章體裁辨析", difficulty: "進階", question: "寫《一次難忘的生日會》，把生日會的時間、地點、人物和經過寫出來，這篇文章屬於哪種體裁？", options: ["記敘文（記事）", "說明文", "便條", "古詩"], answer: 0, explanation: "以寫人、記事為主，包含時間、地點、人物、起因、經過、結果的文章是「記敘文」。" },
+      { id: 94, category: "文章體裁辨析", difficulty: "進階", question: "如果我們想寫信給遠方的表哥問好，結尾通常會寫上「祝 身體健康」等祝頌語，這屬於哪種應用文？", options: ["書信", "日記", "童話", "兒歌"], answer: 0, explanation: "有稱謂、問候語、正文、祝頌語、署名和日期的交流文書，是「書信」。" },
+      { id: 95, category: "文章體裁辨析", difficulty: "進階", question: "「小白兔，白又白，兩隻耳朵豎起來，愛吃蘿蔔和青菜，蹦蹦跳跳真可愛。」這屬於哪種體裁？", options: ["兒歌（童謠）", "日記", "說明文", "書信"], answer: 0, explanation: "句式簡短、節奏明快、朗朗上口且押韻，專為兒童念唱的詩歌是「兒歌」。" },
+      { id: 96, category: "文章體裁辨析", difficulty: "高難度", question: "《賣火柴的小女孩》中，小女孩擦亮火柴看見烤鵝和奶奶，最後在微笑中飛向天空，這屬於哪種體裁？", options: ["童話故事", "日記", "說明文", "便條"], answer: 0, explanation: "這是丹麥作家安徒生創作的著名「童話故事」。" },
+      { id: 97, category: "文章體裁辨析", difficulty: "高難度", question: "寫《美麗的維多利亞港》，重點描繪海港白天和夜晚的迷人景色，這類文章屬於哪種體裁？", options: ["寫景記敘文（描寫文）", "寓言故事", "便條", "書信"], answer: 0, explanation: "以描繪自然風光或建築景色為主要內容的文章，屬於「寫景記敘文（描寫文）」。" },
+      { id: 98, category: "文章體裁辨析", difficulty: "高難度", question: "寫「日記」時，開頭第一行通常需要寫明哪三項資料？", options: ["日期、星期幾、天氣", "稱謂、問候語、地址", "標題、作者、價錢", "店名、電話、時間"], answer: 0, explanation: "日記的標準開頭格式是「幾月幾日、星期幾、天氣情況」。" },
+      { id: 99, category: "文章體裁辨析", difficulty: "高難度", question: "《守株待兔》告訴我們不要心存僥倖、要靠自己努力，它和下列哪一篇屬於同一種體裁？", options: ["《亡羊補牢》", "《十萬個為什麼》", "《靜夜思》", "《給媽媽的留言條》"], answer: 0, explanation: "《守株待兔》和《亡羊補牢》都是源自成語典故、富含道理的「寓言故事」。" },
+      { id: 100, category: "文章體裁辨析", difficulty: "高難度", question: "「學校通知：本星期五舉行『中華文化日』，請同學穿著傳統服飾回校。」這段文字屬於哪種體裁？", options: ["通告／通知", "童話故事", "古詩", "日記"], answer: 0, explanation: "向全校師生或公眾宣布活動安排的應用文，屬於「通告／通知」。" }
+    ];
+
+    /* ============================================================================
+       4. 遊戲狀態管理
+       ============================================================================ */
+    const TEAM_PRESETS = [
+      { id: 0, name: "紅隊火箭", icon: "🚀", color: "#dc2626", bg: "#fee2e2" },
+      { id: 1, name: "藍隊海豚", icon: "🐬", color: "#2563eb", bg: "#dbeafe" },
+      { id: 2, name: "綠隊恐龍", icon: "🦖", color: "#16a34a", bg: "#dcfce7" },
+      { id: 3, name: "黃隊獅子", icon: "🦁", color: "#d97706", bg: "#fef3c7" }
+    ];
+
+    let teamCount = 4;
+    let teams = [];
+    let tileStates = []; // { owner: null | teamId, level: 0 | 1 | 2 }
+    let currentTurn = 0;
+    let roundNumber = 1;
+    let isBusy = false;
+    let soundOn = true;
+    let usedQuestionIds = new Set();
+    let currentQuiz = null;
+    let pendingEventCallback = null;
+
+    /* ============================================================================
+       5. Web Audio API 即時音效合成器 (免外部音檔)
+       ============================================================================ */
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function beep(freq, type, dur, delay = 0, gain = 0.14) {
+      if (!soundOn) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        g.gain.setValueAtTime(gain, audioCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function sfx(name) {
+      if (name === 'dice') beep(300 + Math.random() * 250, 'square', 0.05, 0, 0.08);
+      if (name === 'step') beep(540, 'sine', 0.08, 0, 0.13);
+      if (name === 'ok') {
+        beep(523.25, 'triangle', 0.14, 0, 0.2);
+        beep(659.25, 'triangle', 0.14, 0.11, 0.2);
+        beep(783.99, 'triangle', 0.28, 0.22, 0.22);
+      }
+      if (name === 'err') {
+        beep(220, 'sawtooth', 0.2, 0, 0.14);
+        beep(175, 'sawtooth', 0.28, 0.16, 0.14);
+      }
+      if (name === 'coin') {
+        beep(987.77, 'sine', 0.1, 0, 0.16);
+        beep(1318.51, 'sine', 0.24, 0.09, 0.16);
+      }
+      if (name === 'card') {
+        beep(440, 'triangle', 0.12, 0, 0.15);
+        beep(587.33, 'triangle', 0.22, 0.11, 0.15);
+      }
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundToggleBtn').textContent = soundOn ? '🔊 音效：開' : '🔇 音效：關';
+      if (soundOn) sfx('coin');
+    }
+
+    /* ============================================================================
+       6. 初始化與輔助函式
+       ============================================================================ */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openConfirmResetModal() {
+      document.getElementById('confirmResetModal').classList.add('open');
+    }
+
+    function changeTeamCount(n) {
+      teamCount = n;
+      initGame();
+    }
+
+    function pushLog(html) {
+      const box = document.getElementById('gameLog');
+      const div = document.createElement('div');
+      div.className = 'log-item';
+      div.innerHTML = html;
+      box.prepend(div);
+    }
+
+    function initGame() {
+      isBusy = false;
+      currentTurn = 0;
+      roundNumber = 1;
+      usedQuestionIds.clear();
+
+      const oldNames = teams.map(t => t.name);
+      teams = [];
+      for (let i = 0; i < teamCount; i++) {
+        const p = TEAM_PRESETS[i];
+        teams.push({
+          id: i,
+          name: oldNames[i] || p.name,
+          icon: p.icon,
+          color: p.color,
+          bg: p.bg,
+          money: 1500,
+          pos: 0,
+          shields: 0,
+          skipTurn: false
+        });
+      }
+
+      tileStates = BOARD_TILES.map(() => ({ owner: null, level: 0 }));
+
+      [2, 3, 4].forEach(n => {
+        const btn = document.getElementById(`tCount${n}`);
+        if (btn) btn.classList.toggle('active-pill', n === teamCount);
+      });
+
+      document.getElementById('gameLog').innerHTML = '';
+      pushLog(`🎉 <strong>《小二語文大富翁》開始！</strong>共 ${teamCount} 組出戰，每組起始語文幣 <strong>$1,500</strong>！`);
+
+      renderBoard();
+      renderSidebar();
+      updateTurnUI();
+    }
+
+    /* ============================================================================
+       7. 棋盤與側邊欄渲染
+       ============================================================================ */
+    function getRent(tileId) {
+      const base = BOARD_TILES[tileId].rent;
+      const lvl = tileStates[tileId].level;
+      if (lvl === 1) return Math.round(base * 1.8);
+      if (lvl === 2) return Math.round(base * 2.8);
+      return base;
+    }
+
+    function getNetWorth(teamIdx) {
+      let sum = teams[teamIdx].money;
+      BOARD_TILES.forEach((t, idx) => {
+        if (t.type === 'prop' && tileStates[idx].owner === teamIdx) {
+          sum += t.price + tileStates[idx].level * Math.round(t.price * 0.5);
+        }
+      });
+      return sum;
+    }
+
+    function renderBoard() {
+      const board = document.getElementById('monopolyBoard');
+      board.querySelectorAll('.tile').forEach(el => el.remove());
+
+      BOARD_TILES.forEach((tile, idx) => {
+        const st = tileStates[idx];
+        const cell = document.createElement('div');
+        cell.className = 'tile';
+        cell.id = `tile_${idx}`;
+        cell.style.gridRow = tile.row;
+        cell.style.gridColumn = tile.col;
+
+        if (tile.type === 'prop') {
+          let house = st.level === 1 ? ' 🏠' : (st.level === 2 ? ' 🏰' : '');
+          let ownerBadge = '';
+          if (st.owner !== null) {
+            const owner = teams[st.owner];
+            cell.style.borderColor = owner.color;
+            cell.style.borderWidth = '3px';
+            ownerBadge = `<div class="owner-tag" style="background:${owner.color}">${owner.icon}${house}</div>`;
+          }
+          cell.innerHTML = `
+            <div class="cat-banner ${tile.css}">${tile.cat}</div>
+            ${ownerBadge}
+            <div class="tile-name">${tile.name}</div>
+            <div class="pawns-area" id="pawns_${idx}"></div>
+            <div class="tile-sub">${st.owner === null ? `地價 $${tile.price}` : `過路 $${getRent(idx)}`}</div>
+          `;
+        } else {
+          const specialCls = {
+            start: 'tile-start',
+            chance: 'tile-chance',
+            fate: 'tile-fate',
+            library: 'tile-library',
+            clinic: 'tile-clinic'
+          }[tile.type] || '';
+          cell.classList.add(specialCls);
+          cell.innerHTML = `
+            <div style="font-size:1.25rem; line-height:1;">${tile.icon}</div>
+            <div class="tile-name">${tile.name}</div>
+            <div class="pawns-area" id="pawns_${idx}"></div>
+            <div class="tile-sub">${tile.sub}</div>
+          `;
+        }
+
+        board.appendChild(cell);
+      });
+
+      renderPawns();
+    }
+
+    function renderPawns() {
+      BOARD_TILES.forEach((_, idx) => {
+        const dock = document.getElementById(`pawns_${idx}`);
+        if (dock) dock.innerHTML = '';
+      });
+
+      teams.forEach(t => {
+        const dock = document.getElementById(`pawns_${t.pos}`);
+        if (dock) {
+          const p = document.createElement('div');
+          p.className = 'pawn';
+          p.id = `pawn_${t.id}`;
+          p.style.background = t.color;
+          p.title = t.name;
+          p.textContent = t.icon;
+          dock.appendChild(p);
+        }
+      });
+    }
+
+    function renderSidebar() {
+      const sb = document.getElementById('teamsSidebar');
+      sb.innerHTML = '';
+
+      teams.forEach((t, idx) => {
+        const active = idx === currentTurn;
+        const owned = BOARD_TILES.filter((_, tid) => tileStates[tid].owner === idx);
+        const worth = getNetWorth(idx);
+
+        const card = document.createElement('div');
+        card.className = `team-card ${active ? 'is-active' : ''}`;
+        card.style.borderColor = active ? t.color : '#cbd5e1';
+        if (active) card.style.background = `linear-gradient(180deg, #ffffff 0%, ${t.bg} 100%)`;
+
+        const chipsHtml = owned.length
+          ? owned.map(p => {
+              const lv = tileStates[p.id].level;
+              const h = lv === 2 ? '🏰' : (lv === 1 ? '🏠' : '');
+              return `<span class="prop-chip">${p.name}${h}</span>`;
+            }).join('')
+          : `<span style="font-size:0.72rem; color:#94a3b8;">尚未購買地產</span>`;
+
+        card.innerHTML = `
+          ${active ? `<div class="turn-flag">▶ 輪到行動</div>` : ''}
+          <div class="team-header">
+            <div class="team-title" style="color:${t.color}">
+              <span>${t.icon}</span>
+              <span>${t.name}</span>
+            </div>
+            <div class="team-badges">
+              ${t.skipTurn ? `<span class="mini-badge" style="background:#e2e8f0;">💤 休息中</span>` : ''}
+              ${t.shields > 0 ? `<span class="mini-badge" style="background:#fde047;">🛡️ x${t.shields}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="cash-bar">
+            <span class="cash-label">語文幣現金</span>
+            <span class="cash-val">$${t.money}</span>
+          </div>
+
+          <div class="quick-score-row">
+            <span>總資產：$${worth}</span>
+            <div class="mini-adj-btns">
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(${idx}, -100)">-100</button>
+              <button class="btn-mini-adj" onclick="teacherAdjustCash(${idx}, 100)">+100</button>
+            </div>
+          </div>
+
+          <div class="props-list">${chipsHtml}</div>
+        `;
+
+        sb.appendChild(card);
+      });
+    }
+
+    function updateTurnUI() {
+      const t = teams[currentTurn];
+      const banner = document.getElementById('turnBanner');
+      banner.textContent = `${t.icon} 輪到：${t.name}`;
+      banner.style.background = t.bg;
+      banner.style.borderColor = t.color;
+
+      document.getElementById('roundStatus').textContent = `第 ${roundNumber} 輪行動 ｜ 目前位置：${BOARD_TILES[t.pos].name}`;
+      document.getElementById('rollDiceBtn').disabled = isBusy;
+      document.querySelectorAll('.btn-num-die').forEach(b => b.disabled = isBusy);
+    }
+
+    function teacherAdjustCash(idx, delta) {
+      const t = teams[idx];
+      t.money = Math.max(0, t.money + delta);
+      sfx('coin');
+      renderSidebar();
+      pushLog(`🏅 老師調整 <strong style="color:${t.color}">${t.name}</strong> 語文幣：<strong>${delta > 0 ? '+' : ''}$${delta}</strong>。`);
+    }
+
+    /* ============================================================================
+       8. 擲骰子與棋子移動
+       ============================================================================ */
+    function handleRollDice() {
+      if (isBusy) return;
+      checkSkipOrRoll(null);
+    }
+
+    function manualDiceMove(steps) {
+      if (isBusy) return;
+      checkSkipOrRoll(steps);
+    }
+
+    function checkSkipOrRoll(forcedSteps) {
+      const t = teams[currentTurn];
+      if (t.skipTurn) {
+        isBusy = true;
+        updateTurnUI();
+        showEvent(
+          '💤',
+          '休息回合提示',
+          '#e2e8f0',
+          `${t.name} 本回合正在休息！`,
+          '因為上一回合停留在圖書館或錯別字急診室，本回合需休息一次。',
+          [
+            {
+              text: '完成休息並換下一組 ▶',
+              bg: '#1e293b',
+              color: '#ffffff',
+              fn: () => {
+                t.skipTurn = false;
+                pushLog(`💤 <strong style="color:${t.color}">${t.name}</strong> 完成休息，下回合恢復行動。`);
+                nextTurn();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      isBusy = true;
+      updateTurnUI();
+
+      if (forcedSteps !== null) {
+        const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        document.getElementById('diceVisual').textContent = faces[forcedSteps - 1];
+        pushLog(`🎲 <strong style="color:${t.color}">${t.name}</strong> 擲出了 <strong>${forcedSteps} 點</strong>！`);
+        moveSteps(forcedSteps);
+        return;
+      }
+
+      const cube = document.getElementById('diceVisual');
+      const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+      cube.classList.add('shaking');
+      let ticks = 0;
+
+      const timer = setInterval(() => {
+        cube.textContent = faces[Math.floor(Math.random() * 6)];
+        sfx('dice');
+        ticks++;
+        if (ticks >= 11) {
+          clearInterval(timer);
+          cube.classList.remove('shaking');
+          const res = Math.floor(Math.random() * 6) + 1;
+          cube.textContent = faces[res - 1];
+          pushLog(`🎲 <strong style="color:${t.color}">${t.name}</strong> 擲出了 <strong>${res} 點</strong>！`);
+          moveSteps(res);
+        }
+      }, 75);
+    }
+
+    function moveSteps(steps) {
+      const t = teams[currentTurn];
+      const total = BOARD_TILES.length;
+      const dir = steps >= 0 ? 1 : -1;
+      let left = Math.abs(steps);
+
+      document.querySelectorAll('.tile').forEach(el => el.classList.remove('landed-glow'));
+
+      const stepTimer = setInterval(() => {
+        if (left <= 0) {
+          clearInterval(stepTimer);
+          const tileEl = document.getElementById(`tile_${t.pos}`);
+          if (tileEl) tileEl.classList.add('landed-glow');
+          onLandTile(t.pos);
+          return;
+        }
+
+        const prev = t.pos;
+        t.pos = (t.pos + dir + total) % total;
+        left--;
+
+        // 經過起點 (19 -> 0 且不是剛好停在 0)
+        if (dir === 1 && prev === total - 1 && t.pos === 0 && left > 0) {
+          t.money += 200;
+          sfx('coin');
+          pushLog(`🚩 <strong style="color:${t.color}">${t.name}</strong> 經過起點，領取獎學金 <strong>+$200</strong>！`);
+          renderSidebar();
+        }
+
+        renderPawns();
+        const pawn = document.getElementById(`pawn_${t.id}`);
+        if (pawn) {
+          pawn.classList.add('hop');
+          setTimeout(() => pawn.classList.remove('hop'), 130);
+        }
+        sfx('step');
+      }, 220);
+    }
+
+    /* ============================================================================
+       9. 抵達格子處理
+       ============================================================================ */
+    function onLandTile(tileId) {
+      const tile = BOARD_TILES[tileId];
+      const t = teams[currentTurn];
+      const st = tileStates[tileId];
+
+      if (tile.type === 'start') {
+        t.money += 200;
+        sfx('coin');
+        showEvent('🏁', '起點 START', '#fde047', `${t.name} 停留在起點！`, '獲得文昌獎學金 <strong>+$200 語文幣</strong>！', [
+          { text: '開心領取 ▶', bg: '#f59e0b', color: '#ffffff', fn: () => {
+            pushLog(`🏁 <strong style="color:${t.color}">${t.name}</strong> 停留在起點，獲得 <strong>+$200</strong>！`);
+            nextTurn();
+          }}
+        ]);
+      } else if (tile.type === 'library') {
+        t.money += 50;
+        t.skipTurn = true;
+        sfx('coin');
+        showEvent('📚', '語文圖書館', '#bbf7d0', `${t.name} 走進語文圖書館！`, '獲得閱讀獎勵金 <strong>+$50</strong>，並專心看書休息一回合（下回合暫停一次）。', [
+          { text: '確定 ▶', bg: '#16a34a', color: '#ffffff', fn: () => {
+            pushLog(`📚 <strong style="color:${t.color}">${t.name}</strong> 在語文圖書館閱讀，獲得 +$50（下回合休息）。`);
+            nextTurn();
+          }}
+        ]);
+      } else if (tile.type === 'clinic') {
+        showEvent(
+          '🏥',
+          '錯別字急診室',
+          '#fecdd3',
+          `${t.name} 進入錯別字急診室！`,
+          '你們可以選擇休息一回合，或者立即挑戰一道「形近字」題目，答對即可馬上畢業離開（不需暫停）！',
+          [
+            {
+              text: '💤 休息一回合',
+              bg: '#f1f5f9',
+              color: '#0f172a',
+              fn: () => {
+                t.skipTurn = true;
+                pushLog(`🏥 <strong style="color:${t.color}">${t.name}</strong> 在錯別字急診室休息一回合。`);
+                nextTurn();
+              }
+            },
+            {
+              text: '⚡ 答對「形近字」題立即畢業！',
+              bg: '#e11d48',
+              color: '#ffffff',
+              fn: () => openQuiz('clinic', tileId)
+            }
+          ]
+        );
+      } else if (tile.type === 'chance' || tile.type === 'fate') {
+        drawCard(tile.type);
+      } else if (tile.type === 'prop') {
+        if (st.owner === null) {
+          openQuiz('buy', tileId);
+        } else if (st.owner === currentTurn) {
+          if (st.level < 2) {
+            openQuiz('upgrade', tileId);
+          } else {
+            showEvent('🏰', '最高級文學城堡', '#ddd6fe', `${tile.name} 已是最高級城堡！`, '全隊在自家城堡裏愉快地朗讀古詩，安全度過本回合！', [
+              { text: '繼續遊戲 ▶', bg: '#7c3aed', color: '#ffffff', fn: () => {
+                pushLog(`🏰 <strong style="color:${t.color}">${t.name}</strong> 巡視自家最高級文學城堡「${tile.name}」。`);
+                nextTurn();
+              }}
+            ]);
+          }
+        } else {
+          handleEnemyLand(tileId);
+        }
+      }
+    }
+
+    /* ============================================================================
+       10. 機會卡與命運卡抽卡
+       ============================================================================ */
+    function drawCard(type) {
+      sfx('card');
+      const isChance = type === 'chance';
+      const deck = isChance ? CHANCE_CARDS : FATE_CARDS;
+      const card = deck[Math.floor(Math.random() * deck.length)];
+      const t = teams[currentTurn];
+
+      showEvent(
+        isChance ? '❓' : '⚡',
+        isChance ? '機會卡' : '命運卡',
+        isChance ? '#fed7aa' : '#c7d2fe',
+        card.title,
+        card.desc,
+        [
+          {
+            text: '執行卡片效果 ▶',
+            bg: isChance ? '#ea580c' : '#4338ca',
+            color: '#ffffff',
+            fn: () => {
+              if (card.money) {
+                t.money = Math.max(0, t.money + card.money);
+                sfx(card.money > 0 ? 'coin' : 'err');
+                pushLog(`${isChance ? '❓' : '⚡'} <strong style="color:${t.color}">${t.name}</strong> 抽中「${card.title}」（${card.money > 0 ? '+' : ''}$${card.money}）。`);
+                nextTurn();
+              } else if (card.shield) {
+                t.shields += 1;
+                sfx('ok');
+                pushLog(`🛡️ <strong style="color:${t.color}">${t.name}</strong> 獲得一張「免答金牌」！`);
+                nextTurn();
+              } else if (card.allBonus) {
+                teams.forEach(team => team.money += card.allBonus);
+                sfx('coin');
+                pushLog(`🎉 <strong>全班成語接龍成功！</strong>所有組別各獲 <strong>+$${card.allBonus}</strong>！`);
+                nextTurn();
+              } else if (card.gotoStart) {
+                t.pos = 0;
+                t.money += 200;
+                sfx('coin');
+                renderPawns();
+                pushLog(`🚀 <strong style="color:${t.color}">${t.name}</strong> 直飛起點，領取 <strong>+$200</strong>！`);
+                nextTurn();
+              } else if (card.gotoClinic) {
+                t.pos = 15;
+                t.skipTurn = true;
+                sfx('err');
+                renderPawns();
+                pushLog(`🏥 <strong style="color:${t.color}">${t.name}</strong> 被送往錯別字急診室（下回合休息）。`);
+                nextTurn();
+              } else if (card.move) {
+                pushLog(`🎲 <strong style="color:${t.color}">${t.name}</strong> 因卡片效果移動 ${card.move} 步！`);
+                moveSteps(card.move);
+              } else {
+                nextTurn();
+              }
+            }
+          }
+        ]
+      );
+    }
+
+    function showEvent(emoji, tag, tagBg, title, descHtml, buttons) {
+      document.getElementById('eventEmoji').textContent = emoji;
+      const tagEl = document.getElementById('eventTag');
+      tagEl.textContent = tag;
+      tagEl.style.background = tagBg;
+      document.getElementById('eventTitle').textContent = title;
+      document.getElementById('eventDesc').innerHTML = descHtml;
+
+      const wrap = document.getElementById('eventBtns');
+      wrap.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-action';
+        btn.style.background = b.bg;
+        btn.style.color = b.color;
+        btn.textContent = b.text;
+        btn.onclick = () => {
+          closeModal('eventModal');
+          b.fn();
+        };
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById('eventModal').classList.add('open');
+    }
+
+    /* ============================================================================
+       11. 100 題庫抽題與答題互動邏輯
+       ============================================================================ */
+    function pickQuestion(catName, diffName) {
+      // 篩選符合分類與難度且尚未出過的題目
+      let candidates = QUESTION_BANK_100.filter(q =>
+        (!catName || q.category === catName) &&
+        (!diffName || q.difficulty === diffName) &&
+        !usedQuestionIds.has(q.id)
+      );
+
+      // 若該分類難度已出完，則放寬為同分類任意難度
+      if (candidates.length === 0 && catName) {
+        candidates = QUESTION_BANK_100.filter(q => q.category === catName && !usedQuestionIds.has(q.id));
+      }
+
+      // 若全題庫 100 題皆已出過一輪，重置已出題紀錄
+      if (candidates.length === 0) {
+        usedQuestionIds.clear();
+        candidates = QUESTION_BANK_100.filter(q => !catName || q.category === catName);
+      }
+
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      usedQuestionIds.add(chosen.id);
+      return chosen;
+    }
+
+    function openQuiz(mode, tileId) {
+      const tile = BOARD_TILES[tileId];
+      const st = tileStates[tileId];
+
+      let targetCat = tile.cat || null;
+      let targetDiff = '基礎';
+
+      if (mode === 'buy') targetDiff = '基礎';
+      else if (mode === 'upgrade') targetDiff = '進階';
+      else if (mode === 'halve') targetDiff = '高難度';
+      else if (mode === 'clinic') {
+        targetCat = '形近字';
+        targetDiff = '基礎';
+      }
+
+      const q = pickQuestion(targetCat, targetDiff);
+
+      // 打亂選項順序並追蹤正確答案索引
+      const optObjs = q.options.map((text, idx) => ({ text, isAns: idx === q.answer }));
+      const shuffledOpts = shuffle(optObjs);
+      const ansIdx = shuffledOpts.findIndex(o => o.isAns);
+
+      currentQuiz = {
+        mode,
+        tileId,
+        q,
+        shuffledOpts,
+        ansIdx,
+        done: false
+      };
+
+      const modePill = document.getElementById('quizModePill');
+      const locMeta = document.getElementById('quizLocationMeta');
+
+      if (mode === 'buy') {
+        modePill.textContent = '🏡 買地語文挑戰';
+        modePill.style.background = '#86efac';
+        locMeta.textContent = `無主地產：${tile.name}（地價 $${tile.price} ｜ 基礎過路費 $${tile.rent}）`;
+      } else if (mode === 'upgrade') {
+        const cost = Math.round(tile.price * 0.5);
+        const nextHouse = st.level === 0 ? '小書屋 🏠' : '文學城堡 🏰';
+        modePill.textContent = '🔨 起屋升級挑戰';
+        modePill.style.background = '#ddd6fe';
+        locMeta.textContent = `自家地產：${tile.name}（答對可花 $${cost} 蓋起「${nextHouse}」）`;
+      } else if (mode === 'halve') {
+        const ownerName = teams[st.owner].name;
+        const full = getRent(tileId);
+        modePill.textContent = '🛡️ 過路費減半挑戰';
+        modePill.style.background = '#fde047';
+        locMeta.textContent = `踩中「${ownerName}」的 ${tile.name}！原過路費 $${full}，答對只需付 $${Math.round(full / 2)}！`;
+      } else if (mode === 'clinic') {
+        modePill.textContent = '🏥 錯別字急診室畢業考';
+        modePill.style.background = '#fecdd3';
+        locMeta.textContent = `答對這道「形近字」題目，即可馬上畢業離開（不需暫停）！`;
+      }
+
+      document.getElementById('quizCatPill').textContent = q.category;
+      document.getElementById('quizDiffPill').textContent = q.difficulty;
+      document.getElementById('quizIdLabel').textContent = `題庫編號 #${q.id} / 100`;
+      document.getElementById('quizQuestionText').textContent = q.question;
+
+      const grid = document.getElementById('quizOptionsGrid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      shuffledOpts.forEach((o, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.id = `opt_${i}`;
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${o.text}</span>`;
+        btn.onclick = () => checkQuizChoice(i);
+        grid.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('quizExpBox');
+      expBox.className = 'exp-box';
+      expBox.innerHTML = '';
+
+      document.getElementById('quizFooter').innerHTML = '';
+      document.getElementById('quizModal').classList.add('open');
+    }
+
+    function checkQuizChoice(chosen) {
+      if (!currentQuiz || currentQuiz.done) return;
+      currentQuiz.done = true;
+
+      const { mode, tileId, q, ansIdx } = currentQuiz;
+      const isCorrect = chosen === ansIdx;
+      const tile = BOARD_TILES[tileId];
+      const st = tileStates[tileId];
+      const t = teams[currentTurn];
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt_${i}`);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === ansIdx) btn.classList.add('correct');
+        else if (i === chosen && !isCorrect) btn.classList.add('wrong');
+      }
+
+      const expBox = document.getElementById('quizExpBox');
+      const footer = document.getElementById('quizFooter');
+      expBox.classList.add('show');
+
+      if (isCorrect) {
+        sfx('ok');
+        expBox.classList.add('exp-ok');
+
+        if (mode === 'buy') {
+          const canBuy = t.money >= tile.price;
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">🎉 答對了！獲得買地資格！</div>
+            <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+            <div style="font-size:0.92rem; font-weight:900; color:#1d4ed8;">${canBuy ? `目前語文幣 $${t.money}，是否花費 $${tile.price} 買下「${tile.name}」？` : `可惜目前現金不足（需要 $${tile.price}），無法購買。`}</div>
+          `;
+          if (canBuy) {
+            footer.innerHTML = `
+              <button class="btn-action" style="background:#f1f5f9;" onclick="finishQuiz('放棄購買「${tile.name}」')">暫不購買</button>
+              <button class="btn-action" style="background:#16a34a; color:#ffffff;" onclick="executeBuy(${tileId})">🏡 買下地皮 (-$${tile.price})</button>
+            `;
+          } else {
+            footer.innerHTML = `<button class="btn-action" style="background:#0f172a; color:#ffffff;" onclick="finishQuiz('現金不足無法購買「${tile.name}」')">確定繼續 ▶</button>`;
+          }
+        } else if (mode === 'upgrade') {
+          const cost = Math.round(tile.price * 0.5);
+          const bName = st.level === 0 ? '小書屋 🏠' : '文學城堡 🏰';
+          const canUpg = t.money >= cost;
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">🎉 答對了！獲得起屋升級資格！</div>
+            <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+            <div style="font-size:0.92rem; font-weight:900; color:#6d28d9;">${canUpg ? `是否花費 $${cost} 蓋起「${bName}」？` : `目前現金不足（需要 $${cost}），暫無法升級。`}</div>
+          `;
+          if (canUpg) {
+            footer.innerHTML = `
+              <button class="btn-action" style="background:#f1f5f9;" onclick="finishQuiz('暫不升級「${tile.name}」')">暫不升級</button>
+              <button class="btn-action" style="background:#7c3aed; color:#ffffff;" onclick="executeUpgrade(${tileId})">🔨 立即起屋 (-$${cost})</button>
+            `;
+          } else {
+            footer.innerHTML = `<button class="btn-action" style="background:#0f172a; color:#ffffff;" onclick="finishQuiz('現金不足無法升級「${tile.name}」')">確定繼續 ▶</button>`;
+          }
+        } else if (mode === 'halve') {
+          const full = getRent(tileId);
+          const half = Math.round(full / 2);
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">🛡️ 挑戰成功！過路費減半！</div>
+            <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+            <div style="font-size:0.92rem; font-weight:900; color:#047857;">原本需付 $${full}，現在只需付 <strong>$${half}</strong> 給「${teams[st.owner].name}」！</div>
+          `;
+          footer.innerHTML = `<button class="btn-action" style="background:#059669; color:#ffffff;" onclick="executePayRent(${tileId}, ${half})">支付減半過路費 ($${half}) ▶</button>`;
+        } else if (mode === 'clinic') {
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">🎓 恭喜畢業！成功離開錯別字急診室！</div>
+            <div style="font-size:0.9rem; font-weight:700;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+          `;
+          footer.innerHTML = `<button class="btn-action" style="background:#16a34a; color:#ffffff;" onclick="finishQuiz('在錯別字急診室答對形近字題順利畢業')">確定繼續 ▶</button>`;
+        }
+      } else {
+        sfx('err');
+        expBox.classList.add('exp-err');
+
+        if (mode === 'buy' || mode === 'upgrade') {
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">😅 差一點點！本回合無法${mode === 'buy' ? '買地' : '起屋'}。</div>
+            <div style="font-size:0.9rem; font-weight:700;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+          `;
+          footer.innerHTML = `<button class="btn-action" style="background:#0f172a; color:#ffffff;" onclick="finishQuiz('答錯題目，錯過了「${tile.name}」的機會')">記住解析並繼續 ▶</button>`;
+        } else if (mode === 'halve') {
+          const full = getRent(tileId);
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">😅 減半挑戰失敗，需支付全額過路費！</div>
+            <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+            <div style="font-size:0.92rem; font-weight:900; color:#b91c1c;">需向「${teams[st.owner].name}」支付全額過路費 <strong>$${full}</strong>。</div>
+          `;
+          footer.innerHTML = `<button class="btn-action" style="background:#dc2626; color:#ffffff;" onclick="executePayRent(${tileId}, ${full})">支付全額過路費 ($${full}) ▶</button>`;
+        } else if (mode === 'clinic') {
+          t.skipTurn = true;
+          expBox.innerHTML = `
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:4px;">😅 答錯了，需在錯別字急診室休息一回合！</div>
+            <div style="font-size:0.9rem; font-weight:700;">💡 <strong>老師解析：</strong>${q.explanation}</div>
+          `;
+          footer.innerHTML = `<button class="btn-action" style="background:#0f172a; color:#ffffff;" onclick="finishQuiz('在錯別字急診室答錯題目，需休息一回合')">確定 ▶</button>`;
+        }
+      }
+    }
+
+    function executeBuy(tileId) {
+      const tile = BOARD_TILES[tileId];
+      const t = teams[currentTurn];
+      t.money -= tile.price;
+      tileStates[tileId].owner = currentTurn;
+      sfx('coin');
+      closeModal('quizModal');
+      pushLog(`🏡 <strong style="color:${t.color}">${t.name}</strong> 答對題目買下「<strong>${tile.name}</strong>」（-$${tile.price}）！`);
+      nextTurn();
+    }
+
+    function executeUpgrade(tileId) {
+      const tile = BOARD_TILES[tileId];
+      const t = teams[currentTurn];
+      const cost = Math.round(tile.price * 0.5);
+      t.money -= cost;
+      tileStates[tileId].level += 1;
+      const bName = tileStates[tileId].level === 1 ? '小書屋 🏠' : '文學城堡 🏰';
+      sfx('coin');
+      closeModal('quizModal');
+      pushLog(`🔨 <strong style="color:${t.color}">${t.name}</strong> 把「${tile.name}」升級為 <strong>${bName}</strong>（-$${cost}）！`);
+      nextTurn();
+    }
+
+    function finishQuiz(msg) {
+      const t = teams[currentTurn];
+      closeModal('quizModal');
+      pushLog(`📝 <strong style="color:${t.color}">${t.name}</strong> ${msg}。`);
+      nextTurn();
+    }
+
+    /* ============================================================================
+       12. 踩中對手地皮處理
+       ============================================================================ */
+    function handleEnemyLand(tileId) {
+      const tile = BOARD_TILES[tileId];
+      const st = tileStates[tileId];
+      const t = teams[currentTurn];
+      const owner = teams[st.owner];
+      const fullRent = getRent(tileId);
+
+      const btns = [
+        {
+          text: `💸 直接支付全額 ($${fullRent})`,
+          bg: '#f1f5f9',
+          color: '#0f172a',
+          fn: () => executePayRent(tileId, fullRent)
+        },
+        {
+          text: `⚔️ 挑戰高難度題（過路費減半至 $${Math.round(fullRent / 2)}！）`,
+          bg: '#f59e0b',
+          color: '#0f172a',
+          fn: () => openQuiz('halve', tileId)
+        }
+      ];
+
+      if (t.shields > 0) {
+        btns.unshift({
+          text: `🛡️ 使用「免答金牌」免付過路費（剩 ${t.shields} 張）`,
+          bg: '#16a34a',
+          color: '#ffffff',
+          fn: () => {
+            t.shields -= 1;
+            sfx('ok');
+            pushLog(`🛡️ <strong style="color:${t.color}">${t.name}</strong> 使用免答金牌，免付 <strong>${owner.name}</strong> 過路費 $${fullRent}！`);
+            nextTurn();
+          }
+        });
+      }
+
+      showEvent(
+        '⚠️',
+        '踩中對手地產！',
+        '#fecdd3',
+        `走進了「${owner.name}」的 ${tile.name}！`,
+        `目前過路費為 <strong>$${fullRent} 語文幣</strong>。你們可以直接支付，或挑戰一道高難度語文題爭取<strong>過路費減半</strong>！`,
+        btns
+      );
+    }
+
+    function executePayRent(tileId, amount) {
+      const tile = BOARD_TILES[tileId];
+      const st = tileStates[tileId];
+      const payer = teams[currentTurn];
+      const receiver = teams[st.owner];
+
+      const paid = Math.min(payer.money, amount);
+      payer.money -= paid;
+      receiver.money += paid;
+      sfx('coin');
+
+      closeModal('quizModal');
+      pushLog(`💸 <strong style="color:${payer.color}">${payer.name}</strong> 經過「${tile.name}」，支付過路費 <strong>$${paid}</strong> 給 <strong style="color:${receiver.color}">${receiver.name}</strong>。`);
+      nextTurn();
+    }
+
+    function nextTurn() {
+      isBusy = false;
+      currentTurn = (currentTurn + 1) % teamCount;
+      if (currentTurn === 0) roundNumber++;
+      renderBoard();
+      renderSidebar();
+      updateTurnUI();
+    }
+
+    /* ============================================================================
+       13. 100 題庫預覽器、自訂隊名與結算頒獎台
+       ============================================================================ */
+    let activeBankFilter = '全部';
+
+    function openBankModal() {
+      const cats = ['全部', '重組句子', '形近字', '修辭', '標點符號運用', '排句成段', '寫作手法', '文章體裁辨析'];
+      const chipWrap = document.getElementById('bankFilterChips');
+      chipWrap.innerHTML = '';
+
+      cats.forEach(c => {
+        const count = c === '全部' ? QUESTION_BANK_100.length : QUESTION_BANK_100.filter(q => q.category === c).length;
+        const btn = document.createElement('button');
+        btn.className = `filter-chip ${activeBankFilter === c ? 'active' : ''}`;
+        btn.textContent = `${c} (${count})`;
+        btn.onclick = () => {
+          activeBankFilter = c;
+          openBankModal();
+        };
+        chipWrap.appendChild(btn);
+      });
+
+      const listWrap = document.getElementById('bankItemsList');
+      listWrap.innerHTML = '';
+      const filtered = activeBankFilter === '全部'
+        ? QUESTION_BANK_100
+        : QUESTION_BANK_100.filter(q => q.category === activeBankFilter);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      filtered.forEach(q => {
+        const div = document.createElement('div');
+        div.className = 'bank-item';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:900; color:#1e3a8a; margin-bottom:4px;">
+            <span>#${q.id} ｜ ${q.category}（${q.difficulty}）</span>
+            <span style="color:#16a34a;">正確答案：${letters[q.answer]}. ${q.options[q.answer]}</span>
+          </div>
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px; white-space:pre-line;">${q.question}</div>
+          <div style="font-size:0.82rem; color:#475569;">💡 解析：${q.explanation}</div>
+        `;
+        listWrap.appendChild(div);
+      });
+
+      document.getElementById('bankModal').classList.add('open');
+    }
+
+    function openEditTeamsModal() {
+      const wrap = document.getElementById('teamInputsWrap');
+      wrap.innerHTML = '';
+      teams.forEach((t, idx) => {
+        wrap.innerHTML += `
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:1.5rem;">${t.icon}</span>
+            <input type="text" id="tNameInput_${idx}" value="${t.name}" maxlength="8"
+              style="width:100%; border:2px solid #cbd5e1; border-radius:10px; padding:8px 12px; font-weight:900; font-size:1rem;" />
+          </div>
+        `;
+      });
+      document.getElementById('editTeamsModal').classList.add('open');
+    }
+
+    function saveEditedTeams() {
+      teams.forEach((t, idx) => {
+        const val = document.getElementById(`tNameInput_${idx}`).value.trim();
+        if (val) t.name = val;
+      });
+      closeModal('editTeamsModal');
+      renderBoard();
+      renderSidebar();
+      updateTurnUI();
+      pushLog(`✏️ 老師已更新各組隊伍名稱。`);
+    }
+
+    function openPodiumModal() {
+      const ranked = teams.map((t, idx) => ({
+        ...t,
+        worth: getNetWorth(idx),
+        lands: BOARD_TILES.filter((_, tid) => tileStates[tid].owner === idx).length
+      })).sort((a, b) => b.worth - a.worth);
+
+      const medals = ['🥇 冠軍', '🥈 亞軍', '🥉 季軍', '🏅 優異獎'];
+      const wrap = document.getElementById('podiumRankingWrap');
+      wrap.innerHTML = '';
+
+      ranked.forEach((t, rIdx) => {
+        wrap.innerHTML += `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-radius:14px; border:2px solid ${rIdx === 0 ? '#facc15' : '#cbd5e1'}; background:${rIdx === 0 ? '#fefce8' : '#f8fafc'};">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:1.15rem; font-weight:900;">${medals[rIdx] || ''}</span>
+              <span style="font-size:1.5rem;">${t.icon}</span>
+              <div>
+                <div style="font-weight:900; font-size:1.05rem; color:${t.color};">${t.name}</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#475569;">現金 $${t.money} ｜ 擁有 ${t.lands} 塊語文地產</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.75rem; font-weight:800; color:#64748b;">總資產</div>
+              <div style="font-size:1.45rem; font-weight:900; color:#d97706;">$${t.worth}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      sfx('ok');
+      document.getElementById('podiumModal').classList.add('open');
+    }
+
+    // 支援鍵盤空白鍵快速擲骰
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        const anyOpen = Array.from(document.querySelectorAll('.modal-overlay')).some(m => m.classList.contains('open'));
+        if (!anyOpen && !isBusy) {
+          e.preventDefault();
+          handleRollDice();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', initGame);
+  </script>
+
+</body></html>
