@@ -1,0 +1,1632 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竹簡通假字解碼閣：中一文言文通假字闖關遊戲（20 題）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文宋體與黑體字型，營造典雅書卷風格 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@500;600;700;900&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xuanBg: '#F8F5EE',
+            cardWhite: '#FFFFFF',
+            bambooMain: '#1E4D40',
+            bambooDark: '#123229',
+            bambooSoft: '#E3EFEA',
+            cinnabarMain: '#A63A2A',
+            cinnabarSoft: '#F9E6E2',
+            ochreMain: '#B7791F',
+            ochreSoft: '#FEF3C7',
+            slateInk: '#1F2937'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang HK"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Noto Sans TC"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #E8E3D5 0%, #F8F5EE 38%, #FCFBF8 100%);
+      color: #1F2937;
+      font-family: 'Noto Sans TC', 'PingFang HK', sans-serif;
+    }
+    .font-classical {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+    }
+
+    /* 書卷風自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ECE7DA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8B09E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8F8776;
+    }
+
+    /* 遊戲立體互動按鈕 */
+    .scroll-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .scroll-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .scroll-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* 答對脈衝動畫 */
+    @keyframes popSeal {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .animate-seal {
+      animation: popSeal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 答錯震動動畫 */
+    @keyframes shakeScroll {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-scroll-shake {
+      animation: shakeScroll 0.38s ease-in-out;
+    }
+
+    /* 印章微浮動 */
+    @keyframes floatSeal {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-float {
+      animation: floatSeal 2.6s ease-in-out infinite;
+    }
+
+    /* 慶祝禮花 Canvas */
+    #victory-canvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", "PingFang HK", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.left-1\/2{left:50%}.top-0{top:0px}.top-20{top:5rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:0.125rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-32{height:8rem}.h-4{height:1rem}.h-9{height:2.25rem}.h-full{height:100%}.h-7{height:1.75rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-32{width:8rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-\[94\%\]{width:94%}.w-full{width:100%}.w-px{width:1px}.w-8{width:2rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-sm{border-radius:0.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-bambooMain{--tw-border-opacity:1;border-color:rgb(30 77 64 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-700\/30{border-color:rgb(4 120 87 / 0.3)}.border-emerald-800\/60{border-color:rgb(6 95 70 / 0.6)}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-200\/90{border-color:rgb(231 229 228 / 0.9)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-stone-600\/70{border-color:rgb(87 83 78 / 0.7)}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.bg-bambooMain{--tw-bg-opacity:1;background-color:rgb(30 77 64 / var(--tw-bg-opacity, 1))}.bg-bambooSoft{--tw-bg-opacity:1;background-color:rgb(227 239 234 / var(--tw-bg-opacity, 1))}.bg-bambooSoft\/50{background-color:rgb(227 239 234 / 0.5)}.bg-bambooSoft\/55{background-color:rgb(227 239 234 / 0.55)}.bg-bambooSoft\/70{background-color:rgb(227 239 234 / 0.7)}.bg-bambooSoft\/80{background-color:rgb(227 239 234 / 0.8)}.bg-cinnabarMain{--tw-bg-opacity:1;background-color:rgb(166 58 42 / var(--tw-bg-opacity, 1))}.bg-cinnabarSoft\/50{background-color:rgb(249 230 226 / 0.5)}.bg-cinnabarSoft\/55{background-color:rgb(249 230 226 / 0.55)}.bg-cinnabarSoft\/65{background-color:rgb(249 230 226 / 0.65)}.bg-ochreMain{--tw-bg-opacity:1;background-color:rgb(183 121 31 / var(--tw-bg-opacity, 1))}.bg-ochreSoft{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-ochreSoft\/60{background-color:rgb(254 243 199 / 0.6)}.bg-ochreSoft\/65{background-color:rgb(254 243 199 / 0.65)}.bg-ochreSoft\/75{background-color:rgb(254 243 199 / 0.75)}.bg-ochreSoft\/80{background-color:rgb(254 243 199 / 0.8)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-xuanBg{--tw-bg-opacity:1;background-color:rgb(248 245 238 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-stone-800\/80{background-color:rgb(41 37 36 / 0.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-bambooDark{--tw-gradient-from:#123229 var(--tw-gradient-from-position);--tw-gradient-to:rgb(18 50 41 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-bambooMain{--tw-gradient-from:#1E4D40 var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 77 64 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-bambooSoft{--tw-gradient-from:#E3EFEA var(--tw-gradient-from-position);--tw-gradient-to:rgb(227 239 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-bambooSoft\/70{--tw-gradient-from:rgb(227 239 234 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(227 239 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cinnabarMain{--tw-gradient-from:#A63A2A var(--tw-gradient-from-position);--tw-gradient-to:rgb(166 58 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-ochreMain{--tw-gradient-from:#B7791F var(--tw-gradient-from-position);--tw-gradient-to:rgb(183 121 31 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emerald-900{--tw-gradient-to:rgb(6 78 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #064e3b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-700{--tw-gradient-to:#b45309 var(--tw-gradient-to-position)}.to-emerald-800{--tw-gradient-to:#065f46 var(--tw-gradient-to-position)}.to-emerald-900{--tw-gradient-to:#064e3b var(--tw-gradient-to-position)}.to-ochreSoft{--tw-gradient-to:#FEF3C7 var(--tw-gradient-to-position)}.to-ochreSoft\/60{--tw-gradient-to:rgb(254 243 199 / 0.6) var(--tw-gradient-to-position)}.to-red-700{--tw-gradient-to:#b91c1c var(--tw-gradient-to-position)}.to-stone-800{--tw-gradient-to:#292524 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-bambooDark{--tw-text-opacity:1;color:rgb(18 50 41 / var(--tw-text-opacity, 1))}.text-bambooMain{--tw-text-opacity:1;color:rgb(30 77 64 / var(--tw-text-opacity, 1))}.text-cinnabarMain{--tw-text-opacity:1;color:rgb(166 58 42 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-ochreMain{--tw-text-opacity:1;color:rgb(183 121 31 / var(--tw-text-opacity, 1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-emerald-300{--tw-ring-opacity:1;--tw-ring-color:rgb(110 231 183 / var(--tw-ring-opacity, 1))}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-amber-200 *::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-bambooDark *::selection{--tw-text-opacity:1;color:rgb(18 50 41 / var(--tw-text-opacity, 1))}.selection\:bg-amber-200::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-bambooDark::selection{--tw-text-opacity:1;color:rgb(18 50 41 / var(--tw-text-opacity, 1))}.hover\:border-ochreMain:hover{--tw-border-opacity:1;border-color:rgb(183 121 31 / var(--tw-border-opacity, 1))}.hover\:bg-bambooDark:hover{--tw-bg-opacity:1;background-color:rgb(18 50 41 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-bambooSoft:hover{--tw-bg-opacity:1;background-color:rgb(227 239 234 / var(--tw-bg-opacity, 1))}.hover\:bg-ochreSoft\/35:hover{background-color:rgb(254 243 199 / 0.35)}.hover\:from-amber-800:hover{--tw-gradient-from:#92400e var(--tw-gradient-from-position);--tw-gradient-to:rgb(146 64 14 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-bambooDark:hover{--tw-gradient-from:#123229 var(--tw-gradient-from-position);--tw-gradient-to:rgb(18 50 41 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-bambooSoft:hover{--tw-gradient-from:#E3EFEA var(--tw-gradient-from-position);--tw-gradient-to:rgb(227 239 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-red-800:hover{--tw-gradient-from:#991b1b var(--tw-gradient-from-position);--tw-gradient-to:rgb(153 27 27 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-900:hover{--tw-gradient-to:#78350f var(--tw-gradient-to-position)}.hover\:to-emerald-950:hover{--tw-gradient-to:#022c22 var(--tw-gradient-to-position)}.hover\:to-red-900:hover{--tw-gradient-to:#7f1d1d var(--tw-gradient-to-position)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-bambooDark:hover{--tw-text-opacity:1;color:rgb(18 50 41 / var(--tw-text-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-11{height:2.75rem}.sm\:h-3\.5{height:0.875rem}.sm\:h-8{height:2rem}.sm\:w-11{width:2.75rem}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-1\.5{gap:0.375rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[21px\]{font-size:21px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-bambooDark">
+
+  <!-- 過關禮花 Canvas -->
+  <canvas id="victory-canvas" width="730" height="359"></canvas>
+
+  <!-- 頂部固定（Sticky）指揮狀態列 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 左側標題與年級徽章 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-bambooMain to-emerald-900 text-white flex items-center justify-center shadow-sm shrink-0 border border-emerald-700/30 animate-float">
+          <span class="font-classical font-black text-xl select-none">通</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-bambooMain text-white tracking-wide">中一 S1 · 文言文基礎</span>
+            <h1 class="text-sm sm:text-lg font-black text-slate-800 tracking-tight font-classical">竹簡通假字解碼閣：闖關遊戲</h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 hidden sm:block">
+            涵蓋《論語》《世說新語》《木蘭詩》《愚公移山》等經典 ｜ 共 20 關 · 每關 5 分 · 滿分 100 分
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側儀表板：積分、連擊、字體切換、10分鐘限時計時器 -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+        <!-- 積分與連擊 -->
+        <div class="flex items-center gap-2 bg-ochreSoft/80 px-2.5 sm:px-3 py-1.5 rounded-2xl border border-amber-200">
+          <div class="flex items-center gap-1 text-xs sm:text-sm font-black text-amber-950">
+            <span>📜</span>
+            <span id="live-score">0</span>
+            <span class="text-[11px] font-bold text-ochreMain">分</span>
+          </div>
+          <div class="h-4 w-px bg-amber-300"></div>
+          <div id="combo-badge" class="flex items-center gap-1 text-xs sm:text-sm font-black text-cinnabarMain transition-transform">
+            <span>🔥</span>
+            <span id="live-combo">0</span>
+            <span class="text-[11px] font-bold">連對</span>
+          </div>
+        </div>
+
+        <!-- 標準字 / 大字體切換 -->
+        <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200" title="切換文字大小">
+          <button type="button" id="font-normal" class="px-2 py-1 text-xs font-bold rounded-lg bg-bambooMain text-white shadow-xs cursor-pointer">標準字</button>
+          <button type="button" id="font-large" class="px-2 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">大字體</button>
+        </div>
+
+        <!-- 10 分鐘限時挑戰計時器 -->
+        <div class="flex items-center gap-1.5 bg-xuanBg px-2.5 sm:px-3 py-1.5 rounded-2xl border border-stone-200">
+          <span class="text-sm sm:text-base select-none">⏱️</span>
+          <span id="timer-display" class="font-mono text-base sm:text-lg font-black text-bambooDark tracking-wider select-none">09:59</span>
+          <button id="btn-toggle-timer" type="button" class="ml-1 px-2 py-1 rounded-lg text-white text-xs font-bold transition cursor-pointer bg-amber-600 hover:bg-amber-700">
+            <span id="timer-btn-text">暫停</span>
+          </button>
+          <button id="btn-reset-timer" type="button" title="重設計時器" class="px-2 py-1 rounded-lg bg-white border border-stone-200 text-slate-600 hover:bg-stone-100 text-xs font-bold transition cursor-pointer">
+            重設
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 溫和視覺提示橫幅（替代 alert） -->
+  <div id="toast-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-4 py-3.5 transition-all duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span id="toast-icon" class="text-2xl leading-none mt-0.5">📜</span>
+        <div>
+          <h3 id="toast-title" class="font-black text-sm sm:text-base">書閣提示</h3>
+          <p id="toast-message" class="text-xs sm:text-sm mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <button type="button" id="btn-hide-toast" class="text-slate-400 hover:text-slate-700 p-1 rounded-xl font-black cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- 主遊戲舞台 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- 1. 可收合「📜 中一文言文通假字速查錦囊」 -->
+    <section aria-label="通假字速查錦囊" class="bg-white rounded-3xl shadow-xs border border-stone-200/90 overflow-hidden">
+      <button type="button" id="btn-toggle-guide" class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-bambooSoft/70 via-white to-ochreSoft/60 hover:from-bambooSoft transition cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-bambooMain text-white flex items-center justify-center text-lg shadow-xs shrink-0">📜</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-bambooDark">中一文言文「通假字」解碼錦囊（什麼是通假字？）</h2>
+            <p class="text-xs text-slate-600 mt-0.5">點擊展開／收合通假字判斷三大秘訣與中一高頻通假字對照表</p>
+          </div>
+        </div>
+        <span id="guide-chevron" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-bambooMain font-extrabold text-xs shrink-0">
+          展開錦囊 ▼
+        </span>
+      </button>
+
+      <div id="guide-body" class="hidden px-4 sm:px-6 pb-5 pt-3 border-t border-stone-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-2xl bg-bambooSoft/55 border border-emerald-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-bambooMain">
+            <span class="px-2 py-0.5 rounded-lg bg-bambooMain text-white text-xs">1. 什麼是通假字</span>
+            <span>「通」＝通用，「假」＝借用</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">古人在書寫時，常借用一個<strong>讀音相同或相近</strong>的字，來代替另一個本來應寫的字（本字）。解讀文言文時，必須還原成<strong>本字</strong>的意思。</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-ochreSoft/65 border border-amber-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-black text-amber-950">
+            <span class="px-2 py-0.5 rounded-lg bg-ochreMain text-white text-xs">2. 三大判斷方法</span>
+            <span>看字音、看部首、看文意</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">如果用某字的<strong>本義解釋不通</strong>，就試著找與它同音/音近或偏旁相關的字（如「說」同「悅」，「知」同「智」，「女」同「汝」）。</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-cinnabarSoft/55 border border-red-200 space-y-1 md:col-span-2">
+          <div class="flex items-center gap-1.5 font-black text-cinnabarMain">
+            <span class="px-2 py-0.5 rounded-lg bg-cinnabarMain text-white text-xs">3. 中一常見例字</span>
+            <span>快速溫習</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            <strong>說</strong>→悅（高興）　｜　<strong>女</strong>→汝（你）　｜　<strong>知</strong>→智（智慧）　｜　<strong>不</strong>→否（是否）　｜　<strong>帖</strong>→貼（黏貼）　｜　<strong>惠</strong>→慧（聰明）　｜　<strong>反</strong>→返（返回）　｜　<strong>但</strong>→只是（區分實詞與通假）
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 二十枚竹簡解鎖進度條 & 20 關卡傳送門 -->
+    <section aria-label="竹簡收集進度" class="bg-white rounded-3xl shadow-xs border border-stone-200/90 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🎋</span>
+          <h2 class="text-sm sm:text-base font-black text-slate-800">二十枚文言竹簡解鎖進度</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-bambooMain">
+          已解鎖竹簡：<span id="scrolls-count" class="text-cinnabarMain text-base font-black">0</span> / 20 枚
+        </div>
+      </div>
+
+      <!-- 視覺化竹簡進度軌道 -->
+      <div class="relative rounded-2xl bg-gradient-to-r from-bambooDark via-emerald-900 to-stone-800 border border-emerald-800/60 p-3 sm:p-4 overflow-hidden">
+        <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-xl sm:text-2xl select-none">🖋️</span>
+            <span class="text-[10px] font-bold text-emerald-200 mt-0.5">起卷</span>
+          </div>
+
+          <!-- 20 枚竹簡槽位 -->
+          <div id="scroll-track" class="flex-1 grid grid-cols-10 sm:grid-cols-20 gap-1 sm:gap-1.5 items-center"><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 1 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 2 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 3 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 4 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 5 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 6 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 7 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 8 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 9 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 10 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 11 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 12 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 13 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 14 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 15 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 16 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 17 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 18 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 19 關：未開啟"></div><div class="h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300" title="第 20 關：未開啟"></div></div>
+
+          <div class="flex flex-col items-center shrink-0">
+            <span class="text-xl sm:text-2xl select-none">🏛️</span>
+            <span class="text-[10px] font-bold text-amber-300 mt-0.5">成書</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20 關卡傳送門 -->
+      <div class="mt-3 pt-3 border-t border-stone-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+          <span class="font-bold">🧭 關卡傳送門（點擊題號可隨時檢視或跳轉）：</span>
+          <span class="hidden sm:inline">🟢 答對　🔴 答錯　🟩 當前關卡</span>
+        </div>
+        <div id="stage-map" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-bambooMain text-white ring-2 ring-emerald-300 scale-105 shadow-xs">1</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">2</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">3</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">4</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">5</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">6</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">7</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">8</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">9</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">10</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">11</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">12</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">13</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">14</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">15</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">16</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">17</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">18</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">19</button><button type="button" class="h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark">20</button></div>
+      </div>
+    </section>
+
+    <!-- 3. 單題互動闖關控制台（遊戲進行中顯示） -->
+    <section id="gameplay-section" aria-label="通假字挑戰控制台" class="bg-white rounded-3xl shadow-md border border-stone-200 p-5 sm:p-7 transition-all">
+      <!-- 關卡頂部標籤列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="current-stage-badge" class="px-3 py-1 rounded-full bg-bambooSoft text-bambooDark text-xs sm:text-sm font-black border border-emerald-200">第一卷：《論語》與先秦經典</span>
+          <span class="px-3 py-1 rounded-full bg-ochreSoft text-amber-950 text-xs sm:text-sm font-extrabold">
+            第 <span id="current-q-num">1</span> / 20 關（5 分）
+          </span>
+        </div>
+
+        <span id="current-q-status" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-bambooSoft text-bambooDark">🔖 請選出正確的通假字解釋</span>
+      </div>
+
+      <!-- 題目題幹區 -->
+      <div id="question-box" class="mb-6 space-y-2.5">
+        <div id="question-source" class="text-xs sm:text-sm font-bold text-ochreMain">出自《論語·學而》</div>
+        <h3 id="question-text" class="text-base sm:text-[21px] font-bold text-slate-800 leading-relaxed font-classical">「學而時習之，不亦「說」乎？」句中「說」字通哪一個字？意思是甚麼？</h3>
+      </div>
+
+      <!-- 四個選項卡片（桌面版雙欄，手機單欄） -->
+      <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6"><button type="button" class="scroll-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-stone-200 bg-white hover:border-ochreMain hover:bg-ochreSoft/35 cursor-pointer">
+          <span class="w-8 h-8 rounded-xl font-black text-sm sm:text-base flex items-center justify-center shrink-0 bg-stone-100 text-slate-700">A</span>
+          <span class="text-base sm:text-lg font-bold text-slate-800 tracking-wide flex-1">通「悅」，高興、愉快</span>
+          
+        </button><button type="button" class="scroll-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-stone-200 bg-white hover:border-ochreMain hover:bg-ochreSoft/35 cursor-pointer">
+          <span class="w-8 h-8 rounded-xl font-black text-sm sm:text-base flex items-center justify-center shrink-0 bg-stone-100 text-slate-700">B</span>
+          <span class="text-base sm:text-lg font-bold text-slate-800 tracking-wide flex-1">通「閱」，閱讀、翻看</span>
+          
+        </button><button type="button" class="scroll-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-stone-200 bg-white hover:border-ochreMain hover:bg-ochreSoft/35 cursor-pointer">
+          <span class="w-8 h-8 rounded-xl font-black text-sm sm:text-base flex items-center justify-center shrink-0 bg-stone-100 text-slate-700">C</span>
+          <span class="text-base sm:text-lg font-bold text-slate-800 tracking-wide flex-1">通「兌」，交換、兌換</span>
+          
+        </button><button type="button" class="scroll-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none border-stone-200 bg-white hover:border-ochreMain hover:bg-ochreSoft/35 cursor-pointer">
+          <span class="w-8 h-8 rounded-xl font-black text-sm sm:text-base flex items-center justify-center shrink-0 bg-stone-100 text-slate-700">D</span>
+          <span class="text-base sm:text-lg font-bold text-slate-800 tracking-wide flex-1">通「脫」，脫離、擺脫</span>
+          
+        </button></div>
+
+      <!-- 即時批改與白話解析面板（提交本題後顯示） -->
+      <div id="instant-feedback-box" class="hidden mb-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+        <div class="flex items-start gap-3">
+          <span id="feedback-emoji" class="text-2xl sm:text-3xl leading-none mt-0.5">📜</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <h4 id="feedback-heading" class="font-black text-base sm:text-lg">解碼成功！</h4>
+              <span id="feedback-relation-tag" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white border"></span>
+            </div>
+            <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed mt-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按鈕列 -->
+      <div class="pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="btn-prev-q" class="scroll-btn px-4 py-2.5 rounded-2xl border-2 border-stone-200 bg-white hover:bg-stone-50 text-slate-700 font-extrabold text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+          ◀ 上一關
+        </button>
+
+        <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+          <button type="button" id="btn-submit-q" class="scroll-btn flex-1 sm:flex-initial px-7 py-3 rounded-2xl bg-gradient-to-r from-bambooMain to-emerald-800 hover:from-bambooDark hover:to-emerald-950 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            🔖 蓋印確認（提交答案）
+          </button>
+
+          <button type="button" id="btn-next-q" class="hidden scroll-btn flex-1 sm:flex-initial px-7 py-3 rounded-2xl bg-gradient-to-r from-ochreMain to-amber-700 hover:from-amber-800 hover:to-amber-900 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            下一關 ▶
+          </button>
+
+          <button type="button" id="btn-finish-game" class="hidden scroll-btn flex-1 sm:flex-initial px-7 py-3 rounded-2xl bg-gradient-to-r from-cinnabarMain to-red-700 hover:from-red-800 hover:to-red-900 text-white font-black text-base sm:text-lg shadow-md cursor-pointer">
+            🏆 完成全卷，查看總分！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 通關總評與四大篇目維度診斷報告（完成全部 20 題後顯示） -->
+    <section id="result-lobby" aria-label="通假字能力評估報告" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-emerald-200 p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-stone-100">
+          <div class="text-center md:text-left space-y-2">
+            <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
+              <span class="px-3.5 py-1 rounded-full bg-bambooSoft text-bambooDark text-xs sm:text-sm font-black">🏛️ 文言通假字評估報告</span>
+              <span id="final-time-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold"></span>
+            </div>
+            <div class="inline-block px-4 py-1.5 rounded-2xl bg-gradient-to-r from-bambooMain to-emerald-800 text-white font-black text-base sm:text-xl shadow-xs" id="master-rank-badge">
+              🏆 稱號：國學通假大宗師
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 pt-1" id="final-greeting">恭喜完成全部 20 關中一通假字挑戰！</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" id="final-comment"></p>
+          </div>
+
+          <!-- 圓形總分徽章 -->
+          <div class="flex items-center shrink-0">
+            <div class="w-32 h-32 rounded-full bg-gradient-to-b from-bambooSoft to-ochreSoft border-4 border-bambooMain flex flex-col items-center justify-center shadow-inner">
+              <span class="text-xs font-black text-bambooDark">最終得分</span>
+              <div class="flex items-baseline">
+                <span id="final-score-number" class="text-4xl sm:text-5xl font-black text-bambooMain">0</span>
+                <span class="text-sm font-black text-bambooDark ml-0.5">分</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">滿分 100 分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四項核心數據卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-b border-stone-100 text-center">
+          <div class="p-3 rounded-2xl bg-bambooSoft/70 border border-emerald-200">
+            <p class="text-xs font-bold text-bambooDark">答對關卡</p>
+            <p class="text-xl sm:text-2xl font-black text-bambooMain mt-0.5"><span id="stat-correct">0</span> / 20</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-cinnabarSoft/65 border border-red-200">
+            <p class="text-xs font-bold text-red-900">失分關卡</p>
+            <p class="text-xl sm:text-2xl font-black text-cinnabarMain mt-0.5"><span id="stat-wrong">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-ochreSoft/75 border border-amber-200">
+            <p class="text-xs font-bold text-amber-950">最高連對</p>
+            <p class="text-xl sm:text-2xl font-black text-ochreMain mt-0.5">🔥 <span id="stat-max-combo">0</span> 題</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-stone-100 border border-stone-200">
+            <p class="text-xs font-bold text-slate-700">挑戰用時</p>
+            <p class="text-lg sm:text-xl font-black text-slate-800 mt-0.5" id="stat-time-spent">0 分 0 秒</p>
+          </div>
+        </div>
+
+        <!-- 四大經典來源維度診斷條 -->
+        <div class="py-5 border-b border-stone-100">
+          <h3 class="text-sm sm:text-base font-black text-slate-800 mb-3">📊 中一文言通假字四大篇目掌握度</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- 維度一：《論語》通假字 (6題) -->
+            <div class="p-3.5 rounded-2xl bg-bambooSoft/50 border border-emerald-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>1. 《論語》與先秦經典</span>
+                <span id="dim-lunyu-text" class="text-bambooMain">0/6 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-emerald-200">
+                <div id="dim-lunyu-bar" class="bg-bambooMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">說(悅)、女(汝)、知(智)、有(又)、罔(惘)、反(返)</p>
+            </div>
+
+            <!-- 維度二：《世說新語》與寓言 (6題) -->
+            <div class="p-3.5 rounded-2xl bg-ochreSoft/60 border border-amber-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>2. 《世說新語》與寓言</span>
+                <span id="dim-shishuo-text" class="text-ochreMain">0/6 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-amber-200">
+                <div id="dim-shishuo-bar" class="bg-ochreMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">不(否)、惠(慧)、反(返)、亡(無)、邪(耶)、扳(攀)</p>
+            </div>
+
+            <!-- 維度三：詩歌與散文篇目 (4題) -->
+            <div class="p-3.5 rounded-2xl bg-cinnabarSoft/50 border border-red-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>3. 詩歌與敘事散文</span>
+                <span id="dim-poetry-text" class="text-cinnabarMain">0/4 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-red-200">
+                <div id="dim-poetry-bar" class="bg-cinnabarMain h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">帖(貼)、火(夥)、見(現)、簡(揀)</p>
+            </div>
+
+            <!-- 維度四：綜合辨誤與句式運用 (4題) -->
+            <div class="p-3.5 rounded-2xl bg-stone-100 border border-stone-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>4. 通假字辨誤與綜合運用</span>
+                <span id="dim-mixed-text" class="text-slate-700">0/4 題 (0%)</span>
+              </div>
+              <div class="w-full bg-white h-2.5 rounded-full overflow-hidden border border-stone-300">
+                <div id="dim-mixed-bar" class="bg-slate-700 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">找出含通假字句子、辨別本字與讀音</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 再玩一次控制列 -->
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+            <span>🎮 想要再次挑戰自我嗎？</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+              <input type="checkbox" id="chk-shuffle-replay" class="w-4 h-4 text-bambooMain rounded cursor-pointer">
+              <span>隨機打亂題目與選項順序</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-restart-adventure" class="scroll-btn w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-bambooMain to-emerald-800 hover:from-bambooDark hover:to-emerald-950 text-white font-black text-sm sm:text-base shadow-md cursor-pointer">
+            🔄 重新開卷（再玩一次）
+          </button>
+        </div>
+      </div>
+
+      <!-- 全部 20 題詳解與對照清單 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-stone-200 p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-100">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">📜 全部 20 關通假字詳解清單</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">每道題目均標註通假字、本字、讀音及白話譯文</p>
+          </div>
+
+          <button type="button" id="btn-review-wrong-only" class="px-4 py-2 rounded-2xl border border-red-200 bg-red-50 text-cinnabarMain hover:bg-red-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5">
+            <span>🔍</span>
+            <span id="review-filter-text">只看錯題</span>
+          </button>
+        </div>
+
+        <div id="no-wrong-review-msg" class="hidden bg-bambooSoft/80 border border-emerald-200 rounded-2xl p-6 text-center text-bambooDark">
+          <p class="text-base sm:text-lg font-black">🎉 滿分佳績！20 題通假字全部答對，毫無錯漏！</p>
+          <p class="text-xs sm:text-sm mt-1">點擊「顯示全部題目」可以再次重溫所有經典例句與譯文。</p>
+        </div>
+
+        <div id="review-list-container" class="space-y-4">
+          <!-- 20 題回顧卡片由 JS 動態生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. 中一（S1）20 道文言文通假字選擇題題庫（每題 5 分，滿分 100 分）
+    // 四大維度：
+    //   - lunyu   (《論語》與先秦經典: 6題)
+    //   - shishuo (《世說新語》與寓言: 6題)
+    //   - poetry  (詩歌與敘事散文: 4題)
+    //   - mixed   (通假字辨誤與綜合運用: 4題)
+    // ==========================================
+    const baseQuestions = [
+      // === 第一卷：《論語》與先秦經典（第 1–6 題） ===
+      {
+        id: 1,
+        stage: "第一卷：《論語》與先秦經典",
+        source: "出自《論語·學而》",
+        dimension: "lunyu",
+        relationName: "說 → 悅",
+        question: "「學而時習之，不亦「說」乎？」句中「說」字通哪一個字？意思是甚麼？",
+        options: [
+          "通「悅」，高興、愉快",
+          "通「閱」，閱讀、翻看",
+          "通「兌」，交換、兌換",
+          "通「脫」，脫離、擺脫"
+        ],
+        answer: 0,
+        explanation: "【通假字：說 → 悅（yuè）】句意：「學習並且按時溫習它，不也是一件令人高興的事嗎？」這裡的「說」借用同音字表達「喜悅、愉快」的意思。"
+      },
+      {
+        id: 2,
+        stage: "第一卷：《論語》與先秦經典",
+        source: "出自《論語·為政》",
+        dimension: "lunyu",
+        relationName: "女 → 汝",
+        question: "「由，誨「女」知之乎！」句中「女」字屬於通假字，它通哪一個字？",
+        options: [
+          "通「汝」，你",
+          "通「如」，如同",
+          "通「奴」，僕人",
+          "通「怒」，憤怒"
+        ],
+        answer: 0,
+        explanation: "【通假字：女 → 汝（rǔ）】句意：「仲由啊，教導你懂得這件事（如何對待知與不知）了嗎？」先秦文言中常以「女」代指第二人稱「汝」（你）。"
+      },
+      {
+        id: 3,
+        stage: "第一卷：《論語》與先秦經典",
+        source: "出自《論語·為政》",
+        dimension: "lunyu",
+        relationName: "知 → 智",
+        question: "「知之為知之，不知為不知，是「知」也。」最後一個「知」字通哪一個字？",
+        options: [
+          "通「志」，志向",
+          "通「智」，智慧、明智",
+          "通「至」，到達",
+          "通「止」，停止"
+        ],
+        answer: 1,
+        explanation: "【通假字：知 → 智（zhì）】句意：「知道就承認知道，不知道就承認不知道，這才是真正的智慧啊。」前四個「知」讀作 zhī（知道），最後一個「知」通「智」。"
+      },
+      {
+        id: 4,
+        stage: "第一卷：《論語》與先秦經典",
+        source: "出自《論語·為政》",
+        dimension: "lunyu",
+        relationName: "有 → 又",
+        question: "「吾十「有」五而志于學。」句中「有」字通哪一個字？",
+        options: [
+          "通「友」，朋友",
+          "通「又」，用於整數與零數之間",
+          "通「右」，右邊",
+          "通「優」，優秀"
+        ],
+        answer: 1,
+        explanation: "【通假字：有 → 又（yòu）】句意：「我十五歲便立志學習。」古代在表示整數與零數相加時，常借用「有」通「又」（如「十有五」即「十五」）。"
+      },
+      {
+        id: 5,
+        stage: "第一卷：《論語》與先秦經典",
+        source: "出自《論語·為政》",
+        dimension: "lunyu",
+        relationName: "罔 → 惘",
+        question: "「學而不思則「罔」，思而不學則殆。」句中「罔」字通哪一個字？",
+        options: [
+          "通「往」，前往",
+          "通「忘」，忘記",
+          "通「惘」，迷惑而無所得",
+          "通「亡」，逃亡"
+        ],
+        answer: 2,
+        explanation: "【通假字：罔 → 惘（wǎng）】句意：「只學習卻不思考，就會感到迷惑而無所得；只空想卻不學習，就會精神疲倦而疑惑。」"
+      },
+      {
+        id: 6,
+        stage: "第一卷：《論語》與先秦經典",
+        source: "出自《論語·學而》",
+        dimension: "lunyu",
+        relationName: "省 → 省察（非通假，考辨）",
+        question: "下列《論語》與先秦名句中，加引號的字哪一項是「反」通「返」？",
+        options: [
+          "吾日三「省」吾身",
+          "寒暑易節，始一「反」焉",
+          "學而不「厭」，誨人不倦",
+          "溫故而知「新」"
+        ],
+        answer: 1,
+        explanation: "【通假字：反 → 返（fǎn）】「寒暑易節，始一反焉」（出自《列子·愚公移山》）意為冬夏換季，才能往返一次，句中「反」通「返」。其餘三項皆為本字本義。"
+      },
+
+      // === 第二卷：《世說新語》與經典寓言（第 7–12 題） ===
+      {
+        id: 7,
+        stage: "第二卷：《世說新語》與寓言",
+        source: "出自《世說新語·詠雪》",
+        dimension: "shishuo",
+        relationName: "不 → 否",
+        question: "「尊君在「不」？」（《世說新語·陳太丘與友期行》）句中「不」字通哪一個字？",
+        options: [
+          "通「否」，嗎／在不在",
+          "通「布」，佈置",
+          "通「步」，行走",
+          "通「部」，部分"
+        ],
+        answer: 0,
+        explanation: "【通假字：不 → 否（fǒu）】句意：「你的父親在不在家？」文言文句末的「不」常通「否」，表示疑問語氣。"
+      },
+      {
+        id: 8,
+        stage: "第二卷：《世說新語》與寓言",
+        source: "出自《列子·愚公移山》",
+        dimension: "shishuo",
+        relationName: "惠 → 慧",
+        question: "「甚矣，汝之不「惠」！」句中「惠」字通哪一個字？意思是甚麼？",
+        options: [
+          "通「會」，開會",
+          "通「慧」，聰明",
+          "通「悔」，後悔",
+          "通「回」，回來"
+        ],
+        answer: 1,
+        explanation: "【通假字：惠 → 慧（huì）】句意：「你太不聰明了！」智叟嘲笑愚公移山，故用「不惠」表示「不聰明」。"
+      },
+      {
+        id: 9,
+        stage: "第二卷：《世說新語》與寓言",
+        source: "出自《列子·愚公移山》",
+        dimension: "shishuo",
+        relationName: "亡 → 無",
+        question: "「河曲智叟「亡」以應。」句中「亡」字通哪一個字？",
+        options: [
+          "通「無」，沒有",
+          "通「忘」，忘記",
+          "通「王」，君主",
+          "通「網」，捕捉"
+        ],
+        answer: 0,
+        explanation: "【通假字：亡 → 無（wú）】句意：「河曲的智叟沒有話可以回應。」這裡的「亡」讀作 wú，通「無」，表示「沒有」。"
+      },
+      {
+        id: 10,
+        stage: "第二卷：《世說新語》與寓言",
+        source: "出自《王安石·傷仲永》",
+        dimension: "shishuo",
+        relationName: "扳 → 攀",
+        question: "「日「扳」仲永環謁於邑人。」句中「扳」字通哪一個字？",
+        options: [
+          "通「般」，種類",
+          "通「攀」，拉、牽引",
+          "通「搬」，搬運",
+          "通「班」，班級"
+        ],
+        answer: 1,
+        explanation: "【通假字：扳 → 攀（pān）】句意：「（父親）每天牽著仲永四處拜訪同縣的人。」這裡「扳」通「攀」，作「牽、引」解。"
+      },
+      {
+        id: 11,
+        stage: "第二卷：《世說新語》與寓言",
+        source: "出自《列子·湯問·兩小兒辯日》",
+        dimension: "shishuo",
+        relationName: "知 → 智",
+        question: "「孰為汝多「知」乎？」句中「知」字通哪一個字？",
+        options: [
+          "通「智」，智慧、見識",
+          "通「之」，代詞",
+          "通「只」，只有",
+          "通「致」，招致"
+        ],
+        answer: 0,
+        explanation: "【通假字：知 → 智（zhì）】句意：「誰說你很有智慧呢？」這是兩個小孩嘲笑孔子不能判定太陽遠近時說的話。"
+      },
+      {
+        id: 12,
+        stage: "第二卷：《世說新語》與寓言",
+        source: "出自《歐陽修·賣油翁》",
+        dimension: "shishuo",
+        relationName: "爾 → 耳（語氣詞辨析）",
+        question: "「無他，但手熟「爾」。」（《賣油翁》）句中「爾」字在這裡相當於哪一個語氣詞？",
+        options: [
+          "通「耳」，相當於「罷了」",
+          "通「二」，數字二",
+          "通「兒」，兒童",
+          "通「而」，轉折連詞"
+        ],
+        answer: 0,
+        explanation: "【通假字／古今音通：爾 → 耳（ěr）】句意：「沒有別的奧秘，只是手法熟練罷了。」文言句末的「爾」常通「耳」，表示限止語氣「罷了、而已」。"
+      },
+
+      // === 第三卷：詩歌與敘事散文（第 13–16 題） ===
+      {
+        id: 13,
+        stage: "第三卷：詩歌與敘事散文",
+        source: "出自《木蘭詩》",
+        dimension: "poetry",
+        relationName: "帖 → 貼",
+        question: "「當窗理雲鬢，對鏡「帖」花黃。」句中「帖」字通哪一個字？",
+        options: [
+          "通「貼」，黏貼",
+          "通「鐵」，鐵器",
+          "通「疊」，重疊",
+          "通「替」，代替"
+        ],
+        answer: 0,
+        explanation: "【通假字：帖 → 貼（tiē）】句意：「對著窗戶整理烏雲般的鬢髮，對著鏡子在額上黏貼花黃（古代女子額飾）。」"
+      },
+      {
+        id: 14,
+        stage: "第三卷：詩歌與敘事散文",
+        source: "出自《木蘭詩》",
+        dimension: "poetry",
+        relationName: "火 → 夥",
+        question: "「出門看「火」伴，火伴皆驚忙。」句中「火」字通哪一個字？",
+        options: [
+          "通「貨」，貨物",
+          "通「夥」，同伴、夥伴",
+          "通「禍」，災禍",
+          "通「獲」，獲得"
+        ],
+        answer: 1,
+        explanation: "【通假字：火 → 夥（huǒ）】句意：「出門去看望一起從軍的夥伴，夥伴們全都驚訝忙亂起來。」古代軍隊中十人共用一個灶煮飯，稱為「火伴」，後來寫作「夥伴」。"
+      },
+      {
+        id: 15,
+        stage: "第三卷：詩歌與敘事散文",
+        source: "出自《樂府詩集·敕勒歌》",
+        dimension: "poetry",
+        relationName: "見 → 現",
+        question: "「風吹草低「見」牛羊。」句中「見」字通哪一個字？應讀甚麼音？",
+        options: [
+          "通「現」（xiàn），顯現、露出",
+          "通「間」（jiān），中間",
+          "通「建」（jiàn），建立",
+          "通「箭」（jiàn），弓箭"
+        ],
+        answer: 0,
+        explanation: "【通假字：見 → 現（xiàn）】句意：「大風吹過，牧草低伏下去，便顯露出成群的牛羊。」古漢語中表示「顯現、出現」常用「見」通「現」。"
+      },
+      {
+        id: 16,
+        stage: "第三卷：詩歌與敘事散文",
+        source: "出自《木蘭詩》",
+        dimension: "poetry",
+        relationName: "著 → 著／着（動詞辨析）",
+        question: "《木蘭詩》「對鏡帖花黃」與「風吹草低見牛羊」中的通假字，其共同特點是甚麼？",
+        options: [
+          "兩者皆是借用讀音相同或相近的字來替代本字",
+          "兩者皆是現代人印刷錯誤造成的錯別字",
+          "兩者皆是因為筆畫太多而省略了偏旁",
+          "兩者皆是由於語氣停頓而多加的虛詞"
+        ],
+        answer: 0,
+        explanation: "【通假字本質】「帖」與「貼」同音，「見」（xiàn）與「現」（xiàn）同音，均是古人音同假借的「通假字」現象，而非印刷錯誤。"
+      },
+
+      // === 第四卷：通假字辨誤與綜合運用（第 17–20 題） ===
+      {
+        id: 17,
+        stage: "第四卷：辨誤與綜合運用",
+        source: "中一文言文綜合辨析",
+        dimension: "mixed",
+        relationName: "找出含通假字句子",
+        question: "下列四個中一常見文言文句子中，哪一句<strong>沒有</strong>包含通假字？",
+        options: [
+          "學而時習之，不亦說乎？",
+          "尊君在不？",
+          "風吹草低見牛羊。",
+          "但微頷之。"
+        ],
+        answer: 3,
+        explanation: "【綜合辨析】A 項「說」通「悅」；B 項「不」通「否」；C 項「見」通「現」。只有 D 項「但微頷之」（《賣油翁》，意為：只是微微點頭）全部都是本字，沒有通假字。"
+      },
+      {
+        id: 18,
+        stage: "第四卷：辨誤與綜合運用",
+        source: "中一文言文綜合辨析",
+        dimension: "mixed",
+        relationName: "通假字對應錯誤辨析",
+        question: "下列各組「通假字 → 本字」的配對中，哪一項<strong>錯誤</strong>？",
+        options: [
+          "「惠」→「慧」（甚矣，汝之不惠）",
+          "「亡」→「無」（河曲智叟亡以應）",
+          "「火」→「夥」（出門看火伴）",
+          "「罔」→「忘」（學而不思則罔）"
+        ],
+        answer: 3,
+        explanation: "【通假字配對辨誤】「學而不思則罔」的「罔」通「惘」（迷惑而無所得），並不是「忘記」的「忘」！A、B、C 三項配對皆完全正確。"
+      },
+      {
+        id: 19,
+        stage: "第四卷：辨誤與綜合運用",
+        source: "中一文言文綜合辨析",
+        dimension: "mixed",
+        relationName: "同字不同義（通假判斷）",
+        question: "以下兩句都有「說」字：①「不亦<strong>說</strong>乎」　②「<strong>說</strong>與子耳」。關於這兩個「說」字，下列判斷正確的是：",
+        options: [
+          "① 通「悅」（高興）；② 為本字「說話、告訴」",
+          "兩個「說」字都通「悅」，意思是高興",
+          "① 為本字「說話」；② 通「悅」，意思是高興",
+          "兩個「說」字都通「脫」，意思是脫離"
+        ],
+        answer: 0,
+        explanation: "【語境判斷法】① 出自《論語》，意為「不也高興嗎」，故「說」通「悅」；② 意為「說給你聽」，為本字「說」（shuō）。判斷通假字必須結合整句文意！"
+      },
+      {
+        id: 20,
+        stage: "第四卷：辨誤與綜合運用",
+        source: "中一文言文終極綜合考驗",
+        dimension: "mixed",
+        relationName: "「反 → 返」與讀音辨析",
+        question: "終極通關挑戰！下列哪一組加引號的字，讀音與本字<strong>完全相同</strong>（皆為通假字）？",
+        options: [
+          "不亦「說」乎 ／ 「惠」質蘭心（皆讀作 yuè / huì）",
+          "學而不思則「罔」 ／ 「火」伴皆驚忙（皆讀作 wǎng / huǒ）",
+          "始一「反」焉 ／ 見賢思「齊」（皆讀作 fǎn / qí）",
+          "以上 A、B 兩組的通假字配對皆正確"
+        ],
+        answer: 1,
+        explanation: "【綜合讀音辨析】B 項「罔」通「惘」（wǎng）、「火」通「夥」（huǒ），兩者皆為通假字，讀音亦與本字完全相同！A 項的「惠質蘭心」通常是「蕙」質蘭心（成語），非《愚公移山》的「惠」；C 項的「齊」是本字，不是通假字。"
+      }
+    ];
+
+    // ==========================================
+    // 2. 遊戲狀態管理變數
+    // ==========================================
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let selectedOptionTemp = null;
+    let liveScore = 0;
+    let currentCombo = 0;
+    let maxCombo = 0;
+    let fontSizeMode = 'normal';
+    let isReviewWrongOnly = false;
+
+    // 10 分鐘計時器變數
+    const TOTAL_SECONDS = 600;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let isGameFinished = false;
+    let toastTimeout = null;
+    let scoreAnimFrame = null;
+
+    // ==========================================
+    // 3. 初始化與題目準備
+    // ==========================================
+    function cloneAndPrepareQuestions(shuffleMode = false) {
+      let cloned = baseQuestions.map(q => ({
+        ...q,
+        options: [...q.options]
+      }));
+
+      if (shuffleMode) {
+        cloned = cloned.map(q => {
+          const correctText = q.options[q.answer];
+          const shuffledOpts = [...q.options];
+          for (let i = shuffledOpts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+          }
+          return {
+            ...q,
+            options: shuffledOpts,
+            answer: shuffledOpts.indexOf(correctText)
+          };
+        });
+
+        for (let i = cloned.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+        }
+      }
+
+      return cloned;
+    }
+
+    function initGame(shuffleMode = false) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      questions = cloneAndPrepareQuestions(shuffleMode);
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      selectedOptionTemp = null;
+      liveScore = 0;
+      currentCombo = 0;
+      maxCombo = 0;
+      isGameFinished = false;
+      isReviewWrongOnly = false;
+
+      document.getElementById('live-score').textContent = '0';
+      document.getElementById('live-combo').textContent = '0';
+      document.getElementById('result-lobby').classList.add('hidden');
+      document.getElementById('gameplay-section').classList.remove('hidden');
+
+      resetTimer(true);
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 4. 10 分鐘限時挑戰計時器
+    // ==========================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      display.textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 60 && remainingSeconds > 0) {
+        display.classList.remove('text-bambooDark', 'text-cinnabarMain');
+        display.classList.add('text-amber-600');
+      } else if (remainingSeconds === 0) {
+        display.classList.remove('text-bambooDark', 'text-amber-600');
+        display.classList.add('text-cinnabarMain');
+      } else {
+        display.classList.remove('text-amber-600', 'text-cinnabarMain');
+        display.classList.add('text-bambooDark');
+      }
+    }
+
+    function toggleTimer() {
+      if (isGameFinished) return;
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btnText.textContent = '繼續';
+        btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+        btn.classList.add('bg-bambooMain', 'hover:bg-bambooDark');
+      } else {
+        if (remainingSeconds === 0) remainingSeconds = TOTAL_SECONDS;
+        isTimerRunning = true;
+        btnText.textContent = '暫停';
+        btn.classList.remove('bg-bambooMain', 'hover:bg-bambooDark');
+        btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+
+            if (remainingSeconds === 120) {
+              showToast('⏱️ 倒數 2 分鐘提醒！', '距離 10 分鐘限時還有 2 分鐘，請抓緊時間解鎖餘下竹簡！', 'info');
+            }
+
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              isTimerRunning = false;
+              btnText.textContent = '已超時';
+              btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+              btn.classList.add('bg-slate-400');
+              showToast('⌛ 10 分鐘限時已到！', '系統已記錄超時狀態，但不會鎖定題目，你仍可從容完成全部 20 關再查看總分！', 'warning');
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(autoStart = false) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerDisplay();
+
+      const btn = document.getElementById('btn-toggle-timer');
+      const btnText = document.getElementById('timer-btn-text');
+      btnText.textContent = '開始計時';
+      btn.className = 'ml-1 px-2 py-1 rounded-lg bg-bambooMain hover:bg-bambooDark text-white text-xs font-bold transition cursor-pointer';
+
+      if (autoStart) {
+        toggleTimer();
+      }
+    }
+
+    // ==========================================
+    // 5. 溫和通訊提示與錦囊開關
+    // ==========================================
+    function showToast(title, message, type = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      banner.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg rounded-3xl shadow-xl border-2 px-4 py-3.5 transition-all duration-300';
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        iconEl.textContent = '⌛';
+      } else if (type === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        iconEl.textContent = '⚠️';
+      } else {
+        banner.classList.add('bg-bambooSoft', 'border-emerald-300', 'text-bambooDark');
+        iconEl.textContent = '📜';
+      }
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function toggleGuideBook() {
+      const body = document.getElementById('guide-body');
+      const chevron = document.getElementById('guide-chevron');
+      if (!body || !chevron) return;
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        chevron.textContent = '收合錦囊 ▲';
+      } else {
+        body.classList.add('hidden');
+        chevron.textContent = '展開錦囊 ▼';
+      }
+    }
+
+    function setFontSize(mode) {
+      fontSizeMode = mode;
+      const btnNormal = document.getElementById('font-normal');
+      const btnLarge = document.getElementById('font-large');
+
+      if (mode === 'large') {
+        btnLarge.className = 'px-2 py-1 text-xs font-bold rounded-lg bg-bambooMain text-white shadow-xs cursor-pointer';
+        btnNormal.className = 'px-2 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnNormal.className = 'px-2 py-1 text-xs font-bold rounded-lg bg-bambooMain text-white shadow-xs cursor-pointer';
+        btnLarge.className = 'px-2 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+
+      if (!isGameFinished) {
+        renderCurrentQuestion();
+      } else {
+        renderReviewList();
+      }
+    }
+
+    // ==========================================
+    // 6. 二十枚竹簡進度軌道 & 20 關卡導航
+    // ==========================================
+    function renderTrackAndMap() {
+      const trackContainer = document.getElementById('scroll-track');
+      const mapContainer = document.getElementById('stage-map');
+      trackContainer.innerHTML = '';
+      mapContainer.innerHTML = '';
+
+      let litCount = 0;
+
+      questions.forEach((q, idx) => {
+        const record = userAnswers[idx];
+        const isCurrent = idx === currentIndex && !isGameFinished;
+
+        const scrollCell = document.createElement('div');
+        if (record && record.isCorrect) {
+          litCount++;
+          scrollCell.className = 'h-3.5 sm:h-4 rounded-sm bg-gradient-to-t from-amber-500 to-yellow-200 shadow-xs border border-white/80 transition-all duration-300';
+          scrollCell.title = `第 ${idx + 1} 關：竹簡已解鎖 ✓`;
+        } else if (record && !record.isCorrect) {
+          scrollCell.className = 'h-3.5 sm:h-4 rounded-sm bg-rose-400/85 border border-rose-200 transition-all duration-300';
+          scrollCell.title = `第 ${idx + 1} 關：待訂正（答錯）`;
+        } else {
+          scrollCell.className = 'h-2.5 sm:h-3.5 rounded-sm bg-stone-800/80 border border-stone-600/70 transition-all duration-300';
+          scrollCell.title = `第 ${idx + 1} 關：未開啟`;
+        }
+        trackContainer.appendChild(scrollCell);
+
+        const mapBtn = document.createElement('button');
+        mapBtn.type = 'button';
+        mapBtn.textContent = idx + 1;
+        mapBtn.addEventListener('click', () => jumpToQuestion(idx));
+
+        let btnStyle = 'h-7 sm:h-8 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center ';
+        if (isCurrent) {
+          btnStyle += 'bg-bambooMain text-white ring-2 ring-emerald-300 scale-105 shadow-xs';
+        } else if (record && record.isCorrect) {
+          btnStyle += 'bg-bambooSoft text-bambooMain border border-emerald-300 hover:bg-emerald-200/70';
+        } else if (record && !record.isCorrect) {
+          btnStyle += 'bg-rose-100 text-rose-700 border border-rose-300 hover:bg-rose-200/70';
+        } else {
+          btnStyle += 'bg-stone-100 text-slate-600 hover:bg-bambooSoft hover:text-bambooDark';
+        }
+
+        mapBtn.className = btnStyle;
+        mapContainer.appendChild(mapBtn);
+      });
+
+      document.getElementById('scrolls-count').textContent = litCount;
+    }
+
+    function jumpToQuestion(idx) {
+      if (isGameFinished) return;
+      currentIndex = idx;
+      selectedOptionTemp = null;
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 7. 渲染當前題目與即時解析回饋
+    // ==========================================
+    const optionLetters = ['A', 'B', 'C', 'D'];
+
+    function renderCurrentQuestion() {
+      const q = questions[currentIndex];
+      const record = userAnswers[currentIndex];
+      const isAnswered = record !== null;
+
+      document.getElementById('current-stage-badge').textContent = q.stage;
+      document.getElementById('current-q-num').textContent = currentIndex + 1;
+      document.getElementById('question-source').textContent = q.source;
+
+      const qTextEl = document.getElementById('question-text');
+      qTextEl.innerHTML = q.question;
+      qTextEl.className = fontSizeMode === 'large'
+        ? 'text-xl sm:text-[24px] font-bold text-slate-800 leading-relaxed font-classical'
+        : 'text-base sm:text-[21px] font-bold text-slate-800 leading-relaxed font-classical';
+
+      const statusEl = document.getElementById('current-q-status');
+      if (!isAnswered) {
+        statusEl.textContent = '🔖 請選出正確的通假字解釋';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-bambooSoft text-bambooDark';
+      } else if (record.isCorrect) {
+        statusEl.textContent = '📜 解碼成功（+5 分）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-bambooMain';
+      } else {
+        statusEl.textContent = '💡 已作答（請細閱白話解析）';
+        statusEl.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-rose-100 text-cinnabarMain';
+      }
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      const optTextClass = fontSizeMode === 'large' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg';
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let cardCls = 'scroll-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 select-none ';
+        let badgeCls = 'w-8 h-8 rounded-xl font-black text-sm sm:text-base flex items-center justify-center shrink-0 ';
+        let tagHTML = '';
+
+        if (!isAnswered) {
+          btn.addEventListener('click', () => selectOption(optIdx));
+          if (selectedOptionTemp === optIdx) {
+            cardCls += 'border-bambooMain bg-bambooSoft/80 ring-2 ring-emerald-300 cursor-pointer';
+            badgeCls += 'bg-bambooMain text-white';
+          } else {
+            cardCls += 'border-stone-200 bg-white hover:border-ochreMain hover:bg-ochreSoft/35 cursor-pointer';
+            badgeCls += 'bg-stone-100 text-slate-700';
+          }
+        } else {
+          cardCls += 'cursor-default ';
+          if (optIdx === q.answer) {
+            cardCls += 'border-bambooMain bg-bambooSoft/80';
+            badgeCls += 'bg-bambooMain text-white';
+            tagHTML = '<span class="ml-auto text-xs font-black text-bambooMain shrink-0">✓ 正確答案</span>';
+          } else if (optIdx === record.selectedIdx && !record.isCorrect) {
+            cardCls += 'border-cinnabarMain bg-cinnabarSoft/80';
+            badgeCls += 'bg-cinnabarMain text-white';
+            tagHTML = '<span class="ml-auto text-xs font-black text-cinnabarMain shrink-0">✗ 你的選擇</span>';
+          } else {
+            cardCls += 'border-stone-200 bg-stone-50/60 opacity-70';
+            badgeCls += 'bg-stone-200 text-slate-600';
+          }
+        }
+
+        btn.className = cardCls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${optionLetters[optIdx]}</span>
+          <span class="${optTextClass} font-bold text-slate-800 tracking-wide flex-1">${optText}</span>
+          ${tagHTML}
+        `;
+        grid.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('instant-feedback-box');
+      if (isAnswered) {
+        feedbackBox.classList.remove('hidden');
+        const emojiEl = document.getElementById('feedback-emoji');
+        const headingEl = document.getElementById('feedback-heading');
+        const relTagEl = document.getElementById('feedback-relation-tag');
+        const expEl = document.getElementById('feedback-explanation');
+
+        relTagEl.textContent = `通假考點：${q.relationName}`;
+        expEl.textContent = q.explanation;
+
+        if (record.isCorrect) {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-bambooSoft/70 text-bambooDark animate-seal';
+          emojiEl.textContent = '📜';
+          headingEl.textContent = currentCombo >= 2
+            ? `國學小達人！達成 ${currentCombo} 連對！竹簡已解鎖（+5 分）！`
+            : '解碼成功！成功解鎖一枚文言竹簡（+5 分）！';
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-bambooMain border border-emerald-200';
+        } else {
+          feedbackBox.className = 'mb-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50/90 text-rose-950 animate-scroll-shake';
+          emojiEl.textContent = '🔍';
+          headingEl.textContent = `尚需再辨！正確答案為【${optionLetters[q.answer]}. ${q.options[q.answer]}】`;
+          relTagEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-cinnabarMain border border-rose-200';
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      const btnPrev = document.getElementById('btn-prev-q');
+      const btnSubmit = document.getElementById('btn-submit-q');
+      const btnNext = document.getElementById('btn-next-q');
+      const btnFinish = document.getElementById('btn-finish-game');
+
+      btnPrev.disabled = currentIndex === 0;
+
+      if (!isAnswered) {
+        btnSubmit.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+        btnFinish.classList.add('hidden');
+      } else {
+        btnSubmit.classList.add('hidden');
+        const allAnswered = userAnswers.every(ans => ans !== null);
+        if (allAnswered) {
+          btnFinish.classList.remove('hidden');
+          if (currentIndex < questions.length - 1) {
+            btnNext.classList.remove('hidden');
+          } else {
+            btnNext.classList.add('hidden');
+          }
+        } else {
+          btnFinish.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.textContent = currentIndex < questions.length - 1 ? '下一關 ▶' : '前往未答關卡 ▶';
+        }
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      selectedOptionTemp = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function submitCurrentQuestion() {
+      if (userAnswers[currentIndex] !== null) return;
+
+      if (selectedOptionTemp === null) {
+        showToast('⚠️ 尚未選擇答案！', '請先點選 A、B、C 或 D 其中一個選項，再按「蓋印確認」！', 'error');
+        return;
+      }
+
+      if (!isTimerRunning && remainingSeconds === TOTAL_SECONDS) {
+        toggleTimer();
+      }
+
+      const q = questions[currentIndex];
+      const isCorrect = selectedOptionTemp === q.answer;
+
+      userAnswers[currentIndex] = {
+        selectedIdx: selectedOptionTemp,
+        isCorrect: isCorrect
+      };
+
+      if (isCorrect) {
+        liveScore += 5;
+        currentCombo++;
+        if (currentCombo > maxCombo) maxCombo = currentCombo;
+      } else {
+        currentCombo = 0;
+      }
+
+      document.getElementById('live-score').textContent = liveScore;
+      document.getElementById('live-combo').textContent = currentCombo;
+
+      const comboBadge = document.getElementById('combo-badge');
+      comboBadge.classList.add('scale-125');
+      setTimeout(() => comboBadge.classList.remove('scale-125'), 250);
+
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        selectedOptionTemp = null;
+        renderTrackAndMap();
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      } else {
+        const firstUnanswered = userAnswers.findIndex(ans => ans === null);
+        if (firstUnanswered !== -1) {
+          currentIndex = firstUnanswered;
+        }
+      }
+      selectedOptionTemp = null;
+      renderTrackAndMap();
+      renderCurrentQuestion();
+    }
+
+    // ==========================================
+    // 8. 通關總評與四大篇目掌握度診斷
+    // ==========================================
+    function showFinalLobby() {
+      const missingIdx = userAnswers.findIndex(ans => ans === null);
+      if (missingIdx !== -1) {
+        currentIndex = missingIdx;
+        selectedOptionTemp = null;
+        renderTrackAndMap();
+        renderCurrentQuestion();
+        showToast('🧭 尚有未完成的關卡！', `已為你定位至第 ${missingIdx + 1} 關，完成全部 20 題即可檢視完整成績報告！`, 'info');
+        return;
+      }
+
+      isGameFinished = true;
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      }
+
+      renderTrackAndMap();
+
+      document.getElementById('gameplay-section').classList.add('hidden');
+      const lobby = document.getElementById('result-lobby');
+      lobby.classList.remove('hidden');
+
+      let correctCount = 0;
+      const dimStats = {
+        lunyu: { correct: 0, total: 0 },
+        shishuo: { correct: 0, total: 0 },
+        poetry: { correct: 0, total: 0 },
+        mixed: { correct: 0, total: 0 }
+      };
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        dimStats[q.dimension].total++;
+        if (rec && rec.isCorrect) {
+          correctCount++;
+          dimStats[q.dimension].correct++;
+        }
+      });
+
+      const finalScore = correctCount * 5;
+      const wrongCount = questions.length - correctCount;
+      const elapsedSeconds = TOTAL_SECONDS - remainingSeconds;
+      const spentMins = Math.floor(elapsedSeconds / 60);
+      const spentSecs = elapsedSeconds % 60;
+
+      animateFinalScore(finalScore);
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-max-combo').textContent = maxCombo;
+      document.getElementById('stat-time-spent').textContent = elapsedSeconds === 0 ? '未計時' : `${spentMins} 分 ${spentSecs} 秒`;
+
+      const timeBadge = document.getElementById('final-time-badge');
+      if (remainingSeconds > 0) {
+        timeBadge.textContent = '⏱️ 10分鐘限時內完成！';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-bambooSoft text-bambooMain';
+      } else {
+        timeBadge.textContent = '⌛ 超時完成（已計入完整作答）';
+        timeBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-ochreSoft text-amber-950';
+      }
+
+      const rankBadge = document.getElementById('master-rank-badge');
+      const greetingEl = document.getElementById('final-greeting');
+      const commentEl = document.getElementById('final-comment');
+
+      if (finalScore >= 90) {
+        rankBadge.textContent = '🏆 稱號：國學通假大宗師（90–100分）';
+        greetingEl.textContent = '無懈可擊！你的文言文通假字功底極為深厚！🌟';
+        commentEl.textContent = '無論是《論語》、《世說新語》還是《木蘭詩》，你都能迅速識別本字與字音，為初中閱讀理解奠定極佳基礎！';
+        launchVictoryConfetti();
+      } else if (finalScore >= 75) {
+        rankBadge.textContent = '🥇 稱號：金牌文言解碼師（75–89分）';
+        greetingEl.textContent = '成績優異！絕大部分中一高頻通假字已難不倒你！👏';
+        commentEl.textContent = '建議點擊下方「只看錯題」溫習微細失分點（特別留意「罔→惘」「反→返」），下次一定能衝擊滿分！';
+        launchVictoryConfetti();
+      } else if (finalScore >= 60) {
+        rankBadge.textContent = '📜 稱號：見習書閣學士（60–74分）';
+        greetingEl.textContent = '順利達標！基礎穩固，繼續加油！💪';
+        commentEl.textContent = '建議展開頂部的「通假字解碼錦囊」，多記「說→悅」「女→汝」「知→智」等核心例字。';
+      } else {
+        rankBadge.textContent = '🌱 稱號：文言初探學徒（60分以下）';
+        greetingEl.textContent = '完成 20 關挑戰！通假字熟能生巧，再接再厲！✨';
+        commentEl.textContent = '先展開頂部的「解碼錦囊」並細閱下方逐題白話譯文，再按「重新開卷」挑戰一次吧！';
+      }
+
+      updateDimBar('lunyu', dimStats.lunyu);
+      updateDimBar('shishuo', dimStats.shishuo);
+      updateDimBar('poetry', dimStats.poetry);
+      updateDimBar('mixed', dimStats.mixed);
+
+      renderReviewList();
+      lobby.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateDimBar(key, stat) {
+      const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+      document.getElementById(`dim-${key}-text`).textContent = `${stat.correct}/${stat.total} 題 (${pct}%)`;
+      document.getElementById(`dim-${key}-bar`).style.width = `${pct}%`;
+    }
+
+    function animateFinalScore(target) {
+      if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+      const el = document.getElementById('final-score-number');
+      const duration = 800;
+      const start = performance.now();
+
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) {
+          scoreAnimFrame = requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      }
+      scoreAnimFrame = requestAnimationFrame(step);
+    }
+
+    // ==========================================
+    // 9. 渲染全部 20 題詳解清單 & 只看錯題
+    // ==========================================
+    function renderReviewList() {
+      const container = document.getElementById('review-list-container');
+      container.innerHTML = '';
+
+      const qTextSize = fontSizeMode === 'large' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg';
+      let wrongTotal = 0;
+
+      questions.forEach((q, idx) => {
+        const rec = userAnswers[idx];
+        const isCorrect = rec && rec.isCorrect;
+        if (!isCorrect) wrongTotal++;
+
+        if (isReviewWrongOnly && isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = isCorrect
+          ? 'p-4 sm:p-5 rounded-2xl border border-emerald-200 bg-bambooSoft/25 space-y-2.5'
+          : 'p-4 sm:p-5 rounded-2xl border border-rose-200 bg-rose-50/45 space-y-2.5';
+
+        const statusBadge = isCorrect
+          ? '<span class="px-3 py-0.5 rounded-full bg-bambooSoft text-bambooMain text-xs font-black">✓ 答對（+5分）</span>'
+          : '<span class="px-3 py-0.5 rounded-full bg-cinnabarSoft text-cinnabarMain text-xs font-black">✗ 答錯</span>';
+
+        const userChoiceText = rec ? `${optionLetters[rec.selectedIdx]}. ${q.options[rec.selectedIdx]}` : '未作答';
+        const correctChoiceText = `${optionLetters[q.answer]}. ${q.options[q.answer]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-7 h-7 rounded-xl bg-bambooMain text-white font-black text-xs sm:text-sm flex items-center justify-center">${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white border border-stone-200 text-slate-700 text-xs font-bold">${q.source}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-ochreSoft text-amber-950 text-xs font-bold">${q.relationName}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="${qTextSize} font-bold text-slate-800 leading-relaxed font-classical">${q.question}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+            <div class="px-3 py-2 rounded-xl ${isCorrect ? 'bg-emerald-100/75 text-emerald-950' : 'bg-rose-100/80 text-rose-950'} font-bold">
+              你的選擇：${userChoiceText}
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-emerald-100/80 text-emerald-950 font-bold">
+              正確答案：${correctChoiceText}
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-stone-200/90 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-bambooMain">💡 詳解與譯文：</strong>${q.explanation}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      const noWrongMsg = document.getElementById('no-wrong-review-msg');
+      if (isReviewWrongOnly && wrongTotal === 0) {
+        noWrongMsg.classList.remove('hidden');
+      } else {
+        noWrongMsg.classList.add('hidden');
+      }
+    }
+
+    function toggleReviewWrongFilter() {
+      isReviewWrongOnly = !isReviewWrongOnly;
+      const btn = document.getElementById('btn-review-wrong-only');
+      const textEl = document.getElementById('review-filter-text');
+
+      if (isReviewWrongOnly) {
+        btn.className = 'px-4 py-2 rounded-2xl bg-cinnabarMain text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '顯示全部題目';
+      } else {
+        btn.className = 'px-4 py-2 rounded-2xl border border-red-200 bg-red-50 text-cinnabarMain hover:bg-red-100 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5';
+        textEl.textContent = '只看錯題';
+      }
+      renderReviewList();
+    }
+
+    function restartAdventure() {
+      const shuffleChecked = document.getElementById('chk-shuffle-replay').checked;
+      initGame(shuffleChecked);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 10. 純 Canvas 慶祝禮花動畫
+    // ==========================================
+    function launchVictoryConfetti() {
+      const canvas = document.getElementById('victory-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#1E4D40', '#A63A2A', '#B7791F', '#059669', '#D97706', '#2563EB'];
+      const pieces = [];
+
+      for (let i = 0; i < 110; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3,
+          vy: Math.random() * 3.5 + 2,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.15
+        });
+      }
+
+      let frameCount = 0;
+      function draw() {
+        frameCount++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frameCount < 160) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('victory-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // 統一綁定事件監聽器並初始化遊戲
+    function setupApp() {
+      const bindClick = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', handler);
+      };
+
+      bindClick('font-normal', () => setFontSize('normal'));
+      bindClick('font-large', () => setFontSize('large'));
+      bindClick('btn-toggle-timer', toggleTimer);
+      bindClick('btn-reset-timer', () => resetTimer(false));
+      bindClick('btn-hide-toast', hideToast);
+      bindClick('btn-toggle-guide', toggleGuideBook);
+      bindClick('btn-prev-q', prevQuestion);
+      bindClick('btn-submit-q', submitCurrentQuestion);
+      bindClick('btn-next-q', nextQuestion);
+      bindClick('btn-finish-game', showFinalLobby);
+      bindClick('btn-restart-adventure', restartAdventure);
+      bindClick('btn-review-wrong-only', toggleReviewWrongFilter);
+
+      initGame(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupApp);
+    } else {
+      setupApp();
+    }
+  </script>
+
+</body></html>
