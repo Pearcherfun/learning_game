@@ -1,0 +1,2173 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《古詩十九首·行行重行行》中一互動閱讀理解練習</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文書卷字體 (Noto Serif TC & Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xuan: '#FAF6F0',          // 暖色宣紙底色
+            xuanDark: '#F0E8DC',      // 次要書卷底色
+            ink: '#2C2926',           // 深炭墨主文字
+            inkLight: '#615A53',      // 次要暖灰褐文字
+            borderScroll: '#DFD5C5',  // 柔和卷軸邊框
+            bronze: {
+              50: '#FBF6F2',
+              100: '#F4E8DE',
+              200: '#E5CEBC',
+              300: '#D1AF95',
+              500: '#8C5A3C',         // 古銅／秋褐色主色
+              600: '#764A30',         // 深秋褐互動色
+              700: '#5E3A25',
+              800: '#492C1C',
+            },
+            autumnGold: {
+              100: '#F7EED6',
+              200: '#EDD8A6',
+              500: '#C29242',         // 秋金高亮色
+            },
+            sage: {
+              50: '#F1F6F2',
+              100: '#DCE9E0',
+              600: '#3F6A4C',         // 答對苔綠
+              700: '#31543C',
+            },
+            crimsonMuted: {
+              50: '#FAF1F1',
+              100: '#F2DEDE',
+              600: '#A63A3A',         // 答錯暗紅
+              700: '#852C2C',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C2926;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    .poem-font {
+      font-family: 'Noto Serif TC', serif;
+      line-height: 2.15;
+      letter-spacing: 0.08em;
+    }
+
+    /* 可點擊詞語註釋高亮樣式 */
+    .vocab-word {
+      border-bottom: 2px dashed #8C5A3C;
+      background-color: rgba(140, 90, 60, 0.11);
+      color: #764A30;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .vocab-word:hover {
+      background-color: #8C5A3C;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* 原詩句秋金發光定位高亮動畫 */
+    @keyframes goldGlow {
+      0% { box-shadow: 0 0 0 0 rgba(194, 146, 66, 0.55); }
+      50% { box-shadow: 0 0 18px 4px rgba(194, 146, 66, 0.35); }
+      100% { box-shadow: 0 4px 14px rgba(194, 146, 66, 0.22); }
+    }
+
+    .line-highlight {
+      background-color: #F7EED6;
+      border-left: 4px solid #C29242;
+      padding: 5px 12px;
+      border-radius: 10px;
+      animation: goldGlow 1.1s ease-out forwards;
+      transition: all 0.35s ease;
+    }
+
+    /* 桌面版雙欄獨立捲軸 */
+    @media (min-width: 1024px) {
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #F0E8DC;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #CCBFA9;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #8C5A3C;
+      }
+    }
+
+    /* 彈窗與卡片淡入動畫 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.h-4{height:1rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.w-4{width:1rem}.max-w-7xl{max-width:80rem}.max-w-\[92vw\]{max-width:92vw}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-autumnGold-200{--tw-border-opacity:1;border-color:rgb(237 216 166 / var(--tw-border-opacity, 1))}.border-autumnGold-200\/50{border-color:rgb(237 216 166 / 0.5)}.border-autumnGold-500\/40{border-color:rgb(194 146 66 / 0.4)}.border-borderScroll{--tw-border-opacity:1;border-color:rgb(223 213 197 / var(--tw-border-opacity, 1))}.border-bronze-200{--tw-border-opacity:1;border-color:rgb(229 206 188 / var(--tw-border-opacity, 1))}.border-bronze-500{--tw-border-opacity:1;border-color:rgb(140 90 60 / var(--tw-border-opacity, 1))}.border-bronze-500\/50{border-color:rgb(140 90 60 / 0.5)}.border-bronze-800{--tw-border-opacity:1;border-color:rgb(73 44 28 / var(--tw-border-opacity, 1))}.border-crimsonMuted-600\/30{border-color:rgb(166 58 58 / 0.3)}.border-borderScroll\/70{border-color:rgb(223 213 197 / 0.7)}.bg-autumnGold-100\/60{background-color:rgb(247 238 214 / 0.6)}.bg-autumnGold-100\/70{background-color:rgb(247 238 214 / 0.7)}.bg-autumnGold-500{--tw-bg-opacity:1;background-color:rgb(194 146 66 / var(--tw-bg-opacity, 1))}.bg-bronze-100{--tw-bg-opacity:1;background-color:rgb(244 232 222 / var(--tw-bg-opacity, 1))}.bg-bronze-50{--tw-bg-opacity:1;background-color:rgb(251 246 242 / var(--tw-bg-opacity, 1))}.bg-bronze-500{--tw-bg-opacity:1;background-color:rgb(140 90 60 / var(--tw-bg-opacity, 1))}.bg-bronze-600{--tw-bg-opacity:1;background-color:rgb(118 74 48 / var(--tw-bg-opacity, 1))}.bg-bronze-700{--tw-bg-opacity:1;background-color:rgb(94 58 37 / var(--tw-bg-opacity, 1))}.bg-bronze-800{--tw-bg-opacity:1;background-color:rgb(73 44 28 / var(--tw-bg-opacity, 1))}.bg-bronze-800\/80{background-color:rgb(73 44 28 / 0.8)}.bg-crimsonMuted-50{--tw-bg-opacity:1;background-color:rgb(250 241 241 / var(--tw-bg-opacity, 1))}.bg-ink\/45{background-color:rgb(44 41 38 / 0.45)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-xuan{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.bg-xuanDark{--tw-bg-opacity:1;background-color:rgb(240 232 220 / var(--tw-bg-opacity, 1))}.bg-xuanDark\/90{background-color:rgb(240 232 220 / 0.9)}.bg-xuan\/45{background-color:rgb(250 246 240 / 0.45)}.bg-xuan\/50{background-color:rgb(250 246 240 / 0.5)}.bg-xuan\/65{background-color:rgb(250 246 240 / 0.65)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-autumnGold-500{--tw-gradient-from:#C29242 var(--tw-gradient-from-position);--tw-gradient-to:rgb(194 146 66 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-xuan{--tw-gradient-from:#FAF6F0 var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 246 240 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-300{--tw-gradient-to:#fcd34d var(--tw-gradient-to-position)}.to-autumnGold-100\/80{--tw-gradient-to:rgb(247 238 214 / 0.8) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-10{padding-bottom:2.5rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:"Noto Sans TC", sans-serif}.font-serif{font-family:"Noto Serif TC", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.text-autumnGold-100{--tw-text-opacity:1;color:rgb(247 238 214 / var(--tw-text-opacity, 1))}.text-bronze-200{--tw-text-opacity:1;color:rgb(229 206 188 / var(--tw-text-opacity, 1))}.text-bronze-600{--tw-text-opacity:1;color:rgb(118 74 48 / var(--tw-text-opacity, 1))}.text-bronze-700{--tw-text-opacity:1;color:rgb(94 58 37 / var(--tw-text-opacity, 1))}.text-bronze-800{--tw-text-opacity:1;color:rgb(73 44 28 / var(--tw-text-opacity, 1))}.text-crimsonMuted-700{--tw-text-opacity:1;color:rgb(133 44 44 / var(--tw-text-opacity, 1))}.text-ink{--tw-text-opacity:1;color:rgb(44 41 38 / var(--tw-text-opacity, 1))}.text-inkLight{--tw-text-opacity:1;color:rgb(97 90 83 / var(--tw-text-opacity, 1))}.text-inkLight\/80{color:rgb(97 90 83 / 0.8)}.text-sage-700{--tw-text-opacity:1;color:rgb(49 84 60 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-xuan{--tw-text-opacity:1;color:rgb(250 246 240 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dashed{-webkit-text-decoration-style:dashed;text-decoration-style:dashed}.accent-bronze-600{accent-color:#764A30}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-bronze-200 *::selection{--tw-bg-opacity:1;background-color:rgb(229 206 188 / var(--tw-bg-opacity, 1))}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(44 41 38 / var(--tw-text-opacity, 1))}.selection\:bg-bronze-200::selection{--tw-bg-opacity:1;background-color:rgb(229 206 188 / var(--tw-bg-opacity, 1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(44 41 38 / var(--tw-text-opacity, 1))}.placeholder\:text-bronze-300\/60::placeholder{color:rgb(209 175 149 / 0.6)}.last\:border-b-0:last-child{border-bottom-width:0px}.last\:pb-0:last-child{padding-bottom:0px}.focus-within\:border-autumnGold-500:focus-within{--tw-border-opacity:1;border-color:rgb(194 146 66 / var(--tw-border-opacity, 1))}.hover\:border-bronze-300:hover{--tw-border-opacity:1;border-color:rgb(209 175 149 / var(--tw-border-opacity, 1))}.hover\:bg-bronze-100:hover{--tw-bg-opacity:1;background-color:rgb(244 232 222 / var(--tw-bg-opacity, 1))}.hover\:bg-bronze-600:hover{--tw-bg-opacity:1;background-color:rgb(118 74 48 / var(--tw-bg-opacity, 1))}.hover\:bg-bronze-700:hover{--tw-bg-opacity:1;background-color:rgb(94 58 37 / var(--tw-bg-opacity, 1))}.hover\:bg-crimsonMuted-100:hover{--tw-bg-opacity:1;background-color:rgb(242 222 222 / var(--tw-bg-opacity, 1))}.hover\:bg-xuan:hover{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.hover\:bg-xuanDark:hover{--tw-bg-opacity:1;background-color:rgb(240 232 220 / var(--tw-bg-opacity, 1))}.hover\:bg-bronze-50:hover{--tw-bg-opacity:1;background-color:rgb(251 246 242 / var(--tw-bg-opacity, 1))}.hover\:bg-bronze-50\/50:hover{background-color:rgb(251 246 242 / 0.5)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(44 41 38 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-bronze-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(140 90 60 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-28{width:7rem}.sm\:w-44{width:11rem}.sm\:w-72{width:18rem}.sm\:flex-none{flex:none}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-28{top:7rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:max-h-\[calc\(100vh-8\.5rem\)\]{max-height:calc(100vh - 8.5rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-bronze-200 selection:text-ink">
+
+  <!-- ==================== 頂部黏性控制導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-bronze-700 text-xuan border-b border-bronze-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 左側標題與古銅書印徽章 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-autumnGold-500 text-white flex items-center justify-center shadow-sm shrink-0 border border-autumnGold-200/50 font-serif font-black text-lg select-none">
+            行
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-bronze-800/80 text-autumnGold-100 border border-autumnGold-500/40">香港中一中文科</span>
+              <span class="text-xs text-bronze-200 hidden sm:inline">東漢五言古詩（20 題 · 滿分 100 分）</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-serif font-bold text-white tracking-wide">《古詩十九首·行行重行行》中一互動閱讀理解練習</h1>
+          </div>
+        </div>
+
+        <!-- 右側控制工具：姓名、字體、語譯開關 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 學生姓名輸入框 -->
+          <div class="flex items-center bg-bronze-800/80 border border-bronze-500 rounded-xl px-2.5 py-1.5 focus-within:border-autumnGold-500 transition">
+            <span class="text-xs text-bronze-200 mr-1.5 select-none whitespace-nowrap">👤 姓名：</span>
+            <input type="text" id="student-name-input" maxlength="20" placeholder="選填姓名" class="w-24 sm:w-28 text-xs sm:text-sm text-white bg-transparent focus:outline-none placeholder:text-bronze-300/60">
+          </div>
+
+          <!-- 字體大小切換 -->
+          <div class="inline-flex rounded-xl bg-bronze-800 p-1 border border-bronze-500" role="group" aria-label="字體大小切換">
+            <button type="button" id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-autumnGold-500 text-white shadow-2xs transition">
+              標準字
+            </button>
+            <button type="button" id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-bronze-200 hover:text-white transition">
+              放大字
+            </button>
+          </div>
+
+          <!-- 頂部白話語譯快速開關 -->
+          <button type="button" id="btn-header-trans" onclick="toggleTranslation()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-bronze-800 hover:bg-bronze-600 text-autumnGold-100 border border-bronze-500 transition">
+            <span id="header-trans-text">顯示白話語譯</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 即時作答進度條 -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 bg-bronze-800 rounded-full h-2.5 overflow-hidden border border-bronze-500/50">
+          <div id="progress-bar" class="bg-gradient-to-r from-autumnGold-500 to-amber-300 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-autumnGold-100 whitespace-nowrap">已完成 0 / 20 題</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主體雙欄內容區 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左側欄：《行行重行行》原詩、詞語註釋與白話語譯 -->
+      <section aria-label="閱讀詩歌" class="lg:col-span-5 bg-white/95 rounded-2xl border border-borderScroll shadow-xs lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] flex flex-col overflow-hidden">
+        <!-- 詩歌標題列 -->
+        <div class="px-5 py-3.5 bg-xuanDark/90 border-b border-borderScroll flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-bronze-500"></span>
+            <h2 class="font-bold text-ink text-sm sm:text-base">《行行重行行》全詩（共 16 句）</h2>
+          </div>
+          <button type="button" id="btn-toggle-trans" onclick="toggleTranslation()" class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg bg-bronze-50 text-bronze-700 border border-bronze-200 hover:bg-bronze-100 transition">
+            <span id="trans-toggle-text">📖 顯示白話語譯</span>
+          </button>
+        </div>
+
+        <!-- 原詩可捲動閱讀區 -->
+        <div id="poem-container" class="p-5 sm:p-6 overflow-y-auto custom-scrollbar text-ink space-y-5">
+          <!-- 文學背景提示框 -->
+          <div class="p-3.5 rounded-xl bg-bronze-50 border border-bronze-200 text-xs sm:text-sm text-bronze-800 leading-relaxed">
+            <strong>【文學背景】</strong> 《行行重行行》是《古詩十九首》的<strong>第一首</strong>，屬東漢末年文人五言古詩，作者佚名，收錄於南朝梁蕭統《文選》。全詩以思婦的口吻，道盡與遠行遊子生別離後的深切相思與歲月流逝的哀愁，被譽為五言抒情詩的典範。
+          </div>
+
+          <p class="text-xs text-bronze-700 bg-autumnGold-100/70 px-3 py-1.5 rounded-lg border border-autumnGold-200 text-center">
+            🍂 點擊詩中<span class="underline decoration-dashed font-bold mx-0.5">虛線重點字詞</span>即可查看註釋與今義
+          </p>
+
+          <!-- 原詩 16 句（逐句編號與獨立 ID） -->
+          <div id="poem-lines-box" class="poem-font text-lg sm:text-xl text-center space-y-2 py-2">
+            <!-- 第一聯 -->
+            <div id="line-1" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 1 句</span>
+              行行<span class="vocab-word" onclick="openVocabModal('重')">重</span>行行，
+            </div>
+            <div id="line-2" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 2 句</span>
+              與君<span class="vocab-word" onclick="openVocabModal('生別離')">生別離</span>。
+            </div>
+
+            <!-- 第二聯 -->
+            <div id="line-3" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 3 句</span>
+              <span class="vocab-word" onclick="openVocabModal('相去')">相去</span>萬餘里，
+            </div>
+            <div id="line-4" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 4 句</span>
+              各在<span class="vocab-word" onclick="openVocabModal('天一涯')">天一涯</span>。
+            </div>
+
+            <!-- 第三聯 -->
+            <div id="line-5" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 5 句</span>
+              道路<span class="vocab-word" onclick="openVocabModal('阻')">阻</span>且長，
+            </div>
+            <div id="line-6" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 6 句</span>
+              會面<span class="vocab-word" onclick="openVocabModal('安')">安</span>可知？
+            </div>
+
+            <!-- 第四聯 -->
+            <div id="line-7" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 7 句</span>
+              <span class="vocab-word" onclick="openVocabModal('胡馬依北風')">胡馬依北風</span>，
+            </div>
+            <div id="line-8" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 8 句</span>
+              <span class="vocab-word" onclick="openVocabModal('越鳥巢南枝')">越鳥巢南枝</span>。
+            </div>
+
+            <!-- 第五聯 -->
+            <div id="line-9" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 9 句</span>
+              相去日已遠，
+            </div>
+            <div id="line-10" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 10 句</span>
+              <span class="vocab-word" onclick="openVocabModal('衣帶日已緩')">衣帶日已緩</span>。
+            </div>
+
+            <!-- 第六聯 -->
+            <div id="line-11" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 11 句</span>
+              <span class="vocab-word" onclick="openVocabModal('浮雲蔽白日')">浮雲蔽白日</span>，
+            </div>
+            <div id="line-12" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 12 句</span>
+              遊子不<span class="vocab-word" onclick="openVocabModal('顧反')">顧反</span>。
+            </div>
+
+            <!-- 第七聯 -->
+            <div id="line-13" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 13 句</span>
+              思君令人老，
+            </div>
+            <div id="line-14" class="transition-all duration-300 rounded-lg py-0.5 pb-2">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 14 句</span>
+              <span class="vocab-word" onclick="openVocabModal('歲月忽已晚')">歲月忽已晚</span>。
+            </div>
+
+            <!-- 第八聯 -->
+            <div id="line-15" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 15 句</span>
+              <span class="vocab-word" onclick="openVocabModal('棄捐')">棄捐</span>勿復道，
+            </div>
+            <div id="line-16" class="transition-all duration-300 rounded-lg py-0.5">
+              <span class="inline-block w-14 text-[11px] font-sans font-bold text-inkLight/80 mr-1 select-none text-right">第 16 句</span>
+              努力<span class="vocab-word" onclick="openVocabModal('加餐飯')">加餐飯</span>。
+            </div>
+          </div>
+
+          <!-- 可折疊的全詩白話語譯 -->
+          <div id="translation-box" class="hidden p-4 rounded-xl bg-autumnGold-100/60 border border-autumnGold-200 text-xs sm:text-sm text-ink leading-relaxed space-y-2 animate-pop-in">
+            <h3 class="font-bold text-bronze-700 flex items-center gap-1.5">
+              <span>📖 全詩白話語譯</span>
+            </h3>
+            <p>你走了又走，一去不停，我就這樣活生生地與你離別了。我們相隔萬多里路，各自在天涯的一角。道路險阻而又遙遠，何時才能再次相見，哪裡能知道呢？</p>
+            <p>北方的胡馬依然依戀著北風，南方的越鳥也只在向南的樹枝上築巢，動物都懷念故鄉，何況是人呢？我們分別的日子一天比一天長遠，我因思念而日漸消瘦，連衣帶也一天比一天寬鬆了。天上的浮雲遮蔽了明亮的太陽，遠行的你啊，卻不再顧念回家。</p>
+            <p>思念你使我容顏蒼老，時光飛逝，轉眼間一年已將結束（人生也漸近遲暮）。算了吧，這些離別與被遺忘的痛苦不要再說了，只盼你在外好好保重身體，努力多加餐飯吧。</p>
+          </div>
+
+          <!-- 文末重點詞語速查表 -->
+          <div class="p-4 rounded-xl bg-xuanDark border border-borderScroll text-xs sm:text-sm">
+            <h3 class="font-bold text-bronze-700 mb-2">📚 重點字詞速查（共 14 項）</h3>
+            <ul class="space-y-1.5 text-inkLight">
+              <li><strong class="text-ink">重：</strong>又、再（讀 chóng，疊加義）。</li>
+              <li><strong class="text-ink">生別離：</strong>活生生地別離（強調離別之痛如生死相隔）。</li>
+              <li><strong class="text-ink">相去：</strong>相距、相隔。</li>
+              <li><strong class="text-ink">天一涯：</strong>天的一邊，形容相距極遠。</li>
+              <li><strong class="text-ink">阻：</strong>險阻、阻塞難行。</li>
+              <li><strong class="text-ink">安：</strong>怎麼、哪裡（疑問代詞）。</li>
+              <li><strong class="text-ink">胡馬依北風：</strong>北方的馬依戀北風，比喻思戀故鄉。</li>
+              <li><strong class="text-ink">越鳥巢南枝：</strong>南方的鳥在向南的樹枝上築巢，亦比喻懷鄉。</li>
+              <li><strong class="text-ink">衣帶日已緩：</strong>因思念消瘦，衣帶一天天寬鬆。</li>
+              <li><strong class="text-ink">浮雲蔽白日：</strong>浮雲遮蓋太陽，比喻奸邪／外物迷惑遊子。</li>
+              <li><strong class="text-ink">顧反：</strong>顧念並返回（「反」通「返」）。</li>
+              <li><strong class="text-ink">歲月忽已晚：</strong>時光飛逝，轉眼已到歲暮／遲暮。</li>
+              <li><strong class="text-ink">棄捐：</strong>拋棄、遺忘。</li>
+              <li><strong class="text-ink">加餐飯：</strong>多吃點飯，囑咐對方保重身體。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側欄：20 道中一互動閱讀理解練習題 -->
+      <section aria-label="互動測驗題目" class="lg:col-span-7 space-y-5">
+
+        <!-- 即時成績單卡片 (提交後顯示) -->
+        <div id="result-banner" class="hidden bg-white rounded-2xl border-2 border-bronze-500 p-5 sm:p-6 shadow-md animate-pop-in">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-borderScroll pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-bronze-100 text-bronze-700 border border-bronze-200">即時自動批改成績單</span>
+                <span id="result-student-name" class="hidden text-xs font-bold text-ink bg-xuanDark px-2.5 py-0.5 rounded-full border border-borderScroll"></span>
+              </div>
+              <h2 id="grade-title" class="text-2xl font-serif font-bold text-bronze-700">漢魏詩心大師 🏆</h2>
+              <p id="grade-comment" class="text-sm text-inkLight mt-1"></p>
+            </div>
+
+            <div class="bg-gradient-to-br from-xuan to-autumnGold-100/80 border border-autumnGold-200 rounded-2xl px-5 py-3 text-center shrink-0 self-stretch sm:self-auto flex flex-col justify-center">
+              <span class="text-xs text-inkLight font-bold">測驗總得分</span>
+              <div class="text-3xl sm:text-4xl font-black text-bronze-700 my-0.5">
+                <span id="total-score-display">0</span><span class="text-base font-bold text-inkLight"> / 100 分</span>
+              </div>
+              <div class="text-xs font-bold text-sage-700 space-x-2">
+                <span id="accuracy-display">得分率：0%</span>
+                <span>·</span>
+                <span id="correct-count-display">全對：0 / 20 題</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-inkLight">👇 點擊每題解析旁的<strong class="text-bronze-700">「📍 定位原詩句」</strong>即可在左側以秋金發光高亮對應詩句！</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-filter-wrong" onclick="toggleWrongOnlyFilter()" class="px-3.5 py-2 rounded-xl border border-crimsonMuted-600/30 bg-crimsonMuted-50 text-crimsonMuted-700 hover:bg-crimsonMuted-100 text-xs sm:text-sm font-bold transition">
+                🔍 只看錯題
+              </button>
+              <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-bronze-600 text-white text-xs sm:text-sm font-bold hover:bg-bronze-700 transition shadow-xs">
+                🔄 重新作答
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 測驗指引說明卡 -->
+        <div class="bg-white rounded-2xl border border-borderScroll p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-bronze-700">中一古詩閱讀理解評估（共 20 題 · 每題 5 分）</h2>
+            <p class="text-xs text-inkLight mt-0.5">涵蓋文學常識、字詞釋義、通假字、比興象徵、細節描寫與情感推進。完成後點擊底部按鈕即時計算分數。</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-bronze-50 text-bronze-700 border border-bronze-200">
+            滿分 100 分
+          </span>
+        </div>
+
+        <!-- 20 道題目動態容器 -->
+        <div id="quiz-questions-container" class="space-y-5"><div id="q-card-1" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                文學常識 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">1. 關於《行行重行行》的文學常識，下列哪一項描述最為正確？</h3>
+            </div>
+            <span id="q-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-1-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(1, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>《古詩十九首》的第一首，屬於東漢末年的五言古詩
+              </span>
+            </label>
+          
+            <label id="q-1-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(1, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>唐代邊塞詩人王昌齡所作的七言絕句
+              </span>
+            </label>
+          
+            <label id="q-1-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(1, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>宋代蘇軾所寫的豪放派宋詞
+              </span>
+            </label>
+          
+            <label id="q-1-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(1, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>先秦時期屈原創作的《楚辭》篇章
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-1" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-2" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                字詞釋義 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">2. 「與君生別離」中的「生」字，在這裡應解釋為哪一項？</h3>
+            </div>
+            <span id="q-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-2-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(2, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>產生、出現
+              </span>
+            </label>
+          
+            <label id="q-2-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(2, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>活生生地
+              </span>
+            </label>
+          
+            <label id="q-2-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(2, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>陌生、生疏
+              </span>
+            </label>
+          
+            <label id="q-2-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(2, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>生命、生涯
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-2" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-3" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                疊字賞析 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">3. 首句連用兩個「行行」並加上「重」字（「行行重行行」），有什麼表達效果？</h3>
+            </div>
+            <span id="q-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-3-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(3, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>強調遊子走路速度極快，很快就能回到家鄉
+              </span>
+            </label>
+          
+            <label id="q-3-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(3, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>只是為了湊足五言詩的字數，並無特別含義
+              </span>
+            </label>
+          
+            <label id="q-3-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(3, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>突出離人一程接一程不斷遠去、永不停歇，增添音韻與連綿的離愁
+              </span>
+            </label>
+          
+            <label id="q-3-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(3, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>表現兩人在大街上反覆散步的悠閒心境
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-3" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-4" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                距離與誇張 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">4. 「相去萬餘里，各在天一涯」運用了哪種修辭手法？表達了什麼情感？</h3>
+            </div>
+            <span id="q-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-4-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(4, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>比喻；讚美天空遼闊美麗
+              </span>
+            </label>
+          
+            <label id="q-4-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(4, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>誇張；極寫兩人空間距離遙遠、難以相見的絕望與孤寂
+              </span>
+            </label>
+          
+            <label id="q-4-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(4, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>擬人；賦予萬里長路人的情感
+              </span>
+            </label>
+          
+            <label id="q-4-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(4, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>反問；質疑遊子為何不寫信回家
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-4" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-5" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                字詞釋義 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">5. 「會面安可知？」中的「安」字是什麼意思？</h3>
+            </div>
+            <span id="q-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-5-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(5, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>平安、安全
+              </span>
+            </label>
+          
+            <label id="q-5-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(5, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>怎麼、哪裡
+              </span>
+            </label>
+          
+            <label id="q-5-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(5, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>安靜、寧靜
+              </span>
+            </label>
+          
+            <label id="q-5-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(5, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>安排、安置
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-5" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-6" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                句子語譯 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">6. 「道路阻且長，會面安可知？」這兩句的正確白話語譯是什麼？</h3>
+            </div>
+            <span id="q-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-6-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(6, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>道路險阻而又漫長，何時才能相見哪裡能知道呢？
+              </span>
+            </label>
+          
+            <label id="q-6-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(6, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>道路平坦又寬闊，我們很快就能平安見面。
+              </span>
+            </label>
+          
+            <label id="q-6-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(6, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>道路被大水淹沒了，所以我決定不再等下去。
+              </span>
+            </label>
+          
+            <label id="q-6-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(6, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>雖然路途遙遠，但只要安全到達便能重逢。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-6" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-7" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                比興手法 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">7. 「胡馬依北風，越鳥巢南枝」運用了「比興」手法，詩人借這兩種動物想表達什麼寓意？</h3>
+            </div>
+            <span id="q-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-7-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(7, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>說明不同地區的動物有不同的生活習性，與人類無關
+              </span>
+            </label>
+          
+            <label id="q-7-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(7, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>批評遊子像馬和鳥一樣到處流浪，不負責任
+              </span>
+            </label>
+          
+            <label id="q-7-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(7, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>以禽獸尚且懷戀故土，反襯遠行遊子理應思念家鄉與親人
+              </span>
+            </label>
+          
+            <label id="q-7-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(7, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>表達思婦也想養一匹馬和一隻鳥作伴解悶
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-7" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-8" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                結構過渡 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">8. 全詩前半部多寫「空間距離遙遠」，哪一聯標誌著詩意正式轉向描寫「時間流逝與身體消瘦」？</h3>
+            </div>
+            <span id="q-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-8-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(8, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>行行重行行，與君生別離。
+              </span>
+            </label>
+          
+            <label id="q-8-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(8, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>道路阻且長，會面安可知？
+              </span>
+            </label>
+          
+            <label id="q-8-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(8, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>胡馬依北風，越鳥巢南枝。
+              </span>
+            </label>
+          
+            <label id="q-8-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-8" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(8, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>相去日已遠，衣帶日已緩。
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-8" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-9" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                細節描寫 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">9. 「衣帶日已緩」這一生活細節，生動地反映出思婦當時處於什麼狀態？</h3>
+            </div>
+            <span id="q-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-9-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(9, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>衣帶品質太差，天天越拉越長
+              </span>
+            </label>
+          
+            <label id="q-9-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(9, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>因為日夜苦苦思念而日漸消瘦，連衣帶都一天天寬鬆了
+              </span>
+            </label>
+          
+            <label id="q-9-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(9, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>她故意穿著寬鬆的舊衣服做家務
+              </span>
+            </label>
+          
+            <label id="q-9-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(9, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>她正在節食減肥，期待與丈夫重逢
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-9" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-10" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                象徵與雙關 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">10. 「浮雲蔽白日，遊子不顧反」中，「浮雲蔽白日」的深層象徵含義是什麼？</h3>
+            </div>
+            <span id="q-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-10-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(10, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>單純記錄當天陰天多雲的天氣狀況
+              </span>
+            </label>
+          
+            <label id="q-10-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(10, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>既寫天色陰暗阻隔，也比喻遊子可能受到外物、新歡或讒言迷惑，不再顧念回家
+              </span>
+            </label>
+          
+            <label id="q-10-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(10, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>比喻思婦自己的眼睛被灰塵迷住
+              </span>
+            </label>
+          
+            <label id="q-10-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(10, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>讚美天上的白雲潔白美麗，保護太陽
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-10" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-11" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                通假字與古今字 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">11. 「遊子不顧反」句末的「反」字是通假字，它通哪一個字？意思是什麼？</h3>
+            </div>
+            <span id="q-badge-11" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-11-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(11, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>通「飯」；吃飯
+              </span>
+            </label>
+          
+            <label id="q-11-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(11, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>通「返」；返回、回家
+              </span>
+            </label>
+          
+            <label id="q-11-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(11, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>通「煩」；煩惱
+              </span>
+            </label>
+          
+            <label id="q-11-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(11, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>通「翻」；翻身
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-11" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-12" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                情感推進 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">12. 「思君令人老，歲月忽已晚」這兩句在抒情上有什麼特點？</h3>
+            </div>
+            <span id="q-badge-12" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-12-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(12, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>直抒胸臆，直接傾訴無盡思念加速了容顏衰老與青春遲暮的悲痛
+              </span>
+            </label>
+          
+            <label id="q-12-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(12, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>運用幽默語氣調侃時間過得太慢
+              </span>
+            </label>
+          
+            <label id="q-12-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(12, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>運用大量典故讚美長壽的老人
+              </span>
+            </label>
+          
+            <label id="q-12-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(12, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>透過描寫傍晚夕陽西下，表達歸家的喜悅
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-12" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-13" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                字詞釋義 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">13. 「棄捐勿復道」中的「棄捐」是什麼意思？</h3>
+            </div>
+            <span id="q-badge-13" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-13-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(13, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>捐出財物幫助窮人
+              </span>
+            </label>
+          
+            <label id="q-13-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(13, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>拋棄、遺忘（指把被遺忘與埋怨的痛苦暫且放下不再說）
+              </span>
+            </label>
+          
+            <label id="q-13-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(13, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>收集並保存起來
+              </span>
+            </label>
+          
+            <label id="q-13-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(13, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>寫信寄給遠方的親人
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-13" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-14" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                結尾情感 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">14. 全詩最後以「努力加餐飯」作結，這句話表現了思婦怎樣的性格與複雜情感？</h3>
+            </div>
+            <span id="q-badge-14" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-14-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(14, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>完全忘記了離別的悲傷，只在乎日常飲食是否豐富
+              </span>
+            </label>
+          
+            <label id="q-14-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(14, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>溫柔寬厚、深情而克制——雖滿腹哀怨與無奈，仍化怨為愛，叮囑遠行丈夫保重身體
+              </span>
+            </label>
+          
+            <label id="q-14-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(14, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>對丈夫十分憤怒，用冷嘲熱諷的語氣叫他多吃一點
+              </span>
+            </label>
+          
+            <label id="q-14-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(14, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>暗示丈夫在外生活貧苦，連飯都吃不飽
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-14" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-15" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                敘事視角 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">15. 從全詩的語氣與內容判斷，本詩的抒情主人公（第一人稱視角）最可能是誰？</h3>
+            </div>
+            <span id="q-badge-15" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-15-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(15, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>一位遠在異鄉流浪的遊子
+              </span>
+            </label>
+          
+            <label id="q-15-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(15, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>一位獨守空閨、苦苦思念遠行丈夫的思婦
+              </span>
+            </label>
+          
+            <label id="q-15-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(15, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>一位準備退隱山林的隱士
+              </span>
+            </label>
+          
+            <label id="q-15-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(15, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>一位在戰場上思念家鄉的將軍
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-15" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-16" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">16. 總觀全詩，《行行重行行》在寫作手法上如何結合「比興」與「直抒胸臆」？</h3>
+            </div>
+            <span id="q-badge-16" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-16-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(16, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>全詩只有景物描寫，完全沒有直接抒發任何情感
+              </span>
+            </label>
+          
+            <label id="q-16-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(16, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>既用「胡馬北風」、「越鳥南枝」、「浮雲蔽日」等比興含蓄寄意，又以「思君令人老」等語直抒胸臆，情意交融
+              </span>
+            </label>
+          
+            <label id="q-16-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(16, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>開篇先講歷史故事，結尾才引用動物寓言
+              </span>
+            </label>
+          
+            <label id="q-16-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(16, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>通篇使用對偶句式和嚴格的律詩平仄規則
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-16" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-17" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                主旨概括 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">17. 下列哪一項最能概括《行行重行行》的核心主題？</h3>
+            </div>
+            <span id="q-badge-17" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-17-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="A" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(17, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">A.</strong>歌頌古代交通道路建設的艱辛與偉大
+              </span>
+            </label>
+          
+            <label id="q-17-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="B" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(17, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">B.</strong>抒發思婦與遠行親人長期生別離後的深切相思、憂慮歲月遲暮與一往情深的寬厚叮囑
+              </span>
+            </label>
+          
+            <label id="q-17-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="C" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(17, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">C.</strong>勸勉年輕人應該趁年輕多到萬里之外闖蕩世界
+              </span>
+            </label>
+          
+            <label id="q-17-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="D" class="mt-1 w-4 h-4 accent-bronze-600" onchange="handleMcqChange(17, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">D.</strong>描寫北方胡馬與南方越鳥在秋季遷徙的自然奇觀
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-17" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-18" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                核心詞語配對題 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">18. 請將下列五個關鍵詞語與其正確含義或象徵作用配對（每項 1 分，合共 5 分）：</h3>
+            </div>
+            <span id="q-badge-18" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderScroll">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-18-m1" class="text-xs sm:text-sm text-ink font-serif font-bold">① 生別離</label>
+                <div class="sm:w-72 shrink-0">
+                  <select id="q-18-m1" onchange="handleSubSelectChange(18, 'm1', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇對應含義 --</option>
+                    <option value="alive_part">活生生地別離，強調離別之痛如生死相隔</option><option value="far_apart">天的一邊，誇張極言相隔萬里、距離遙遠</option><option value="thin">因相思消瘦，連衣帶都一天天寬鬆</option><option value="cloud">比喻外物或讒言迷惑遊子，阻礙歸程</option><option value="abandon">拋棄、遺忘，強忍哀怨不再追問</option>
+                  </select>
+                  <div id="q-18-m1-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-18-m2" class="text-xs sm:text-sm text-ink font-serif font-bold">② 天一涯</label>
+                <div class="sm:w-72 shrink-0">
+                  <select id="q-18-m2" onchange="handleSubSelectChange(18, 'm2', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇對應含義 --</option>
+                    <option value="alive_part">活生生地別離，強調離別之痛如生死相隔</option><option value="far_apart">天的一邊，誇張極言相隔萬里、距離遙遠</option><option value="thin">因相思消瘦，連衣帶都一天天寬鬆</option><option value="cloud">比喻外物或讒言迷惑遊子，阻礙歸程</option><option value="abandon">拋棄、遺忘，強忍哀怨不再追問</option>
+                  </select>
+                  <div id="q-18-m2-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-18-m3" class="text-xs sm:text-sm text-ink font-serif font-bold">③ 衣帶緩</label>
+                <div class="sm:w-72 shrink-0">
+                  <select id="q-18-m3" onchange="handleSubSelectChange(18, 'm3', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇對應含義 --</option>
+                    <option value="alive_part">活生生地別離，強調離別之痛如生死相隔</option><option value="far_apart">天的一邊，誇張極言相隔萬里、距離遙遠</option><option value="thin">因相思消瘦，連衣帶都一天天寬鬆</option><option value="cloud">比喻外物或讒言迷惑遊子，阻礙歸程</option><option value="abandon">拋棄、遺忘，強忍哀怨不再追問</option>
+                  </select>
+                  <div id="q-18-m3-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-18-m4" class="text-xs sm:text-sm text-ink font-serif font-bold">④ 浮雲蔽白日</label>
+                <div class="sm:w-72 shrink-0">
+                  <select id="q-18-m4" onchange="handleSubSelectChange(18, 'm4', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇對應含義 --</option>
+                    <option value="alive_part">活生生地別離，強調離別之痛如生死相隔</option><option value="far_apart">天的一邊，誇張極言相隔萬里、距離遙遠</option><option value="thin">因相思消瘦，連衣帶都一天天寬鬆</option><option value="cloud">比喻外物或讒言迷惑遊子，阻礙歸程</option><option value="abandon">拋棄、遺忘，強忍哀怨不再追問</option>
+                  </select>
+                  <div id="q-18-m4-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-18-m5" class="text-xs sm:text-sm text-ink font-serif font-bold">⑤ 棄捐</label>
+                <div class="sm:w-72 shrink-0">
+                  <select id="q-18-m5" onchange="handleSubSelectChange(18, 'm5', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇對應含義 --</option>
+                    <option value="alive_part">活生生地別離，強調離別之痛如生死相隔</option><option value="far_apart">天的一邊，誇張極言相隔萬里、距離遙遠</option><option value="thin">因相思消瘦，連衣帶都一天天寬鬆</option><option value="cloud">比喻外物或讒言迷惑遊子，阻礙歸程</option><option value="abandon">拋棄、遺忘，強忍哀怨不再追問</option>
+                  </select>
+                  <div id="q-18-m5-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-18" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-19" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                詩句順序排列題 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">19. 請按照原詩出現的先後次序，排列下列四聯詩句（全部答對得 5 分，每項 1.25 分）：</h3>
+            </div>
+            <span id="q-badge-19" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderScroll">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-19-s1" class="text-xs sm:text-sm text-ink font-serif font-medium flex-1">
+                  <span class="inline-block w-5 text-bronze-700 font-sans font-bold">A.</span>浮雲蔽白日，遊子不顧反。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-19-s1" onchange="handleSubSelectChange(19, 's1', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步（首聯）</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步（尾聯）</option>
+                  </select>
+                  <div id="q-19-s1-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-19-s2" class="text-xs sm:text-sm text-ink font-serif font-medium flex-1">
+                  <span class="inline-block w-5 text-bronze-700 font-sans font-bold">B.</span>行行重行行，與君生別離。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-19-s2" onchange="handleSubSelectChange(19, 's2', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步（首聯）</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步（尾聯）</option>
+                  </select>
+                  <div id="q-19-s2-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-19-s3" class="text-xs sm:text-sm text-ink font-serif font-medium flex-1">
+                  <span class="inline-block w-5 text-bronze-700 font-sans font-bold">C.</span>棄捐勿復道，努力加餐飯。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-19-s3" onchange="handleSubSelectChange(19, 's3', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步（首聯）</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步（尾聯）</option>
+                  </select>
+                  <div id="q-19-s3-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-19-s4" class="text-xs sm:text-sm text-ink font-serif font-medium flex-1">
+                  <span class="inline-block w-5 text-bronze-700 font-sans font-bold">D.</span>胡馬依北風，越鳥巢南枝。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-19-s4" onchange="handleSubSelectChange(19, 's4', this.value)" class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步（首聯）</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步（尾聯）</option>
+                  </select>
+                  <div id="q-19-s4-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-19" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-20" class="bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                是非判斷題 · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">20. 請判斷下列兩項關於本詩意象與結尾語氣的陳述是否正確（每小題 2.5 分，合共 5 分）：</h3>
+            </div>
+            <span id="q-badge-20" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5">
+              <div class="p-3.5 rounded-xl border border-borderScroll bg-xuan/50 space-y-2">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(1) 《行行重行行》屬五言古詩，在格律與平仄上比唐代五言律詩自由，而「胡馬依北風，越鳥巢南枝」兩句對仗工整，借動物戀鄉寄託思歸之情。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-20-tf1-T" onclick="handleTfSelect(20, 'tf1', 'T')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderScroll bg-white text-xs sm:text-sm font-bold text-ink hover:bg-bronze-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-20-tf1-F" onclick="handleTfSelect(20, 'tf1', 'F')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderScroll bg-white text-xs sm:text-sm font-bold text-ink hover:bg-bronze-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-20-tf1-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            
+              <div class="p-3.5 rounded-xl border border-borderScroll bg-xuan/50 space-y-2">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(2) 末句「努力加餐飯」表達思婦已經徹底放下過去、心如止水，語氣冷漠疏離，不再對遊子有任何牽掛。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-20-tf2-T" onclick="handleTfSelect(20, 'tf2', 'T')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderScroll bg-white text-xs sm:text-sm font-bold text-ink hover:bg-bronze-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-20-tf2-F" onclick="handleTfSelect(20, 'tf2', 'F')" class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderScroll bg-white text-xs sm:text-sm font-bold text-ink hover:bg-bronze-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-20-tf2-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            </div>
+          <div id="q-exp-20" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div></div>
+
+        <!-- 底部提交與重設操作列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-10">
+          <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-xl border border-borderScroll bg-white text-inkLight hover:text-ink hover:bg-xuanDark text-sm font-bold transition">
+            🔄 重新作答
+          </button>
+
+          <button type="button" id="btn-submit-quiz" onclick="handlePreSubmit()" class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-bronze-600 hover:bg-bronze-700 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <span>提交試卷並即時計算分數</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 詞語註釋彈出視窗 (Modal) ==================== -->
+  <div id="vocab-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeVocabModal()">
+    <div class="bg-white rounded-2xl border-2 border-bronze-500 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-borderScroll pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-bronze-100 text-bronze-700 text-xs font-bold" id="modal-vocab-line">第 1 句</span>
+          <h3 id="modal-vocab-title" class="text-xl font-serif font-bold text-bronze-700">重</h3>
+        </div>
+        <button type="button" onclick="closeVocabModal()" class="w-8 h-8 rounded-full bg-xuanDark hover:bg-bronze-100 text-inkLight flex items-center justify-center transition" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <span class="text-xs font-bold text-bronze-600 block mb-0.5">【詞語釋義與今義】</span>
+          <p id="modal-vocab-meaning" class="text-ink leading-relaxed text-base"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-xuan border border-borderScroll">
+          <span class="text-xs font-bold text-inkLight block mb-0.5">【原詩句】</span>
+          <p id="modal-vocab-context" class="text-bronze-700 font-serif font-bold text-base"></p>
+        </div>
+      </div>
+      <div class="mt-5 text-right">
+        <button type="button" onclick="closeVocabModal()" class="px-5 py-2 rounded-xl bg-bronze-600 text-white text-sm font-bold hover:bg-bronze-700 transition">
+          明白了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 未完成題目確認彈窗 (取代 confirm) ==================== -->
+  <div id="confirm-submit-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeConfirmModal()">
+    <div class="bg-white rounded-2xl border-2 border-bronze-500 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-2.5 text-bronze-700 font-bold text-lg mb-2">
+        <span>✍️</span>
+        <h3>還有題目尚未作答</h3>
+      </div>
+      <p id="confirm-submit-desc" class="text-sm text-inkLight leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="jumpToFirstUnanswered()" class="px-4 py-2 rounded-xl border border-borderScroll bg-xuanDark hover:bg-xuan text-ink text-xs sm:text-sm font-bold transition">
+          返回補答
+        </button>
+        <button type="button" onclick="confirmDirectSubmit()" class="px-4 py-2 rounded-xl bg-bronze-600 hover:bg-bronze-700 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+          直接交卷
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自訂訊息提示框 (取代 alert) ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-bronze-800 text-xuan px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-pop-in max-w-[92vw] border border-autumnGold-500/40">
+    <span id="toast-icon">🍂</span>
+    <span id="toast-message">提示訊息</span>
+  </div>
+
+  <!-- ==================== 互動邏輯與 20 題自動批改引擎 ==================== -->
+  <script>
+    // 1. 互動詞語註釋字典 (14 項)
+    const VOCAB_DICT = {
+      '重': { line: '第 1 句', meaning: '讀音 chóng，意思是「又、再」。「行行重行行」指走了一程又一程，永不停歇。', context: '行行重行行，' },
+      '生別離': { line: '第 2 句', meaning: '活生生地別離。古人重視離別，認為生離之苦不亞於死別。', context: '與君生別離。' },
+      '相去': { line: '第 3 句', meaning: '相距、相隔的意思。', context: '相去萬餘里，' },
+      '天一涯': { line: '第 4 句', meaning: '天的一邊／天涯海角，極言兩人相隔之遙遠。', context: '各在天一涯。' },
+      '阻': { line: '第 5 句', meaning: '險阻、阻塞難行。', context: '道路阻且長，' },
+      '安': { line: '第 6 句', meaning: '疑問代詞，意思是「怎麼、哪裡」。', context: '會面安可知？' },
+      '胡馬依北風': { line: '第 7 句', meaning: '北方的胡馬依然依戀來自北方的寒風，比喻生物懷戀故土。', context: '胡馬依北風，' },
+      '越鳥巢南枝': { line: '第 8 句', meaning: '南方的越鳥只在向南的樹枝上築巢，同樣比喻不忘根本、思念故鄉。', context: '越鳥巢南枝。' },
+      '衣帶日已緩': { line: '第 10 句', meaning: '因日夜思念而身體消瘦，連衣帶也一天天變得寬鬆。', context: '衣帶日已緩。' },
+      '浮雲蔽白日': { line: '第 11 句', meaning: '飄浮的雲層遮蓋了明亮的太陽。表層指天氣阻隔，深層比喻讒言或外物迷惑了遊子。', context: '浮雲蔽白日，' },
+      '顧反': { line: '第 12 句', meaning: '顧念並返回。「反」為通假字，通「返」（返回）。', context: '遊子不顧反。' },
+      '歲月忽已晚': { line: '第 14 句', meaning: '時光飛逝，轉眼間一年將盡，也暗示人生步入遲暮。', context: '歲月忽已晚。' },
+      '棄捐': { line: '第 15 句', meaning: '拋棄、遺忘（指被對方遺忘或放棄這些怨恨不再提及）。', context: '棄捐勿復道，' },
+      '加餐飯': { line: '第 16 句', meaning: '多吃點飯，保重身體。是古人離別時叮囑對方珍重的用語。', context: '努力加餐飯。' }
+    };
+
+    // 2. 香港中一 20 道客觀題題庫（每題 5 分，滿分 100 分）
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        type: 'mcq',
+        category: '文學常識',
+        lineRefs: [1],
+        question: '1. 關於《行行重行行》的文學常識，下列哪一項描述最為正確？',
+        options: [
+          { key: 'A', text: '《古詩十九首》的第一首，屬於東漢末年的五言古詩' },
+          { key: 'B', text: '唐代邊塞詩人王昌齡所作的七言絕句' },
+          { key: 'C', text: '宋代蘇軾所寫的豪放派宋詞' },
+          { key: 'D', text: '先秦時期屈原創作的《楚辭》篇章' }
+        ],
+        answer: 'A',
+        explanation: '《行行重行行》是《古詩十九首》的開篇第一首，為東漢末年文人五言古詩（作者佚名），收錄於南朝梁蕭統《文選》。'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        category: '字詞釋義',
+        lineRefs: [2],
+        question: '2. 「與君生別離」中的「生」字，在這裡應解釋為哪一項？',
+        options: [
+          { key: 'A', text: '產生、出現' },
+          { key: 'B', text: '活生生地' },
+          { key: 'C', text: '陌生、生疏' },
+          { key: 'D', text: '生命、生涯' }
+        ],
+        answer: 'B',
+        explanation: '「生別離」指活生生地別離，強調在彼此健在時卻被迫分離，其痛苦不亞於死別。'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        category: '疊字賞析',
+        lineRefs: [1],
+        question: '3. 首句連用兩個「行行」並加上「重」字（「行行重行行」），有什麼表達效果？',
+        options: [
+          { key: 'A', text: '強調遊子走路速度極快，很快就能回到家鄉' },
+          { key: 'B', text: '只是為了湊足五言詩的字數，並無特別含義' },
+          { key: 'C', text: '突出離人一程接一程不斷遠去、永不停歇，增添音韻與連綿的離愁' },
+          { key: 'D', text: '表現兩人在大街上反覆散步的悠閒心境' }
+        ],
+        answer: 'C',
+        explanation: '疊字「行行」再配以「重」（又、再），極寫遠行者步履不斷、越走越遠，在緩慢回環的節奏中帶出沉重的離別哀愁。'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        category: '距離與誇張',
+        lineRefs: [3, 4],
+        question: '4. 「相去萬餘里，各在天一涯」運用了哪種修辭手法？表達了什麼情感？',
+        options: [
+          { key: 'A', text: '比喻；讚美天空遼闊美麗' },
+          { key: 'B', text: '誇張；極寫兩人空間距離遙遠、難以相見的絕望與孤寂' },
+          { key: 'C', text: '擬人；賦予萬里長路人的情感' },
+          { key: 'D', text: '反問；質疑遊子為何不寫信回家' }
+        ],
+        answer: 'B',
+        explanation: '「萬餘里」與「天一涯」屬誇張手法，極力渲染彼此相隔極為遙遠，令思婦深感會面無望。'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        category: '字詞釋義',
+        lineRefs: [6],
+        question: '5. 「會面安可知？」中的「安」字是什麼意思？',
+        options: [
+          { key: 'A', text: '平安、安全' },
+          { key: 'B', text: '怎麼、哪裡' },
+          { key: 'C', text: '安靜、寧靜' },
+          { key: 'D', text: '安排、安置' }
+        ],
+        answer: 'B',
+        explanation: '在古漢語中，「安」常作疑問代詞，意為「怎麼、哪裡」。「會面安可知」即「何時才能見面，哪裡能知道呢？」。'
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        category: '句子語譯',
+        lineRefs: [5, 6],
+        question: '6. 「道路阻且長，會面安可知？」這兩句的正確白話語譯是什麼？',
+        options: [
+          { key: 'A', text: '道路險阻而又漫長，何時才能相見哪裡能知道呢？' },
+          { key: 'B', text: '道路平坦又寬闊，我們很快就能平安見面。' },
+          { key: 'C', text: '道路被大水淹沒了，所以我決定不再等下去。' },
+          { key: 'D', text: '雖然路途遙遠，但只要安全到達便能重逢。' }
+        ],
+        answer: 'A',
+        explanation: '「阻」指險阻難行；「且」指而且；「安」指怎麼、哪裡。兩句道盡重逢之難與內心茫然。'
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        category: '比興手法',
+        lineRefs: [7, 8],
+        question: '7. 「胡馬依北風，越鳥巢南枝」運用了「比興」手法，詩人借這兩種動物想表達什麼寓意？',
+        options: [
+          { key: 'A', text: '說明不同地區的動物有不同的生活習性，與人類無關' },
+          { key: 'B', text: '批評遊子像馬和鳥一樣到處流浪，不負責任' },
+          { key: 'C', text: '以禽獸尚且懷戀故土，反襯遠行遊子理應思念家鄉與親人' },
+          { key: 'D', text: '表達思婦也想養一匹馬和一隻鳥作伴解悶' }
+        ],
+        answer: 'C',
+        explanation: '北馬依北風、南鳥巢南枝，比喻物性不忘本。詩人藉此暗含期盼：禽獸尚知戀鄉，何況重情的人呢？'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        category: '結構過渡',
+        lineRefs: [9, 10],
+        question: '8. 全詩前半部多寫「空間距離遙遠」，哪一聯標誌著詩意正式轉向描寫「時間流逝與身體消瘦」？',
+        options: [
+          { key: 'A', text: '行行重行行，與君生別離。' },
+          { key: 'B', text: '道路阻且長，會面安可知？' },
+          { key: 'C', text: '胡馬依北風，越鳥巢南枝。' },
+          { key: 'D', text: '相去日已遠，衣帶日已緩。' }
+        ],
+        answer: 'D',
+        explanation: '「相去日已遠」（時間推進）與「衣帶日已緩」（身體變化），自然將全詩由空間的阻隔轉入時間與相思煎熬的描寫。'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        category: '細節描寫',
+        lineRefs: [10],
+        question: '9. 「衣帶日已緩」這一生活細節，生動地反映出思婦當時處於什麼狀態？',
+        options: [
+          { key: 'A', text: '衣帶品質太差，天天越拉越長' },
+          { key: 'B', text: '因為日夜苦苦思念而日漸消瘦，連衣帶都一天天寬鬆了' },
+          { key: 'C', text: '她故意穿著寬鬆的舊衣服做家務' },
+          { key: 'D', text: '她正在節食減肥，期待與丈夫重逢' }
+        ],
+        answer: 'B',
+        explanation: '詩人不直接說「我瘦了」，而用「衣帶日已緩」這一具體細節表現消瘦，含蓄而極具感染力（後來柳永亦化用為「衣帶漸寬終不悔」）。'
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        category: '象徵與雙關',
+        lineRefs: [11, 12],
+        question: '10. 「浮雲蔽白日，遊子不顧反」中，「浮雲蔽白日」的深層象徵含義是什麼？',
+        options: [
+          { key: 'A', text: '單純記錄當天陰天多雲的天氣狀況' },
+          { key: 'B', text: '既寫天色陰暗阻隔，也比喻遊子可能受到外物、新歡或讒言迷惑，不再顧念回家' },
+          { key: 'C', text: '比喻思婦自己的眼睛被灰塵迷住' },
+          { key: 'D', text: '讚美天上的白雲潔白美麗，保護太陽' }
+        ],
+        answer: 'B',
+        explanation: '在古詩傳統中，「浮雲」常喻小人、讒言或外物誘惑，「白日」常喻光明或忠貞。「浮雲蔽白日」委婉表達思婦對遊子留戀他鄉、遲遲不歸的猜疑與憂慮。'
+      },
+      {
+        id: 11,
+        type: 'mcq',
+        category: '通假字與古今字',
+        lineRefs: [12],
+        question: '11. 「遊子不顧反」句末的「反」字是通假字，它通哪一個字？意思是什麼？',
+        options: [
+          { key: 'A', text: '通「飯」；吃飯' },
+          { key: 'B', text: '通「返」；返回、回家' },
+          { key: 'C', text: '通「煩」；煩惱' },
+          { key: 'D', text: '通「翻」；翻身' }
+        ],
+        answer: 'B',
+        explanation: '「反」在古漢語中常通「返」，意思是返回。「不顧反」即不顧念回家。'
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        category: '情感推進',
+        lineRefs: [13, 14],
+        question: '12. 「思君令人老，歲月忽已晚」這兩句在抒情上有什麼特點？',
+        options: [
+          { key: 'A', text: '直抒胸臆，直接傾訴無盡思念加速了容顏衰老與青春遲暮的悲痛' },
+          { key: 'B', text: '運用幽默語氣調侃時間過得太慢' },
+          { key: 'C', text: '運用大量典故讚美長壽的老人' },
+          { key: 'D', text: '透過描寫傍晚夕陽西下，表達歸家的喜悅' }
+        ],
+        answer: 'A',
+        explanation: '此聯情感達至高潮，不再藉景物繞彎，而是直接抒發「思君令人老」之痛，加上「忽已晚」道盡時光無情、等待無期的絕望。'
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        category: '字詞釋義',
+        lineRefs: [15],
+        question: '13. 「棄捐勿復道」中的「棄捐」是什麼意思？',
+        options: [
+          { key: 'A', text: '捐出財物幫助窮人' },
+          { key: 'B', text: '拋棄、遺忘（指把被遺忘與埋怨的痛苦暫且放下不再說）' },
+          { key: 'C', text: '收集並保存起來' },
+          { key: 'D', text: '寫信寄給遠方的親人' }
+        ],
+        answer: 'B',
+        explanation: '「棄捐」意為拋棄、遺忘。思婦說「棄捐勿復道」，是強忍幽怨，決定不再追問對方為何不歸。'
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        category: '結尾情感',
+        lineRefs: [15, 16],
+        question: '14. 全詩最後以「努力加餐飯」作結，這句話表現了思婦怎樣的性格與複雜情感？',
+        options: [
+          { key: 'A', text: '完全忘記了離別的悲傷，只在乎日常飲食是否豐富' },
+          { key: 'B', text: '溫柔寬厚、深情而克制——雖滿腹哀怨與無奈，仍化怨為愛，叮囑遠行丈夫保重身體' },
+          { key: 'C', text: '對丈夫十分憤怒，用冷嘲熱諷的語氣叫他多吃一點' },
+          { key: 'D', text: '暗示丈夫在外生活貧苦，連飯都吃不飽' }
+        ],
+        answer: 'B',
+        explanation: '結尾「哀而不傷，怨而不怒」，思婦在極度傷心失望之餘，仍把所有牽掛化作一句最樸實的「努力加餐飯」，更顯深情厚意。'
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        category: '敘事視角',
+        lineRefs: [2, 10, 13],
+        question: '15. 從全詩的語氣與內容判斷，本詩的抒情主人公（第一人稱視角）最可能是誰？',
+        options: [
+          { key: 'A', text: '一位遠在異鄉流浪的遊子' },
+          { key: 'B', text: '一位獨守空閨、苦苦思念遠行丈夫的思婦' },
+          { key: 'C', text: '一位準備退隱山林的隱士' },
+          { key: 'D', text: '一位在戰場上思念家鄉的將軍' }
+        ],
+        answer: 'B',
+        explanation: '從「與君生別離」、「衣帶日已緩」、「遊子不顧反」、「思君令人老」等詞句可見，全詩是以留守家中的思婦口吻抒懷。'
+      },
+      {
+        id: 16,
+        type: 'mcq',
+        category: '寫作手法',
+        lineRefs: [7, 8, 11, 13],
+        question: '16. 總觀全詩，《行行重行行》在寫作手法上如何結合「比興」與「直抒胸臆」？',
+        options: [
+          { key: 'A', text: '全詩只有景物描寫，完全沒有直接抒發任何情感' },
+          { key: 'B', text: '既用「胡馬北風」、「越鳥南枝」、「浮雲蔽日」等比興含蓄寄意，又以「思君令人老」等語直抒胸臆，情意交融' },
+          { key: 'C', text: '開篇先講歷史故事，結尾才引用動物寓言' },
+          { key: 'D', text: '通篇使用對偶句式和嚴格的律詩平仄規則' }
+        ],
+        answer: 'B',
+        explanation: '全詩既有「胡馬依北風，越鳥巢南枝」、「浮雲蔽白日」的生動比興，又有「與君生別離」、「思君令人老」的直接傾訴，層次豐富。'
+      },
+      {
+        id: 17,
+        type: 'mcq',
+        category: '主旨概括',
+        lineRefs: [1, 13, 16],
+        question: '17. 下列哪一項最能概括《行行重行行》的核心主題？',
+        options: [
+          { key: 'A', text: '歌頌古代交通道路建設的艱辛與偉大' },
+          { key: 'B', text: '抒發思婦與遠行親人長期生別離後的深切相思、憂慮歲月遲暮與一往情深的寬厚叮囑' },
+          { key: 'C', text: '勸勉年輕人應該趁年輕多到萬里之外闖蕩世界' },
+          { key: 'D', text: '描寫北方胡馬與南方越鳥在秋季遷徙的自然奇觀' }
+        ],
+        answer: 'B',
+        explanation: '本詩圍繞「生別離」展開，細膩刻畫相思消瘦、猜疑擔憂、歲月催老，最終收束於寬厚珍重的囑咐，情感真摯感人。'
+      },
+      {
+        id: 18,
+        type: 'match',
+        category: '核心詞語配對題',
+        lineRefs: [2, 4, 10, 11, 15],
+        question: '18. 請將下列五個關鍵詞語與其正確含義或象徵作用配對（每項 1 分，合共 5 分）：',
+        subItems: [
+          { key: 'm1', label: '① 生別離', answer: 'alive_part', answerText: '活生生地別離，強調離別之痛如生死相隔' },
+          { key: 'm2', label: '② 天一涯', answer: 'far_apart', answerText: '天的一邊，誇張極言相隔萬里、距離遙遠' },
+          { key: 'm3', label: '③ 衣帶緩', answer: 'thin', answerText: '因相思消瘦，連衣帶都一天天寬鬆' },
+          { key: 'm4', label: '④ 浮雲蔽白日', answer: 'cloud', answerText: '比喻外物或讒言迷惑遊子，阻礙歸程' },
+          { key: 'm5', label: '⑤ 棄捐', answer: 'abandon', answerText: '拋棄、遺忘，強忍哀怨不再追問' }
+        ],
+        optionsList: [
+          { val: 'alive_part', text: '活生生地別離，強調離別之痛如生死相隔' },
+          { val: 'far_apart', text: '天的一邊，誇張極言相隔萬里、距離遙遠' },
+          { val: 'thin', text: '因相思消瘦，連衣帶都一天天寬鬆' },
+          { val: 'cloud', text: '比喻外物或讒言迷惑遊子，阻礙歸程' },
+          { val: 'abandon', text: '拋棄、遺忘，強忍哀怨不再追問' }
+        ],
+        explanation: '這五組詞語正是全詩情感遞進的關鍵節點：由「生別離」到「天一涯」寫距離，以「衣帶緩」寫消瘦，「浮雲蔽白日」寫憂慮，最後以「棄捐」強抑悲痛。'
+      },
+      {
+        id: 19,
+        type: 'sequence',
+        category: '詩句順序排列題',
+        lineRefs: [1, 7, 11, 15],
+        question: '19. 請按照原詩出現的先後次序，排列下列四聯詩句（全部答對得 5 分，每項 1.25 分）：',
+        subItems: [
+          { key: 's1', label: '浮雲蔽白日，遊子不顧反。', answer: '3', answerText: '第 3 步（第六聯）' },
+          { key: 's2', label: '行行重行行，與君生別離。', answer: '1', answerText: '第 1 步（首聯）' },
+          { key: 's3', label: '棄捐勿復道，努力加餐飯。', answer: '4', answerText: '第 4 步（尾聯）' },
+          { key: 's4', label: '胡馬依北風，越鳥巢南枝。', answer: '2', answerText: '第 2 步（第四聯）' }
+        ],
+        explanation: '四聯在詩中的先後次序為：(1) 行行重行行（第 1–2 句）→ (2) 胡馬依北風（第 7–8 句）→ (3) 浮雲蔽白日（第 11–12 句）→ (4) 棄捐勿復道（第 15–16 句）。'
+      },
+      {
+        id: 20,
+        type: 'tf',
+        category: '是非判斷題',
+        lineRefs: [7, 8, 16],
+        question: '20. 請判斷下列兩項關於本詩意象與結尾語氣的陳述是否正確（每小題 2.5 分，合共 5 分）：',
+        subItems: [
+          {
+            key: 'tf1',
+            statement: '(1) 《行行重行行》屬五言古詩，在格律與平仄上比唐代五言律詩自由，而「胡馬依北風，越鳥巢南枝」兩句對仗工整，借動物戀鄉寄託思歸之情。',
+            answer: 'T',
+            reason: '五言古詩格律較自由，但亦常見自然工整的偶句，如「胡馬依北風，越鳥巢南枝」正是借物起興的典範。'
+          },
+          {
+            key: 'tf2',
+            statement: '(2) 末句「努力加餐飯」表達思婦已經徹底放下過去、心如止水，語氣冷漠疏離，不再對遊子有任何牽掛。',
+            answer: 'F',
+            reason: '恰好相反，「努力加餐飯」是哀而不傷、極度克制卻又深情款款的叮囑，顯出思婦對遊子依然無比牽掛。'
+          }
+        ],
+        explanation: '陳述 (1) 正確（體裁與比興對偶理解準確）；陳述 (2) 錯誤（結尾「努力加餐飯」是深情而溫厚的囑咐，絕非冷漠疏離）。'
+      }
+    ];
+
+    // 狀態變數
+    let userAnswers = {};
+    let isTransVisible = false;
+    let isSubmitted = false;
+    let isWrongOnly = false;
+    let questionResults = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllQuestions();
+      updateProgress();
+    });
+
+    // 渲染全部 20 道題目
+    function renderAllQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      QUESTIONS_DATA.forEach((q) => {
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl border border-borderScroll p-5 sm:p-6 shadow-2xs transition';
+
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          bodyHtml = `<div class="space-y-2.5 mt-3.5">` + q.options.map(opt => `
+            <label id="q-${q.id}-opt-${opt.key}"
+              class="flex items-start gap-3 p-3 rounded-xl border border-borderScroll bg-xuan/45 hover:border-bronze-300 hover:bg-bronze-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-${q.id}" value="${opt.key}" class="mt-1 w-4 h-4 accent-bronze-600"
+                onchange="handleMcqChange(${q.id}, '${opt.key}')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-bronze-700 mr-1">${opt.key}.</strong>${opt.text}
+              </span>
+            </label>
+          `).join('') + `</div>`;
+        } else if (q.type === 'match') {
+          const optsHtml = q.optionsList.map(o => `<option value="${o.val}">${o.text}</option>`).join('');
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderScroll">` +
+            q.subItems.map(sub => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-serif font-bold">${sub.label}</label>
+                <div class="sm:w-72 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSubSelectChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇對應含義 --</option>
+                    ${optsHtml}
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'sequence') {
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderScroll">` +
+            q.subItems.map((sub, idx) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderScroll/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-serif font-medium flex-1">
+                  <span class="inline-block w-5 text-bronze-700 font-sans font-bold">${String.fromCharCode(65 + idx)}.</span>${sub.label}
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSubSelectChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderScroll bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bronze-500">
+                    <option value="">-- 選擇順序 --</option>
+                    <option value="1">第 1 步（首聯）</option>
+                    <option value="2">第 2 步</option>
+                    <option value="3">第 3 步</option>
+                    <option value="4">第 4 步（尾聯）</option>
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'tf') {
+          bodyHtml = `<div class="space-y-3 mt-3.5">` +
+            q.subItems.map(sub => `
+              <div class="p-3.5 rounded-xl border border-borderScroll bg-xuan/50 space-y-2">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">${sub.statement}</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-${q.id}-${sub.key}-T" onclick="handleTfSelect(${q.id}, '${sub.key}', 'T')"
+                    class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderScroll bg-white text-xs sm:text-sm font-bold text-ink hover:bg-bronze-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-${q.id}-${sub.key}-F" onclick="handleTfSelect(${q.id}, '${sub.key}', 'F')"
+                    class="flex-1 sm:flex-none px-4 py-1.5 rounded-lg border border-borderScroll bg-white text-xs sm:text-sm font-bold text-ink hover:bg-bronze-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-${q.id}-${sub.key}-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            `).join('') + `</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-bronze-50 text-bronze-700 border border-bronze-200 mb-1.5">
+                ${q.category} · 5 分
+              </span>
+              <h3 class="font-bold text-ink text-sm sm:text-base leading-snug">${q.question}</h3>
+            </div>
+            <span id="q-badge-${q.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          ${bodyHtml}
+          <div id="q-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleMcqChange(qId, optKey) {
+      if (isSubmitted) return;
+      userAnswers[qId] = optKey;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const label = document.getElementById(`q-${qId}-opt-${k}`);
+        if (k === optKey) {
+          label.classList.add('border-bronze-500', 'bg-bronze-50', 'ring-1', 'ring-bronze-500');
+        } else {
+          label.classList.remove('border-bronze-500', 'bg-bronze-50', 'ring-1', 'ring-bronze-500');
+        }
+      });
+      updateProgress();
+    }
+
+    function handleSubSelectChange(qId, subKey, val) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = val;
+      updateProgress();
+    }
+
+    function handleTfSelect(qId, subKey, choice) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = choice;
+
+      const btnT = document.getElementById(`btn-${qId}-${subKey}-T`);
+      const btnF = document.getElementById(`btn-${qId}-${subKey}-F`);
+
+      [btnT, btnF].forEach(b => {
+        b.classList.remove('bg-bronze-600', 'text-white', 'border-bronze-600');
+        b.classList.add('bg-white', 'text-ink', 'border-borderScroll');
+      });
+
+      const activeBtn = choice === 'T' ? btnT : btnF;
+      activeBtn.classList.remove('bg-white', 'text-ink', 'border-borderScroll');
+      activeBtn.classList.add('bg-bronze-600', 'text-white', 'border-bronze-600');
+      updateProgress();
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'mcq') return Boolean(ans);
+      if (q.type === 'match' || q.type === 'sequence' || q.type === 'tf') {
+        return q.subItems.every(s => Boolean(ans[s.key]));
+      }
+      return false;
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      QUESTIONS_DATA.forEach(q => {
+        if (isQuestionAnswered(q)) completed++;
+      });
+      const pct = Math.round((completed / QUESTIONS_DATA.length) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `已完成 ${completed} / 20 題`;
+    }
+
+    // 切換字體大小
+    function setFontSize(size) {
+      const poemBox = document.getElementById('poem-lines-box');
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnLarge = document.getElementById('btn-font-large');
+
+      if (size === 'large') {
+        poemBox.classList.remove('text-lg', 'sm:text-xl');
+        poemBox.classList.add('text-2xl', 'sm:text-[26px]');
+        btnLarge.classList.add('bg-autumnGold-500', 'text-white', 'shadow-2xs');
+        btnLarge.classList.remove('text-bronze-200');
+        btnNormal.classList.remove('bg-autumnGold-500', 'text-white', 'shadow-2xs');
+        btnNormal.classList.add('text-bronze-200');
+      } else {
+        poemBox.classList.remove('text-2xl', 'sm:text-[26px]');
+        poemBox.classList.add('text-lg', 'sm:text-xl');
+        btnNormal.classList.add('bg-autumnGold-500', 'text-white', 'shadow-2xs');
+        btnNormal.classList.remove('text-bronze-200');
+        btnLarge.classList.remove('bg-autumnGold-500', 'text-white', 'shadow-2xs');
+        btnLarge.classList.add('text-bronze-200');
+      }
+    }
+
+    // 切換白話語譯顯示（同步更新頂部與左側按鈕文字）
+    function toggleTranslation() {
+      isTransVisible = !isTransVisible;
+      const box = document.getElementById('translation-box');
+      const leftTxt = document.getElementById('trans-toggle-text');
+      const headerTxt = document.getElementById('header-trans-text');
+
+      if (isTransVisible) {
+        box.classList.remove('hidden');
+        leftTxt.textContent = '🙈 隱藏白話語譯';
+        headerTxt.textContent = '隱藏白話語譯';
+      } else {
+        box.classList.add('hidden');
+        leftTxt.textContent = '📖 顯示白話語譯';
+        headerTxt.textContent = '顯示白話語譯';
+      }
+    }
+
+    // 開啟／關閉詞語註釋彈窗
+    function openVocabModal(word) {
+      const data = VOCAB_DICT[word];
+      if (!data) return;
+      document.getElementById('modal-vocab-line').textContent = data.line;
+      document.getElementById('modal-vocab-title').textContent = word;
+      document.getElementById('modal-vocab-meaning').textContent = data.meaning;
+      document.getElementById('modal-vocab-context').textContent = data.context;
+      document.getElementById('vocab-modal').classList.remove('hidden');
+    }
+
+    function closeVocabModal() {
+      document.getElementById('vocab-modal').classList.add('hidden');
+    }
+
+    // 定位並高亮原詩句（秋金發光效果）
+    function highlightPoemLines(lineNums) {
+      for (let i = 1; i <= 16; i++) {
+        const el = document.getElementById(`line-${i}`);
+        if (el) el.classList.remove('line-highlight');
+      }
+
+      lineNums.forEach(num => {
+        const target = document.getElementById(`line-${num}`);
+        if (target) target.classList.add('line-highlight');
+      });
+
+      const firstTarget = document.getElementById(`line-${lineNums[0]}`);
+      if (firstTarget) {
+        firstTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已為你定位原詩第 ${lineNums.join('、')} 句！`, '📍');
+      }
+    }
+
+    function showToast(msg, icon = '🍂') {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    function handlePreSubmit() {
+      const unanswered = QUESTIONS_DATA.filter(q => !isQuestionAnswered(q));
+      if (unanswered.length > 0) {
+        document.getElementById('confirm-submit-desc').textContent =
+          `你目前還有 ${unanswered.length} 題未完成（首題為第 ${unanswered[0].id} 題）。未作答的題目將計為 0 分，確定要直接交卷嗎？`;
+        document.getElementById('confirm-submit-modal').classList.remove('hidden');
+        return;
+      }
+      executeGradeQuiz();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-submit-modal').classList.add('hidden');
+    }
+
+    function jumpToFirstUnanswered() {
+      closeConfirmModal();
+      const first = QUESTIONS_DATA.find(q => !isQuestionAnswered(q));
+      if (first) {
+        document.getElementById(`q-card-${first.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已跳轉至未完成的第 ${first.id} 題`, '✍️');
+      }
+    }
+
+    function confirmDirectSubmit() {
+      closeConfirmModal();
+      executeGradeQuiz();
+    }
+
+    // 即時自動批改核心
+    function executeGradeQuiz() {
+      isSubmitted = true;
+      questionResults = {};
+      let rawScore = 0;
+      let fullCorrectCount = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        let qEarned = 0;
+
+        if (q.type === 'mcq') {
+          const userAns = userAnswers[q.id];
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) {
+            qEarned = 5;
+            fullCorrectCount++;
+          }
+
+          q.options.forEach(opt => {
+            const input = document.querySelector(`input[name="q-${q.id}"][value="${opt.key}"]`);
+            const label = document.getElementById(`q-${q.id}-opt-${opt.key}`);
+            input.disabled = true;
+            label.classList.remove('cursor-pointer', 'hover:border-bronze-300', 'hover:bg-bronze-50/50');
+
+            if (opt.key === q.answer) {
+              label.classList.add('border-sage-600', 'bg-sage-50', 'ring-1', 'ring-sage-600');
+            } else if (opt.key === userAns && !isCorrect) {
+              label.classList.add('border-crimsonMuted-600', 'bg-crimsonMuted-50', 'ring-1', 'ring-crimsonMuted-600');
+            }
+          });
+        } else if (q.type === 'match') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const sel = document.getElementById(`q-${q.id}-${sub.key}`);
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            sel.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (ansObj[sub.key] === sub.answer) {
+              subCorrect++;
+              sel.classList.add('border-sage-600', 'bg-sage-50', 'text-sage-700', 'font-bold');
+              fb.innerHTML = `<span class="text-sage-700">✓ 正確 (+1分)</span>`;
+            } else {
+              sel.classList.add('border-crimsonMuted-600', 'bg-crimsonMuted-50', 'text-crimsonMuted-700');
+              fb.innerHTML = `<span class="text-crimsonMuted-700">✗ 正確：${sub.answerText}</span>`;
+            }
+          });
+          qEarned = subCorrect;
+          if (subCorrect === 5) fullCorrectCount++;
+        } else if (q.type === 'sequence') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const sel = document.getElementById(`q-${q.id}-${sub.key}`);
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            sel.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (ansObj[sub.key] === sub.answer) {
+              subCorrect++;
+              sel.classList.add('border-sage-600', 'bg-sage-50', 'text-sage-700', 'font-bold');
+              fb.innerHTML = `<span class="text-sage-700">✓ 正確 (+1.25分)</span>`;
+            } else {
+              sel.classList.add('border-crimsonMuted-600', 'bg-crimsonMuted-50', 'text-crimsonMuted-700');
+              fb.innerHTML = `<span class="text-crimsonMuted-700">✗ 正確：${sub.answerText}</span>`;
+            }
+          });
+          qEarned = subCorrect * 1.25;
+          if (subCorrect === 4) fullCorrectCount++;
+        } else if (q.type === 'tf') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const isSubCorrect = ansObj[sub.key] === sub.answer;
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            const btnT = document.getElementById(`btn-${q.id}-${sub.key}-T`);
+            const btnF = document.getElementById(`btn-${q.id}-${sub.key}-F`);
+            btnT.disabled = true;
+            btnF.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (isSubCorrect) {
+              subCorrect++;
+              fb.innerHTML = `<span class="text-sage-700 font-bold">✓ 判斷正確（+2.5分）</span> — ${sub.reason}`;
+            } else {
+              const correctText = sub.answer === 'T' ? '正確' : '錯誤';
+              fb.innerHTML = `<span class="text-crimsonMuted-700 font-bold">✗ 判斷錯誤（0分），應為「${correctText}」</span> — ${sub.reason}`;
+            }
+          });
+          qEarned = subCorrect * 2.5;
+          if (subCorrect === 2) fullCorrectCount++;
+        }
+
+        questionResults[q.id] = qEarned;
+        rawScore += qEarned;
+
+        // 得分徽章
+        const badge = document.getElementById(`q-badge-${q.id}`);
+        badge.classList.remove('hidden');
+        if (qEarned === 5) {
+          badge.textContent = '✓ 答對 (+5分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-sage-100 text-sage-700';
+        } else if (qEarned > 0) {
+          badge.textContent = `◐ 部分正確 (+${qEarned}分)`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-autumnGold-100 text-bronze-700';
+        } else {
+          const hint = q.type === 'mcq' ? `（答案：${q.answer}）` : '';
+          badge.textContent = `✗ 答錯${hint}`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-crimsonMuted-100 text-crimsonMuted-700';
+        }
+
+        // 顯示解析與「定位原詩句」按鈕
+        const lineRefsStr = JSON.stringify(q.lineRefs);
+        const expBox = document.getElementById(`q-exp-${q.id}`);
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+          qEarned === 5 ? 'bg-sage-50/75 border-sage-100 text-ink' : 'bg-crimsonMuted-50/60 border-crimsonMuted-100 text-ink'
+        }`;
+        expBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <strong class="${qEarned === 5 ? 'text-sage-700' : 'text-crimsonMuted-700'}">【題解與賞析】</strong>
+            <button type="button" onclick='highlightPoemLines(${lineRefsStr})'
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-autumnGold-100 text-bronze-700 border border-autumnGold-200 text-xs font-bold transition shadow-2xs">
+              📍 定位原詩句
+            </button>
+          </div>
+          <p>${q.explanation}</p>
+        `;
+      });
+
+      const finalScore = Number.isInteger(rawScore) ? rawScore : Number(rawScore.toFixed(2));
+      const accuracyPct = Math.round((rawScore / 100) * 100);
+
+      const studentName = document.getElementById('student-name-input').value.trim();
+      const nameBadge = document.getElementById('result-student-name');
+      if (studentName) {
+        nameBadge.textContent = `👤 學生：${studentName}`;
+        nameBadge.classList.remove('hidden');
+      } else {
+        nameBadge.classList.add('hidden');
+      }
+
+      document.getElementById('total-score-display').textContent = finalScore;
+      document.getElementById('accuracy-display').textContent = `得分率：${accuracyPct}%`;
+      document.getElementById('correct-count-display').textContent = `全對：${fullCorrectCount} / 20 題`;
+
+      const titleEl = document.getElementById('grade-title');
+      const commentEl = document.getElementById('grade-comment');
+
+      if (finalScore >= 90) {
+        titleEl.textContent = '漢魏詩心大師 🏆';
+        commentEl.textContent = '卓越表現！你對《行行重行行》的字詞、比興象徵與細膩情感掌握得非常透徹！';
+      } else if (finalScore >= 75) {
+        titleEl.textContent = '古詩賞析能手 🌟';
+        commentEl.textContent = '表現出色！你已能準確把握全詩脈絡，建議使用「只看錯題」功能進一步溫習失分題目。';
+      } else if (finalScore >= 60) {
+        titleEl.textContent = '穩步進步學子 👍';
+        commentEl.textContent = '基礎不錯，已達合格水平！可以點擊左側白話語譯與「定位原詩句」細讀詩意。';
+      } else {
+        titleEl.textContent = '繼續加油，再讀原文 💪';
+        commentEl.textContent = '別灰心！先透過錯題解析與詞語註釋重溫全詩，熟悉字詞與比興手法後再挑戰一次吧！';
+      }
+
+      document.getElementById('btn-submit-quiz').classList.add('hidden');
+      document.getElementById('result-banner').classList.remove('hidden');
+      document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`批改完成！你的總得分為 ${finalScore} / 100 分！`, '🎉');
+    }
+
+    // 「只看錯題」篩選開關
+    function toggleWrongOnlyFilter() {
+      if (!isSubmitted) return;
+      isWrongOnly = !isWrongOnly;
+      const filterBtn = document.getElementById('btn-filter-wrong');
+      let hiddenCount = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        if (isWrongOnly && questionResults[q.id] === 5) {
+          card.classList.add('hidden');
+          hiddenCount++;
+        } else {
+          card.classList.remove('hidden');
+        }
+      });
+
+      if (isWrongOnly) {
+        filterBtn.textContent = '📋 顯示全部題目';
+        filterBtn.classList.remove('bg-crimsonMuted-50', 'text-crimsonMuted-700');
+        filterBtn.classList.add('bg-crimsonMuted-600', 'text-white');
+        if (hiddenCount === QUESTIONS_DATA.length) {
+          showToast('太厲害了！全部 20 題都答對，沒有錯題！', '🏆');
+        } else {
+          showToast(`已顯示 ${QUESTIONS_DATA.length - hiddenCount} 道錯題／部分得分題。`, '🔍');
+        }
+      } else {
+        filterBtn.textContent = '🔍 只看錯題';
+        filterBtn.classList.remove('bg-crimsonMuted-600', 'text-white');
+        filterBtn.classList.add('bg-crimsonMuted-50', 'text-crimsonMuted-700');
+      }
+    }
+
+    // 重新作答重置功能
+    function resetQuiz() {
+      isSubmitted = false;
+      isWrongOnly = false;
+      userAnswers = {};
+      questionResults = {};
+
+      for (let i = 1; i <= 16; i++) {
+        const el = document.getElementById(`line-${i}`);
+        if (el) el.classList.remove('line-highlight');
+      }
+
+      const filterBtn = document.getElementById('btn-filter-wrong');
+      filterBtn.textContent = '🔍 只看錯題';
+      filterBtn.classList.remove('bg-crimsonMuted-600', 'text-white');
+      filterBtn.classList.add('bg-crimsonMuted-50', 'text-crimsonMuted-700');
+
+      renderAllQuestions();
+      updateProgress();
+
+      document.getElementById('result-banner').classList.add('hidden');
+      document.getElementById('btn-submit-quiz').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已重設所有題目，你可以重新開始作答！', '🔄');
+    }
+  </script>
+
+</body></html>
