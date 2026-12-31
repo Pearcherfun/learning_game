@@ -1,0 +1,2179 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>朱自清《背影》中一閱讀理解互動練習</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文書卷字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xuan: '#FAF6F0',          // 暖色宣紙底色
+            xuanDark: '#F0E9DF',      // 次要書卷底色
+            ink: '#2A2725',           // 深墨炭黑字體
+            inkLight: '#605A55',      // 次要暖灰文字
+            borderSoft: '#E2D9CC',    // 柔和宣紙邊框
+            platform: {
+              50: '#EEF3F5',
+              100: '#D8E3E8',
+              200: '#B2C8D2',
+              500: '#3D5D70',
+              600: '#2F4858',         // 月台深青灰主色
+              700: '#243845',
+              800: '#1A2A34',
+            },
+            tangerine: {
+              50: '#FCF4EE',
+              100: '#F8E4D6',
+              200: '#F0C7AA',
+              300: '#E2A275',
+              500: '#C86D2D',         // 朱紅橘子暖橘強調色
+              600: '#AC5A21',
+              700: '#8A4617',
+            },
+            pine: {
+              50: '#EFF7F2',
+              100: '#D7ECDF',
+              600: '#3B6E52',         // 正確答案青松綠
+              700: '#2D5640',
+            },
+            cinnabar: {
+              50: '#FDF2F2',
+              100: '#F8DFDF',
+              600: '#A83838',         // 錯誤提示硃砂紅
+              700: '#872A2A',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"PMingLiU"', 'serif'],
+            sans: ['"Noto Sans TC"', '"PingFang HK"', '"Microsoft JhengHei"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2A2725;
+      font-family: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    }
+
+    .article-font {
+      font-family: 'Noto Serif TC', 'PMingLiU', serif;
+      line-height: 2.08;
+      letter-spacing: 0.03em;
+    }
+
+    /* 互動詞語錦囊：暖橘色虛線底線 */
+    .vocab-word {
+      border-bottom: 2px dashed #C86D2D;
+      background-color: rgba(200, 109, 45, 0.10);
+      color: #8A4617;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .vocab-word:hover {
+      background-color: #C86D2D;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* 原文段落定位暖橘色發光脈衝高亮效果 */
+    @keyframes tangerinePulse {
+      0% { box-shadow: 0 0 0 0 rgba(200, 109, 45, 0.65); background-color: #F8E4D6; }
+      50% { box-shadow: 0 0 18px 6px rgba(200, 109, 45, 0.30); background-color: #FCF0E6; }
+      100% { box-shadow: 0 4px 12px rgba(200, 109, 45, 0.16); background-color: #FCF4EE; }
+    }
+
+    .para-highlight {
+      background-color: #FCF4EE;
+      border-left: 4px solid #C86D2D;
+      padding: 10px 14px;
+      border-radius: 10px;
+      animation: tangerinePulse 1.2s ease-out forwards;
+    }
+
+    /* 桌面版雙欄獨立捲軸 */
+    @media (min-width: 1024px) {
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #F0E9DF;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #C9BFB2;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #C86D2D;
+      }
+    }
+
+    /* 彈窗與卡片淡入動畫 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mr-1{margin-right:0.25rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-8{height:2rem}.h-full{height:100%}.h-4{height:1rem}.h-5{height:1.25rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-8{width:2rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-4{width:1rem}.w-5{width:1.25rem}.max-w-7xl{max-width:80rem}.max-w-\[92vw\]{max-width:92vw}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-4{column-gap:1rem}.gap-y-1\.5{row-gap:0.375rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-borderSoft{--tw-border-opacity:1;border-color:rgb(226 217 204 / var(--tw-border-opacity, 1))}.border-platform-200{--tw-border-opacity:1;border-color:rgb(178 200 210 / var(--tw-border-opacity, 1))}.border-platform-200\/70{border-color:rgb(178 200 210 / 0.7)}.border-platform-500{--tw-border-opacity:1;border-color:rgb(61 93 112 / var(--tw-border-opacity, 1))}.border-platform-500\/50{border-color:rgb(61 93 112 / 0.5)}.border-platform-600{--tw-border-opacity:1;border-color:rgb(47 72 88 / var(--tw-border-opacity, 1))}.border-platform-800{--tw-border-opacity:1;border-color:rgb(26 42 52 / var(--tw-border-opacity, 1))}.border-tangerine-200{--tw-border-opacity:1;border-color:rgb(240 199 170 / var(--tw-border-opacity, 1))}.border-tangerine-200\/50{border-color:rgb(240 199 170 / 0.5)}.border-tangerine-500{--tw-border-opacity:1;border-color:rgb(200 109 45 / var(--tw-border-opacity, 1))}.border-tangerine-500\/40{border-color:rgb(200 109 45 / 0.4)}.border-borderSoft\/70{border-color:rgb(226 217 204 / 0.7)}.bg-ink\/45{background-color:rgb(42 39 37 / 0.45)}.bg-platform-50{--tw-bg-opacity:1;background-color:rgb(238 243 245 / var(--tw-bg-opacity, 1))}.bg-platform-50\/70{background-color:rgb(238 243 245 / 0.7)}.bg-platform-600{--tw-bg-opacity:1;background-color:rgb(47 72 88 / var(--tw-bg-opacity, 1))}.bg-platform-700{--tw-bg-opacity:1;background-color:rgb(36 56 69 / var(--tw-bg-opacity, 1))}.bg-platform-700\/80{background-color:rgb(36 56 69 / 0.8)}.bg-platform-800{--tw-bg-opacity:1;background-color:rgb(26 42 52 / var(--tw-bg-opacity, 1))}.bg-platform-800\/80{background-color:rgb(26 42 52 / 0.8)}.bg-tangerine-100{--tw-bg-opacity:1;background-color:rgb(248 228 214 / var(--tw-bg-opacity, 1))}.bg-tangerine-50{--tw-bg-opacity:1;background-color:rgb(252 244 238 / var(--tw-bg-opacity, 1))}.bg-tangerine-500{--tw-bg-opacity:1;background-color:rgb(200 109 45 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-xuan{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.bg-xuanDark{--tw-bg-opacity:1;background-color:rgb(240 233 223 / var(--tw-bg-opacity, 1))}.bg-xuanDark\/80{background-color:rgb(240 233 223 / 0.8)}.bg-xuanDark\/90{background-color:rgb(240 233 223 / 0.9)}.bg-xuan\/45{background-color:rgb(250 246 240 / 0.45)}.bg-xuan\/50{background-color:rgb(250 246 240 / 0.5)}.bg-xuan\/65{background-color:rgb(250 246 240 / 0.65)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-tangerine-500{--tw-gradient-from:#C86D2D var(--tw-gradient-from-position);--tw-gradient-to:rgb(200 109 45 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-xuan{--tw-gradient-from:#FAF6F0 var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 246 240 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-300{--tw-gradient-to:#fcd34d var(--tw-gradient-to-position)}.to-tangerine-50{--tw-gradient-to:#FCF4EE var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-10{padding-bottom:2.5rem}.pb-3{padding-bottom:0.75rem}.pb-3\.5{padding-bottom:0.875rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pb-1{padding-bottom:0.25rem}.pb-2\.5{padding-bottom:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.indent-8{text-indent:2rem}.font-sans{font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif}.font-serif{font-family:"Noto Serif TC", "PMingLiU", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.text-ink{--tw-text-opacity:1;color:rgb(42 39 37 / var(--tw-text-opacity, 1))}.text-inkLight{--tw-text-opacity:1;color:rgb(96 90 85 / var(--tw-text-opacity, 1))}.text-pine-700{--tw-text-opacity:1;color:rgb(45 86 64 / var(--tw-text-opacity, 1))}.text-platform-100{--tw-text-opacity:1;color:rgb(216 227 232 / var(--tw-text-opacity, 1))}.text-platform-200{--tw-text-opacity:1;color:rgb(178 200 210 / var(--tw-text-opacity, 1))}.text-platform-600{--tw-text-opacity:1;color:rgb(47 72 88 / var(--tw-text-opacity, 1))}.text-platform-700{--tw-text-opacity:1;color:rgb(36 56 69 / var(--tw-text-opacity, 1))}.text-tangerine-100{--tw-text-opacity:1;color:rgb(248 228 214 / var(--tw-text-opacity, 1))}.text-tangerine-600{--tw-text-opacity:1;color:rgb(172 90 33 / var(--tw-text-opacity, 1))}.text-tangerine-700{--tw-text-opacity:1;color:rgb(138 70 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-xuan{--tw-text-opacity:1;color:rgb(250 246 240 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-dashed{-webkit-text-decoration-style:dashed;text-decoration-style:dashed}.accent-platform-600{accent-color:#2F4858}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-tangerine-200 *::selection{--tw-bg-opacity:1;background-color:rgb(240 199 170 / var(--tw-bg-opacity, 1))}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(42 39 37 / var(--tw-text-opacity, 1))}.selection\:bg-tangerine-200::selection{--tw-bg-opacity:1;background-color:rgb(240 199 170 / var(--tw-bg-opacity, 1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(42 39 37 / var(--tw-text-opacity, 1))}.placeholder\:text-platform-200\/60::placeholder{color:rgb(178 200 210 / 0.6)}.last\:border-b-0:last-child{border-bottom-width:0px}.last\:pb-0:last-child{padding-bottom:0px}.focus-within\:border-tangerine-500:focus-within{--tw-border-opacity:1;border-color:rgb(200 109 45 / var(--tw-border-opacity, 1))}.hover\:border-tangerine-300:hover{--tw-border-opacity:1;border-color:rgb(226 162 117 / var(--tw-border-opacity, 1))}.hover\:bg-platform-100\/70:hover{background-color:rgb(216 227 232 / 0.7)}.hover\:bg-platform-700:hover{--tw-bg-opacity:1;background-color:rgb(36 56 69 / var(--tw-bg-opacity, 1))}.hover\:bg-tangerine-100:hover{--tw-bg-opacity:1;background-color:rgb(248 228 214 / var(--tw-bg-opacity, 1))}.hover\:bg-tangerine-600:hover{--tw-bg-opacity:1;background-color:rgb(172 90 33 / var(--tw-bg-opacity, 1))}.hover\:bg-xuan:hover{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.hover\:bg-xuanDark:hover{--tw-bg-opacity:1;background-color:rgb(240 233 223 / var(--tw-bg-opacity, 1))}.hover\:bg-tangerine-50:hover{--tw-bg-opacity:1;background-color:rgb(252 244 238 / var(--tw-bg-opacity, 1))}.hover\:bg-tangerine-50\/40:hover{background-color:rgb(252 244 238 / 0.4)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(42 39 37 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-tangerine-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(200 109 45 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-28{width:7rem}.sm\:w-40{width:10rem}.sm\:w-44{width:11rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[17px\]{font-size:17px}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-28{top:7rem}.lg\:max-h-\[calc\(100vh-8\.5rem\)\]{max-height:calc(100vh - 8.5rem)}.lg\:grid-cols-\[45\%_55\%\]{grid-template-columns:45% 55%}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-tangerine-200 selection:text-ink">
+
+  <!-- ==================== 頂部黏性控制導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-platform-600 text-xuan border-b border-platform-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 左側標題與民國暖橘徽章 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-tangerine-500 text-white flex items-center justify-center shadow-sm shrink-0 border border-tangerine-200/50 font-serif font-black text-lg select-none">
+            橘
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-platform-800/80 text-tangerine-100 border border-tangerine-500/40">香港中一中文科</span>
+              <span class="text-xs text-platform-200 hidden sm:inline">現代經典散文（20 題 · 滿分 100 分）</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-serif font-bold text-white tracking-wide">朱自清《背影》中一閱讀理解互動練習</h1>
+          </div>
+        </div>
+
+        <!-- 右側工具列：學生姓名、字體大小切換 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-platform-700/80 border border-platform-500 rounded-xl px-2.5 py-1.5 focus-within:border-tangerine-500 transition">
+            <span class="text-xs text-platform-100 mr-1.5 select-none whitespace-nowrap">👤 學生姓名：</span>
+            <input type="text" id="student-name-input" maxlength="20" placeholder="選填姓名" class="w-24 sm:w-28 text-xs sm:text-sm text-white bg-transparent focus:outline-none placeholder:text-platform-200/60">
+          </div>
+
+          <div class="inline-flex rounded-xl bg-platform-700 p-1 border border-platform-500" role="group" aria-label="字體大小切換">
+            <button type="button" id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-tangerine-500 text-white shadow-2xs transition">
+              標準字
+            </button>
+            <button type="button" id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-platform-100 hover:text-white transition">
+              放大字
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 即時作答進度條 -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 bg-platform-800 rounded-full h-2.5 overflow-hidden border border-platform-500/50">
+          <div id="progress-bar" class="bg-gradient-to-r from-tangerine-500 to-amber-300 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-tangerine-100 whitespace-nowrap">已完成 0 / 20 題</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主體雙欄內容區 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-[45%_55%] gap-6 items-start">
+
+      <!-- 左側欄 (~45%): 可獨立捲動的《背影》全文與詞語錦囊 -->
+      <section aria-label="閱讀文章" class="bg-white rounded-2xl border border-borderSoft shadow-xs lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] flex flex-col overflow-hidden">
+        <!-- 文章頂部標題列 -->
+        <div class="px-5 py-3.5 bg-xuanDark/90 border-b border-borderSoft flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-tangerine-500"></span>
+            <h2 class="font-serif font-bold text-ink text-base sm:text-lg">《背影》全文（朱自清 · 共 7 段）</h2>
+          </div>
+          <span class="text-xs text-tangerine-700 bg-tangerine-50 px-2.5 py-1 rounded-lg border border-tangerine-200 font-medium">
+            🍊 點擊<span class="underline decoration-dashed font-bold mx-0.5">暖橘詞語</span>看註釋
+          </span>
+        </div>
+
+        <!-- 可捲動閱讀區 -->
+        <div id="article-container" class="p-5 sm:p-6 overflow-y-auto custom-scrollbar article-font text-base sm:text-[17px] text-ink space-y-4">
+
+          <!-- 可折疊的「作者與背景簡介」卡片 -->
+          <div class="rounded-xl border border-platform-200 bg-platform-50/70 font-sans overflow-hidden">
+            <button type="button" onclick="toggleIntroCard()" class="w-full px-4 py-2.5 flex items-center justify-between text-left hover:bg-platform-100/70 transition">
+              <span class="text-xs sm:text-sm font-bold text-platform-700 flex items-center gap-1.5">
+                <span>✒️</span> 作者與背景簡介（點擊展開／收合）
+              </span>
+              <span id="intro-arrow" class="text-xs font-bold text-platform-600">展開 ▾</span>
+            </button>
+            <div id="intro-body" class="hidden px-4 pb-3.5 pt-1 text-xs sm:text-sm text-inkLight leading-relaxed space-y-2 border-t border-platform-200/70 bg-white/80">
+              <p><strong class="text-platform-700">作者簡介：</strong>朱自清（1898–1948），字佩弦，中國現代著名散文家、詩人、學者。其散文語言清麗樸實、情感真摯細膩，代表作有《背影》、《荷塘月色》、《匆匆》等。</p>
+              <p><strong class="text-platform-700">寫作背景：</strong>本文寫於 1925 年秋。1917 年冬，朱自清祖母逝世，父親失業，家道中落。作者從北京趕回徐州奔喪，事畢與父親同至南京，父親在浦口火車站親自送別並爬過月台買橘子。多年後作者收到父親感傷衰老的來信，追憶往事而寫成此篇。</p>
+              <p><strong class="text-platform-700">散文特色：</strong>全篇以「背影」為線索，運用白描與細節描寫，不事雕琢卻深情動人，被譽為「以小見大、平淡見真情」的現代抒情散文典範。</p>
+            </div>
+          </div>
+
+          <!-- 《背影》全文七段 -->
+          <p id="para-1" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 1 段</span>我與父親不相見已二年餘了，我最不能忘記的是他的背影。
+          </p>
+
+          <p id="para-2" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 2 段</span>那年冬天，祖母死了，父親的差使也交卸了，正是禍不單行的日子。我從北京到徐州，打算跟著父親奔喪回家。到徐州見著父親，看見滿院<span class="vocab-word" onclick="openVocabModal('狼藉')">狼藉</span>的東西，又想起祖母，不禁<span class="vocab-word" onclick="openVocabModal('簌簌')">簌簌</span>地流下眼淚。父親說：「事已如此，不必難過，好在天無絕人之路！」
+          </p>
+
+          <p id="para-3" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 3 段</span>回家變賣典質，父親還了虧空；又借錢辦了喪事。這些日子，家中光景很是慘淡，一半為了喪事，一半為了父親<span class="vocab-word" onclick="openVocabModal('賦閒')">賦閒</span>。喪事完畢，父親要到南京謀事，我也要回北京念書，我們便同行。
+          </p>
+
+          <p id="para-4" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 4 段</span>到南京時，有朋友約去遊逛，勾留了一日；第二日上午便須渡江到浦口，下午上車北去。父親因為事忙，本已說定不送我，叫旅館裡一個熟識的茶房陪我同去。他再三囑咐茶房，甚是仔細。但他終於不放心，怕茶房不<span class="vocab-word" onclick="openVocabModal('妥帖')">妥帖</span>；頗<span class="vocab-word" onclick="openVocabModal('躊躇')">躊躇</span>了一會。其實我那年已二十歲，北京已來往過兩三次，是沒有甚麼要緊的了。他躊躇了一會，終於決定還是自己送我去。我再三回勸他不必去；他只說：「不要緊，他們去不好！」
+          </p>
+
+          <p id="para-5" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 5 段</span>我們過了江，進了車站。我買票，他忙著照看行李。行李太多了，得向腳夫行些小費，才可過去。他便又忙著和他們講價錢。我那時真是聰明過分，總覺他說話不大漂亮，非自己插嘴不可。但他終於講定了價錢；就送我上車。他給我揀定了靠車門的一張椅子；我將他給我做的紫毛大衣鋪好坐位。他囑我路上小心，夜裡要警醒些，不要受涼。又囑託茶房好好照應我。我心裡暗笑他的迂；他們只認得錢，託他們直是白託！而且我這樣大年紀的人，難道還不能料理自己麼？唉，我現在想想，那時真是太聰明了！
+          </p>
+
+          <p id="para-6" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 6 段</span>我說道：「爸爸，你走吧。」他望車外看了看，說：「我買幾個橘子去。你就在此地，不要走動。」我看那邊月台的柵欄外有幾個賣東西的等著顧客。走到那邊月台，須穿過鐵道，須跳下去又爬上去。父親是一個胖子，走過去自然要費事些。我本來要去的，他不肯，只好讓他去。我看見他戴著黑布小帽，穿著黑布大馬褂，深青布棉袍，<span class="vocab-word" onclick="openVocabModal('蹣跚')">蹣跚</span>地走到鐵道邊，慢慢探身下去，尚不大難。可是他穿過鐵道，要爬上那邊月台，就不容易了。他用兩手攀著上面，兩腳再向上縮；他肥胖的身子向左微傾，顯出努力的樣子。這時我看見他的背影，我的淚很快地流下來了。我趕緊<span class="vocab-word" onclick="openVocabModal('拭')">拭</span>乾了淚，怕他看見，也怕別人看見。我再向外看時，他已抱了朱紅的橘子望回走了。過鐵道時，他先將橘子散放在地上，自己慢慢爬下，再抱起橘子走。到這邊時，我趕緊去攙他。他和我走到車上，將橘子一股腦兒放在我的皮大衣上。於是撲撲衣上的泥土，心裡很輕鬆似的，過一會說：「我走了，到那邊來信！」我望著他走出去。他走了幾步，回過頭看見我，說：「進去吧，裡邊沒人。」等他的背影混入來來往往的人裡，再找不著了，我便進來坐下，我的眼淚又來了。
+          </p>
+
+          <p id="para-7" class="indent-8 transition-all duration-300">
+            <span class="inline-block px-1.5 py-0.5 text-xs font-sans font-bold rounded bg-xuanDark text-platform-700 border border-borderSoft mr-1.5 select-none">第 7 段</span>近幾年來，父親和我都是東奔西走，家中光景是一日不如一日。他少年出外謀生，獨力支持，做了許多大事。那知老境卻如此<span class="vocab-word" onclick="openVocabModal('頹唐')">頹唐</span>！他<span class="vocab-word" onclick="openVocabModal('觸目傷懷')">觸目傷懷</span>，自然<span class="vocab-word" onclick="openVocabModal('情鬱於中')">情鬱於中</span>；家庭<span class="vocab-word" onclick="openVocabModal('瑣屑')">瑣屑</span>便往往觸他之怒。他待我漸漸不同往日。但最近兩年的不見，他終於忘卻我的不好，只是惦記著我，惦記著我的兒子。我北來後，他寫了一信給我，信中說道：「我身體平安，惟膀子疼痛利害，舉箸提筆，諸多不便，大約<span class="vocab-word" onclick="openVocabModal('大去之期')">大去之期</span>不遠矣。」我讀到此處，在晶瑩的淚光中，又看見那肥胖的、青布棉袍黑布馬褂的背影。唉！我不知何時再能與他相見！
+          </p>
+
+          <!-- 文末詞語錦囊一覽表 -->
+          <div class="mt-5 p-4 rounded-xl bg-xuanDark/80 border border-borderSoft font-sans text-xs sm:text-sm">
+            <h3 class="font-bold text-platform-700 mb-2">📚 重點詞語錦囊速查（共 12 項）</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-inkLight">
+              <div><strong class="text-ink">狼藉：</strong>亂七八糟的樣子。</div>
+              <div><strong class="text-ink">簌簌：</strong>形容眼淚紛紛落下的樣子。</div>
+              <div><strong class="text-ink">賦閒：</strong>失業在家，沒有職業。</div>
+              <div><strong class="text-ink">妥帖：</strong>妥當、合適、可靠。</div>
+              <div><strong class="text-ink">躊躇：</strong>猶豫不決的樣子。</div>
+              <div><strong class="text-ink">蹣跚：</strong>腿腳不靈便，走路緩慢搖擺。</div>
+              <div><strong class="text-ink">拭：</strong>擦拭、抹去。</div>
+              <div><strong class="text-ink">頹唐：</strong>精神萎靡不振、衰敗的樣子。</div>
+              <div><strong class="text-ink">觸目傷懷：</strong>看到眼前事物而心中悲傷。</div>
+              <div><strong class="text-ink">情鬱於中：</strong>悲傷鬱悶之情積聚在心裡。</div>
+              <div><strong class="text-ink">瑣屑：</strong>細小繁雜的事情。</div>
+              <div><strong class="text-ink">大去之期：</strong>與世長辭（去世）的日子。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側欄 (~55%): 20 道自動批改評估題目與成績單 -->
+      <section aria-label="互動測驗題目" class="space-y-5">
+
+        <!-- 即時成績單與五大範疇得分分析 (提交後顯示) -->
+        <div id="result-dashboard" class="hidden bg-white rounded-2xl border-2 border-tangerine-500 p-5 sm:p-6 shadow-md animate-pop-in space-y-5">
+          <!-- 頂部總分與稱號 -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-borderSoft pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-tangerine-100 text-tangerine-700 border border-tangerine-200">即時自動批改成績單</span>
+                <span id="result-student-name" class="hidden text-xs font-bold text-platform-700 bg-platform-50 px-2.5 py-0.5 rounded-full border border-platform-200"></span>
+              </div>
+              <h2 id="grade-title" class="text-2xl font-serif font-bold text-platform-700">🏆 橘影知音·鑑賞大師</h2>
+              <p id="grade-comment" class="text-sm text-inkLight mt-1"></p>
+            </div>
+
+            <div class="bg-gradient-to-br from-xuan to-tangerine-50 border border-tangerine-200 rounded-2xl px-5 py-3 text-center shrink-0 self-stretch sm:self-auto flex flex-col justify-center">
+              <span class="text-xs text-inkLight font-bold">測驗總得分</span>
+              <div class="text-3xl sm:text-4xl font-black text-tangerine-600 my-0.5">
+                <span id="total-score-display">0</span><span class="text-base font-bold text-inkLight"> / 100 分</span>
+              </div>
+              <div class="text-xs font-bold text-pine-700 space-x-2">
+                <span id="accuracy-display">得分率：0%</span>
+                <span>·</span>
+                <span id="correct-count-display">全對：0 / 20 題</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 五大範疇得分分析條 (每項滿分 20 分) -->
+          <div class="space-y-3">
+            <h3 class="text-xs sm:text-sm font-bold text-platform-700 flex items-center gap-1.5">
+              <span>📊</span> 五大範疇得分分析（每項滿分 20 分）
+            </h3>
+            <div id="dimension-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- 檢視篩選按鈕列 -->
+          <div class="pt-3 border-t border-borderSoft space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-inkLight">篩選題目檢視：</span>
+              <button type="button" onclick="resetQuiz()" class="px-4 py-1.5 rounded-xl bg-platform-600 text-white text-xs font-bold hover:bg-platform-700 transition shadow-xs">
+                🔄 重新作答
+              </button>
+            </div>
+            <div id="filter-buttons-row" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- 測驗指引說明卡 -->
+        <div class="bg-white rounded-2xl border border-borderSoft p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-serif font-bold text-platform-700">中一閱讀理解與鑑賞評估（共 20 題）</h2>
+            <p class="text-xs text-inkLight mt-0.5">涵蓋「內容深究、人物描寫、寫作手法、記敍手法、作品評價」五大範疇，每題 5 分，合共 100 分。</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-tangerine-50 text-tangerine-700 border border-tangerine-200">
+            即時自動批改
+          </span>
+        </div>
+
+        <!-- 20 道題目動態渲染容器 -->
+        <div id="quiz-questions-container" class="space-y-5"><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="內容深究">
+            <div class="h-5 w-1.5 rounded-full bg-tangerine-500"></div>
+            <h3 class="font-serif font-bold text-platform-700 text-base sm:text-lg">【一、內容深究】（第 1–4 題 · 共 20 分）</h3>
+          </div><div id="q-card-1" data-category="內容深究" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">1. 文章開頭交代家境「禍不單行」，具體指哪兩件事？</h4>
+            </div>
+            <span id="q-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-1-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(1, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>家中遭遇火災，而且作者在學校生病
+              </span>
+            </label>
+          
+            <label id="q-1-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(1, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>祖母去世，以及父親的差使交卸（失業）
+              </span>
+            </label>
+          
+            <label id="q-1-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(1, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>父親的膀子疼痛利害，而且火車票買不到
+              </span>
+            </label>
+          
+            <label id="q-1-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(1, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>家中被小偷光顧，而且親戚拒絕借錢
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-1" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-2" data-category="內容深究" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">2. 父親原本說好託茶房照看「我」，最後為何仍決定親自送「我」上火車？</h4>
+            </div>
+            <span id="q-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-2-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(2, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>因為茶房臨時生病無法出門
+              </span>
+            </label>
+          
+            <label id="q-2-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(2, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>因為父親想順道到浦口車站找朋友敘舊
+              </span>
+            </label>
+          
+            <label id="q-2-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(2, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>因為父親始終放心不下兒子，怕茶房不妥帖
+              </span>
+            </label>
+          
+            <label id="q-2-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(2, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>因為「我」再三懇求父親一定要親自送行
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-2" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-3" data-category="內容深究" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">3. 文中「我」一共流了四次淚，當「我」看見父親攀爬月台買橘子的背影時流淚，主要原因是什麼？</h4>
+            </div>
+            <span id="q-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-3-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(3, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>因為車站風沙太大，吹進了眼睛裡
+              </span>
+            </label>
+          
+            <label id="q-3-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(3, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>因為覺得自己在同學面前很丟臉
+              </span>
+            </label>
+          
+            <label id="q-3-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(3, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>因為被父親不顧年邁笨拙、竭盡全力關愛自己的深情所深深感動
+              </span>
+            </label>
+          
+            <label id="q-3-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(3, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>因為擔心火車馬上就要開動，父親趕不及回來
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-3" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-4" data-category="內容深究" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">4. 文章結尾引用父親來信中「大約大去之期不遠矣」一句，表達了「我」怎樣的情感？</h4>
+            </div>
+            <span id="q-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-4-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(4, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>對父親日漸衰老的深深憂慮、心痛與思念
+              </span>
+            </label>
+          
+            <label id="q-4-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(4, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>覺得父親過於悲觀，對他的抱怨感到不耐煩
+              </span>
+            </label>
+          
+            <label id="q-4-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(4, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>慶幸父親身體還算平安，沒有太大問題
+              </span>
+            </label>
+          
+            <label id="q-4-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(4, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>埋怨父親以前對自己態度不好
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-4" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="人物描寫">
+            <div class="h-5 w-1.5 rounded-full bg-tangerine-500"></div>
+            <h3 class="font-serif font-bold text-platform-700 text-base sm:text-lg">【二、人物描寫】（第 5–8 題 · 共 20 分）</h3>
+          </div><div id="q-card-5" data-category="人物描寫" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">5. 第 6 段描寫父親「戴著黑布小帽，穿著黑布大馬褂，深青布棉袍」，這段外貌描寫除了交代正值祖母喪期，還突出了父親怎樣的形象？</h4>
+            </div>
+            <span id="q-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-5-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(5, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>講究時尚潮流，喜歡穿深色名貴布料
+              </span>
+            </label>
+          
+            <label id="q-5-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(5, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>樸素節儉、生活拮据，但在困境中仍一心顧念兒子（與給兒子做的紫毛大衣形成對比）
+              </span>
+            </label>
+          
+            <label id="q-5-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(5, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>性格古板嚴肅，不喜歡與陌生人交談
+              </span>
+            </label>
+          
+            <label id="q-5-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(5, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>刻意打扮得像車站腳夫一樣，方便講價錢
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-5" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-6" data-category="人物描寫" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">6. 第 6 段寫父親過鐵道爬月台時，連用「探、攀、縮、傾」等動詞，主要突出什麼？</h4>
+            </div>
+            <span id="q-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-6-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(6, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>表現父親身手敏捷、運動細胞極佳
+              </span>
+            </label>
+          
+            <label id="q-6-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(6, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>精準刻畫父親肥胖年邁、行動艱難的模樣，反襯父愛的沉重與偉大
+              </span>
+            </label>
+          
+            <label id="q-6-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(6, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>批評浦口火車站的月台設計過高、不夠安全
+              </span>
+            </label>
+          
+            <label id="q-6-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(6, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>說明父親平時缺乏鍛鍊，走路不夠小心
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-6" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-7" data-category="人物描寫" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">7. 父親在月台上說的幾句話（如「不要緊，他們去不好」、「我買幾個橘子去。你就在此地，不要走動」、「我走了，到那邊來信」），反映出父親怎樣的性格？</h4>
+            </div>
+            <span id="q-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-7-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(7, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>囉嗦煩人、喜歡控制兒子的言行
+              </span>
+            </label>
+          
+            <label id="q-7-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(7, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>口才極佳、善於用華麗詞句表達感情
+              </span>
+            </label>
+          
+            <label id="q-7-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(7, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>言辭質樸簡短、不善辭令，卻處處流露細膩深沉的關愛
+              </span>
+            </label>
+          
+            <label id="q-7-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(7, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>冷漠寡言、對兒子漠不關心
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-7" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-8" data-category="人物描寫" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">8. 【下拉配對題】請將以下四個句子配對其所運用的「人物描寫手法」（每對 1 項得 1.25 分，滿分 5 分）：</h4>
+            </div>
+            <span id="q-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderSoft">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-8-m1" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">(1) 他戴著黑布小帽，穿著黑布大馬褂，深青布棉袍。</label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-8-m1" onchange="handleSubSelectChange(8, 'm1', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇描寫手法 --</option>
+                    <option value="appearance">外貌描寫</option><option value="action">動作描寫</option><option value="dialogue">語言描寫</option><option value="psychology">心理描寫</option>
+                  </select>
+                  <div id="q-8-m1-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-8-m2" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">(2) 他用兩手攀著上面，兩腳再向上縮；他肥胖的身子向左微傾。</label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-8-m2" onchange="handleSubSelectChange(8, 'm2', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇描寫手法 --</option>
+                    <option value="appearance">外貌描寫</option><option value="action">動作描寫</option><option value="dialogue">語言描寫</option><option value="psychology">心理描寫</option>
+                  </select>
+                  <div id="q-8-m2-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-8-m3" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">(3) 唉，我現在想想，那時真是太聰明了！</label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-8-m3" onchange="handleSubSelectChange(8, 'm3', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇描寫手法 --</option>
+                    <option value="appearance">外貌描寫</option><option value="action">動作描寫</option><option value="dialogue">語言描寫</option><option value="psychology">心理描寫</option>
+                  </select>
+                  <div id="q-8-m3-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-8-m4" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">(4) 進去吧，裡邊沒人。</label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-8-m4" onchange="handleSubSelectChange(8, 'm4', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇描寫手法 --</option>
+                    <option value="appearance">外貌描寫</option><option value="action">動作描寫</option><option value="dialogue">語言描寫</option><option value="psychology">心理描寫</option>
+                  </select>
+                  <div id="q-8-m4-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-8" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="寫作手法">
+            <div class="h-5 w-1.5 rounded-full bg-tangerine-500"></div>
+            <h3 class="font-serif font-bold text-platform-700 text-base sm:text-lg">【三、寫作手法】（第 9–12 題 · 共 20 分）</h3>
+          </div><div id="q-card-9" data-category="寫作手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">9. 朱自清在《背影》中沒有使用華麗詞藻，而是用平實簡練的筆觸直接勾勒人物神態與動作，這種寫作手法稱為什麼？</h4>
+            </div>
+            <span id="q-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-9-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(9, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>誇張手法
+              </span>
+            </label>
+          
+            <label id="q-9-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(9, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>白描手法
+              </span>
+            </label>
+          
+            <label id="q-9-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(9, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>用典手法
+              </span>
+            </label>
+          
+            <label id="q-9-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(9, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>借景抒情
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-9" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-10" data-category="寫作手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">10. 第 5 段兩次寫到「我那時真是聰明過分」、「那時真是太聰明了」，這裡運用了什麼修辭手法？有什麼作用？</h4>
+            </div>
+            <span id="q-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-10-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(10, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>誇張；誇耀自己二十歲就已經非常成熟懂事
+              </span>
+            </label>
+          
+            <label id="q-10-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(10, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>反語；自責當時年少無知、不解父愛，反襯父親的細心體貼
+              </span>
+            </label>
+          
+            <label id="q-10-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(10, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>比喻；把自己比喻成聰明的學者
+              </span>
+            </label>
+          
+            <label id="q-10-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(10, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>設問；引發讀者思考什麼才是真正的聰明
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-10" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-11" data-category="寫作手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">11. 第 6 段寫父親買完橘子後「撲撲衣上的泥土，心裡很輕鬆似的」，這個細節描寫的作用是什麼？</h4>
+            </div>
+            <span id="q-badge-11" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-11-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(11, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>說明父親有潔癖，非常介意衣服沾到泥土
+              </span>
+            </label>
+          
+            <label id="q-11-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(11, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>表現父親因為終於買完橘子可以早點回家休息而高興
+              </span>
+            </label>
+          
+            <label id="q-11-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(11, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>透過細微動作與神態，表現父親為兒子辦妥事情後的滿足與欣慰，哪怕自己勞累也甘之如飴
+              </span>
+            </label>
+          
+            <label id="q-11-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(11, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>暗示橘子非常輕，父親抱起來毫不費力
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-11" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-12" data-category="寫作手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">12. 文章寫父親穿著「黑布小帽、黑布大馬褂、深青布棉袍」，手裡卻抱著「朱紅的橘子」，這種色彩對比有何藝術效果？</h4>
+            </div>
+            <span id="q-badge-12" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-12-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(12, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>以鮮亮溫暖的朱紅色打破沉重壓抑的暗色調，象徵黑暗家境中溫暖人心的父愛
+              </span>
+            </label>
+          
+            <label id="q-12-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(12, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>純粹為了說明當時浦口車站賣的橘子非常新鮮成熟
+              </span>
+            </label>
+          
+            <label id="q-12-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(12, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>表現父親不懂得色彩配搭，穿著顯得十分突兀
+              </span>
+            </label>
+          
+            <label id="q-12-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(12, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>營造過年時張燈結綵、喜氣洋洋的節日氣氛
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-12" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="記敍手法">
+            <div class="h-5 w-1.5 rounded-full bg-tangerine-500"></div>
+            <h3 class="font-serif font-bold text-platform-700 text-base sm:text-lg">【四、記敍手法】（第 13–16 題 · 共 20 分）</h3>
+          </div><div id="q-card-13" data-category="記敍手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">13. 文章第 1 段開門見山寫「我與父親不相見已二年餘了，我最不能忘記的是他的背影」，然後才回憶兩年前奔喪與浦口送別的往事。這種記敍順序屬於？</h4>
+            </div>
+            <span id="q-badge-13" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-13-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(13, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>順敍法
+              </span>
+            </label>
+          
+            <label id="q-13-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(13, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>倒敍法
+              </span>
+            </label>
+          
+            <label id="q-13-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(13, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>插敍法
+              </span>
+            </label>
+          
+            <label id="q-13-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(13, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>平敍法
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-13" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-14" data-category="記敍手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">14. 全文以什麼作為貫穿全篇的「線索」，把奔喪、送別與讀信思念緊密串連起來？</h4>
+            </div>
+            <span id="q-badge-14" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-14-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(14, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>紫毛大衣
+              </span>
+            </label>
+          
+            <label id="q-14-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(14, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>火車票
+              </span>
+            </label>
+          
+            <label id="q-14-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(14, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>父親的「背影」
+              </span>
+            </label>
+          
+            <label id="q-14-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(14, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>旅館茶房
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-14" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-15" data-category="記敍手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">15. 【順序排列題】請按文章敘述的先後次序，排列「背影」在文中出現的四個場景（每對 1 個位置得 1.25 分，滿分 5 分）：</h4>
+            </div>
+            <span id="q-badge-15" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderSoft">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-15-s1" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-tangerine-700 font-bold">A.</span>望父離去，惜別背影（第 6 段）
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-15-s1" onchange="handleSubSelectChange(15, 's1', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇次序 --</option>
+                    <option value="1">第 1</option>
+                    <option value="2">第 2</option>
+                    <option value="3">第 3</option>
+                    <option value="4">第 4</option>
+                  </select>
+                  <div id="q-15-s1-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-15-s2" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-tangerine-700 font-bold">B.</span>開篇點題，惦記背影（第 1 段）
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-15-s2" onchange="handleSubSelectChange(15, 's2', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇次序 --</option>
+                    <option value="1">第 1</option>
+                    <option value="2">第 2</option>
+                    <option value="3">第 3</option>
+                    <option value="4">第 4</option>
+                  </select>
+                  <div id="q-15-s2-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-15-s3" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-tangerine-700 font-bold">C.</span>讀信思父，再現背影（第 7 段）
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-15-s3" onchange="handleSubSelectChange(15, 's3', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇次序 --</option>
+                    <option value="1">第 1</option>
+                    <option value="2">第 2</option>
+                    <option value="3">第 3</option>
+                    <option value="4">第 4</option>
+                  </select>
+                  <div id="q-15-s3-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-15-s4" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-tangerine-700 font-bold">D.</span>望父買橘，刻畫背影（第 6 段）
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-15-s4" onchange="handleSubSelectChange(15, 's4', this.value)" class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇次序 --</option>
+                    <option value="1">第 1</option>
+                    <option value="2">第 2</option>
+                    <option value="3">第 3</option>
+                    <option value="4">第 4</option>
+                  </select>
+                  <div id="q-15-s4-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-15" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-16" data-category="記敍手法" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">16. 關於文章的「詳略安排」，下列哪一項分析最準確？</h4>
+            </div>
+            <span id="q-badge-16" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-16-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(16, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>詳寫祖母喪事的禮儀流程，略寫浦口車站送別
+              </span>
+            </label>
+          
+            <label id="q-16-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(16, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>略寫祖母喪事與南京勾留，詳寫浦口車站父親買橘子送別，以突出父子深情的主題
+              </span>
+            </label>
+          
+            <label id="q-16-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(16, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>詳寫作者在北京念書的生活，略寫與父親的相處
+              </span>
+            </label>
+          
+            <label id="q-16-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-16" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(16, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>全文每一件事都平均分配字數，沒有詳略之分
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-16" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="作品評價">
+            <div class="h-5 w-1.5 rounded-full bg-tangerine-500"></div>
+            <h3 class="font-serif font-bold text-platform-700 text-base sm:text-lg">【五、作品評價】（第 17–20 題 · 共 20 分）</h3>
+          </div><div id="q-card-17" data-category="作品評價" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">17. 文學評論常讚譽《背影》「以小見大、平淡見真情」，下列哪一項最能體現這一點？</h4>
+            </div>
+            <span id="q-badge-17" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-17-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(17, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>文章篇幅非常短小，但字體印得很大
+              </span>
+            </label>
+          
+            <label id="q-17-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(17, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>不寫驚天動地的偉業，只選取車站買橘子這件生活小事，卻折射出天下父母深沉無私的愛
+              </span>
+            </label>
+          
+            <label id="q-17-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(17, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>父親年輕時做過許多大事，文章詳細歌頌了他的豐功偉績
+              </span>
+            </label>
+          
+            <label id="q-17-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(17, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>文章只描寫了一個小小的橘子，完全沒有描寫人物
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-17" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-18" data-category="作品評價" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">18. 從全篇來看，「我」對父親的情感與態度經歷了怎樣的轉變？</h4>
+            </div>
+            <span id="q-badge-18" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-18-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(18, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>從最初非常崇拜父親，轉變為後來對父親感到失望
+              </span>
+            </label>
+          
+            <label id="q-18-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(18, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>從最初嫌父親「說話不大漂亮」、覺得自己聰明，轉變為被買橘子的背影深深觸動，最終生出深切的體諒、愧疚與懷念
+              </span>
+            </label>
+          
+            <label id="q-18-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(18, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>從頭到尾都對父親充滿埋怨，從未改變
+              </span>
+            </label>
+          
+            <label id="q-18-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(18, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>從一開始害怕父親，轉變為後來忘記了父親
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-18" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-19" data-category="作品評價" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">19. 【是非判斷題】請判斷以下關於《背影》的評價是否正確（每小題 2.5 分，滿分 5 分）：</h4>
+            </div>
+            <span id="q-badge-19" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5">
+              <div class="p-3.5 rounded-xl border border-borderSoft bg-xuan/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(1) 本文選取「背影」而非正面容貌作為核心意象，既能展現父親年老操勞的滄桑，又能留給讀者廣闊的想像與共鳴空間。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-19-tf1-T" onclick="handleTfSelect(19, 'tf1', 'T')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tangerine-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-19-tf1-F" onclick="handleTfSelect(19, 'tf1', 'F')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tangerine-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-19-tf1-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            
+              <div class="p-3.5 rounded-xl border border-borderSoft bg-xuan/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(2) 本文運用了大量華麗堆砌的辭藻和誇張的抒情句子，以營造轟轟烈烈的悲劇氣氛。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-19-tf2-T" onclick="handleTfSelect(19, 'tf2', 'T')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tangerine-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-19-tf2-F" onclick="handleTfSelect(19, 'tf2', 'F')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tangerine-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-19-tf2-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            </div>
+          <div id="q-exp-19" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-20" data-category="作品評價" class="bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">20. 為甚麼《背影》寫於近百年前，至今仍被譽為現代抒情散文的典範，深受讀者喜愛？</h4>
+            </div>
+            <span id="q-badge-20" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-20-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-20" value="A" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(20, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">A.</strong>因為它詳細記錄了民國時期的火車票價與歷史地圖
+              </span>
+            </label>
+          
+            <label id="q-20-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-20" value="B" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(20, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">B.</strong>因為它情節驚險刺激，充滿懸疑轉折
+              </span>
+            </label>
+          
+            <label id="q-20-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-20" value="C" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(20, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">C.</strong>因為它以真摯克制的筆觸刻畫了跨越時代的親情，細節生動傳神，極易引起讀者的情感共鳴
+              </span>
+            </label>
+          
+            <label id="q-20-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-20" value="D" class="mt-1 w-4 h-4 accent-platform-600" onchange="handleMcqChange(20, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">D.</strong>因為它用了大量高深難懂的文言文句式
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-20" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div></div>
+
+        <!-- 底部提交與重設操作列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-10">
+          <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-xl border border-borderSoft bg-white text-inkLight hover:text-ink hover:bg-xuanDark text-sm font-bold transition">
+            🔄 重新作答
+          </button>
+
+          <button type="button" id="btn-submit-quiz" onclick="handlePreSubmit()" class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-tangerine-500 hover:bg-tangerine-600 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <span>✅ 提交試卷並即時批改</span>
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 詞語錦囊彈出視窗 (Modal) ==================== -->
+  <div id="vocab-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeVocabModal()">
+    <div class="bg-white rounded-2xl border-2 border-tangerine-500 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-borderSoft pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-tangerine-100 text-tangerine-700 text-xs font-bold" id="modal-vocab-para">第 2 段</span>
+          <h3 id="modal-vocab-title" class="text-xl font-serif font-bold text-platform-700">狼藉</h3>
+        </div>
+        <button type="button" onclick="closeVocabModal()" class="w-8 h-8 rounded-full bg-xuanDark hover:bg-tangerine-100 text-inkLight flex items-center justify-center transition" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <span class="text-xs font-bold text-tangerine-600 block mb-0.5">【詞語釋義】</span>
+          <p id="modal-vocab-meaning" class="text-ink leading-relaxed text-base"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-xuan border border-borderSoft">
+          <span class="text-xs font-bold text-platform-700 block mb-0.5">【原文語境】</span>
+          <p id="modal-vocab-context" class="text-inkLight italic"></p>
+        </div>
+      </div>
+      <div class="mt-5 text-right">
+        <button type="button" onclick="closeVocabModal()" class="px-5 py-2 rounded-xl bg-platform-600 text-white text-sm font-bold hover:bg-platform-700 transition">
+          明白了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 未完成題目友善提示框 (取代 confirm) ==================== -->
+  <div id="confirm-submit-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeConfirmModal()">
+    <div class="bg-white rounded-2xl border-2 border-platform-600 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-2.5 text-platform-700 font-bold text-lg mb-2">
+        <span>✍️</span>
+        <h3>還有題目尚未作答</h3>
+      </div>
+      <p id="confirm-submit-desc" class="text-sm text-inkLight leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="jumpToFirstUnanswered()" class="px-4 py-2 rounded-xl border border-borderSoft bg-xuanDark hover:bg-xuan text-ink text-xs sm:text-sm font-bold transition">
+          跳至首道未答題
+        </button>
+        <button type="button" onclick="confirmDirectSubmit()" class="px-4 py-2 rounded-xl bg-tangerine-500 hover:bg-tangerine-600 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+          仍要交卷
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自訂訊息提示框 (取代 alert) ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-platform-800 text-xuan px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-pop-in max-w-[92vw] border border-tangerine-500/40">
+    <span id="toast-icon">🍊</span>
+    <span id="toast-message">提示訊息</span>
+  </div>
+
+  <!-- ==================== 互動邏輯與 20 題自動批改引擎 ==================== -->
+  <script>
+    // 1. 五大範疇定義
+    const CATEGORIES = ['內容深究', '人物描寫', '寫作手法', '記敍手法', '作品評價'];
+    const SECTION_TITLES = {
+      '內容深究': '【一、內容深究】（第 1–4 題 · 共 20 分）',
+      '人物描寫': '【二、人物描寫】（第 5–8 題 · 共 20 分）',
+      '寫作手法': '【三、寫作手法】（第 9–12 題 · 共 20 分）',
+      '記敍手法': '【四、記敍手法】（第 13–16 題 · 共 20 分）',
+      '作品評價': '【五、作品評價】（第 17–20 題 · 共 20 分）'
+    };
+
+    // 2. 互動詞語錦囊字典 (12 項)
+    const VOCAB_DICT = {
+      '狼藉': { para: '第 2 段', meaning: '亂七八糟、雜亂不堪的樣子。', context: '「到徐州見著父親，看見滿院狼藉的東西，又想起祖母……」' },
+      '簌簌': { para: '第 2 段', meaning: '形容眼淚紛紛落下的樣子。', context: '「又想起祖母，不禁簌簌地流下眼淚。」' },
+      '賦閒': { para: '第 3 段', meaning: '失業在家，沒有職業。', context: '「家中光景很是慘淡，一半為了喪事，一半為了父親賦閒。」' },
+      '妥帖': { para: '第 4 段', meaning: '妥當、合適、可靠。', context: '「但他終於不放心，怕茶房不妥帖；頗躊躇了一會。」' },
+      '躊躇': { para: '第 4 段', meaning: '猶豫不決的樣子。', context: '「他躊躇了一會，終於決定還是自己送我去。」' },
+      '蹣跚': { para: '第 6 段', meaning: '腿腳不靈便，走路緩慢搖擺的樣子。', context: '「蹣跚地走到鐵道邊，慢慢探身下去，尚不大難。」' },
+      '拭': { para: '第 6 段', meaning: '擦拭、抹去。', context: '「我趕緊拭乾了淚，怕他看見，也怕別人看見。」' },
+      '頹唐': { para: '第 7 段', meaning: '精神萎靡不振、衰敗的樣子。', context: '「他少年出外謀生，獨力支持，做了許多大事。那知老境卻如此頹唐！」' },
+      '觸目傷懷': { para: '第 7 段', meaning: '看到眼前的情景而心中感到悲傷。', context: '「他觸目傷懷，自然情鬱於中……」' },
+      '情鬱於中': { para: '第 7 段', meaning: '悲傷鬱悶之情積聚在心裡，無法排解。', context: '「他觸目傷懷，自然情鬱於中；家庭瑣屑便往往觸他之怒。」' },
+      '瑣屑': { para: '第 7 段', meaning: '細小而繁雜的事情。', context: '「家庭瑣屑便往往觸他之怒。」' },
+      '大去之期': { para: '第 7 段', meaning: '與世長辭（去世）的日子，是對死亡的委婉說法。', context: '「舉箸提筆，諸多不便，大約大去之期不遠矣。」' }
+    };
+
+    // 3. 20 道中一自動批改題庫（每題 5 分，合共 100 分）
+    const QUESTIONS_DATA = [
+      // ==================== 【一、內容深究】 ====================
+      {
+        id: 1,
+        category: '內容深究',
+        type: 'mcq',
+        paraRef: 2,
+        question: '1. 文章開頭交代家境「禍不單行」，具體指哪兩件事？',
+        options: [
+          { key: 'A', text: '家中遭遇火災，而且作者在學校生病' },
+          { key: 'B', text: '祖母去世，以及父親的差使交卸（失業）' },
+          { key: 'C', text: '父親的膀子疼痛利害，而且火車票買不到' },
+          { key: 'D', text: '家中被小偷光顧，而且親戚拒絕借錢' }
+        ],
+        answer: 'B',
+        explanation: '第 2 段明確交代：「那年冬天，祖母死了，父親的差使也交卸了，正是禍不單行的日子。」兩件不幸接踵而至，為全文奠定慘淡悲涼的背景。'
+      },
+      {
+        id: 2,
+        category: '內容深究',
+        type: 'mcq',
+        paraRef: 4,
+        question: '2. 父親原本說好託茶房照看「我」，最後為何仍決定親自送「我」上火車？',
+        options: [
+          { key: 'A', text: '因為茶房臨時生病無法出門' },
+          { key: 'B', text: '因為父親想順道到浦口車站找朋友敘舊' },
+          { key: 'C', text: '因為父親始終放心不下兒子，怕茶房不妥帖' },
+          { key: 'D', text: '因為「我」再三懇求父親一定要親自送行' }
+        ],
+        answer: 'C',
+        explanation: '第 4 段寫父親「終於不放心，怕茶房不妥帖；頗躊躇了一會」，最後說「不要緊，他們去不好」，充分展現父親對兒子無微不至的牽掛。'
+      },
+      {
+        id: 3,
+        category: '內容深究',
+        type: 'mcq',
+        paraRef: 6,
+        question: '3. 文中「我」一共流了四次淚，當「我」看見父親攀爬月台買橘子的背影時流淚，主要原因是什麼？',
+        options: [
+          { key: 'A', text: '因為車站風沙太大，吹進了眼睛裡' },
+          { key: 'B', text: '因為覺得自己在同學面前很丟臉' },
+          { key: 'C', text: '因為被父親不顧年邁笨拙、竭盡全力關愛自己的深情所深深感動' },
+          { key: 'D', text: '因為擔心火車馬上就要開動，父親趕不及回來' }
+        ],
+        answer: 'C',
+        explanation: '看見肥胖年邁的父親費力攀爬月台，只為給自己買幾個橘子，「我」瞬間被這份笨拙卻厚重的父愛擊中，感動得熱淚盈眶。'
+      },
+      {
+        id: 4,
+        category: '內容深究',
+        type: 'mcq',
+        paraRef: 7,
+        question: '4. 文章結尾引用父親來信中「大約大去之期不遠矣」一句，表達了「我」怎樣的情感？',
+        options: [
+          { key: 'A', text: '對父親日漸衰老的深深憂慮、心痛與思念' },
+          { key: 'B', text: '覺得父親過於悲觀，對他的抱怨感到不耐煩' },
+          { key: 'C', text: '慶幸父親身體還算平安，沒有太大問題' },
+          { key: 'D', text: '埋怨父親以前對自己態度不好' }
+        ],
+        answer: 'A',
+        explanation: '「大去之期」指去世的日子。讀到父親自感來日無多的悲涼話語，「我」在晶瑩的淚光中重現父親背影，滿懷心痛、憂慮與深切思念。'
+      },
+
+      // ==================== 【二、人物描寫】 ====================
+      {
+        id: 5,
+        category: '人物描寫',
+        type: 'mcq',
+        paraRef: 6,
+        question: '5. 第 6 段描寫父親「戴著黑布小帽，穿著黑布大馬褂，深青布棉袍」，這段外貌描寫除了交代正值祖母喪期，還突出了父親怎樣的形象？',
+        options: [
+          { key: 'A', text: '講究時尚潮流，喜歡穿深色名貴布料' },
+          { key: 'B', text: '樸素節儉、生活拮据，但在困境中仍一心顧念兒子（與給兒子做的紫毛大衣形成對比）' },
+          { key: 'C', text: '性格古板嚴肅，不喜歡與陌生人交談' },
+          { key: 'D', text: '刻意打扮得像車站腳夫一樣，方便講價錢' }
+        ],
+        answer: 'B',
+        explanation: '父親自己穿著樸素的黑布馬褂與深青布棉袍，卻給兒子做了名貴保暖的「紫毛大衣」（第 5 段），一樸一貴的對比盡顯父愛無私。'
+      },
+      {
+        id: 6,
+        category: '人物描寫',
+        type: 'mcq',
+        paraRef: 6,
+        question: '6. 第 6 段寫父親過鐵道爬月台時，連用「探、攀、縮、傾」等動詞，主要突出什麼？',
+        options: [
+          { key: 'A', text: '表現父親身手敏捷、運動細胞極佳' },
+          { key: 'B', text: '精準刻畫父親肥胖年邁、行動艱難的模樣，反襯父愛的沉重與偉大' },
+          { key: 'C', text: '批評浦口火車站的月台設計過高、不夠安全' },
+          { key: 'D', text: '說明父親平時缺乏鍛鍊，走路不夠小心' }
+        ],
+        answer: 'B',
+        explanation: '「探身」、「攀著」、「向上縮」、「向左微傾」四個精準動詞，如慢鏡頭般刻畫出父親爬月台的極度吃力，愈見艱難，愈顯父愛深沉。'
+      },
+      {
+        id: 7,
+        category: '人物描寫',
+        type: 'mcq',
+        paraRef: 6,
+        question: '7. 父親在月台上說的幾句話（如「不要緊，他們去不好」、「我買幾個橘子去。你就在此地，不要走動」、「我走了，到那邊來信」），反映出父親怎樣的性格？',
+        options: [
+          { key: 'A', text: '囉嗦煩人、喜歡控制兒子的言行' },
+          { key: 'B', text: '口才極佳、善於用華麗詞句表達感情' },
+          { key: 'C', text: '言辭質樸簡短、不善辭令，卻處處流露細膩深沉的關愛' },
+          { key: 'D', text: '冷漠寡言、對兒子漠不關心' }
+        ],
+        answer: 'C',
+        explanation: '父親的話語極其簡短樸素，沒有半句華麗煽情的告白，卻字字句句都是為兒子設想，體現傳統中國父親內斂而深沉的愛。'
+      },
+      {
+        id: 8,
+        category: '人物描寫',
+        type: 'match',
+        paraRef: 6,
+        question: '8. 【下拉配對題】請將以下四個句子配對其所運用的「人物描寫手法」（每對 1 項得 1.25 分，滿分 5 分）：',
+        subItems: [
+          { key: 'm1', label: '(1) 他戴著黑布小帽，穿著黑布大馬褂，深青布棉袍。', answer: 'appearance', answerText: '外貌描寫' },
+          { key: 'm2', label: '(2) 他用兩手攀著上面，兩腳再向上縮；他肥胖的身子向左微傾。', answer: 'action', answerText: '動作描寫' },
+          { key: 'm3', label: '(3) 唉，我現在想想，那時真是太聰明了！', answer: 'psychology', answerText: '心理描寫' },
+          { key: 'm4', label: '(4) 進去吧，裡邊沒人。', answer: 'dialogue', answerText: '語言描寫' }
+        ],
+        optionsList: [
+          { val: 'appearance', text: '外貌描寫' },
+          { val: 'action', text: '動作描寫' },
+          { val: 'dialogue', text: '語言描寫' },
+          { val: 'psychology', text: '心理描寫' }
+        ],
+        explanation: '(1) 寫衣著屬外貌描寫；(2) 連用動詞屬動作描寫；(3) 抒發內心自責屬心理描寫；(4) 直接引述對話屬語言描寫。'
+      },
+
+      // ==================== 【三、寫作手法】 ====================
+      {
+        id: 9,
+        category: '寫作手法',
+        type: 'mcq',
+        paraRef: 6,
+        question: '9. 朱自清在《背影》中沒有使用華麗詞藻，而是用平實簡練的筆觸直接勾勒人物神態與動作，這種寫作手法稱為什麼？',
+        options: [
+          { key: 'A', text: '誇張手法' },
+          { key: 'B', text: '白描手法' },
+          { key: 'C', text: '用典手法' },
+          { key: 'D', text: '借景抒情' }
+        ],
+        answer: 'B',
+        explanation: '「白描」指不加華麗修飾，只用最簡練樸實的文字精準勾勒人物神態與動作，是《背影》最著名的寫作特色。'
+      },
+      {
+        id: 10,
+        category: '寫作手法',
+        type: 'mcq',
+        paraRef: 5,
+        question: '10. 第 5 段兩次寫到「我那時真是聰明過分」、「那時真是太聰明了」，這裡運用了什麼修辭手法？有什麼作用？',
+        options: [
+          { key: 'A', text: '誇張；誇耀自己二十歲就已經非常成熟懂事' },
+          { key: 'B', text: '反語；自責當時年少無知、不解父愛，反襯父親的細心體貼' },
+          { key: 'C', text: '比喻；把自己比喻成聰明的學者' },
+          { key: 'D', text: '設問；引發讀者思考什麼才是真正的聰明' }
+        ],
+        answer: 'B',
+        explanation: '作者正話反說（反語），表面說自己「太聰明了」，實則是沉痛自責當年愚蠢無知，竟然暗笑父親的「迂」，從而更反襯出父親的體貼。'
+      },
+      {
+        id: 11,
+        category: '寫作手法',
+        type: 'mcq',
+        paraRef: 6,
+        question: '11. 第 6 段寫父親買完橘子後「撲撲衣上的泥土，心裡很輕鬆似的」，這個細節描寫的作用是什麼？',
+        options: [
+          { key: 'A', text: '說明父親有潔癖，非常介意衣服沾到泥土' },
+          { key: 'B', text: '表現父親因為終於買完橘子可以早點回家休息而高興' },
+          { key: 'C', text: '透過細微動作與神態，表現父親為兒子辦妥事情後的滿足與欣慰，哪怕自己勞累也甘之如飴' },
+          { key: 'D', text: '暗示橘子非常輕，父親抱起來毫不費力' }
+        ],
+        answer: 'C',
+        explanation: '父親歷盡艱辛爬過月台，把橘子交給兒子後竟覺得「很輕鬆似的」，這個傳神的細節寫盡了父親「為子辛勞亦甘之如飴」的無私母父心。'
+      },
+      {
+        id: 12,
+        category: '寫作手法',
+        type: 'mcq',
+        paraRef: 6,
+        question: '12. 文章寫父親穿著「黑布小帽、黑布大馬褂、深青布棉袍」，手裡卻抱著「朱紅的橘子」，這種色彩對比有何藝術效果？',
+        options: [
+          { key: 'A', text: '以鮮亮溫暖的朱紅色打破沉重壓抑的暗色調，象徵黑暗家境中溫暖人心的父愛' },
+          { key: 'B', text: '純粹為了說明當時浦口車站賣的橘子非常新鮮成熟' },
+          { key: 'C', text: '表現父親不懂得色彩配搭，穿著顯得十分突兀' },
+          { key: 'D', text: '營造過年時張燈結綵、喜氣洋洋的節日氣氛' }
+        ],
+        answer: 'A',
+        explanation: '黑、深青色象徵喪事與家境慘淡的壓抑；「朱紅的橘子」如寒冬中的一團暖火，強烈對比出在人生低谷中照亮兒子的熾熱父愛。'
+      },
+
+      // ==================== 【四、記敍手法】 ====================
+      {
+        id: 13,
+        category: '記敍手法',
+        type: 'mcq',
+        paraRef: 1,
+        question: '13. 文章第 1 段開門見山寫「我與父親不相見已二年餘了，我最不能忘記的是他的背影」，然後才回憶兩年前奔喪與浦口送別的往事。這種記敍順序屬於？',
+        options: [
+          { key: 'A', text: '順敍法' },
+          { key: 'B', text: '倒敍法' },
+          { key: 'C', text: '插敍法' },
+          { key: 'D', text: '平敍法' }
+        ],
+        answer: 'B',
+        explanation: '先寫現在的感受與結果（最不能忘記背影），再回溯兩年前的往事，屬於典型的「倒敍法」，能開門見山點題並製造懸念。'
+      },
+      {
+        id: 14,
+        category: '記敍手法',
+        type: 'mcq',
+        paraRef: 1,
+        question: '14. 全文以什麼作為貫穿全篇的「線索」，把奔喪、送別與讀信思念緊密串連起來？',
+        options: [
+          { key: 'A', text: '紫毛大衣' },
+          { key: 'B', text: '火車票' },
+          { key: 'C', text: '父親的「背影」' },
+          { key: 'D', text: '旅館茶房' }
+        ],
+        answer: 'C',
+        explanation: '「背影」在文中四次出現（點題、買橘、離去、讀信再現），作為核心線索把全文不同時空的事件與情感緊密串連起來。'
+      },
+      {
+        id: 15,
+        category: '記敍手法',
+        type: 'sequence',
+        paraRef: 6,
+        question: '15. 【順序排列題】請按文章敘述的先後次序，排列「背影」在文中出現的四個場景（每對 1 個位置得 1.25 分，滿分 5 分）：',
+        subItems: [
+          { key: 's1', label: '望父離去，惜別背影（第 6 段）', answer: '3', answerText: '第 3' },
+          { key: 's2', label: '開篇點題，惦記背影（第 1 段）', answer: '1', answerText: '第 1' },
+          { key: 's3', label: '讀信思父，再現背影（第 7 段）', answer: '4', answerText: '第 4' },
+          { key: 's4', label: '望父買橘，刻畫背影（第 6 段）', answer: '2', answerText: '第 2' }
+        ],
+        explanation: '四次「背影」出現的正確次序為：第 1 開篇點題（第 1 段）→ 第 2 望父買橘（第 6 段）→ 第 3 望父離去（第 6 段）→ 第 4 讀信再現（第 7 段）。'
+      },
+      {
+        id: 16,
+        category: '記敍手法',
+        type: 'mcq',
+        paraRef: 6,
+        question: '16. 關於文章的「詳略安排」，下列哪一項分析最準確？',
+        options: [
+          { key: 'A', text: '詳寫祖母喪事的禮儀流程，略寫浦口車站送別' },
+          { key: 'B', text: '略寫祖母喪事與南京勾留，詳寫浦口車站父親買橘子送別，以突出父子深情的主題' },
+          { key: 'C', text: '詳寫作者在北京念書的生活，略寫與父親的相處' },
+          { key: 'D', text: '全文每一件事都平均分配字數，沒有詳略之分' }
+        ],
+        answer: 'B',
+        explanation: '文章第 2–4 段簡略交代喪事與南京勾留作背景鋪墊，第 6 段則濃墨重彩詳寫浦口買橘送別，剪裁極為得當。'
+      },
+
+      // ==================== 【五、作品評價】 ====================
+      {
+        id: 17,
+        category: '作品評價',
+        type: 'mcq',
+        paraRef: 6,
+        question: '17. 文學評論常讚譽《背影》「以小見大、平淡見真情」，下列哪一項最能體現這一點？',
+        options: [
+          { key: 'A', text: '文章篇幅非常短小，但字體印得很大' },
+          { key: 'B', text: '不寫驚天動地的偉業，只選取車站買橘子這件生活小事，卻折射出天下父母深沉無私的愛' },
+          { key: 'C', text: '父親年輕時做過許多大事，文章詳細歌頌了他的豐功偉績' },
+          { key: 'D', text: '文章只描寫了一個小小的橘子，完全沒有描寫人物' }
+        ],
+        answer: 'B',
+        explanation: '作者捨棄宏大敘事，只擷取「月台買橘」這件極平凡的生活小事，卻凝聚了最深摯的父愛，堪稱「以小見大」的典範。'
+      },
+      {
+        id: 18,
+        category: '作品評價',
+        type: 'mcq',
+        paraRef: 5,
+        question: '18. 從全篇來看，「我」對父親的情感與態度經歷了怎樣的轉變？',
+        options: [
+          { key: 'A', text: '從最初非常崇拜父親，轉變為後來對父親感到失望' },
+          { key: 'B', text: '從最初嫌父親「說話不大漂亮」、覺得自己聰明，轉變為被買橘子的背影深深觸動，最終生出深切的體諒、愧疚與懷念' },
+          { key: 'C', text: '從頭到尾都對父親充滿埋怨，從未改變' },
+          { key: 'D', text: '從一開始害怕父親，轉變為後來忘記了父親' }
+        ],
+        answer: 'B',
+        explanation: '情感脈絡清晰動人：暗笑父親「迂」與「說話不大漂亮」→ 被買橘背影震撼落淚 → 多年後讀信自責、體諒父親老境頹唐並深切懷念。'
+      },
+      {
+        id: 19,
+        category: '作品評價',
+        type: 'tf',
+        paraRef: 7,
+        question: '19. 【是非判斷題】請判斷以下關於《背影》的評價是否正確（每小題 2.5 分，滿分 5 分）：',
+        subItems: [
+          {
+            key: 'tf1',
+            statement: '(1) 本文選取「背影」而非正面容貌作為核心意象，既能展現父親年老操勞的滄桑，又能留給讀者廣闊的想像與共鳴空間。',
+            answer: 'T',
+            reason: '「背影」是極具創意的藝術切入點，最能凝結操勞、滄桑與離別的不捨，令無數讀者聯想到自己的父母。'
+          },
+          {
+            key: 'tf2',
+            statement: '(2) 本文運用了大量華麗堆砌的辭藻和誇張的抒情句子，以營造轟轟烈烈的悲劇氣氛。',
+            answer: 'F',
+            reason: '恰好相反，《背影》語言質樸克制、平淡自然，正因「不事雕琢」才更顯真情流露。'
+          }
+        ],
+        explanation: '第 (1) 題正確（背影意象獨具匠心）；第 (2) 題錯誤（本文以樸實白描見長，絕非華麗堆砌）。'
+      },
+      {
+        id: 20,
+        category: '作品評價',
+        type: 'mcq',
+        paraRef: 7,
+        question: '20. 為甚麼《背影》寫於近百年前，至今仍被譽為現代抒情散文的典範，深受讀者喜愛？',
+        options: [
+          { key: 'A', text: '因為它詳細記錄了民國時期的火車票價與歷史地圖' },
+          { key: 'B', text: '因為它情節驚險刺激，充滿懸疑轉折' },
+          { key: 'C', text: '因為它以真摯克制的筆觸刻畫了跨越時代的親情，細節生動傳神，極易引起讀者的情感共鳴' },
+          { key: 'D', text: '因為它用了大量高深難懂的文言文句式' }
+        ],
+        answer: 'C',
+        explanation: '親情是人類永恆的情感主題，《背影》以最真摯克制的文字與傳神細節，跨越近百年時空依然能直擊人心。'
+      }
+    ];
+
+    // 狀態管理
+    let userAnswers = {};
+    let isSubmitted = false;
+    let currentFilter = 'ALL';
+    let questionResults = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllQuestions();
+      updateProgress();
+    });
+
+    // 折疊「作者與背景簡介」卡片
+    function toggleIntroCard() {
+      const body = document.getElementById('intro-body');
+      const arrow = document.getElementById('intro-arrow');
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        arrow.textContent = '收合 ▴';
+      } else {
+        body.classList.add('hidden');
+        arrow.textContent = '展開 ▾';
+      }
+    }
+
+    // 切換字體大小
+    function setFontSize(size) {
+      const article = document.getElementById('article-container');
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnLarge = document.getElementById('btn-font-large');
+
+      if (size === 'large') {
+        article.classList.remove('text-base', 'sm:text-[17px]');
+        article.classList.add('text-lg', 'sm:text-[20px]');
+        btnLarge.classList.add('bg-tangerine-500', 'text-white', 'shadow-2xs');
+        btnLarge.classList.remove('text-platform-100');
+        btnNormal.classList.remove('bg-tangerine-500', 'text-white', 'shadow-2xs');
+        btnNormal.classList.add('text-platform-100');
+      } else {
+        article.classList.remove('text-lg', 'sm:text-[20px]');
+        article.classList.add('text-base', 'sm:text-[17px]');
+        btnNormal.classList.add('bg-tangerine-500', 'text-white', 'shadow-2xs');
+        btnNormal.classList.remove('text-platform-100');
+        btnLarge.classList.remove('bg-tangerine-500', 'text-white', 'shadow-2xs');
+        btnLarge.classList.add('text-platform-100');
+      }
+    }
+
+    // 開啟／關閉詞語錦囊彈窗
+    function openVocabModal(word) {
+      const data = VOCAB_DICT[word];
+      if (!data) return;
+      document.getElementById('modal-vocab-para').textContent = data.para;
+      document.getElementById('modal-vocab-title').textContent = word;
+      document.getElementById('modal-vocab-meaning').textContent = data.meaning;
+      document.getElementById('modal-vocab-context').textContent = data.context;
+      document.getElementById('vocab-modal').classList.remove('hidden');
+    }
+
+    function closeVocabModal() {
+      document.getElementById('vocab-modal').classList.add('hidden');
+    }
+
+    // 原文段落高亮定位（暖橘色發光脈衝）
+    function highlightParagraph(paraNum) {
+      for (let i = 1; i <= 7; i++) {
+        const p = document.getElementById(`para-${i}`);
+        if (p) p.classList.remove('para-highlight');
+      }
+
+      const target = document.getElementById(`para-${paraNum}`);
+      if (target) {
+        void target.offsetWidth; // 重觸發動畫
+        target.classList.add('para-highlight');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已為你定位並高亮原文【第 ${paraNum} 段】！`, '📍');
+      }
+    }
+
+    // 渲染全部 20 道題目
+    function renderAllQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      let lastCategory = '';
+
+      QUESTIONS_DATA.forEach((q) => {
+        if (q.category !== lastCategory) {
+          lastCategory = q.category;
+          const secHeader = document.createElement('div');
+          secHeader.className = 'section-divider pt-2 pb-1 flex items-center gap-2';
+          secHeader.dataset.category = q.category;
+          secHeader.innerHTML = `
+            <div class="h-5 w-1.5 rounded-full bg-tangerine-500"></div>
+            <h3 class="font-serif font-bold text-platform-700 text-base sm:text-lg">${SECTION_TITLES[q.category]}</h3>
+          `;
+          container.appendChild(secHeader);
+        }
+
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.dataset.category = q.category;
+        card.className = 'bg-white rounded-2xl border border-borderSoft p-5 sm:p-6 shadow-2xs transition';
+
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          bodyHtml = `<div class="space-y-2.5 mt-3.5">` + q.options.map(opt => `
+            <label id="q-${q.id}-opt-${opt.key}"
+              class="flex items-start gap-3 p-3 rounded-xl border border-borderSoft bg-xuan/45 hover:border-tangerine-300 hover:bg-tangerine-50/40 cursor-pointer transition select-none">
+              <input type="radio" name="q-${q.id}" value="${opt.key}" class="mt-1 w-4 h-4 accent-platform-600"
+                onchange="handleMcqChange(${q.id}, '${opt.key}')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-platform-700 mr-1">${opt.key}.</strong>${opt.text}
+              </span>
+            </label>
+          `).join('') + `</div>`;
+        } else if (q.type === 'match') {
+          const optsHtml = q.optionsList.map(o => `<option value="${o.val}">${o.text}</option>`).join('');
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderSoft">` +
+            q.subItems.map(sub => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">${sub.label}</label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSubSelectChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇描寫手法 --</option>
+                    ${optsHtml}
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'sequence') {
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderSoft">` +
+            q.subItems.map((sub, idx) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderSoft/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-tangerine-700 font-bold">${String.fromCharCode(65 + idx)}.</span>${sub.label}
+                </label>
+                <div class="sm:w-40 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSubSelectChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tangerine-500">
+                    <option value="">-- 選擇次序 --</option>
+                    <option value="1">第 1</option>
+                    <option value="2">第 2</option>
+                    <option value="3">第 3</option>
+                    <option value="4">第 4</option>
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'tf') {
+          bodyHtml = `<div class="space-y-3 mt-3.5">` +
+            q.subItems.map(sub => `
+              <div class="p-3.5 rounded-xl border border-borderSoft bg-xuan/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">${sub.statement}</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-${q.id}-${sub.key}-T" onclick="handleTfSelect(${q.id}, '${sub.key}', 'T')"
+                    class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tangerine-50 transition">
+                    ⭕ 正確
+                  </button>
+                  <button type="button" id="btn-${q.id}-${sub.key}-F" onclick="handleTfSelect(${q.id}, '${sub.key}', 'F')"
+                    class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderSoft bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tangerine-50 transition">
+                    ❌ 錯誤
+                  </button>
+                </div>
+                <div id="q-${q.id}-${sub.key}-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            `).join('') + `</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-platform-50 text-platform-700 border border-platform-200 mb-1.5">
+                ${q.category} · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">${q.question}</h4>
+            </div>
+            <span id="q-badge-${q.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          ${bodyHtml}
+          <div id="q-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleMcqChange(qId, optKey) {
+      if (isSubmitted) return;
+      userAnswers[qId] = optKey;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const label = document.getElementById(`q-${qId}-opt-${k}`);
+        if (k === optKey) {
+          label.classList.add('border-platform-600', 'bg-platform-50', 'ring-1', 'ring-platform-600');
+        } else {
+          label.classList.remove('border-platform-600', 'bg-platform-50', 'ring-1', 'ring-platform-600');
+        }
+      });
+      updateProgress();
+    }
+
+    function handleSubSelectChange(qId, subKey, val) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = val;
+      updateProgress();
+    }
+
+    function handleTfSelect(qId, subKey, choice) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = choice;
+
+      const btnT = document.getElementById(`btn-${qId}-${subKey}-T`);
+      const btnF = document.getElementById(`btn-${qId}-${subKey}-F`);
+
+      [btnT, btnF].forEach(b => {
+        b.classList.remove('bg-platform-600', 'text-white', 'border-platform-600');
+        b.classList.add('bg-white', 'text-ink', 'border-borderSoft');
+      });
+
+      const activeBtn = choice === 'T' ? btnT : btnF;
+      activeBtn.classList.remove('bg-white', 'text-ink', 'border-borderSoft');
+      activeBtn.classList.add('bg-platform-600', 'text-white', 'border-platform-600');
+      updateProgress();
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'mcq') return Boolean(ans);
+      if (q.type === 'match' || q.type === 'sequence' || q.type === 'tf') {
+        return q.subItems.every(s => Boolean(ans[s.key]));
+      }
+      return false;
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      QUESTIONS_DATA.forEach(q => {
+        if (isQuestionAnswered(q)) completed++;
+      });
+      const pct = Math.round((completed / QUESTIONS_DATA.length) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `已完成 ${completed} / 20 題`;
+    }
+
+    function formatScore(num) {
+      return Number.isInteger(num) ? num : Number(num.toFixed(2));
+    }
+
+    function showToast(msg, icon = '🍊') {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    // 交卷前檢查未完成題目
+    function handlePreSubmit() {
+      const unanswered = QUESTIONS_DATA.filter(q => !isQuestionAnswered(q));
+      if (unanswered.length > 0) {
+        document.getElementById('confirm-submit-desc').textContent =
+          `你目前還有 ${unanswered.length} 題未完成（首道未答題為第 ${unanswered[0].id} 題）。未作答的題目將會計為 0 分，確定要交卷嗎？`;
+        document.getElementById('confirm-submit-modal').classList.remove('hidden');
+        return;
+      }
+      executeGradeQuiz();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-submit-modal').classList.add('hidden');
+    }
+
+    function jumpToFirstUnanswered() {
+      closeConfirmModal();
+      const first = QUESTIONS_DATA.find(q => !isQuestionAnswered(q));
+      if (first) {
+        document.getElementById(`q-card-${first.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已跳轉至未完成的第 ${first.id} 題`, '✍️');
+      }
+    }
+
+    function confirmDirectSubmit() {
+      closeConfirmModal();
+      executeGradeQuiz();
+    }
+
+    // 即時自動批改核心
+    function executeGradeQuiz() {
+      isSubmitted = true;
+      questionResults = {};
+      let rawScore = 0;
+      let fullCorrectCount = 0;
+
+      const catScores = {};
+      CATEGORIES.forEach(c => catScores[c] = 0);
+
+      QUESTIONS_DATA.forEach(q => {
+        let qEarned = 0;
+
+        if (q.type === 'mcq') {
+          const userAns = userAnswers[q.id];
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) {
+            qEarned = 5;
+            fullCorrectCount++;
+          }
+
+          q.options.forEach(opt => {
+            const input = document.querySelector(`input[name="q-${q.id}"][value="${opt.key}"]`);
+            const label = document.getElementById(`q-${q.id}-opt-${opt.key}`);
+            input.disabled = true;
+            label.classList.remove('cursor-pointer', 'hover:border-tangerine-300', 'hover:bg-tangerine-50/40');
+
+            if (opt.key === q.answer) {
+              label.classList.add('border-pine-600', 'bg-pine-50', 'ring-1', 'ring-pine-600');
+            } else if (opt.key === userAns && !isCorrect) {
+              label.classList.add('border-cinnabar-600', 'bg-cinnabar-50', 'ring-1', 'ring-cinnabar-600');
+            }
+          });
+        } else if (q.type === 'match' || q.type === 'sequence') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const sel = document.getElementById(`q-${q.id}-${sub.key}`);
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            sel.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (ansObj[sub.key] === sub.answer) {
+              subCorrect++;
+              sel.classList.add('border-pine-600', 'bg-pine-50', 'text-pine-700', 'font-bold');
+              fb.innerHTML = `<span class="text-pine-700">✓ 正確 (+1.25分)</span>`;
+            } else {
+              sel.classList.add('border-cinnabar-600', 'bg-cinnabar-50', 'text-cinnabar-700');
+              fb.innerHTML = `<span class="text-cinnabar-700">✗ 正確：${sub.answerText}</span>`;
+            }
+          });
+          qEarned = subCorrect * 1.25;
+          if (subCorrect === 4) fullCorrectCount++;
+        } else if (q.type === 'tf') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const isSubCorrect = ansObj[sub.key] === sub.answer;
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            const btnT = document.getElementById(`btn-${q.id}-${sub.key}-T`);
+            const btnF = document.getElementById(`btn-${q.id}-${sub.key}-F`);
+            btnT.disabled = true;
+            btnF.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (isSubCorrect) {
+              subCorrect++;
+              fb.innerHTML = `<span class="text-pine-700 font-bold">✓ 判斷正確（+2.5分）</span> — ${sub.reason}`;
+            } else {
+              const correctText = sub.answer === 'T' ? '正確' : '錯誤';
+              fb.innerHTML = `<span class="text-cinnabar-700 font-bold">✗ 判斷錯誤（0分），正確答案為「${correctText}」</span> — ${sub.reason}`;
+            }
+          });
+          qEarned = subCorrect * 2.5;
+          if (subCorrect === 2) fullCorrectCount++;
+        }
+
+        questionResults[q.id] = qEarned;
+        rawScore += qEarned;
+        catScores[q.category] += qEarned;
+
+        // 得分徽章
+        const badge = document.getElementById(`q-badge-${q.id}`);
+        badge.classList.remove('hidden');
+        if (qEarned === 5) {
+          badge.textContent = '✓ 答對 (+5分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-pine-100 text-pine-700';
+        } else if (qEarned > 0) {
+          badge.textContent = `◐ 部分正確 (+${formatScore(qEarned)}分)`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-tangerine-100 text-tangerine-700';
+        } else {
+          const hint = q.type === 'mcq' ? `（正確答案：${q.answer}）` : '';
+          badge.textContent = `✗ 答錯${hint}`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-cinnabar-100 text-cinnabar-700';
+        }
+
+        // 老師解析與定位按鈕
+        const expBox = document.getElementById(`q-exp-${q.id}`);
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+          qEarned === 5 ? 'bg-pine-50/75 border-pine-100 text-ink' : 'bg-cinnabar-50/60 border-cinnabar-100 text-ink'
+        }`;
+        expBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <strong class="${qEarned === 5 ? 'text-pine-700' : 'text-cinnabar-700'}">【老師解析】</strong>
+            <button type="button" onclick="highlightParagraph(${q.paraRef})"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-tangerine-100 text-tangerine-700 border border-tangerine-200 text-xs font-bold transition shadow-2xs">
+              📍 定位原文第 ${q.paraRef} 段
+            </button>
+          </div>
+          <p>${q.explanation}</p>
+        `;
+      });
+
+      const finalScore = formatScore(rawScore);
+      const accuracyPct = Math.round((rawScore / 100) * 100);
+
+      const studentName = document.getElementById('student-name-input').value.trim();
+      const nameBadge = document.getElementById('result-student-name');
+      if (studentName) {
+        nameBadge.textContent = `👤 考生：${studentName}`;
+        nameBadge.classList.remove('hidden');
+      } else {
+        nameBadge.classList.add('hidden');
+      }
+
+      document.getElementById('total-score-display').textContent = finalScore;
+      document.getElementById('accuracy-display').textContent = `得分率：${accuracyPct}%`;
+      document.getElementById('correct-count-display').textContent = `全對：${fullCorrectCount} / 20 題`;
+
+      // 分級稱號
+      const titleEl = document.getElementById('grade-title');
+      const commentEl = document.getElementById('grade-comment');
+
+      if (finalScore >= 90) {
+        titleEl.textContent = '🏆 橘影知音·鑑賞大師';
+        commentEl.textContent = '卓越表現！你對《背影》的字詞細節、人物白描、倒敍線索與親情深意掌握得極為透徹！';
+      } else if (finalScore >= 75) {
+        titleEl.textContent = '✨ 細膩讀者·文心獨具';
+        commentEl.textContent = '表現優秀！你已能準確品味散文情感，可參考下方五大範疇得分，針對弱項進一步鞏固。';
+      } else if (finalScore >= 60) {
+        titleEl.textContent = '🌿 踏實學子·初窺門徑';
+        commentEl.textContent = '已達合格水平！建議善用「只看錯題」及「定位原文」功能，細讀失分題目的解析。';
+      } else {
+        titleEl.textContent = '🌱 勤學新苗·再接再厲';
+        commentEl.textContent = '別灰心！先透過老師解析與左側詞語錦囊重溫《背影》全文，熟悉細節後再挑戰一次吧！';
+      }
+
+      // 渲染五大範疇得分分析條
+      const breakdownEl = document.getElementById('dimension-breakdown');
+      breakdownEl.innerHTML = CATEGORIES.map(cat => {
+        const s = formatScore(catScores[cat]);
+        const pct = Math.round((catScores[cat] / 20) * 100);
+        const barColor = pct >= 80 ? 'bg-pine-600' : (pct >= 60 ? 'bg-tangerine-500' : 'bg-cinnabar-600');
+        return `
+          <div class="p-3 rounded-xl bg-xuan/70 border border-borderSoft">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-ink">${cat}</span>
+              <span class="text-platform-700">${s} / 20 分（${pct}%）</span>
+            </div>
+            <div class="w-full bg-xuanDark rounded-full h-2 overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      currentFilter = 'ALL';
+      renderFilterButtons();
+
+      document.getElementById('btn-submit-quiz').classList.add('hidden');
+      document.getElementById('result-dashboard').classList.remove('hidden');
+      document.getElementById('result-dashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`自動批改完成！你的總得分為 ${finalScore} / 100 分！`, '🎉');
+    }
+
+    // 渲染檢視篩選列
+    function renderFilterButtons() {
+      const row = document.getElementById('filter-buttons-row');
+      const filters = [
+        { key: 'ALL', label: '📋 全部題目' },
+        { key: 'WRONG', label: '🔍 只看錯題（含部分得分）' },
+        ...CATEGORIES.map(c => ({ key: c, label: c }))
+      ];
+
+      row.innerHTML = filters.map(f => {
+        const isActive = currentFilter === f.key;
+        const activeClass = f.key === 'WRONG'
+          ? 'bg-cinnabar-600 text-white border-cinnabar-600'
+          : 'bg-platform-600 text-white border-platform-600';
+        const inactiveClass = f.key === 'WRONG'
+          ? 'bg-cinnabar-50 text-cinnabar-700 border-cinnabar-600/30 hover:bg-cinnabar-100'
+          : 'bg-xuan text-inkLight border-borderSoft hover:bg-xuanDark hover:text-ink';
+
+        return `
+          <button type="button" onclick="applyQuestionFilter('${f.key}')"
+            class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${isActive ? activeClass : inactiveClass}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 套用篩選（全部／只看錯題／按五大範疇）
+    function applyQuestionFilter(filterKey) {
+      if (!isSubmitted) return;
+      currentFilter = filterKey;
+      renderFilterButtons();
+
+      let visibleCount = 0;
+      const visibleCategories = new Set();
+
+      QUESTIONS_DATA.forEach(q => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        let show = true;
+        if (filterKey === 'WRONG') {
+          show = questionResults[q.id] < 5;
+        } else if (filterKey !== 'ALL') {
+          show = q.category === filterKey;
+        }
+
+        if (show) {
+          card.classList.remove('hidden');
+          visibleCount++;
+          visibleCategories.add(q.category);
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.section-divider').forEach(div => {
+        if (visibleCategories.has(div.dataset.category)) {
+          div.classList.remove('hidden');
+        } else {
+          div.classList.add('hidden');
+        }
+      });
+
+      if (filterKey === 'WRONG' && visibleCount === 0) {
+        showToast('太厲害了！你全部 20 題都拿滿分，沒有錯題！', '🏆');
+      }
+    }
+
+    // 重新作答重置功能
+    function resetQuiz() {
+      isSubmitted = false;
+      currentFilter = 'ALL';
+      userAnswers = {};
+      questionResults = {};
+
+      for (let i = 1; i <= 7; i++) {
+        const p = document.getElementById(`para-${i}`);
+        if (p) p.classList.remove('para-highlight');
+      }
+
+      renderAllQuestions();
+      updateProgress();
+
+      document.getElementById('result-dashboard').classList.add('hidden');
+      document.getElementById('btn-submit-quiz').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已重設所有題目，你可以重新開始作答！', '🔄');
+    }
+  </script>
+
+</body></html>
