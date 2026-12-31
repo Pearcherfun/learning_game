@@ -1,0 +1,2315 @@
+﻿<!DOCTYPE html>
+<html lang="zh-HK"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《販夫風景》中二閱讀理解與鑑賞練習（鍾曉陽）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文書卷字體 (具備系統字體後備) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xuan: '#FAF6F0',          // 暖色宣紙背景
+            xuanDark: '#F1EAE0',      // 次要書卷底色
+            ink: '#2B2D2F',           // 深炭墨主文字
+            inkLight: '#5E6266',      // 次要灰墨文字
+            borderWarm: '#E6DDD0',    // 柔和暖邊框
+            tram: {
+              50: '#EEF5F3',
+              100: '#D6E7E2',
+              200: '#B0CFC6',
+              500: '#3B7263',
+              600: '#2F5D50',         // 復古電車綠主色
+              700: '#244A3F',
+              800: '#1A3830',
+            },
+            amberLamp: {
+              50: '#FCF6EE',
+              100: '#F7E9D6',
+              200: '#EDD1AD',
+              500: '#C27D38',         // 舊街暖燈琥珀強調色
+              600: '#A66729',
+              700: '#85501E',
+            },
+            sageOk: {
+              50: '#EFF8F3',
+              100: '#D8EFE3',
+              600: '#2E7D5B',         // 答對柔綠
+              700: '#226146',
+            },
+            crimsonErr: {
+              50: '#FDF2F2',
+              100: '#F8DFDF',
+              600: '#B23A3A',         // 答錯暗紅
+              700: '#8F2B2B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"PMingLiU"', 'serif'],
+            sans: ['"Noto Sans TC"', '"PingFang HK"', '"Microsoft JhengHei"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2B2D2F;
+      font-family: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    }
+
+    /* 可點擊術語錦囊膠囊 */
+    .term-chip {
+      border-bottom: 2px dashed #C27D38;
+      background-color: #FCF6EE;
+      color: #85501E;
+      transition: all 0.2s ease;
+    }
+    .term-chip:hover {
+      background-color: #C27D38;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* 桌面版雙欄獨立捲軸 */
+    @media (min-width: 1024px) {
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #F1EAE0;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #CFC4B4;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #2F5D50;
+      }
+    }
+
+    /* 彈窗與卡片淡入動畫 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mr-1{margin-right:0.25rem}.mt-3\.5{margin-top:0.875rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-8{height:2rem}.h-full{height:100%}.h-4{height:1rem}.h-5{height:1.25rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-8{width:2rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-4{width:1rem}.w-5{width:1.25rem}.max-w-7xl{max-width:80rem}.max-w-\[92vw\]{max-width:92vw}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amberLamp-200{--tw-border-opacity:1;border-color:rgb(237 209 173 / var(--tw-border-opacity, 1))}.border-amberLamp-200\/50{border-color:rgb(237 209 173 / 0.5)}.border-amberLamp-500{--tw-border-opacity:1;border-color:rgb(194 125 56 / var(--tw-border-opacity, 1))}.border-amberLamp-500\/40{border-color:rgb(194 125 56 / 0.4)}.border-borderWarm{--tw-border-opacity:1;border-color:rgb(230 221 208 / var(--tw-border-opacity, 1))}.border-tram-100{--tw-border-opacity:1;border-color:rgb(214 231 226 / var(--tw-border-opacity, 1))}.border-tram-200{--tw-border-opacity:1;border-color:rgb(176 207 198 / var(--tw-border-opacity, 1))}.border-tram-500{--tw-border-opacity:1;border-color:rgb(59 114 99 / var(--tw-border-opacity, 1))}.border-tram-500\/50{border-color:rgb(59 114 99 / 0.5)}.border-tram-600{--tw-border-opacity:1;border-color:rgb(47 93 80 / var(--tw-border-opacity, 1))}.border-tram-800{--tw-border-opacity:1;border-color:rgb(26 56 48 / var(--tw-border-opacity, 1))}.border-borderWarm\/60{border-color:rgb(230 221 208 / 0.6)}.border-borderWarm\/70{border-color:rgb(230 221 208 / 0.7)}.bg-amberLamp-100{--tw-bg-opacity:1;background-color:rgb(247 233 214 / var(--tw-bg-opacity, 1))}.bg-amberLamp-50{--tw-bg-opacity:1;background-color:rgb(252 246 238 / var(--tw-bg-opacity, 1))}.bg-amberLamp-500{--tw-bg-opacity:1;background-color:rgb(194 125 56 / var(--tw-bg-opacity, 1))}.bg-ink\/45{background-color:rgb(43 45 47 / 0.45)}.bg-tram-100{--tw-bg-opacity:1;background-color:rgb(214 231 226 / var(--tw-bg-opacity, 1))}.bg-tram-50{--tw-bg-opacity:1;background-color:rgb(238 245 243 / var(--tw-bg-opacity, 1))}.bg-tram-50\/80{background-color:rgb(238 245 243 / 0.8)}.bg-tram-600{--tw-bg-opacity:1;background-color:rgb(47 93 80 / var(--tw-bg-opacity, 1))}.bg-tram-700{--tw-bg-opacity:1;background-color:rgb(36 74 63 / var(--tw-bg-opacity, 1))}.bg-tram-700\/80{background-color:rgb(36 74 63 / 0.8)}.bg-tram-800{--tw-bg-opacity:1;background-color:rgb(26 56 48 / var(--tw-bg-opacity, 1))}.bg-tram-800\/80{background-color:rgb(26 56 48 / 0.8)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-xuan{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.bg-xuan\/70{background-color:rgb(250 246 240 / 0.7)}.bg-xuanDark{--tw-bg-opacity:1;background-color:rgb(241 234 224 / var(--tw-bg-opacity, 1))}.bg-xuanDark\/70{background-color:rgb(241 234 224 / 0.7)}.bg-xuanDark\/90{background-color:rgb(241 234 224 / 0.9)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-xuan\/45{background-color:rgb(250 246 240 / 0.45)}.bg-xuan\/50{background-color:rgb(250 246 240 / 0.5)}.bg-xuan\/65{background-color:rgb(250 246 240 / 0.65)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-amberLamp-500{--tw-gradient-from:#C27D38 var(--tw-gradient-from-position);--tw-gradient-to:rgb(194 125 56 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-xuan{--tw-gradient-from:#FAF6F0 var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 246 240 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-300{--tw-gradient-to:#fcd34d var(--tw-gradient-to-position)}.to-amberLamp-50{--tw-gradient-to:#FCF6EE var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-10{padding-bottom:2.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pb-1{padding-bottom:0.25rem}.pb-2\.5{padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-serif{font-family:"Noto Serif TC", "PMingLiU", serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.text-amberLamp-100{--tw-text-opacity:1;color:rgb(247 233 214 / var(--tw-text-opacity, 1))}.text-amberLamp-700{--tw-text-opacity:1;color:rgb(133 80 30 / var(--tw-text-opacity, 1))}.text-crimsonErr-600{--tw-text-opacity:1;color:rgb(178 58 58 / var(--tw-text-opacity, 1))}.text-ink{--tw-text-opacity:1;color:rgb(43 45 47 / var(--tw-text-opacity, 1))}.text-inkLight{--tw-text-opacity:1;color:rgb(94 98 102 / var(--tw-text-opacity, 1))}.text-sageOk-700{--tw-text-opacity:1;color:rgb(34 97 70 / var(--tw-text-opacity, 1))}.text-tram-100{--tw-text-opacity:1;color:rgb(214 231 226 / var(--tw-text-opacity, 1))}.text-tram-200{--tw-text-opacity:1;color:rgb(176 207 198 / var(--tw-text-opacity, 1))}.text-tram-700{--tw-text-opacity:1;color:rgb(36 74 63 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-xuan{--tw-text-opacity:1;color:rgb(250 246 240 / var(--tw-text-opacity, 1))}.accent-tram-600{accent-color:#2F5D50}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-amberLamp-200 *::selection{--tw-bg-opacity:1;background-color:rgb(237 209 173 / var(--tw-bg-opacity, 1))}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(43 45 47 / var(--tw-text-opacity, 1))}.selection\:bg-amberLamp-200::selection{--tw-bg-opacity:1;background-color:rgb(237 209 173 / var(--tw-bg-opacity, 1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(43 45 47 / var(--tw-text-opacity, 1))}.placeholder\:text-tram-200\/60::placeholder{color:rgb(176 207 198 / 0.6)}.last\:border-b-0:last-child{border-bottom-width:0px}.last\:pb-0:last-child{padding-bottom:0px}.focus-within\:border-amberLamp-500:focus-within{--tw-border-opacity:1;border-color:rgb(194 125 56 / var(--tw-border-opacity, 1))}.hover\:border-tram-500\/50:hover{border-color:rgb(59 114 99 / 0.5)}.hover\:bg-amberLamp-100:hover{--tw-bg-opacity:1;background-color:rgb(247 233 214 / var(--tw-bg-opacity, 1))}.hover\:bg-tram-700:hover{--tw-bg-opacity:1;background-color:rgb(36 74 63 / var(--tw-bg-opacity, 1))}.hover\:bg-xuan:hover{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.hover\:bg-xuanDark:hover{--tw-bg-opacity:1;background-color:rgb(241 234 224 / var(--tw-bg-opacity, 1))}.hover\:bg-tram-50:hover{--tw-bg-opacity:1;background-color:rgb(238 245 243 / var(--tw-bg-opacity, 1))}.hover\:bg-tram-50\/50:hover{background-color:rgb(238 245 243 / 0.5)}.hover\:bg-xuanDark\/70:hover{background-color:rgb(241 234 224 / 0.7)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(43 45 47 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-tram-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 114 99 / var(--tw-ring-opacity, 1))}.focus\:ring-tram-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(47 93 80 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-28{width:7rem}.sm\:w-44{width:11rem}.sm\:w-80{width:20rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-28{top:7rem}.lg\:max-h-\[calc\(100vh-8\.5rem\)\]{max-height:calc(100vh - 8.5rem)}.lg\:grid-cols-\[38\%_62\%\]{grid-template-columns:38% 62%}.lg\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-amberLamp-200 selection:text-ink">
+
+  <!-- ==================== 頂部黏性控制導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-tram-600 text-xuan border-b border-tram-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 左側標題與復古徽章 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amberLamp-500 text-white flex items-center justify-center shadow-sm shrink-0 border border-amberLamp-200/50 font-serif font-black text-lg select-none">
+            販
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-tram-800/80 text-amberLamp-100 border border-amberLamp-500/40">香港中二中文科</span>
+              <span class="text-xs text-tram-200 hidden sm:inline">香港現代散文鑑賞（20 題 · 滿分 100 分）</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-serif font-bold text-white tracking-wide">《販夫風景》中二閱讀理解與鑑賞練習（鍾曉陽）</h1>
+          </div>
+        </div>
+
+        <!-- 右側工具列：學生姓名與字體大小 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 學生姓名輸入框 -->
+          <div class="flex items-center bg-tram-700/80 border border-tram-500 rounded-xl px-2.5 py-1.5 focus-within:border-amberLamp-500 transition">
+            <span class="text-xs text-tram-100 mr-1.5 select-none whitespace-nowrap">👤 學生姓名：</span>
+            <input type="text" id="student-name-input" maxlength="20" placeholder="選填姓名" class="w-24 sm:w-28 text-xs sm:text-sm text-white bg-transparent focus:outline-none placeholder:text-tram-200/60">
+          </div>
+
+          <!-- 字體大小切換 -->
+          <div class="inline-flex rounded-xl bg-tram-700 p-1 border border-tram-500" role="group" aria-label="字體大小切換">
+            <button type="button" id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amberLamp-500 text-white shadow-2xs transition">
+              標準字
+            </button>
+            <button type="button" id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1 text-xs font-medium rounded-lg text-tram-100 hover:text-white transition">
+              放大字
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 即時作答進度條 -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 bg-tram-800 rounded-full h-2.5 overflow-hidden border border-tram-500/50">
+          <div id="progress-bar" class="bg-gradient-to-r from-amberLamp-500 to-amber-300 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-amberLamp-100 whitespace-nowrap">已完成 0 / 20 題</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主體雙欄內容區 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-[38%_62%] gap-6 items-start">
+
+      <!-- 左側欄 (~38%): 課文導讀與學習錦囊 -->
+      <aside aria-label="課文導讀與學習錦囊" class="bg-white rounded-2xl border border-borderWarm shadow-xs lg:sticky lg:top-28 lg:max-h-[calc(100vh-8.5rem)] flex flex-col overflow-hidden">
+        <!-- 導讀標題列 -->
+        <div class="px-5 py-3.5 bg-xuanDark/90 border-b border-borderWarm flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amberLamp-500"></span>
+            <h2 class="font-serif font-bold text-ink text-base sm:text-lg">課文導讀與學習錦囊</h2>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200">中二導讀伴讀</span>
+        </div>
+
+        <!-- 可捲動導讀內容區 -->
+        <div id="guide-container" class="p-5 overflow-y-auto custom-scrollbar space-y-5 text-sm leading-relaxed text-ink">
+
+          <!-- 1. 作者與作品簡介 -->
+          <div class="p-4 rounded-xl bg-tram-50/80 border border-tram-100 space-y-2">
+            <h3 class="font-serif font-bold text-tram-700 text-base flex items-center gap-1.5">
+              <span>✒️</span> 作者與作品簡介
+            </h3>
+            <p class="text-xs sm:text-sm text-ink leading-relaxed">
+              <strong class="text-tram-700">鍾曉陽（1962 年生）</strong>，香港著名女作家，生於廣州，長於香港，十八歲即以長篇小說《停車暫借問》蜚聲文壇。其散文筆觸細膩溫婉，善於在平凡的市井日常中發掘人性微光。
+            </p>
+            <p class="text-xs sm:text-sm text-ink leading-relaxed">
+              <strong class="text-tram-700">《販夫風景》</strong>記錄了昔日香港街頭流動小販的日常百態與城市變遷。作者以平等、溫柔的目光，把平日被視為凌亂或微不足道的街頭小販，昇華為充滿人情味與生命力的城市「風景」。
+            </p>
+          </div>
+
+          <!-- 2. 五大考核範疇溫習卡（可折疊手風琴） -->
+          <div class="space-y-2">
+            <h3 class="font-serif font-bold text-ink text-sm sm:text-base flex items-center gap-1.5">
+              <span>🗂️</span> 五大考核範疇溫習卡（點擊展開）
+            </h3>
+            <div id="study-cards-container" class="space-y-2">
+        <div class="rounded-xl border border-borderWarm bg-xuan/50 overflow-hidden">
+          <button type="button" onclick="toggleStudyCard(0)" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-xuanDark/70 transition">
+            <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-2">
+              <span>🔍</span>
+              <span>內容深究</span>
+            </span>
+            <span id="study-arrow-0" class="text-xs text-inkLight font-bold">▾</span>
+          </button>
+          <div id="study-body-0" class=" px-3.5 pb-3 pt-1 border-t border-borderWarm/60 text-xs text-inkLight space-y-1.5 bg-white/80">
+            <p class="leading-relaxed">• <strong>標題雙重意蘊：</strong>「販夫」指街頭小販，「風景」打破只屬名山大川的成見，把基層日常視為城市中動人的人文風景。</p><p class="leading-relaxed">• <strong>謀生與「走鬼」：</strong>呈現昔日香港小販在城市規範與餬口之間的掙扎與艱難。</p><p class="leading-relaxed">• <strong>基層生命力：</strong>面對風雨與驅趕仍靈活變通、重整旗鼓，展現頑強韌性。</p>
+          </div>
+        </div>
+      
+        <div class="rounded-xl border border-borderWarm bg-xuan/50 overflow-hidden">
+          <button type="button" onclick="toggleStudyCard(1)" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-xuanDark/70 transition">
+            <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-2">
+              <span>👤</span>
+              <span>人物描寫</span>
+            </span>
+            <span id="study-arrow-1" class="text-xs text-inkLight font-bold">▾</span>
+          </button>
+          <div id="study-body-1" class="hidden px-3.5 pb-3 pt-1 border-t border-borderWarm/60 text-xs text-inkLight space-y-1.5 bg-white/80">
+            <p class="leading-relaxed">• <strong>肖像描寫：</strong>勾勒小販飽經風霜的面容、粗糙雙手與簡樸衣著。</p><p class="leading-relaxed">• <strong>行動描寫：</strong>推木頭車、熟練擺貨、遇「走鬼」迅速收檔等連串動作。</p><p class="leading-relaxed">• <strong>語言描寫：</strong>此起彼落的叫賣聲與討價還價對白，營造地道市井感。</p><p class="leading-relaxed">• <strong>神態描寫：</strong>捕捉張望街角、等候顧客等細微表情，做到「以形傳神」。</p>
+          </div>
+        </div>
+      
+        <div class="rounded-xl border border-borderWarm bg-xuan/50 overflow-hidden">
+          <button type="button" onclick="toggleStudyCard(2)" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-xuanDark/70 transition">
+            <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-2">
+              <span>🎨</span>
+              <span>寫作手法</span>
+            </span>
+            <span id="study-arrow-2" class="text-xs text-inkLight font-bold">▾</span>
+          </button>
+          <div id="study-body-2" class="hidden px-3.5 pb-3 pt-1 border-t border-borderWarm/60 text-xs text-inkLight space-y-1.5 bg-white/80">
+            <p class="leading-relaxed">• <strong>點面結合：</strong>先寫整條街小販林立的「面」，再特寫個別具代表性小販的「點」。</p><p class="leading-relaxed">• <strong>多感官描寫：</strong>融合視覺（色彩燈光）、聽覺（叫賣喧鬧）、嗅覺（熟食花果香）。</p><p class="leading-relaxed">• <strong>動靜結合與對比：</strong>開檔熱鬧喧囂 vs. 走鬼後冷清寂靜，凸顯動盪無常。</p><p class="leading-relaxed">• <strong>白描手法：</strong>語言洗鍊平實，不堆砌辭藻，以精準筆觸還原生活本色。</p>
+          </div>
+        </div>
+      
+        <div class="rounded-xl border border-borderWarm bg-xuan/50 overflow-hidden">
+          <button type="button" onclick="toggleStudyCard(3)" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-xuanDark/70 transition">
+            <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-2">
+              <span>🧭</span>
+              <span>記敍手法</span>
+            </span>
+            <span id="study-arrow-3" class="text-xs text-inkLight font-bold">▾</span>
+          </button>
+          <div id="study-body-3" class="hidden px-3.5 pb-3 pt-1 border-t border-borderWarm/60 text-xs text-inkLight space-y-1.5 bg-white/80">
+            <p class="leading-relaxed">• <strong>第一人稱視角：</strong>以「我」作為街頭觀察者，增強真實感與親切感。</p><p class="leading-relaxed">• <strong>雙線串聯（形散神聚）：</strong>明線是街頭販夫日常，暗線是作者的觀察與關懷。</p><p class="leading-relaxed">• <strong>詳略得當：</strong>詳寫觸動心靈的小販片段，略寫一般過場街景，剪裁得宜。</p>
+          </div>
+        </div>
+      
+        <div class="rounded-xl border border-borderWarm bg-xuan/50 overflow-hidden">
+          <button type="button" onclick="toggleStudyCard(4)" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-xuanDark/70 transition">
+            <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-2">
+              <span>⭐</span>
+              <span>作品評價</span>
+            </span>
+            <span id="study-arrow-4" class="text-xs text-inkLight font-bold">▾</span>
+          </button>
+          <div id="study-body-4" class="hidden px-3.5 pb-3 pt-1 border-t border-borderWarm/60 text-xs text-inkLight space-y-1.5 bg-white/80">
+            <p class="leading-relaxed">• <strong>人文關懷：</strong>摒棄居高臨下的憐憫或獵奇，以平等尊重的目光看見小人物的尊嚴。</p><p class="leading-relaxed">• <strong>城市集體記憶：</strong>保存香港昔日小販文化，引導反思現代化與人情味的消逝。</p><p class="leading-relaxed">• <strong>雅俗共賞：</strong>兼具散文抒情美感與寫實觀察深度，以小見大。</p>
+          </div>
+        </div>
+      </div>
+          </div>
+
+          <!-- 3. 詞語與文學術語錦囊 -->
+          <div class="space-y-2.5">
+            <h3 class="font-serif font-bold text-ink text-sm sm:text-base flex items-center gap-1.5">
+              <span>💡</span> 詞語與文學術語錦囊（點擊查看）
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openTermModal('販夫走卒')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">販夫走卒</button>
+              <button type="button" onclick="openTermModal('點面結合')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">點面結合</button>
+              <button type="button" onclick="openTermModal('白描')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">白描</button>
+              <button type="button" onclick="openTermModal('人文關懷')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">人文關懷</button>
+              <button type="button" onclick="openTermModal('動靜結合')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">動靜結合</button>
+              <button type="button" onclick="openTermModal('詳略得當')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">詳略得當</button>
+              <button type="button" onclick="openTermModal('以形傳神')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">以形傳神</button>
+              <button type="button" onclick="openTermModal('市井氣息')" class="term-chip px-2.5 py-1 rounded-lg text-xs font-bold">市井氣息</button>
+            </div>
+          </div>
+
+          <!-- 4. 貼上課文原文（可展開／收合，支援 localStorage 自動暫存） -->
+          <div class="rounded-xl border border-borderWarm bg-xuan/70 overflow-hidden">
+            <button type="button" onclick="toggleCustomTextArea()" class="w-full px-4 py-3 flex items-center justify-between text-left bg-xuanDark/70 hover:bg-xuanDark transition">
+              <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-1.5">
+                <span>📋</span> 貼上課文原文（自備課本對照區）
+              </span>
+              <span id="custom-text-arrow" class="text-xs font-bold text-inkLight">展開 ▾</span>
+            </button>
+            <div id="custom-text-panel" class="hidden p-3.5 space-y-2.5 border-t border-borderWarm">
+              <p class="text-xs text-inkLight leading-relaxed">
+                不同出版社課本節選版本略有差異，老師或同學可將《販夫風景》課文原文貼於下方方便邊讀邊做題（內容會自動暫存於此瀏覽器）。
+              </p>
+              <textarea id="custom-passage-input" rows="6" placeholder="在此貼上《販夫風景》課文原文..." oninput="saveCustomPassage(this.value)" class="w-full p-3 rounded-xl border border-borderWarm bg-white text-xs sm:text-sm text-ink leading-relaxed focus:outline-none focus:ring-2 focus:ring-tram-500 resize-y"></textarea>
+              <div class="flex items-center justify-between text-[11px] text-inkLight">
+                <span id="save-status-text">已啟用自動暫存</span>
+                <button type="button" onclick="clearCustomPassage()" class="text-crimsonErr-600 hover:underline font-bold">清除文字</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- 右側欄 (~62%): 20 道自動批改評估題目區 -->
+      <section aria-label="互動測驗題目" class="space-y-5">
+
+        <!-- 即時成績單與五大範疇得分分析 (提交後顯示) -->
+        <div id="result-dashboard" class="hidden bg-white rounded-2xl border-2 border-tram-600 p-5 sm:p-6 shadow-md animate-pop-in space-y-5">
+          <!-- 頂部總分與評級 -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-borderWarm pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-tram-100 text-tram-700 border border-tram-200">即時自動批改成績單</span>
+                <span id="result-student-name" class="hidden text-xs font-bold text-ink bg-xuanDark px-2.5 py-0.5 rounded-full border border-borderWarm"></span>
+              </div>
+              <h2 id="grade-title" class="text-2xl font-serif font-bold text-tram-700">🏆 散文鑑賞大師</h2>
+              <p id="grade-comment" class="text-sm text-inkLight mt-1"></p>
+            </div>
+
+            <div class="bg-gradient-to-br from-xuan to-amberLamp-50 border border-amberLamp-200 rounded-2xl px-5 py-3 text-center shrink-0 self-stretch sm:self-auto flex flex-col justify-center">
+              <span class="text-xs text-inkLight font-bold">測驗總得分</span>
+              <div class="text-3xl sm:text-4xl font-black text-tram-700 my-0.5">
+                <span id="total-score-display">0</span><span class="text-base font-bold text-inkLight"> / 100 分</span>
+              </div>
+              <div class="text-xs font-bold text-sageOk-700 space-x-2">
+                <span id="accuracy-display">得分率：0%</span>
+                <span>·</span>
+                <span id="correct-count-display">全對：0 / 20 題</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 五大範疇得分分析 (每項滿分 20 分) -->
+          <div class="space-y-3">
+            <h3 class="text-xs sm:text-sm font-bold text-tram-700 flex items-center gap-1.5">
+              <span>📊</span> 五大範疇得分分析（各項滿分 20 分）
+            </h3>
+            <div id="dimension-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- 由 JS 動態生成 5 個範疇進度條 -->
+            </div>
+          </div>
+
+          <!-- 檢視篩選按鈕列 -->
+          <div class="pt-3 border-t border-borderWarm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-inkLight">篩選題目檢視：</span>
+              <button type="button" onclick="resetQuiz()" class="px-4 py-1.5 rounded-xl bg-tram-600 text-white text-xs font-bold hover:bg-tram-700 transition shadow-xs">
+                🔄 重新作答
+              </button>
+            </div>
+            <div id="filter-buttons-row" class="flex flex-wrap gap-1.5">
+              <!-- 由 JS 動態管理狀態 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 測驗說明卡 -->
+        <div class="bg-white rounded-2xl border border-borderWarm p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-serif font-bold text-tram-700">中二散文閱讀理解與鑑賞評估（共 20 題）</h2>
+            <p class="text-xs text-inkLight mt-0.5">涵蓋「內容深究、人物描寫、寫作手法、記敍手法、作品評價」五大範疇，每範疇 4 題（每題 5 分，合共 100 分）。</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amberLamp-50 text-amberLamp-700 border border-amberLamp-200">
+            即時自動批改
+          </span>
+        </div>
+
+        <!-- 20 道題目動態容器 -->
+        <div id="quiz-questions-container" class="space-y-5"><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="內容深究">
+            <div class="h-5 w-1.5 rounded-full bg-amberLamp-500"></div>
+            <h3 class="font-serif font-bold text-tram-700 text-base sm:text-lg">【一、內容深究】（第 1–4 題 · 共 20 分）</h3>
+          </div><div id="q-card-1" data-category="內容深究" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">1. 文章以《販夫風景》為題，將平凡辛勞的街頭小販稱為「風景」，最能體現作者怎樣的視角與態度？</h4>
+            </div>
+            <span id="q-badge-1" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-1-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(1, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>諷刺香港缺乏自然名勝，只能以街頭小販充當旅遊景點
+              </span>
+            </label>
+          
+            <label id="q-1-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(1, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>打破「風景」只屬名山大川的成見，以欣賞與溫柔的目光，把基層小販的日常視為城市中動人的人文風景
+              </span>
+            </label>
+          
+            <label id="q-1-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(1, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>認為小販擺賣純粹是一場有趣的街頭表演，沒有實際生活壓力
+              </span>
+            </label>
+          
+            <label id="q-1-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-1" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(1, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>強調只有高檔商場的整潔櫥窗才算得上是現代都市風景
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-1" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-2" data-category="內容深究" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">2. 文中描寫街頭小販在開檔謀生時，時刻要提防執法人員並倉皇「走鬼」，這反映了當時香港基層小販怎樣的處境？</h4>
+            </div>
+            <span id="q-badge-2" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-2-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(2, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>小販喜歡在街頭玩追逐遊戲，藉此鍛鍊身體
+              </span>
+            </label>
+          
+            <label id="q-2-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(2, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>生活艱難、生計缺乏保障，在城市規範與餬口之間掙扎求存
+              </span>
+            </label>
+          
+            <label id="q-2-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(2, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>小販收入極為豐厚，只是不想繳交舖租而故意違規
+              </span>
+            </label>
+          
+            <label id="q-2-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-2" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(2, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>當時香港街道過於寬闊，執法人員難以找到小販
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-2" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-3" data-category="內容深究" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">3. 面對風吹雨打與隨時被驅趕的壓力，小販們仍迅速收拾、過後再重整旗鼓繼續擺賣，這展現了他們怎樣的精神面貌？</h4>
+            </div>
+            <span id="q-badge-3" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-3-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(3, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>墨守成規、不懂得變通適應環境
+              </span>
+            </label>
+          
+            <label id="q-3-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(3, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>得過且過、對生活失去任何希望
+              </span>
+            </label>
+          
+            <label id="q-3-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(3, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>靈活變通、堅韌不拔、在逆境中積極謀生的頑強生命力
+              </span>
+            </label>
+          
+            <label id="q-3-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-3" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(3, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>好勇鬥狠、喜歡與執法人員正面衝突
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-3" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-4" data-category="內容深究" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                內容深究 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">4. 綜合全文，下列哪一項最能準確概括《販夫風景》的中心思想？</h4>
+            </div>
+            <span id="q-badge-4" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-4-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(4, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>透過細膩描繪香港街頭小販的百態與辛酸，讚美基層市民的堅毅與市井活力，並寄予深切的人文關懷
+              </span>
+            </label>
+          
+            <label id="q-4-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(4, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>詳細介紹香港不同地區的美食攻略與購物指南
+              </span>
+            </label>
+          
+            <label id="q-4-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(4, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>批評香港城市規劃落後，導致街道擁擠不堪
+              </span>
+            </label>
+          
+            <label id="q-4-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-4" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(4, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>回憶作者童年時跟隨家人擺地攤賺錢的個人經歷
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-4" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="人物描寫">
+            <div class="h-5 w-1.5 rounded-full bg-amberLamp-500"></div>
+            <h3 class="font-serif font-bold text-tram-700 text-base sm:text-lg">【二、人物描寫】（第 5–8 題 · 共 20 分）</h3>
+          </div><div id="q-card-5" data-category="人物描寫" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">5. 作者細緻刻畫小販推著沉重木頭車、熟練擺放貨物、以及聽到風聲時迅速收拾攤檔的連串舉動，主要運用了哪種人物描寫手法？有何作用？</h4>
+            </div>
+            <span id="q-badge-5" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-5-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(5, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>心理描寫；直接寫出小販內心對未來的詳細規劃
+              </span>
+            </label>
+          
+            <label id="q-5-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(5, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>行動描寫；生動展現小販謀生的辛勞、經驗老到與處變不驚的敏銳
+              </span>
+            </label>
+          
+            <label id="q-5-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(5, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>肖像描寫；仔細交代小販的五官長相與身高體重
+              </span>
+            </label>
+          
+            <label id="q-5-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-5" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(5, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>側面描寫；透過路人的評論間接交代小販的身世
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-5" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-6" data-category="人物描寫" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">6. 描寫小販飽經風霜的面容、粗糙的雙手、簡樸的衣著，以及等候顧客或張望街角時的神情，屬於哪兩種描寫手法的結合？</h4>
+            </div>
+            <span id="q-badge-6" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-6-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(6, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>語言描寫與心理描寫
+              </span>
+            </label>
+          
+            <label id="q-6-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(6, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>環境描寫與氣氛烘托
+              </span>
+            </label>
+          
+            <label id="q-6-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(6, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>肖像（外貌）描寫與神態描寫；達到「以形傳神」的效果，折射出生活重擔與內心狀態
+              </span>
+            </label>
+          
+            <label id="q-6-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-6" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(6, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>誇張描寫與比喻描寫
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-6" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-7" data-category="人物描寫" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">7. 文章穿插小販此起彼落的叫賣聲及與街坊討價還價的對白，運用了哪種描寫手法？有什麼表達效果？</h4>
+            </div>
+            <span id="q-badge-7" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-7-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(7, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>語言描寫；既能塑造鮮明生動的人物個性，又能營造濃厚的香港地道市井氣息與臨場感
+              </span>
+            </label>
+          
+            <label id="q-7-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(7, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>心理描寫；反映街坊們斤斤計較的負面性格
+              </span>
+            </label>
+          
+            <label id="q-7-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(7, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>靜態描寫；讓整條街道顯得安靜祥和
+              </span>
+            </label>
+          
+            <label id="q-7-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-7" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(7, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>象徵手法；象徵香港金融業的蓬勃發展
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-7" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-8" data-category="人物描寫" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                人物描寫 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">8. 【下拉配對題】請將下列四種人物描寫手法，配對至最準確的文學效果（每項 1.25 分，合共 5 分）：</h4>
+            </div>
+            <span id="q-badge-8" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderWarm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-8-m1" class="text-xs sm:text-sm text-ink font-serif font-bold">① 肖像描寫</label>
+                <div class="sm:w-80 shrink-0">
+                  <select id="q-8-m1" onchange="handleSubSelectChange(8, 'm1', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇對應文學效果 --</option>
+                    <option value="appearance">勾勒人物外貌衣著特徵，暗示其年齡、身份與生活境況</option><option value="action">透過具體動作與姿態，表現人物的勤勞、熟練或急迫</option><option value="dialogue">藉叫賣與對話展現人物性格，增添地道市井臨場感</option><option value="expression">捕捉細微表情與眼神變化，流露人物內心的喜怒與憂慮</option>
+                  </select>
+                  <div id="q-8-m1-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-8-m2" class="text-xs sm:text-sm text-ink font-serif font-bold">② 行動描寫</label>
+                <div class="sm:w-80 shrink-0">
+                  <select id="q-8-m2" onchange="handleSubSelectChange(8, 'm2', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇對應文學效果 --</option>
+                    <option value="appearance">勾勒人物外貌衣著特徵，暗示其年齡、身份與生活境況</option><option value="action">透過具體動作與姿態，表現人物的勤勞、熟練或急迫</option><option value="dialogue">藉叫賣與對話展現人物性格，增添地道市井臨場感</option><option value="expression">捕捉細微表情與眼神變化，流露人物內心的喜怒與憂慮</option>
+                  </select>
+                  <div id="q-8-m2-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-8-m3" class="text-xs sm:text-sm text-ink font-serif font-bold">③ 語言描寫</label>
+                <div class="sm:w-80 shrink-0">
+                  <select id="q-8-m3" onchange="handleSubSelectChange(8, 'm3', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇對應文學效果 --</option>
+                    <option value="appearance">勾勒人物外貌衣著特徵，暗示其年齡、身份與生活境況</option><option value="action">透過具體動作與姿態，表現人物的勤勞、熟練或急迫</option><option value="dialogue">藉叫賣與對話展現人物性格，增添地道市井臨場感</option><option value="expression">捕捉細微表情與眼神變化，流露人物內心的喜怒與憂慮</option>
+                  </select>
+                  <div id="q-8-m3-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-8-m4" class="text-xs sm:text-sm text-ink font-serif font-bold">④ 神態描寫</label>
+                <div class="sm:w-80 shrink-0">
+                  <select id="q-8-m4" onchange="handleSubSelectChange(8, 'm4', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇對應文學效果 --</option>
+                    <option value="appearance">勾勒人物外貌衣著特徵，暗示其年齡、身份與生活境況</option><option value="action">透過具體動作與姿態，表現人物的勤勞、熟練或急迫</option><option value="dialogue">藉叫賣與對話展現人物性格，增添地道市井臨場感</option><option value="expression">捕捉細微表情與眼神變化，流露人物內心的喜怒與憂慮</option>
+                  </select>
+                  <div id="q-8-m4-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-8" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="寫作手法">
+            <div class="h-5 w-1.5 rounded-full bg-amberLamp-500"></div>
+            <h3 class="font-serif font-bold text-tram-700 text-base sm:text-lg">【三、寫作手法】（第 9–12 題 · 共 20 分）</h3>
+          </div><div id="q-card-9" data-category="寫作手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">9. 作者描繪街頭小販檔口時，既寫攤檔色彩與燈光（視覺），又寫叫賣喧鬧聲（聽覺），更寫熟食或花果的氣味（嗅覺）。這種「多感官描寫」有什麼好處？</h4>
+            </div>
+            <span id="q-badge-9" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-9-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(9, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>單純增加文章字數，讓篇幅看起來更長
+              </span>
+            </label>
+          
+            <label id="q-9-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(9, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>使街頭市井畫面更立體鮮活，讓讀者猶如身歷其境，感受濃郁的生活氣息
+              </span>
+            </label>
+          
+            <label id="q-9-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(9, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>證明作者擁有比常人更敏銳的視力與嗅覺
+              </span>
+            </label>
+          
+            <label id="q-9-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-9" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(9, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>營造陰森恐怖、令人緊張不安的懸疑氣氛
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-9" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-10" data-category="寫作手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">10. 文章先寫整條街道小販林立、熙來攘往的群像（「面」），再集中筆墨刻畫個別具代表性的小販（「點」）。這種「點面結合」手法的主要作用是什麼？</h4>
+            </div>
+            <span id="q-badge-10" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-10-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(10, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>既能呈現香港街頭熱鬧繁華的整體風貌，又能深入突出個別小販的獨特形象，兼顧廣度與深度
+              </span>
+            </label>
+          
+            <label id="q-10-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(10, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>使文章結構變得零散雜亂，讓讀者難以捉摸重點
+              </span>
+            </label>
+          
+            <label id="q-10-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(10, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>用來區分哪一些小販賺錢較多、哪一些小販賺錢較少
+              </span>
+            </label>
+          
+            <label id="q-10-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-10" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(10, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>表示作者只關心個別小販，不關心其他小販的處境
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-10" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-11" data-category="寫作手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">11. 文章將小販平日開檔時的熱鬧喧囂，與突遇「走鬼」四散後街道驟然冷清寂靜的景象並列呈現，運用了什麼寫作手法？</h4>
+            </div>
+            <span id="q-badge-11" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-11-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(11, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>借物抒情與擬人手法
+              </span>
+            </label>
+          
+            <label id="q-11-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(11, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>動靜結合與對比手法；透過強烈的氣氛反差，凸顯小販生活的動盪無常與無奈
+              </span>
+            </label>
+          
+            <label id="q-11-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(11, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>首尾呼應與倒敘手法
+              </span>
+            </label>
+          
+            <label id="q-11-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-11" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(11, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>排比與反問手法
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-11" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-12" data-category="寫作手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                寫作手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">12. 鍾曉陽在《販夫風景》中並不刻意堆砌華麗辭藻，而是以簡潔準確、洗鍊傳神的筆觸勾勒人物與街景，這種寫作技巧最接近以下哪一項？</h4>
+            </div>
+            <span id="q-badge-12" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-12-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(12, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>誇張手法；刻意把平凡事物放大至脫離現實
+              </span>
+            </label>
+          
+            <label id="q-12-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(12, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>白描手法；不事雕琢卻能精準傳神地還原生活本色，平實中見深情
+              </span>
+            </label>
+          
+            <label id="q-12-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(12, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>用典手法；大量引用古代歷史典故增加文言色彩
+              </span>
+            </label>
+          
+            <label id="q-12-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-12" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(12, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>反語手法；表面讚美小販，實際上暗中嘲諷
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-12" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="記敍手法">
+            <div class="h-5 w-1.5 rounded-full bg-amberLamp-500"></div>
+            <h3 class="font-serif font-bold text-tram-700 text-base sm:text-lg">【四、記敍手法】（第 13–16 題 · 共 20 分）</h3>
+          </div><div id="q-card-13" data-category="記敍手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">13. 本文採用第一人稱（「我」）作為街頭觀察者的視角來記敘所見所聞，這樣寫有什麼優點？</h4>
+            </div>
+            <span id="q-badge-13" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-13-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(13, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>可以像全知視角一樣，隨意窺探街上每一個路人的秘密想法
+              </span>
+            </label>
+          
+            <label id="q-13-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(13, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>增強文章的真實感與親切感，讓讀者跟隨作者的腳步細看街景，並自然流露作者的個人感懷
+              </span>
+            </label>
+          
+            <label id="q-13-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(13, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>可以完全隱藏作者對小販的任何情感與立場
+              </span>
+            </label>
+          
+            <label id="q-13-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-13" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(13, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>方便把文章寫成客觀冷靜的政府統計報告
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-13" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-14" data-category="記敍手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">14. 《販夫風景》記錄了多個不同種類的小販與零碎的街頭片段，作者主要憑什麼將全文有機地串聯起來，做到「形散神聚」？</h4>
+            </div>
+            <span id="q-badge-14" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-14-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(14, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>嚴格按照由一月到十二月的日記日期順序記錄
+              </span>
+            </label>
+          
+            <label id="q-14-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(14, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>以「街頭販夫的日常風景」為明線，並以作者對基層小人物的「觀察與關懷之情」為暗線
+              </span>
+            </label>
+          
+            <label id="q-14-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(14, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>只集中寫單一個小販從出生到年老的完整傳記
+              </span>
+            </label>
+          
+            <label id="q-14-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-14" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(14, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>在每一段結尾都重複同一句口號
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-14" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-15" data-category="記敍手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">15. 作者在記敘眾多小販時做到「詳略得當」——詳寫具代表性或觸動心靈的小販片段，略寫一般過場街景。這樣安排有什麼作用？</h4>
+            </div>
+            <span id="q-badge-15" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-15-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(15, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>使文章重點突出、剪裁得宜，避免流於平鋪直敘的流水賬，更能深化主題
+              </span>
+            </label>
+          
+            <label id="q-15-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(15, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>反映作者對略寫的街景記憶模糊，所以無法詳細描寫
+              </span>
+            </label>
+          
+            <label id="q-15-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(15, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>為了讓文章開頭與結尾的字數完全相等
+              </span>
+            </label>
+          
+            <label id="q-15-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-15" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(15, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>故意省略重要情節，讓讀者感到困惑
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-15" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-16" data-category="記敍手法" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                記敍手法 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">16. 【段落結構排序題】請按記敘散文常見的「總起—分述—轉折—昇華」邏輯脈絡，排列《販夫風景》的寫作層次（每項 1.25 分，合共 5 分）：</h4>
+            </div>
+            <span id="q-badge-16" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderWarm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-16-s1" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-amberLamp-700 font-bold">A.</span>描寫突發「走鬼」或天氣變化的緊張場面，展現小販謀生的艱辛與無奈。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-16-s1" onchange="handleSubSelectChange(16, 's1', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇寫作層次 --</option>
+                    <option value="1">第 1 步（總起）</option>
+                    <option value="2">第 2 步（分述）</option>
+                    <option value="3">第 3 步（轉折）</option>
+                    <option value="4">第 4 步（昇華）</option>
+                  </select>
+                  <div id="q-16-s1-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-16-s2" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-amberLamp-700 font-bold">B.</span>總寫香港街頭小販林立的整體市井風貌，點出「販夫風景」之題。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-16-s2" onchange="handleSubSelectChange(16, 's2', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇寫作層次 --</option>
+                    <option value="1">第 1 步（總起）</option>
+                    <option value="2">第 2 步（分述）</option>
+                    <option value="3">第 3 步（轉折）</option>
+                    <option value="4">第 4 步（昇華）</option>
+                  </select>
+                  <div id="q-16-s2-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-16-s3" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-amberLamp-700 font-bold">C.</span>抒發對基層小販生命力的敬意與對城市變遷的感懷，昇華主題。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-16-s3" onchange="handleSubSelectChange(16, 's3', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇寫作層次 --</option>
+                    <option value="1">第 1 步（總起）</option>
+                    <option value="2">第 2 步（分述）</option>
+                    <option value="3">第 3 步（轉折）</option>
+                    <option value="4">第 4 步（昇華）</option>
+                  </select>
+                  <div id="q-16-s3-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-16-s4" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-amberLamp-700 font-bold">D.</span>分項細寫不同小販的外貌、行動、叫賣與日常謀生情態。
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-16-s4" onchange="handleSubSelectChange(16, 's4', this.value)" class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇寫作層次 --</option>
+                    <option value="1">第 1 步（總起）</option>
+                    <option value="2">第 2 步（分述）</option>
+                    <option value="3">第 3 步（轉折）</option>
+                    <option value="4">第 4 步（昇華）</option>
+                  </select>
+                  <div id="q-16-s4-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            </div>
+          <div id="q-exp-16" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div class="section-divider pt-2 pb-1 flex items-center gap-2" data-category="作品評價">
+            <div class="h-5 w-1.5 rounded-full bg-amberLamp-500"></div>
+            <h3 class="font-serif font-bold text-tram-700 text-base sm:text-lg">【五、作品評價】（第 17–20 題 · 共 20 分）</h3>
+          </div><div id="q-card-17" data-category="作品評價" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">17. 不少描寫底層人物的作品容易流於居高臨下的憐憫或獵奇心態，但評論界普遍高度評價《販夫風景》的敘事態度，原因何在？</h4>
+            </div>
+            <span id="q-badge-17" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-17-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(17, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>作者完全迴避小販的貧困與辛勞，只寫他們快樂的一面
+              </span>
+            </label>
+          
+            <label id="q-17-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(17, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>作者以平等、溫柔而尊重的目光凝視小販，看見他們在艱辛中的尊嚴與生活智慧，體現深厚的人文關懷
+              </span>
+            </label>
+          
+            <label id="q-17-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(17, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>作者用激烈的政治口號批判社會制度
+              </span>
+            </label>
+          
+            <label id="q-17-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-17" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(17, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>作者從純粹商業角度分析小販的利潤模式
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-17" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-18" data-category="作品評價" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">18. 對於當代香港中學生而言，閱讀《販夫風景》除了學習寫作技巧外，還具有什麼重要的文化與時代價值？</h4>
+            </div>
+            <span id="q-badge-18" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-18-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(18, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>教導中學生如何在街頭無牌擺賣以賺取零用錢
+              </span>
+            </label>
+          
+            <label id="q-18-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(18, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>保存了香港昔日街頭小販的珍貴集體記憶，引導讀者反思城市現代化進程中傳統市井文化的消逝與人情味
+              </span>
+            </label>
+          
+            <label id="q-18-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(18, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>證明古代農村生活比現代香港都市生活更富裕
+              </span>
+            </label>
+          
+            <label id="q-18-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-18" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(18, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>提供一份香港各區街市物價的歷史統計清單
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-18" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-19" data-category="作品評價" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">19. 下列哪一項對鍾曉陽《販夫風景》的藝術特色評價最為中肯？</h4>
+            </div>
+            <span id="q-badge-19" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-2.5 mt-3.5">
+            <label id="q-19-opt-A" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-19" value="A" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(19, 'A')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">A.</strong>情節曲折離奇、充滿懸疑推理色彩
+              </span>
+            </label>
+          
+            <label id="q-19-opt-B" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-19" value="B" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(19, 'B')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">B.</strong>語言晦澀難懂、大量堆砌生僻文言詞彙
+              </span>
+            </label>
+          
+            <label id="q-19-opt-C" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-19" value="C" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(19, 'C')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">C.</strong>兼具散文的抒情美感與寫實的觀察深度，能從平凡瑣碎的市井日常中發掘詩意與人性光輝，雅俗共賞
+              </span>
+            </label>
+          
+            <label id="q-19-opt-D" class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-19" value="D" class="mt-1 w-4 h-4 accent-tram-600" onchange="handleMcqChange(19, 'D')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">D.</strong>通篇以幽默搞笑的誇張筆法逗樂讀者，缺乏深層思考
+              </span>
+            </label>
+          </div>
+          <div id="q-exp-19" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div><div id="q-card-20" data-category="作品評價" class="bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                作品評價 · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">20. 【是非判斷題】請判斷下列兩項關於《販夫風景》的作品評價是否正確（每小題 2.5 分，合共 5 分）：</h4>
+            </div>
+            <span id="q-badge-20" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          <div class="space-y-3 mt-3.5">
+              <div class="p-3.5 rounded-xl border border-borderWarm bg-xuan/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(1) 作者在文中把小販描寫成破壞市容的負面角色，藉此呼籲政府加強取締街頭小販。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-20-tf1-T" onclick="handleTfSelect(20, 'tf1', 'T')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderWarm bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tram-50 transition">
+                    ⭕ 是
+                  </button>
+                  <button type="button" id="btn-20-tf1-F" onclick="handleTfSelect(20, 'tf1', 'F')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderWarm bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tram-50 transition">
+                    ❌ 非
+                  </button>
+                </div>
+                <div id="q-20-tf1-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            
+              <div class="p-3.5 rounded-xl border border-borderWarm bg-xuan/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">(2) 《販夫風景》之所以動人，在於作者能以細膩的筆觸「以小見大」，透過平凡小販的日常切片，折射出整個香港基層社會的堅韌與溫度。</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-20-tf2-T" onclick="handleTfSelect(20, 'tf2', 'T')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderWarm bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tram-50 transition">
+                    ⭕ 是
+                  </button>
+                  <button type="button" id="btn-20-tf2-F" onclick="handleTfSelect(20, 'tf2', 'F')" class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderWarm bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tram-50 transition">
+                    ❌ 非
+                  </button>
+                </div>
+                <div id="q-20-tf2-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            </div>
+          <div id="q-exp-20" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        </div></div>
+
+        <!-- 底部提交與重設操作列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-10">
+          <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-xl border border-borderWarm bg-white text-inkLight hover:text-ink hover:bg-xuanDark text-sm font-bold transition">
+            🔄 重新作答
+          </button>
+
+          <button type="button" id="btn-submit-quiz" onclick="handlePreSubmit()" class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-tram-600 hover:bg-tram-700 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <span>✅ 提交試卷並即時批改</span>
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 詞語與文學術語彈窗 (Modal) ==================== -->
+  <div id="term-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeTermModal()">
+    <div class="bg-white rounded-2xl border-2 border-amberLamp-500 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-borderWarm pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-amberLamp-100 text-amberLamp-700 text-xs font-bold" id="modal-term-tag">文學術語</span>
+          <h3 id="modal-term-title" class="text-xl font-serif font-bold text-tram-700">點面結合</h3>
+        </div>
+        <button type="button" onclick="closeTermModal()" class="w-8 h-8 rounded-full bg-xuanDark hover:bg-amberLamp-100 text-inkLight flex items-center justify-center transition" aria-label="關閉視窗">
+          ✕
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <span class="text-xs font-bold text-amberLamp-700 block mb-0.5">【詞語／術語解釋】</span>
+          <p id="modal-term-desc" class="text-ink leading-relaxed text-base"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-xuan border border-borderWarm">
+          <span class="text-xs font-bold text-tram-700 block mb-0.5">【在《販夫風景》中的運用】</span>
+          <p id="modal-term-app" class="text-inkLight text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-5 text-right">
+        <button type="button" onclick="closeTermModal()" class="px-5 py-2 rounded-xl bg-tram-600 text-white text-sm font-bold hover:bg-tram-700 transition">
+          明白了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 未完成題目確認彈窗 (取代 confirm) ==================== -->
+  <div id="confirm-submit-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-2xs flex items-center justify-center p-4" onclick="closeConfirmModal()">
+    <div class="bg-white rounded-2xl border-2 border-tram-600 max-w-md w-full p-6 shadow-xl animate-pop-in" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-2.5 text-tram-700 font-bold text-lg mb-2">
+        <span>✍️</span>
+        <h3>還有題目尚未作答</h3>
+      </div>
+      <p id="confirm-submit-desc" class="text-sm text-inkLight leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="jumpToFirstUnanswered()" class="px-4 py-2 rounded-xl border border-borderWarm bg-xuanDark hover:bg-xuan text-ink text-xs sm:text-sm font-bold transition">
+          跳至未答題目
+        </button>
+        <button type="button" onclick="confirmDirectSubmit()" class="px-4 py-2 rounded-xl bg-tram-600 hover:bg-tram-700 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+          直接交卷批改
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自訂訊息提示框 (取代 alert) ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-tram-800 text-xuan px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-pop-in max-w-[92vw] border border-amberLamp-500/40">
+    <span id="toast-icon">🏮</span>
+    <span id="toast-message">提示訊息</span>
+  </div>
+
+  <!-- ==================== 互動邏輯與 20 題自動批改引擎 ==================== -->
+  <script>
+    // 1. 五大範疇定義
+    const CATEGORIES = ['內容深究', '人物描寫', '寫作手法', '記敍手法', '作品評價'];
+    const SECTION_TITLES = {
+      '內容深究': '【一、內容深究】（第 1–4 題 · 共 20 分）',
+      '人物描寫': '【二、人物描寫】（第 5–8 題 · 共 20 分）',
+      '寫作手法': '【三、寫作手法】（第 9–12 題 · 共 20 分）',
+      '記敍手法': '【四、記敍手法】（第 13–16 題 · 共 20 分）',
+      '作品評價': '【五、作品評價】（第 17–20 題 · 共 20 分）'
+    };
+
+    // 2. 左側五大溫習卡資料
+    const STUDY_CARDS = [
+      {
+        key: '內容深究',
+        icon: '🔍',
+        points: [
+          '<strong>標題雙重意蘊：</strong>「販夫」指街頭小販，「風景」打破只屬名山大川的成見，把基層日常視為城市中動人的人文風景。',
+          '<strong>謀生與「走鬼」：</strong>呈現昔日香港小販在城市規範與餬口之間的掙扎與艱難。',
+          '<strong>基層生命力：</strong>面對風雨與驅趕仍靈活變通、重整旗鼓，展現頑強韌性。'
+        ]
+      },
+      {
+        key: '人物描寫',
+        icon: '👤',
+        points: [
+          '<strong>肖像描寫：</strong>勾勒小販飽經風霜的面容、粗糙雙手與簡樸衣著。',
+          '<strong>行動描寫：</strong>推木頭車、熟練擺貨、遇「走鬼」迅速收檔等連串動作。',
+          '<strong>語言描寫：</strong>此起彼落的叫賣聲與討價還價對白，營造地道市井感。',
+          '<strong>神態描寫：</strong>捕捉張望街角、等候顧客等細微表情，做到「以形傳神」。'
+        ]
+      },
+      {
+        key: '寫作手法',
+        icon: '🎨',
+        points: [
+          '<strong>點面結合：</strong>先寫整條街小販林立的「面」，再特寫個別具代表性小販的「點」。',
+          '<strong>多感官描寫：</strong>融合視覺（色彩燈光）、聽覺（叫賣喧鬧）、嗅覺（熟食花果香）。',
+          '<strong>動靜結合與對比：</strong>開檔熱鬧喧囂 vs. 走鬼後冷清寂靜，凸顯動盪無常。',
+          '<strong>白描手法：</strong>語言洗鍊平實，不堆砌辭藻，以精準筆觸還原生活本色。'
+        ]
+      },
+      {
+        key: '記敍手法',
+        icon: '🧭',
+        points: [
+          '<strong>第一人稱視角：</strong>以「我」作為街頭觀察者，增強真實感與親切感。',
+          '<strong>雙線串聯（形散神聚）：</strong>明線是街頭販夫日常，暗線是作者的觀察與關懷。',
+          '<strong>詳略得當：</strong>詳寫觸動心靈的小販片段，略寫一般過場街景，剪裁得宜。'
+        ]
+      },
+      {
+        key: '作品評價',
+        icon: '⭐',
+        points: [
+          '<strong>人文關懷：</strong>摒棄居高臨下的憐憫或獵奇，以平等尊重的目光看見小人物的尊嚴。',
+          '<strong>城市集體記憶：</strong>保存香港昔日小販文化，引導反思現代化與人情味的消逝。',
+          '<strong>雅俗共賞：</strong>兼具散文抒情美感與寫實觀察深度，以小見大。'
+        ]
+      }
+    ];
+
+    // 3. 詞語與文學術語錦囊字典 (8 項)
+    const TERM_DICT = {
+      '販夫走卒': {
+        tag: '成語詞語',
+        desc: '泛指在街頭做小買賣的小販和舊時在衙門裡當差的人，常用以指代社會底層的普通勞動者。',
+        app: '鍾曉陽將這些平凡的「販夫」視為城市「風景」，翻轉了傳統輕視底層勞動者的觀念，賦予他們美感與尊嚴。'
+      },
+      '點面結合': {
+        tag: '寫作手法',
+        desc: '「面」指整體、概括的群體描寫；「點」指個別、具體的重點特寫。兩者結合能兼顧廣度與深度。',
+        app: '文中先勾勒整條街熙來攘往的小販群像（面），再細寫個別小販的擺賣與神情（點），令香港街景立體豐滿。'
+      },
+      '白描': {
+        tag: '寫作手法',
+        desc: '原為中國畫技法，指不施色彩、只用簡練墨線勾勒輪廓。在文學上指不用華麗辭藻修飾，以平實精準的文字傳神寫人記事。',
+        app: '《販夫風景》文字洗鍊自然，透過準確的動詞與生活細節還原小販日常，平實中流露深情。'
+      },
+      '人文關懷': {
+        tag: '作品評價',
+        desc: '對人的生存狀態、尊嚴、價值與情感給予真誠的關注、理解與尊重。',
+        app: '作者沒有居高臨下地同情小販，而是平等欣賞他們在逆境中的韌性與智慧，體現深厚的人文關懷。'
+      },
+      '動靜結合': {
+        tag: '寫作手法',
+        desc: '把動態的場景描寫與靜態的畫面描寫結合起來，互相襯托，增強文章的節奏感與表現力。',
+        app: '開檔時的叫賣喧鬧（動）與「走鬼」四散後街道的驟然冷清（靜）形成強烈反差，凸顯生計的動盪無常。'
+      },
+      '詳略得當': {
+        tag: '記敍手法',
+        desc: '寫作時根據表達主題的需要，把重要內容寫得詳細具體，次要內容則簡略帶過。',
+        app: '作者詳寫具代表性或觸動心靈的小販片段，略寫一般過場街景，避免流水賬，使主題更突出。'
+      },
+      '以形傳神': {
+        tag: '人物描寫',
+        desc: '透過描寫人物的外在形貌、衣著、表情與動作，傳達出人物內在的精神面貌與性格特徵。',
+        app: '描寫小販粗糙的雙手、飽經風霜的臉龐與機警張望的眼神，折射出他們肩負的生活重擔與堅毅性格。'
+      },
+      '市井氣息': {
+        tag: '風格評價',
+        desc: '指城鎮街市上平民百姓日常生活所散發出的熱鬧、親切、地道而充滿煙火氣的生活氛圍。',
+        app: '透過熟食香氣、廣東話叫賣聲與街坊討價還價的互動，生動還原了香港獨有的市井氣息。'
+      }
+    };
+
+    // 4. 20 道中二評估題庫（五大範疇 × 4 題 × 5 分 = 100 分）
+    const QUESTIONS_DATA = [
+      // ==================== 【一、內容深究】 ====================
+      {
+        id: 1,
+        category: '內容深究',
+        type: 'mcq',
+        question: '1. 文章以《販夫風景》為題，將平凡辛勞的街頭小販稱為「風景」，最能體現作者怎樣的視角與態度？',
+        options: [
+          { key: 'A', text: '諷刺香港缺乏自然名勝，只能以街頭小販充當旅遊景點' },
+          { key: 'B', text: '打破「風景」只屬名山大川的成見，以欣賞與溫柔的目光，把基層小販的日常視為城市中動人的人文風景' },
+          { key: 'C', text: '認為小販擺賣純粹是一場有趣的街頭表演，沒有實際生活壓力' },
+          { key: 'D', text: '強調只有高檔商場的整潔櫥窗才算得上是現代都市風景' }
+        ],
+        answer: 'B',
+        explanation: '「風景」通常指自然山水或名勝，作者卻將辛勤謀生的基層小販稱為「風景」，正體現她以溫柔、平等和欣賞的視角，發掘平凡市井日常中的人文美感。'
+      },
+      {
+        id: 2,
+        category: '內容深究',
+        type: 'mcq',
+        question: '2. 文中描寫街頭小販在開檔謀生時，時刻要提防執法人員並倉皇「走鬼」，這反映了當時香港基層小販怎樣的處境？',
+        options: [
+          { key: 'A', text: '小販喜歡在街頭玩追逐遊戲，藉此鍛鍊身體' },
+          { key: 'B', text: '生活艱難、生計缺乏保障，在城市規範與餬口之間掙扎求存' },
+          { key: 'C', text: '小販收入極為豐厚，只是不想繳交舖租而故意違規' },
+          { key: 'D', text: '當時香港街道過於寬闊，執法人員難以找到小販' }
+        ],
+        answer: 'B',
+        explanation: '「走鬼」是昔日香港流動小販躲避小販管理隊的日常寫照，深刻反映了基層市民為了餬口而承受的擔驚受怕與生活無奈。'
+      },
+      {
+        id: 3,
+        category: '內容深究',
+        type: 'mcq',
+        question: '3. 面對風吹雨打與隨時被驅趕的壓力，小販們仍迅速收拾、過後再重整旗鼓繼續擺賣，這展現了他們怎樣的精神面貌？',
+        options: [
+          { key: 'A', text: '墨守成規、不懂得變通適應環境' },
+          { key: 'B', text: '得過且過、對生活失去任何希望' },
+          { key: 'C', text: '靈活變通、堅韌不拔、在逆境中積極謀生的頑強生命力' },
+          { key: 'D', text: '好勇鬥狠、喜歡與執法人員正面衝突' }
+        ],
+        answer: 'C',
+        explanation: '小販面對逆境不輕言放棄，見機行事、迅速重整旗鼓，正是香港基層市民「獅子山下」般堅韌不拔、靈活求存的生命力體現。'
+      },
+      {
+        id: 4,
+        category: '內容深究',
+        type: 'mcq',
+        question: '4. 綜合全文，下列哪一項最能準確概括《販夫風景》的中心思想？',
+        options: [
+          { key: 'A', text: '透過細膩描繪香港街頭小販的百態與辛酸，讚美基層市民的堅毅與市井活力，並寄予深切的人文關懷' },
+          { key: 'B', text: '詳細介紹香港不同地區的美食攻略與購物指南' },
+          { key: 'C', text: '批評香港城市規劃落後，導致街道擁擠不堪' },
+          { key: 'D', text: '回憶作者童年時跟隨家人擺地攤賺錢的個人經歷' }
+        ],
+        answer: 'A',
+        explanation: '全文以香港街頭小販為焦點，既寫其辛勞與無奈，更讚美其堅毅生命力與市井人情味，飽含作者對小人物的關懷。'
+      },
+
+      // ==================== 【二、人物描寫】 ====================
+      {
+        id: 5,
+        category: '人物描寫',
+        type: 'mcq',
+        question: '5. 作者細緻刻畫小販推著沉重木頭車、熟練擺放貨物、以及聽到風聲時迅速收拾攤檔的連串舉動，主要運用了哪種人物描寫手法？有何作用？',
+        options: [
+          { key: 'A', text: '心理描寫；直接寫出小販內心對未來的詳細規劃' },
+          { key: 'B', text: '行動描寫；生動展現小販謀生的辛勞、經驗老到與處變不驚的敏銳' },
+          { key: 'C', text: '肖像描寫；仔細交代小販的五官長相與身高體重' },
+          { key: 'D', text: '側面描寫；透過路人的評論間接交代小販的身世' }
+        ],
+        answer: 'B',
+        explanation: '「推」、「擺放」、「迅速收拾」均屬具體的動作刻畫（行動描寫），讓讀者直觀感受到小販日復一日的辛勞與老練身手。'
+      },
+      {
+        id: 6,
+        category: '人物描寫',
+        type: 'mcq',
+        question: '6. 描寫小販飽經風霜的面容、粗糙的雙手、簡樸的衣著，以及等候顧客或張望街角時的神情，屬於哪兩種描寫手法的結合？',
+        options: [
+          { key: 'A', text: '語言描寫與心理描寫' },
+          { key: 'B', text: '環境描寫與氣氛烘托' },
+          { key: 'C', text: '肖像（外貌）描寫與神態描寫；達到「以形傳神」的效果，折射出生活重擔與內心狀態' },
+          { key: 'D', text: '誇張描寫與比喻描寫' }
+        ],
+        answer: 'C',
+        explanation: '面容、雙手、衣著屬「肖像（外貌）描寫」；等候與張望的神情屬「神態描寫」。兩者結合能「以形傳神」，無須多言已見其滄桑與警覺。'
+      },
+      {
+        id: 7,
+        category: '人物描寫',
+        type: 'mcq',
+        question: '7. 文章穿插小販此起彼落的叫賣聲及與街坊討價還價的對白，運用了哪種描寫手法？有什麼表達效果？',
+        options: [
+          { key: 'A', text: '語言描寫；既能塑造鮮明生動的人物個性，又能營造濃厚的香港地道市井氣息與臨場感' },
+          { key: 'B', text: '心理描寫；反映街坊們斤斤計較的負面性格' },
+          { key: 'C', text: '靜態描寫；讓整條街道顯得安靜祥和' },
+          { key: 'D', text: '象徵手法；象徵香港金融業的蓬勃發展' }
+        ],
+        answer: 'A',
+        explanation: '透過真實生動的叫賣聲與討價還價對白（語言描寫），不僅令小販形象躍然紙上，更為文章注入濃厚的香港街頭煙火氣。'
+      },
+      {
+        id: 8,
+        category: '人物描寫',
+        type: 'match',
+        question: '8. 【下拉配對題】請將下列四種人物描寫手法，配對至最準確的文學效果（每項 1.25 分，合共 5 分）：',
+        subItems: [
+          { key: 'm1', label: '① 肖像描寫', answer: 'appearance', answerText: '勾勒人物外貌衣著特徵，暗示其年齡、身份與生活境況' },
+          { key: 'm2', label: '② 行動描寫', answer: 'action', answerText: '透過具體動作與姿態，表現人物的勤勞、熟練或急迫' },
+          { key: 'm3', label: '③ 語言描寫', answer: 'dialogue', answerText: '藉叫賣與對話展現人物性格，增添地道市井臨場感' },
+          { key: 'm4', label: '④ 神態描寫', answer: 'expression', answerText: '捕捉細微表情與眼神變化，流露人物內心的喜怒與憂慮' }
+        ],
+        optionsList: [
+          { val: 'appearance', text: '勾勒人物外貌衣著特徵，暗示其年齡、身份與生活境況' },
+          { val: 'action', text: '透過具體動作與姿態，表現人物的勤勞、熟練或急迫' },
+          { val: 'dialogue', text: '藉叫賣與對話展現人物性格，增添地道市井臨場感' },
+          { val: 'expression', text: '捕捉細微表情與眼神變化，流露人物內心的喜怒與憂慮' }
+        ],
+        explanation: '掌握四大人物描寫手法的核心作用：肖像寫外貌身份、行動寫動作姿態、語言寫對白個性、神態寫眼神表情。'
+      },
+
+      // ==================== 【三、寫作手法】 ====================
+      {
+        id: 9,
+        category: '寫作手法',
+        type: 'mcq',
+        question: '9. 作者描繪街頭小販檔口時，既寫攤檔色彩與燈光（視覺），又寫叫賣喧鬧聲（聽覺），更寫熟食或花果的氣味（嗅覺）。這種「多感官描寫」有什麼好處？',
+        options: [
+          { key: 'A', text: '單純增加文章字數，讓篇幅看起來更長' },
+          { key: 'B', text: '使街頭市井畫面更立體鮮活，讓讀者猶如身歷其境，感受濃郁的生活氣息' },
+          { key: 'C', text: '證明作者擁有比常人更敏銳的視力與嗅覺' },
+          { key: 'D', text: '營造陰森恐怖、令人緊張不安的懸疑氣氛' }
+        ],
+        answer: 'B',
+        explanation: '多感官描寫（視、聽、嗅覺並用）能全面調動讀者的想像力，將平面的文字化為立體鮮活、充滿聲色香味的香港街頭畫卷。'
+      },
+      {
+        id: 10,
+        category: '寫作手法',
+        type: 'mcq',
+        question: '10. 文章先寫整條街道小販林立、熙來攘往的群像（「面」），再集中筆墨刻畫個別具代表性的小販（「點」）。這種「點面結合」手法的主要作用是什麼？',
+        options: [
+          { key: 'A', text: '既能呈現香港街頭熱鬧繁華的整體風貌，又能深入突出個別小販的獨特形象，兼顧廣度與深度' },
+          { key: 'B', text: '使文章結構變得零散雜亂，讓讀者難以捉摸重點' },
+          { key: 'C', text: '用來區分哪一些小販賺錢較多、哪一些小販賺錢較少' },
+          { key: 'D', text: '表示作者只關心個別小販，不關心其他小販的處境' }
+        ],
+        answer: 'A',
+        explanation: '「點面結合」是描寫群體場景的上乘技巧：以「面」展現整體熱鬧氛圍，以「點」深入刻畫典型人物，令文章既有宏觀視野又有微觀細節。'
+      },
+      {
+        id: 11,
+        category: '寫作手法',
+        type: 'mcq',
+        question: '11. 文章將小販平日開檔時的熱鬧喧囂，與突遇「走鬼」四散後街道驟然冷清寂靜的景象並列呈現，運用了什麼寫作手法？',
+        options: [
+          { key: 'A', text: '借物抒情與擬人手法' },
+          { key: 'B', text: '動靜結合與對比手法；透過強烈的氣氛反差，凸顯小販生活的動盪無常與無奈' },
+          { key: 'C', text: '首尾呼應與倒敘手法' },
+          { key: 'D', text: '排比與反問手法' }
+        ],
+        answer: 'B',
+        explanation: '熱鬧喧囂（動）與驟然冷清（靜）形成鮮明的「動靜結合」與「對比」，瞬間的氣氛反差令讀者深切體會小販生計的不穩定與辛酸。'
+      },
+      {
+        id: 12,
+        category: '寫作手法',
+        type: 'mcq',
+        question: '12. 鍾曉陽在《販夫風景》中並不刻意堆砌華麗辭藻，而是以簡潔準確、洗鍊傳神的筆觸勾勒人物與街景，這種寫作技巧最接近以下哪一項？',
+        options: [
+          { key: 'A', text: '誇張手法；刻意把平凡事物放大至脫離現實' },
+          { key: 'B', text: '白描手法；不事雕琢卻能精準傳神地還原生活本色，平實中見深情' },
+          { key: 'C', text: '用典手法；大量引用古代歷史典故增加文言色彩' },
+          { key: 'D', text: '反語手法；表面讚美小販，實際上暗中嘲諷' }
+        ],
+        answer: 'B',
+        explanation: '「白描」講求以最精煉、樸素的文字抓住事物神韻，這正是鍾曉陽散文「平實中見深情」的獨特美學。'
+      },
+
+      // ==================== 【四、記敍手法】 ====================
+      {
+        id: 13,
+        category: '記敍手法',
+        type: 'mcq',
+        question: '13. 本文採用第一人稱（「我」）作為街頭觀察者的視角來記敘所見所聞，這樣寫有什麼優點？',
+        options: [
+          { key: 'A', text: '可以像全知視角一樣，隨意窺探街上每一個路人的秘密想法' },
+          { key: 'B', text: '增強文章的真實感與親切感，讓讀者跟隨作者的腳步細看街景，並自然流露作者的個人感懷' },
+          { key: 'C', text: '可以完全隱藏作者對小販的任何情感與立場' },
+          { key: 'D', text: '方便把文章寫成客觀冷靜的政府統計報告' }
+        ],
+        answer: 'B',
+        explanation: '第一人稱觀察者視角（「我」）最能拉近與讀者的距離，使所見街景倍顯真實親切，也便於在敘事間自然抒發內心感觸。'
+      },
+      {
+        id: 14,
+        category: '記敍手法',
+        type: 'mcq',
+        question: '14. 《販夫風景》記錄了多個不同種類的小販與零碎的街頭片段，作者主要憑什麼將全文有機地串聯起來，做到「形散神聚」？',
+        options: [
+          { key: 'A', text: '嚴格按照由一月到十二月的日記日期順序記錄' },
+          { key: 'B', text: '以「街頭販夫的日常風景」為明線，並以作者對基層小人物的「觀察與關懷之情」為暗線' },
+          { key: 'C', text: '只集中寫單一個小販從出生到年老的完整傳記' },
+          { key: 'D', text: '在每一段結尾都重複同一句口號' }
+        ],
+        answer: 'B',
+        explanation: '散文講求「形散神聚」：表面看來寫的是不同攤檔與街頭片段（形散），實則緊緊圍繞「販夫風景」與「人文關懷」雙線貫穿（神聚）。'
+      },
+      {
+        id: 15,
+        category: '記敍手法',
+        type: 'mcq',
+        question: '15. 作者在記敘眾多小販時做到「詳略得當」——詳寫具代表性或觸動心靈的小販片段，略寫一般過場街景。這樣安排有什麼作用？',
+        options: [
+          { key: 'A', text: '使文章重點突出、剪裁得宜，避免流於平鋪直敘的流水賬，更能深化主題' },
+          { key: 'B', text: '反映作者對略寫的街景記憶模糊，所以無法詳細描寫' },
+          { key: 'C', text: '為了讓文章開頭與結尾的字數完全相等' },
+          { key: 'D', text: '故意省略重要情節，讓讀者感到困惑' }
+        ],
+        answer: 'A',
+        explanation: '「詳略得當」是記敘文剪裁的核心原則：詳寫最能體現主旨的典型人物與瞬間，略寫過渡背景，令文章主次分明、張弛有度。'
+      },
+      {
+        id: 16,
+        category: '記敍手法',
+        type: 'sequence',
+        question: '16. 【段落結構排序題】請按記敘散文常見的「總起—分述—轉折—昇華」邏輯脈絡，排列《販夫風景》的寫作層次（每項 1.25 分，合共 5 分）：',
+        subItems: [
+          { key: 's1', label: '描寫突發「走鬼」或天氣變化的緊張場面，展現小販謀生的艱辛與無奈。', answer: '3', answerText: '第 3 步（轉折）' },
+          { key: 's2', label: '總寫香港街頭小販林立的整體市井風貌，點出「販夫風景」之題。', answer: '1', answerText: '第 1 步（總起）' },
+          { key: 's3', label: '抒發對基層小販生命力的敬意與對城市變遷的感懷，昇華主題。', answer: '4', answerText: '第 4 步（昇華）' },
+          { key: 's4', label: '分項細寫不同小販的外貌、行動、叫賣與日常謀生情態。', answer: '2', answerText: '第 2 步（分述）' }
+        ],
+        explanation: '記敘散文常循「總起（整體風貌點題）→ 分述（細寫各類小販）→ 轉折（走鬼／風雨考驗）→ 昇華（讚美生命力與城市感懷）」的層次推進。'
+      },
+
+      // ==================== 【五、作品評價】 ====================
+      {
+        id: 17,
+        category: '作品評價',
+        type: 'mcq',
+        question: '17. 不少描寫底層人物的作品容易流於居高臨下的憐憫或獵奇心態，但評論界普遍高度評價《販夫風景》的敘事態度，原因何在？',
+        options: [
+          { key: 'A', text: '作者完全迴避小販的貧困與辛勞，只寫他們快樂的一面' },
+          { key: 'B', text: '作者以平等、溫柔而尊重的目光凝視小販，看見他們在艱辛中的尊嚴與生活智慧，體現深厚的人文關懷' },
+          { key: 'C', text: '作者用激烈的政治口號批判社會制度' },
+          { key: 'D', text: '作者從純粹商業角度分析小販的利潤模式' }
+        ],
+        answer: 'B',
+        explanation: '真正動人的關懷不是居高臨下的施捨與同情，而是平視對方、看見平凡人在艱辛中依然閃耀的尊嚴與智慧，這正是本作最可貴之處。'
+      },
+      {
+        id: 18,
+        category: '作品評價',
+        type: 'mcq',
+        question: '18. 對於當代香港中學生而言，閱讀《販夫風景》除了學習寫作技巧外，還具有什麼重要的文化與時代價值？',
+        options: [
+          { key: 'A', text: '教導中學生如何在街頭無牌擺賣以賺取零用錢' },
+          { key: 'B', text: '保存了香港昔日街頭小販的珍貴集體記憶，引導讀者反思城市現代化進程中傳統市井文化的消逝與人情味' },
+          { key: 'C', text: '證明古代農村生活比現代香港都市生活更富裕' },
+          { key: 'D', text: '提供一份香港各區街市物價的歷史統計清單' }
+        ],
+        answer: 'B',
+        explanation: '隨著城市高速發展，昔日街頭流動小販漸漸成為歷史。《販夫風景》以文學定格了這份香港集體記憶，啟發年輕一代思考城市發展與人情味之間的平衡。'
+      },
+      {
+        id: 19,
+        category: '作品評價',
+        type: 'mcq',
+        question: '19. 下列哪一項對鍾曉陽《販夫風景》的藝術特色評價最為中肯？',
+        options: [
+          { key: 'A', text: '情節曲折離奇、充滿懸疑推理色彩' },
+          { key: 'B', text: '語言晦澀難懂、大量堆砌生僻文言詞彙' },
+          { key: 'C', text: '兼具散文的抒情美感與寫實的觀察深度，能從平凡瑣碎的市井日常中發掘詩意與人性光輝，雅俗共賞' },
+          { key: 'D', text: '通篇以幽默搞笑的誇張筆法逗樂讀者，缺乏深層思考' }
+        ],
+        answer: 'C',
+        explanation: '鍾曉陽既有詩意溫婉的抒情筆調（「雅」），又能紮實捕捉草根市井的真實百態（「俗」），達致雅俗共賞的散文境界。'
+      },
+      {
+        id: 20,
+        category: '作品評價',
+        type: 'tf',
+        question: '20. 【是非判斷題】請判斷下列兩項關於《販夫風景》的作品評價是否正確（每小題 2.5 分，合共 5 分）：',
+        subItems: [
+          {
+            key: 'tf1',
+            statement: '(1) 作者在文中把小販描寫成破壞市容的負面角色，藉此呼籲政府加強取締街頭小販。',
+            answer: 'F',
+            reason: '作者對小販抱持深切的理解、欣賞與同情，視他們為充滿人情味與生命力的城市風景，而非負面角色。'
+          },
+          {
+            key: 'tf2',
+            statement: '(2) 《販夫風景》之所以動人，在於作者能以細膩的筆觸「以小見大」，透過平凡小販的日常切片，折射出整個香港基層社會的堅韌與溫度。',
+            answer: 'T',
+            reason: '作品正是藉微小的街頭人物與片段，展現宏大的城市精神與人文關懷，充分體現「以小見大」的散文魅力。'
+          }
+        ],
+        explanation: '小題 (1) 為「非」（作者視小販為動人風景而非破壞市容者）；小題 (2) 為「是」（準確指出本作「以小見大」的藝術成就）。'
+      }
+    ];
+
+    // 狀態管理
+    let userAnswers = {};
+    let isSubmitted = false;
+    let currentFilter = 'ALL'; // 'ALL' | 'WRONG' | Category Name
+    let questionResults = {};
+    const STORAGE_KEY = 'fanfu_fengjing_custom_passage_v1';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStudyCards();
+      loadCustomPassage();
+      renderAllQuestions();
+      updateProgress();
+    });
+
+    // 渲染左側五大溫習卡
+    function renderStudyCards() {
+      const container = document.getElementById('study-cards-container');
+      container.innerHTML = STUDY_CARDS.map((card, idx) => `
+        <div class="rounded-xl border border-borderWarm bg-xuan/50 overflow-hidden">
+          <button type="button" onclick="toggleStudyCard(${idx})"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-xuanDark/70 transition">
+            <span class="font-bold text-xs sm:text-sm text-tram-700 flex items-center gap-2">
+              <span>${card.icon}</span>
+              <span>${card.key}</span>
+            </span>
+            <span id="study-arrow-${idx}" class="text-xs text-inkLight font-bold">▾</span>
+          </button>
+          <div id="study-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-3.5 pb-3 pt-1 border-t border-borderWarm/60 text-xs text-inkLight space-y-1.5 bg-white/80">
+            ${card.points.map(p => `<p class="leading-relaxed">• ${p}</p>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleStudyCard(idx) {
+      const body = document.getElementById(`study-body-${idx}`);
+      const arrow = document.getElementById(`study-arrow-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        arrow.textContent = '▴';
+      } else {
+        body.classList.add('hidden');
+        arrow.textContent = '▾';
+      }
+    }
+
+    // 自備課文原文區（localStorage 安全讀寫）
+    function toggleCustomTextArea() {
+      const panel = document.getElementById('custom-text-panel');
+      const arrow = document.getElementById('custom-text-arrow');
+      if (panel.classList.contains('hidden')) {
+        panel.classList.remove('hidden');
+        arrow.textContent = '收合 ▴';
+      } else {
+        panel.classList.add('hidden');
+        arrow.textContent = '展開 ▾';
+      }
+    }
+
+    function saveCustomPassage(val) {
+      try {
+        localStorage.setItem(STORAGE_KEY, val);
+        document.getElementById('save-status-text').textContent = '✓ 已自動暫存於瀏覽器';
+      } catch (e) {
+        document.getElementById('save-status-text').textContent = '（目前環境不支援暫存）';
+      }
+    }
+
+    function loadCustomPassage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          document.getElementById('custom-passage-input').value = saved;
+        }
+      } catch (e) {
+        // 忽略 iframe 限制
+      }
+    }
+
+    function clearCustomPassage() {
+      document.getElementById('custom-passage-input').value = '';
+      saveCustomPassage('');
+      showToast('已清除自貼課文內容。', '🧹');
+    }
+
+    // 詞語與文學術語彈窗
+    function openTermModal(term) {
+      const data = TERM_DICT[term];
+      if (!data) return;
+      document.getElementById('modal-term-tag').textContent = data.tag;
+      document.getElementById('modal-term-title').textContent = term;
+      document.getElementById('modal-term-desc').textContent = data.desc;
+      document.getElementById('modal-term-app').textContent = data.app;
+      document.getElementById('term-modal').classList.remove('hidden');
+    }
+
+    function closeTermModal() {
+      document.getElementById('term-modal').classList.add('hidden');
+    }
+
+    // 字體大小切換
+    function setFontSize(size) {
+      const guide = document.getElementById('guide-container');
+      const quiz = document.getElementById('quiz-questions-container');
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnLarge = document.getElementById('btn-font-large');
+
+      if (size === 'large') {
+        guide.classList.add('text-base');
+        quiz.classList.add('text-lg');
+        btnLarge.classList.add('bg-amberLamp-500', 'text-white', 'shadow-2xs');
+        btnLarge.classList.remove('text-tram-100');
+        btnNormal.classList.remove('bg-amberLamp-500', 'text-white', 'shadow-2xs');
+        btnNormal.classList.add('text-tram-100');
+      } else {
+        guide.classList.remove('text-base');
+        quiz.classList.remove('text-lg');
+        btnNormal.classList.add('bg-amberLamp-500', 'text-white', 'shadow-2xs');
+        btnNormal.classList.remove('text-tram-100');
+        btnLarge.classList.remove('bg-amberLamp-500', 'text-white', 'shadow-2xs');
+        btnLarge.classList.add('text-tram-100');
+      }
+    }
+
+    // 渲染全部 20 道題目（分 5 大範疇標題）
+    function renderAllQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      let lastCategory = '';
+
+      QUESTIONS_DATA.forEach((q) => {
+        if (q.category !== lastCategory) {
+          lastCategory = q.category;
+          const secHeader = document.createElement('div');
+          secHeader.className = 'section-divider pt-2 pb-1 flex items-center gap-2';
+          secHeader.dataset.category = q.category;
+          secHeader.innerHTML = `
+            <div class="h-5 w-1.5 rounded-full bg-amberLamp-500"></div>
+            <h3 class="font-serif font-bold text-tram-700 text-base sm:text-lg">${SECTION_TITLES[q.category]}</h3>
+          `;
+          container.appendChild(secHeader);
+        }
+
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.dataset.category = q.category;
+        card.className = 'bg-white rounded-2xl border border-borderWarm p-5 sm:p-6 shadow-2xs transition';
+
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          bodyHtml = `<div class="space-y-2.5 mt-3.5">` + q.options.map(opt => `
+            <label id="q-${q.id}-opt-${opt.key}"
+              class="flex items-start gap-3 p-3 rounded-xl border border-borderWarm bg-xuan/45 hover:border-tram-500/50 hover:bg-tram-50/50 cursor-pointer transition select-none">
+              <input type="radio" name="q-${q.id}" value="${opt.key}" class="mt-1 w-4 h-4 accent-tram-600"
+                onchange="handleMcqChange(${q.id}, '${opt.key}')">
+              <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="text-tram-700 mr-1">${opt.key}.</strong>${opt.text}
+              </span>
+            </label>
+          `).join('') + `</div>`;
+        } else if (q.type === 'match') {
+          const optsHtml = q.optionsList.map(o => `<option value="${o.val}">${o.text}</option>`).join('');
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderWarm">` +
+            q.subItems.map(sub => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-serif font-bold">${sub.label}</label>
+                <div class="sm:w-80 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSubSelectChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇對應文學效果 --</option>
+                    ${optsHtml}
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'sequence') {
+          bodyHtml = `<div class="space-y-3 mt-3.5 bg-xuan/65 p-4 rounded-xl border border-borderWarm">` +
+            q.subItems.map((sub, idx) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 last:pb-0 border-b last:border-b-0 border-borderWarm/70">
+                <label for="q-${q.id}-${sub.key}" class="text-xs sm:text-sm text-ink font-medium leading-relaxed flex-1">
+                  <span class="inline-block w-5 text-amberLamp-700 font-bold">${String.fromCharCode(65 + idx)}.</span>${sub.label}
+                </label>
+                <div class="sm:w-44 shrink-0">
+                  <select id="q-${q.id}-${sub.key}" onchange="handleSubSelectChange(${q.id}, '${sub.key}', this.value)"
+                    class="w-full p-2 rounded-xl border border-borderWarm bg-white text-ink text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tram-600">
+                    <option value="">-- 選擇寫作層次 --</option>
+                    <option value="1">第 1 步（總起）</option>
+                    <option value="2">第 2 步（分述）</option>
+                    <option value="3">第 3 步（轉折）</option>
+                    <option value="4">第 4 步（昇華）</option>
+                  </select>
+                  <div id="q-${q.id}-${sub.key}-fb" class="hidden mt-1 text-xs font-bold"></div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+        } else if (q.type === 'tf') {
+          bodyHtml = `<div class="space-y-3 mt-3.5">` +
+            q.subItems.map(sub => `
+              <div class="p-3.5 rounded-xl border border-borderWarm bg-xuan/50 space-y-2.5">
+                <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">${sub.statement}</p>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="btn-${q.id}-${sub.key}-T" onclick="handleTfSelect(${q.id}, '${sub.key}', 'T')"
+                    class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderWarm bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tram-50 transition">
+                    ⭕ 是
+                  </button>
+                  <button type="button" id="btn-${q.id}-${sub.key}-F" onclick="handleTfSelect(${q.id}, '${sub.key}', 'F')"
+                    class="flex-1 sm:flex-none px-5 py-1.5 rounded-lg border border-borderWarm bg-white text-xs sm:text-sm font-bold text-ink hover:bg-tram-50 transition">
+                    ❌ 非
+                  </button>
+                </div>
+                <div id="q-${q.id}-${sub.key}-fb" class="hidden text-xs font-medium pt-1"></div>
+              </div>
+            `).join('') + `</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-tram-50 text-tram-700 border border-tram-200 mb-1.5">
+                ${q.category} · 5 分
+              </span>
+              <h4 class="font-bold text-ink text-sm sm:text-base leading-snug">${q.question}</h4>
+            </div>
+            <span id="q-badge-${q.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+          </div>
+          ${bodyHtml}
+          <div id="q-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleMcqChange(qId, optKey) {
+      if (isSubmitted) return;
+      userAnswers[qId] = optKey;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const label = document.getElementById(`q-${qId}-opt-${k}`);
+        if (k === optKey) {
+          label.classList.add('border-tram-600', 'bg-tram-50', 'ring-1', 'ring-tram-600');
+        } else {
+          label.classList.remove('border-tram-600', 'bg-tram-50', 'ring-1', 'ring-tram-600');
+        }
+      });
+      updateProgress();
+    }
+
+    function handleSubSelectChange(qId, subKey, val) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = val;
+      updateProgress();
+    }
+
+    function handleTfSelect(qId, subKey, choice) {
+      if (isSubmitted) return;
+      if (!userAnswers[qId]) userAnswers[qId] = {};
+      userAnswers[qId][subKey] = choice;
+
+      const btnT = document.getElementById(`btn-${qId}-${subKey}-T`);
+      const btnF = document.getElementById(`btn-${qId}-${subKey}-F`);
+
+      [btnT, btnF].forEach(b => {
+        b.classList.remove('bg-tram-600', 'text-white', 'border-tram-600');
+        b.classList.add('bg-white', 'text-ink', 'border-borderWarm');
+      });
+
+      const activeBtn = choice === 'T' ? btnT : btnF;
+      activeBtn.classList.remove('bg-white', 'text-ink', 'border-borderWarm');
+      activeBtn.classList.add('bg-tram-600', 'text-white', 'border-tram-600');
+      updateProgress();
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'mcq') return Boolean(ans);
+      if (q.type === 'match' || q.type === 'sequence' || q.type === 'tf') {
+        return q.subItems.every(s => Boolean(ans[s.key]));
+      }
+      return false;
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      QUESTIONS_DATA.forEach(q => {
+        if (isQuestionAnswered(q)) completed++;
+      });
+      const pct = Math.round((completed / QUESTIONS_DATA.length) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `已完成 ${completed} / 20 題`;
+    }
+
+    function formatScore(num) {
+      return Number.isInteger(num) ? num : Number(num.toFixed(2));
+    }
+
+    function showToast(msg, icon = '🏮') {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    // 提交前檢查未完成題目
+    function handlePreSubmit() {
+      const unanswered = QUESTIONS_DATA.filter(q => !isQuestionAnswered(q));
+      if (unanswered.length > 0) {
+        document.getElementById('confirm-submit-desc').textContent =
+          `你目前還有 ${unanswered.length} 題未完成（首題為第 ${unanswered[0].id} 題）。未作答的題目將會計為 0 分，確定要直接交卷批改嗎？`;
+        document.getElementById('confirm-submit-modal').classList.remove('hidden');
+        return;
+      }
+      executeGradeQuiz();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-submit-modal').classList.add('hidden');
+    }
+
+    function jumpToFirstUnanswered() {
+      closeConfirmModal();
+      const first = QUESTIONS_DATA.find(q => !isQuestionAnswered(q));
+      if (first) {
+        document.getElementById(`q-card-${first.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`已跳轉至未完成的第 ${first.id} 題`, '✍️');
+      }
+    }
+
+    function confirmDirectSubmit() {
+      closeConfirmModal();
+      executeGradeQuiz();
+    }
+
+    // 即時自動批改核心
+    function executeGradeQuiz() {
+      isSubmitted = true;
+      questionResults = {};
+      let rawScore = 0;
+      let fullCorrectCount = 0;
+
+      // 初始化五大範疇分數
+      const catScores = {};
+      CATEGORIES.forEach(c => catScores[c] = 0);
+
+      QUESTIONS_DATA.forEach(q => {
+        let qEarned = 0;
+
+        if (q.type === 'mcq') {
+          const userAns = userAnswers[q.id];
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) {
+            qEarned = 5;
+            fullCorrectCount++;
+          }
+
+          q.options.forEach(opt => {
+            const input = document.querySelector(`input[name="q-${q.id}"][value="${opt.key}"]`);
+            const label = document.getElementById(`q-${q.id}-opt-${opt.key}`);
+            input.disabled = true;
+            label.classList.remove('cursor-pointer', 'hover:border-tram-500/50', 'hover:bg-tram-50/50');
+
+            if (opt.key === q.answer) {
+              label.classList.add('border-sageOk-600', 'bg-sageOk-50', 'ring-1', 'ring-sageOk-600');
+            } else if (opt.key === userAns && !isCorrect) {
+              label.classList.add('border-crimsonErr-600', 'bg-crimsonErr-50', 'ring-1', 'ring-crimsonErr-600');
+            }
+          });
+        } else if (q.type === 'match' || q.type === 'sequence') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const sel = document.getElementById(`q-${q.id}-${sub.key}`);
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            sel.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (ansObj[sub.key] === sub.answer) {
+              subCorrect++;
+              sel.classList.add('border-sageOk-600', 'bg-sageOk-50', 'text-sageOk-700', 'font-bold');
+              fb.innerHTML = `<span class="text-sageOk-700">✓ 正確 (+1.25分)</span>`;
+            } else {
+              sel.classList.add('border-crimsonErr-600', 'bg-crimsonErr-50', 'text-crimsonErr-700');
+              fb.innerHTML = `<span class="text-crimsonErr-700">✗ 正確：${sub.answerText}</span>`;
+            }
+          });
+          qEarned = subCorrect * 1.25;
+          if (subCorrect === 4) fullCorrectCount++;
+        } else if (q.type === 'tf') {
+          const ansObj = userAnswers[q.id] || {};
+          let subCorrect = 0;
+          q.subItems.forEach(sub => {
+            const isSubCorrect = ansObj[sub.key] === sub.answer;
+            const fb = document.getElementById(`q-${q.id}-${sub.key}-fb`);
+            const btnT = document.getElementById(`btn-${q.id}-${sub.key}-T`);
+            const btnF = document.getElementById(`btn-${q.id}-${sub.key}-F`);
+            btnT.disabled = true;
+            btnF.disabled = true;
+            fb.classList.remove('hidden');
+
+            if (isSubCorrect) {
+              subCorrect++;
+              fb.innerHTML = `<span class="text-sageOk-700 font-bold">✓ 判斷正確（+2.5分）</span> — ${sub.reason}`;
+            } else {
+              const correctText = sub.answer === 'T' ? '是' : '非';
+              fb.innerHTML = `<span class="text-crimsonErr-700 font-bold">✗ 判斷錯誤（0分），正確答案為「${correctText}」</span> — ${sub.reason}`;
+            }
+          });
+          qEarned = subCorrect * 2.5;
+          if (subCorrect === 2) fullCorrectCount++;
+        }
+
+        questionResults[q.id] = qEarned;
+        rawScore += qEarned;
+        catScores[q.category] += qEarned;
+
+        // 得分徽章
+        const badge = document.getElementById(`q-badge-${q.id}`);
+        badge.classList.remove('hidden');
+        if (qEarned === 5) {
+          badge.textContent = '✓ 答對 (+5分)';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-sageOk-100 text-sageOk-700';
+        } else if (qEarned > 0) {
+          badge.textContent = `◐ 部分正確 (+${formatScore(qEarned)}分)`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-amberLamp-100 text-amberLamp-700';
+        } else {
+          const hint = q.type === 'mcq' ? `（正確答案：${q.answer}）` : '';
+          badge.textContent = `✗ 答錯${hint}`;
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full shrink-0 bg-crimsonErr-100 text-crimsonErr-700';
+        }
+
+        // 老師解析區
+        const expBox = document.getElementById(`q-exp-${q.id}`);
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+          qEarned === 5 ? 'bg-sageOk-50/75 border-sageOk-100 text-ink' : 'bg-crimsonErr-50/60 border-crimsonErr-100 text-ink'
+        }`;
+        expBox.innerHTML = `
+          <strong class="${qEarned === 5 ? 'text-sageOk-700' : 'text-crimsonErr-700'} block mb-1">【老師解析】</strong>
+          <p>${q.explanation}</p>
+        `;
+      });
+
+      const finalScore = formatScore(rawScore);
+      const accuracyPct = Math.round((rawScore / 100) * 100);
+
+      // 顯示考生姓名
+      const studentName = document.getElementById('student-name-input').value.trim();
+      const nameBadge = document.getElementById('result-student-name');
+      if (studentName) {
+        nameBadge.textContent = `👤 考生：${studentName}`;
+        nameBadge.classList.remove('hidden');
+      } else {
+        nameBadge.classList.add('hidden');
+      }
+
+      document.getElementById('total-score-display').textContent = finalScore;
+      document.getElementById('accuracy-display').textContent = `得分率：${accuracyPct}%`;
+      document.getElementById('correct-count-display').textContent = `全對：${fullCorrectCount} / 20 題`;
+
+      // 分級稱號
+      const titleEl = document.getElementById('grade-title');
+      const commentEl = document.getElementById('grade-comment');
+
+      if (finalScore >= 90) {
+        titleEl.textContent = '🏆 散文鑑賞大師';
+        commentEl.textContent = '表現卓越！你對《販夫風景》的內容深意、人物與寫作手法及人文評價掌握得極為透徹！';
+      } else if (finalScore >= 75) {
+        titleEl.textContent = '✨ 市井觀察能手';
+        commentEl.textContent = '表現優秀！你已能準確欣賞散文之美，可參考下方五大範疇得分，針對弱項進一步提升。';
+      } else if (finalScore >= 60) {
+        titleEl.textContent = '🌿 風景細讀行者';
+        commentEl.textContent = '已達合格水平！建議善用「只看錯題」及左側溫習卡，鞏固描寫與記敘手法的分辨。';
+      } else {
+        titleEl.textContent = '📖 潛力文學新芽（再接再厲！）';
+        commentEl.textContent = '別灰心！先細讀每題「老師解析」與左側五大範疇溫習卡，熟悉後再重新挑戰一次吧！';
+      }
+
+      // 渲染五大範疇得分進度條
+      const breakdownEl = document.getElementById('dimension-breakdown');
+      breakdownEl.innerHTML = CATEGORIES.map(cat => {
+        const s = formatScore(catScores[cat]);
+        const pct = Math.round((catScores[cat] / 20) * 100);
+        const barColor = pct >= 80 ? 'bg-sageOk-600' : (pct >= 60 ? 'bg-amberLamp-500' : 'bg-crimsonErr-600');
+        return `
+          <div class="p-3 rounded-xl bg-xuan/70 border border-borderWarm">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-ink">${cat}</span>
+              <span class="text-tram-700">${s} / 20 分（${pct}%）</span>
+            </div>
+            <div class="w-full bg-xuanDark rounded-full h-2 overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 渲染篩選按鈕
+      currentFilter = 'ALL';
+      renderFilterButtons();
+
+      document.getElementById('btn-submit-quiz').classList.add('hidden');
+      document.getElementById('result-dashboard').classList.remove('hidden');
+      document.getElementById('result-dashboard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`自動批改完成！你的總得分為 ${finalScore} / 100 分！`, '🎉');
+    }
+
+    // 渲染篩選按鈕列
+    function renderFilterButtons() {
+      const row = document.getElementById('filter-buttons-row');
+      const filters = [
+        { key: 'ALL', label: '📋 全部題目' },
+        { key: 'WRONG', label: '🔍 只看錯題' },
+        ...CATEGORIES.map(c => ({ key: c, label: c }))
+      ];
+
+      row.innerHTML = filters.map(f => {
+        const isActive = currentFilter === f.key;
+        const activeClass = f.key === 'WRONG'
+          ? 'bg-crimsonErr-600 text-white border-crimsonErr-600'
+          : 'bg-tram-600 text-white border-tram-600';
+        const inactiveClass = f.key === 'WRONG'
+          ? 'bg-crimsonErr-50 text-crimsonErr-700 border-crimsonErr-600/30 hover:bg-crimsonErr-100'
+          : 'bg-xuan text-inkLight border-borderWarm hover:bg-xuanDark hover:text-ink';
+
+        return `
+          <button type="button" onclick="applyQuestionFilter('${f.key}')"
+            class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${isActive ? activeClass : inactiveClass}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 套用篩選（全部／只看錯題／五大範疇）
+    function applyQuestionFilter(filterKey) {
+      if (!isSubmitted) return;
+      currentFilter = filterKey;
+      renderFilterButtons();
+
+      let visibleCount = 0;
+      const visibleCategories = new Set();
+
+      QUESTIONS_DATA.forEach(q => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        let show = true;
+        if (filterKey === 'WRONG') {
+          show = questionResults[q.id] < 5;
+        } else if (filterKey !== 'ALL') {
+          show = q.category === filterKey;
+        }
+
+        if (show) {
+          card.classList.remove('hidden');
+          visibleCount++;
+          visibleCategories.add(q.category);
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // 同步顯示或隱藏分組標題
+      document.querySelectorAll('.section-divider').forEach(div => {
+        if (visibleCategories.has(div.dataset.category)) {
+          div.classList.remove('hidden');
+        } else {
+          div.classList.add('hidden');
+        }
+      });
+
+      if (filterKey === 'WRONG' && visibleCount === 0) {
+        showToast('太厲害了！你全部 20 題都拿滿分，沒有錯題！', '🏆');
+      }
+    }
+
+    // 重新作答重置功能
+    function resetQuiz() {
+      isSubmitted = false;
+      currentFilter = 'ALL';
+      userAnswers = {};
+      questionResults = {};
+
+      renderAllQuestions();
+      updateProgress();
+
+      document.getElementById('result-dashboard').classList.add('hidden');
+      document.getElementById('btn-submit-quiz').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已重設所有題目，你可以重新開始作答！', '🔄');
+    }
+  </script>
+
+</body></html>
